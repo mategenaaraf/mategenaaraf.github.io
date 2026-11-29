@@ -625,6 +625,12 @@ const APP_VER='v3.1-pwa';
       navigator.serviceWorker.register('sw.js',{scope:'./'}).then(function(reg){
         swReg=reg;
         if(reg.waiting && navigator.serviceWorker.controller) showUpdate(reg.waiting);
+        let tries=0;
+        const poll=setInterval(function(){
+          tries++;
+          if(reg.waiting && navigator.serviceWorker.controller){ showUpdate(reg.waiting); clearInterval(poll); }
+          if(tries>20) clearInterval(poll);
+        },1500);
         reg.addEventListener('updatefound',function(){
           const nw=reg.installing; if(!nw) return;
           nw.addEventListener('statechange',function(){
