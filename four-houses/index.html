@@ -91,6 +91,7 @@ h1{font-size:1.9rem;margin-bottom:6px;letter-spacing:.2px}
 @keyframes pop{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .btn{background:linear-gradient(180deg,#ffd873,var(--gold));color:#2a1f05;border:0;border-radius:14px;padding:13px 24px;font-size:1.02rem;font-weight:800;cursor:pointer;margin:12px 0 0 8px;box-shadow:0 5px 0 #b88a1c,0 8px 18px rgba(0,0,0,.3);transition:transform .1s,box-shadow .1s}
 .btn:active{transform:translateY(4px);box-shadow:0 1px 0 #b88a1c}
+.btn.share{background:linear-gradient(180deg,#25D366,#1aa34f);color:#04210f;border:0}
 .btn.outline{background:transparent;border:2px solid var(--line);color:var(--ink);box-shadow:none}
 .btn.outline:active{transform:scale(.96)}
 .toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%);z-index:60;background:linear-gradient(90deg,#ff8a00,#e52e71);color:#fff;font-weight:800;padding:10px 22px;border-radius:99px;font-size:1.15rem;box-shadow:0 8px 24px rgba(0,0,0,.4);animation:toast 1.3s ease forwards;pointer-events:none;white-space:nowrap}
@@ -273,7 +274,7 @@ const LADDER=[100,200,300,500,1000,2000,4000,8000,16000,32000,64000,125000,25000
 const SAFE=[4,9];
 const SRCT=q=>AR(String(q.srcLabel||'').replace(/[،,]\s*مصدر غير رسمي\s*$/,''));
 const SRC=q=>`<div class="srcline" dir="rtl">${q.srcUrl?`<a href="${q.srcUrl}" target="_blank" rel="noopener"><bdi>${SRCT(q)}</bdi></a>`:`<span class="srcplain"><bdi>المصدر: ${SRCT(q)}</bdi></span>`}${UNOFF(q)}</div>`;
-const FH_VER='v22 · 2026-11-29';
+const FH_VER='v23 · 2026-11-29';
 const COPY='<div class="copyl">© ماتيجي نعرف، جميع الحقوق محفوظة. النسخة الرسمية من هذه اللعبة هي الرابط الرسمي الذي تنشره ماتيجي نعرف فقط، وأي نسخة أخرى أو معدّلة ليست منها. اللعبة تعليمية وليست فتوى.<br><small>الإصدار '+FH_VER+'</small></div>';
 const UNOFF=q=>q.unofficial?'<span class="badge-un">مصدر غير رسمي</span>':'';
 const qid=q=>{let h=5381;const s=q.q;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return h.toString(36)};
@@ -485,6 +486,7 @@ function ladderEnd(){
    <div class="big">${won?'🏆 وصلت للقمة!':AR(reached)+' من ١٥ خطوة'}</div>
    <div class="prize">${AR(prize.toLocaleString('en-US'))} نقطة</div>
    <p>${won?'رحلة معرفة كاملة، ما شاء الله!':prize>0?'ثبّتّ نقاطك عند آخر محطة آمنة.':'جرّب رحلة جديدة، الأسئلة بتتغير كل مرة.'}</p>
+   ${reached>0?`<button class="btn share" onclick="shareFH('l',${won?15:reached})">شارك نتيجتك</button>`:''}
    <button class="btn" onclick="pickHouse(house)">رحلة جديدة</button>
    <button class="btn outline" onclick="pickMode(MODES.indexOf(mode))">المسارات</button>
    <button class="btn outline" onclick="home()">البداية</button></div>
@@ -504,12 +506,21 @@ function result(){
   app.innerHTML=`<div class="screen"><div class="result"><div class="stars">${[0,1,2].map(i=>`<span class="${i<st?'':'off'}" style="animation-delay:${.3+i*.35}s">⭐</span>`).join('')}</div>
    <div class="big" id="cnt">${AR(score)} من ${AR(n)}</div><p>${msg}</p>
    <div class="res-stats"><div class="pill">⭐ النقاط: ${AR(points)}</div><div class="pill">🔥 أطول سلسلة: ${AR(bestStreak)}</div></div>
+   ${score>0?`<button class="btn share" onclick="shareFH('n',${score},${n})">شارك نتيجتك</button>`:''}
    <button class="btn" onclick="pickHouse(house)">العب تاني</button>
    <button class="btn outline" onclick="pickMode(MODES.indexOf(mode))">البيوت</button>
    <button class="btn outline" onclick="home()">البداية</button></div>
    ${misses.map(q=>`<div class="miss"><b>${q.q}</b><br>الصحيح: ${q.o[q.a]}<br>${q.ex} — ${SRC(q)}</div>`).join('')}<div class="foot">اللعبة تعليمية وليست فتوى</div>${COPY}</div>`;
   try{const best=JSON.parse(localStorage.getItem('bh_best')||'{}');const key=mode.id+'_'+house;
     if(!best[key]||score>best[key]){best[key]=score;localStorage.setItem('bh_best',JSON.stringify(best));}}catch(e){}
+}
+/* مشاركة النتيجة: اسم اللعبة والرابط فقط */
+function shareFH(k,a,b){
+  const msg=k==='l'?'وصلت لـ '+AR(a)+' من ١٥ خطوة في تحدي «البيوت الأربعة» على ماتيجي نعرف. جرّب إنت:'
+    :'جبت '+AR(a)+' من '+AR(b)+' في «البيوت الأربعة» على ماتيجي نعرف. جرّب إنت:';
+  const url='https://mategenaaraf.github.io/four-houses/';
+  if(navigator.share){navigator.share({text:msg,url:url}).catch(function(){})}
+  else{window.open('https://wa.me/?text='+encodeURIComponent(msg+' '+url),'_blank','noopener')}
 }
 home();
 (()=>{const b=document.getElementById('site');const f=()=>b.classList.toggle('on',!!app.querySelector('.hero'));new MutationObserver(f).observe(app,{childList:true});f()})();
