@@ -201,6 +201,11 @@ button.card{font-family:inherit;width:100%;display:block;appearance:none;-webkit
 .sec{font-size:1rem;color:#f6f9fe;margin:16px 0 8px;font-weight:700;text-align:center}
 .fam{grid-template-columns:1fr}
 .fam .card{background:linear-gradient(135deg,rgba(255,213,74,.22),var(--card));border-color:#ffd54a}
+.sitebtn{display:none;position:fixed;top:max(10px,env(safe-area-inset-top));left:12px;z-index:80;background:rgba(0,0,0,.62);color:#fff;border:1.5px solid #ffd54a;border-radius:999px;padding:8px 14px;font-size:.9rem;font-weight:700;text-decoration:none;min-height:40px;align-items:center;gap:4px}
+.sitebtn.on{display:flex}
+.sitebtn:focus-visible{outline:3px solid #ffd54a;outline-offset:3px}
+body{padding-top:max(0px,env(safe-area-inset-top))}
+.hero{padding-top:56px}
 </style>
 </head>
 <body data-house="">
@@ -211,7 +216,7 @@ button.card{font-family:inherit;width:100%;display:block;appearance:none;-webkit
 <div class="shoot"></div>
 <svg class="sky" viewBox="0 0 400 110" preserveAspectRatio="xMidYMax meet"><g fill="#06101f"><path d="M150 96Q150 50 200 50Q250 50 250 96z"/><rect x="146" y="90" width="108" height="12"/><path d="M198 50h4v-10h-4z"/><rect x="112" y="40" width="12" height="62"/><path d="M110 40l8-22 8 22z"/><rect x="108" y="58" width="20" height="4"/><rect x="276" y="40" width="12" height="62"/><path d="M274 40l8-22 8 22z"/><rect x="272" y="58" width="20" height="4"/><path d="M40 100Q40 70 70 70Q100 70 100 100z"/><path d="M300 100Q300 72 330 72Q360 72 360 100z"/><rect x="0" y="98" width="400" height="12"/><path d="M-2 100Q10 84 24 100zM372 100Q388 84 402 100z"/></g><g stroke="#ffd25e" stroke-width="1.4" fill="none"><path d="M200 40V32M118 18v-6M282 18v-6"/><circle cx="200" cy="30" r="2.4"/><circle cx="118" cy="10" r="2.4"/><circle cx="282" cy="10" r="2.4"/></g><g fill="#ffd25e"><rect class="wn" x="196" y="72" width="8" height="12" rx="4"/><rect class="wn" x="114" y="68" width="4" height="8" style="animation-delay:-1s"/><rect class="wn" x="282" y="68" width="4" height="8" style="animation-delay:-2s"/><rect class="wn" x="66" y="84" width="6" height="9" rx="3" style="animation-delay:-.5s"/><rect class="wn" x="326" y="86" width="6" height="9" rx="3" style="animation-delay:-1.6s"/></g></svg></div><div class="orb o1"></div><div class="orb o2"></div>
 <canvas id="fx"></canvas>
-<button id="snd" class="sndbtn" aria-label="الصوت">🔊</button><button id="mot" class="mbtn" aria-label="الحركة">✨</button>
+<a id="site" class="sitebtn" href="https://mategenaaraf.github.io/site/" aria-label="العودة إلى موقع ماتيجي نعرف">🏠 الموقع</a><button id="snd" class="sndbtn" aria-label="الصوت">🔊</button><button id="mot" class="mbtn" aria-label="الحركة">✨</button>
 <div class="wrap" id="app"></div>
 <script src="data.js"></script>
 <script src="extra.js"></script>
@@ -268,7 +273,7 @@ const LADDER=[100,200,300,500,1000,2000,4000,8000,16000,32000,64000,125000,25000
 const SAFE=[4,9];
 const SRCT=q=>AR(String(q.srcLabel||'').replace(/[،,]\s*مصدر غير رسمي\s*$/,''));
 const SRC=q=>`<div class="srcline" dir="rtl">${q.srcUrl?`<a href="${q.srcUrl}" target="_blank" rel="noopener"><bdi>${SRCT(q)}</bdi></a>`:`<span class="srcplain"><bdi>المصدر: ${SRCT(q)}</bdi></span>`}${UNOFF(q)}</div>`;
-const FH_VER='v21 · 2026-11-28';
+const FH_VER='v22 · 2026-11-29';
 const COPY='<div class="copyl">© ماتيجي نعرف، جميع الحقوق محفوظة. النسخة الرسمية من هذه اللعبة هي الرابط الرسمي الذي تنشره ماتيجي نعرف فقط، وأي نسخة أخرى أو معدّلة ليست منها. اللعبة تعليمية وليست فتوى.<br><small>الإصدار '+FH_VER+'</small></div>';
 const UNOFF=q=>q.unofficial?'<span class="badge-un">مصدر غير رسمي</span>':'';
 const qid=q=>{let h=5381;const s=q.q;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return h.toString(36)};
@@ -507,6 +512,7 @@ function result(){
     if(!best[key]||score>best[key]){best[key]=score;localStorage.setItem('bh_best',JSON.stringify(best));}}catch(e){}
 }
 home();
+(()=>{const b=document.getElementById('site');const f=()=>b.classList.toggle('on',!!app.querySelector('.hero'));new MutationObserver(f).observe(app,{childList:true});f()})();
 if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl&&!document.getElementById('qb')){rl=true;location.reload()}});navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}
 </script>
 </body>
