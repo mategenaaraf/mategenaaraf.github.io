@@ -38,6 +38,11 @@ main{ max-width:960px; margin:0 auto; padding:0 1rem 3rem; }
 .rb-nav{ display:flex; align-items:center; gap:.4rem; }
 .rb-nav .pill{ flex:1 1 auto; min-width:0; text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .navbtn{ flex:0 0 auto; }
+.reader-bar .navbtn{ font-size:.78rem; padding:.24rem .6rem; }
+html,body{ overscroll-behavior-x:none; }
+.page-wrap{ overscroll-behavior-x:contain; }
+.swipe-hint{ display:none; text-align:center; font-size:.78rem; color:#7a7157; margin:0; padding-top:.1rem; }
+@media (max-width:700px){ .swipe-hint{ display:block; } }
 .reader-bar .pill{ background:#fff; border:1px solid #e2dcc8; border-radius:999px; padding:.35rem .85rem; font-size:.9rem; color:var(--green-1); font-weight:600; }
 .reader-bar button{ font-family:inherit; cursor:pointer; border:1px solid var(--green-2); background:#fff; color:var(--green-2); border-radius:999px; padding:.35rem .9rem; font-weight:600; font-size:.9rem; }
 .reader-bar button:active{ background:var(--green-2); color:#fff; }
@@ -131,6 +136,7 @@ footer a{ color:var(--gold); }
           <span class="pill" id="pageLabel">صفحة ١ من ٦٠٤</span>
           <button id="nextPage" class="navbtn">التالية</button>
         </div>
+      <p class="swipe-hint" id="swipeHint">اسحب بإصبعك يمينًا للصفحة التالية، وشمالًا للصفحة السابقة.</p>
       </div>
       <div class="page-wrap" id="pageWrap">
         <div class="page-sheet" id="pageHost"></div>
@@ -495,6 +501,37 @@ function renderPage(p){
     requestAnimationFrame(wait);
   })();
 }
+/* swipe navigation: direction as on a paper mushaf, swipe right = next page */
+(function(){
+  const host=document.getElementById('pageWrap');
+  const MIN=45, MAXMS=800, RATIO=1.5;
+  let st=null;
+  const inControl=t=>!!(t&&t.closest&&t.closest('button,input,a,textarea,select'));
+  host.addEventListener('touchstart',e=>{
+    st=null;
+    if(e.touches.length!==1) return;
+    if(inControl(e.target)) return;
+    const t=e.touches[0];
+    st={x:t.clientX,y:t.clientY,t:Date.now(),
+        wide:host.classList.contains('wide'),
+        panel:document.getElementById('mushafView').style.display==='none'};
+  },{passive:true});
+  host.addEventListener('touchmove',e=>{ if(st&&e.touches.length>1) st=null; },{passive:true});
+  host.addEventListener('touchend',e=>{
+    const s=st; st=null;
+    if(!s||!e.changedTouches||!e.changedTouches.length) return;
+    const t=e.changedTouches[0];
+    const dx=t.clientX-s.x, dy=t.clientY-s.y, dt=Date.now()-s.t;
+    if(s.panel||s.wide) return;
+    if(dt>MAXMS) return;
+    if(Math.abs(dx)<MIN) return;
+    if(Math.abs(dx)<Math.abs(dy)*RATIO) return;
+    if(Math.abs(dy)>80) return;
+    const sel=window.getSelection&&window.getSelection();
+    if(sel&&String(sel).length) return;
+    if(dx>0) renderPage(currentPage+1); else renderPage(currentPage-1);
+  },{passive:true});
+})();
 prevBtn.addEventListener('click',()=>renderPage(currentPage-1));
 nextBtn.addEventListener('click',()=>renderPage(currentPage+1));
 document.getElementById('gotoBtn').addEventListener('click',()=>{ const v=parseInt(document.getElementById('gotoPage').value,10); if(v>=1&&v<=TOTAL_PAGES) renderPage(v); });
@@ -506,11 +543,6 @@ document.addEventListener('keydown',e=>{
   if(e.key==='ArrowLeft') renderPage(currentPage+1);
   if(e.key==='ArrowRight') renderPage(currentPage-1);
 });
-let tX=0,tY=0,tOn=false;
-const pageWrap=document.getElementById('pageWrap');
-pageWrap.addEventListener('touchstart',e=>{ if(e.touches.length!==1 || pageWrap.classList.contains('wide')) return; tX=e.touches[0].clientX; tY=e.touches[0].clientY; tOn=true; },{passive:true});
-pageWrap.addEventListener('touchend',e=>{ if(!tOn) return; tOn=false; const t=e.changedTouches[0]; const dx=t.clientX-tX, dy=t.clientY-tY;
-  if(Math.abs(dx)<50||Math.abs(dx)<Math.abs(dy)*1.6) return; if(dx<0) renderPage(currentPage+1); else renderPage(currentPage-1); },{passive:true});
 
 function setSize(next){
   const i=SIZES.indexOf(fontSize);
