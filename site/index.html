@@ -41,15 +41,36 @@ footer{background:var(--g2);color:#cfdad4;text-align:center;padding:28px 18px;fo
 .gbtn{display:inline-block;margin-top:14px;background:var(--gold);color:#222;border-radius:24px;padding:8px 24px;font-weight:700}
 .allep{margin-top:18px}.allep summary{cursor:pointer;font-weight:700;color:var(--g);padding:10px 0}.allep .grid{margin-top:10px}
 .gcard span{display:inline-block}.gcard p{min-height:0}.game{align-items:stretch}.gcard{display:flex;flex-direction:column}.gcard span{align-self:flex-start;margin-top:auto}.gcard p{margin-bottom:6px}
-@media(min-width:900px){#games .game{grid-template-columns:repeat(2,1fr)}}.game.three{grid-template-columns:repeat(3,1fr)}@media(max-width:760px){.game.three{grid-template-columns:1fr}}</style></head><body>
+@media(min-width:900px){#games .game{grid-template-columns:repeat(2,1fr)}}.game.three{grid-template-columns:repeat(3,1fr)}@media(max-width:760px){.game.three{grid-template-columns:1fr}}</style><style>
+main{margin-top:-64px}
+.today{padding:18px 20px;background:linear-gradient(150deg,#fffdf8,#f6ecd4);border:2px solid var(--gold)}
+.tp{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.tp small{color:#5b6f68;font-size:14px}.pn{font-size:30px;font-weight:800;color:var(--g);line-height:1.3}
+.pt{text-align:left}.pt #hpt{font-size:22px;font-weight:700;color:var(--g)}.cd{font-size:26px;font-weight:800;color:#b27d00;letter-spacing:1px;direction:ltr}
+.tm{display:flex;justify-content:space-between;align-items:center;margin:10px 0 14px;font-size:14px;color:#5b6f68;gap:10px}
+.tm select{font:inherit;border:1px solid #d9cba6;border-radius:10px;padding:4px 8px;background:#fff;color:var(--ink)}.tm a{color:#1a6b54;font-weight:700}
+.tc{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.tc a{background:var(--g);color:#fff;border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.tc small{color:#f3e3bd;font-size:12.5px}.tc b{font-size:15px;line-height:1.4;color:var(--gold)}
+.qn{position:sticky;top:0;z-index:20;background:#f7f0e4ee;backdrop-filter:blur(6px);padding:10px 4px;margin:0 -4px 18px;border-radius:0 0 16px 16px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}.chips a{flex:none;background:#fffdf8;border:1px solid #e0d3b0;color:var(--g);border-radius:30px;padding:6px 16px;font-weight:700;font-size:15px}
+#q{width:100%;font:inherit;border:1px solid #d9cba6;border-radius:30px;padding:9px 18px;background:#fff;color:var(--ink)}
+.qno{text-align:center;color:#7a8b85;padding:10px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tile{display:flex;flex-direction:column;gap:2px;border:1px solid #e6dcc3;border-right:5px solid var(--gold);border-radius:14px;padding:14px 16px;background:linear-gradient(135deg,#fffaf0,#f4ead3);min-height:84px}
+.tile b{color:var(--g);font-size:18px}.tile small{color:#5b6f68;font-size:14px;line-height:1.5}
+section[id]{scroll-margin-top:96px}
+.hid{display:none!important}
+@media(max-width:640px){header{padding:30px 16px 92px}header p{font-size:16px;margin-top:12px}.btns{margin-top:16px}.btn{padding:10px 20px;font-size:15px}.logo{font-size:26px;padding:10px 24px}
+.tiles{grid-template-columns:1fr 1fr;gap:10px}.tile{padding:12px;min-height:92px}.tile b{font-size:16px}.tile small{font-size:13px}.pn{font-size:26px}.cd{font-size:22px}.tc{grid-template-columns:1fr 1fr 1fr;gap:6px}.tc a{padding:8px}.tc b{font-size:13.5px}.today{padding:14px}}
+</style></head><body>
 <header><div class="lant l1"></div><div class="lant l2"></div><div class="lant l3"></div><div class="lant l4"></div>
 <div class="logo">ماتيجي نعرف</div>
 <p>أسئلة من حياتنا اليومية في العبادات والمعاملات، وإجابات مبسّطة بمصدرها، في فيديوهات قصيرة وألعاب مجانية.</p>
 <div class="btns"><a class="btn b1" href="https://www.youtube.com/@mategenaaraf/shorts">شاهد الحلقات على يوتيوب</a><a class="btn b2" href="#games">العب الآن مجاناً</a></div></header>
 <main>
-<section id="quran"><h2>اقرأ واستمع</h2><p class="sub">مصحف وورد ختمة ومواقيت صلاة، مجانا وبدون إعلانات.</p><div class="game three"><a class="gcard gB" href="https://mategenaaraf.github.io/site/quran.html"><h3>القرآن الكريم</h3><p>المصحف بالرسم العثماني للقراءة، مع تلاوة صوتية ومعلّم للتلاوة.</p><span>افتح</span></a><a class="gcard gA" href="https://mategenaaraf.github.io/site/khatma.html"><h3>ورد الختمة</h3><p>اختر ختمة القرآن في كام يوم، ويحسب لك الورد اليومي ويفتحه في المصحف.</p><span>ابدأ</span></a><a class="gcard gB" href="https://mategenaaraf.github.io/site/prayer.html"><h3>مواقيت الصلاة</h3><p>مواقيت الصلاة لمدن مصر مع عداد للصلاة الجاية.</p><span>افتح</span></a></div></section>
-<section id="daily"><h2>عبادة يومية</h2><p class="sub">أذكار وحفظ وسجل وزكاة، مجانا وبدون إعلانات.</p><div class="game"><a class="gcard gA" href="https://mategenaaraf.github.io/site/adhkar.html"><h3>أذكار الصباح والمساء والنوم</h3><p>أذكار من البخاري ومسلم وحصن المسلم، مع عداد لكل ذكر ومصدره.</p><span>ابدأ</span></a><a class="gcard gB" href="https://mategenaaraf.github.io/site/juz.html"><h3>حفظ جزء عمّ</h3><p>احفظ سور جزء عمّ بصوت الحصري المعلّم مع عداد للتكرار.</p><span>افتح</span></a><a class="gcard gA" href="https://mategenaaraf.github.io/site/worship.html"><h3>سجل العبادات اليومي</h3><p>تابع صلاتك وأذكارك وورد القرآن كل يوم.</p><span>افتح</span></a><a class="gcard gB" href="https://mategenaaraf.github.io/site/zakat.html"><h3>حاسبة الزكاة</h3><p>احسب زكاة مالك حسب فتاوى دار الإفتاء المصرية.</p><span>احسب</span></a></div></section>
-<section id="games"><h2>الألعاب</h2><p class="sub">ألعاب تعليمية مجانية.</p>
+<section id="today" class="today"><div class="tp"><div><small>الصلاة الجاية</small><div class="pn" id="hpn">...</div></div><div class="pt"><div id="hpt">--</div><div class="cd" id="hcd">--:--:--</div></div></div>
+<div class="tm"><label>المدينة <select id="hcity" aria-label="المدينة"></select></label><a href="https://mategenaaraf.github.io/site/prayer.html">كل المواقيت ←</a></div>
+<div class="tc"><a id="hk" href="https://mategenaaraf.github.io/site/khatma.html"><small>ورد القرآن</small><b id="hkt">ابدأ ختمة</b></a><a id="ha" href="https://mategenaaraf.github.io/site/adhkar.html"><small>أذكار الآن</small><b id="hat">أذكار الصباح</b></a><a href="https://mategenaaraf.github.io/site/worship.html"><small>اليوم</small><b>سجل عبادتك</b></a></div></section><div class="qn" id="qn"><div class="chips"><a href="#ibada">القرآن والعبادة</a><a href="#games">الألعاب</a><a href="#episodes">الحلقات</a><a href="#sources">المصادر</a></div><input id="q" type="search" placeholder="ابحث: صلاة، زكاة، حلقة، لعبة..." aria-label="بحث"><div id="qno" class="qno" hidden>مفيش نتيجة. جرّب كلمة تانية.</div></div><section id="ibada"><h2>القرآن والعبادة</h2><p class="sub">كل أدوات اليوم في مكان واحد، مجانا وبدون إعلانات.</p><div class="tiles"><a class="tile" data-s="المصحف مصحف المدينة بالتلاوة ومعلّم التلاوة" href="https://mategenaaraf.github.io/site/quran.html"><b>المصحف</b><small>مصحف المدينة بالتلاوة ومعلّم التلاوة</small></a><a class="tile" data-s="ورد الختمة اختر ختمتك ويحسب الورد اليومي" href="https://mategenaaraf.github.io/site/khatma.html"><b>ورد الختمة</b><small>اختر ختمتك ويحسب الورد اليومي</small></a><a class="tile" data-s="مواقيت الصلاة لمدن مصر مع عداد للصلاة الجاية" href="https://mategenaaraf.github.io/site/prayer.html"><b>مواقيت الصلاة</b><small>لمدن مصر مع عداد للصلاة الجاية</small></a><a class="tile" data-s="الأذكار صباح ومساء ونوم، بمصادرها" href="https://mategenaaraf.github.io/site/adhkar.html"><b>الأذكار</b><small>صباح ومساء ونوم، بمصادرها</small></a><a class="tile" data-s="سجل العبادات تابع صلاتك وأذكارك كل يوم" href="https://mategenaaraf.github.io/site/worship.html"><b>سجل العبادات</b><small>تابع صلاتك وأذكارك كل يوم</small></a><a class="tile" data-s="حفظ جزء عمّ بصوت الحصري المعلّم" href="https://mategenaaraf.github.io/site/juz.html"><b>حفظ جزء عمّ</b><small>بصوت الحصري المعلّم</small></a><a class="tile" data-s="حاسبة الزكاة حسب فتاوى دار الإفتاء" href="https://mategenaaraf.github.io/site/zakat.html"><b>حاسبة الزكاة</b><small>حسب فتاوى دار الإفتاء</small></a></div></section><section id="games"><h2>الألعاب</h2><p class="sub">ألعاب تعليمية مجانية.</p>
 <div class="game">
 <a class="gcard gA" href="https://mategenaaraf.github.io/four-houses/index.html"><h3>تحدي البيوت الأربعة</h3><p>أسئلة سهلة ومتوسطة وصعبة في أربعة بيوت: العبادات والأخلاق، السيرة والقصص، الحديث، القرآن. مصدر كل سؤال مكتوب معه.</p><span>العب</span></a>
 <a class="gcard gB" href="https://mategenaaraf.github.io/azhari-saghir/index.html"><h3>رحلة الأزهري الصغير</h3><p>تدريب على القرآن الكريم والتربية الإسلامية للصف الرابع الابتدائي، حسب مقرر الأزهر 2026/2027. نسخة تجريبية تحتاج مراجعة معلم.</p><span>العب</span></a>
@@ -71,4 +92,68 @@ footer{background:var(--g2);color:#cfdad4;text-align:center;padding:28px 18px;fo
 </main>
 <footer>محتوى تعليمي غير رسمي، راجع المصدر بنفسك، وهو ليس فتوى. الصوت والرسوم مولّدة بالذكاء الاصطناعي.</footer>
 <script data-goatcounter="https://mategenaaraf.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-</body></html>
+<script>
+(function(){
+function prayerTimes(y,m,d,lat,lon){
+  const R=Math.PI/180;
+  const jd=Date.UTC(y,m-1,d,12)/86400000+2440587.5;
+  const n=jd-2451545.0;
+  const L=(280.460+0.9856474*n)%360, g=((357.528+0.9856003*n)%360)*R;
+  const lam=(L+1.915*Math.sin(g)+0.020*Math.sin(2*g))*R;
+  const eps=(23.439-0.0000004*n)*R;
+  const dec=Math.asin(Math.sin(eps)*Math.sin(lam));
+  const ra=Math.atan2(Math.cos(eps)*Math.sin(lam),Math.cos(lam))/R/15;
+  let eqt=L/15-((ra%24)+24)%24; eqt=((eqt+12)%24+24)%24-12; // hours
+  const noon=12-lon/15-eqt; // UTC hours
+  const ph=lat*R;
+  const at=(ang,dir)=>{const c=(Math.sin(-ang*R)-Math.sin(ph)*Math.sin(dec))/(Math.cos(ph)*Math.cos(dec));if(c<-1||c>1)return NaN;return noon+dir*Math.acos(c)/R/15;};
+  const asrAng=Math.atan(1/(1+Math.tan(Math.abs(ph-dec))))/R;
+  const ac=(Math.sin(asrAng*R)-Math.sin(ph)*Math.sin(dec))/(Math.cos(ph)*Math.cos(dec));
+  const asr=noon+Math.acos(ac)/R/15;
+  return {fajr:at(19.5,-1),sunrise:at(0.833,-1),dhuhr:noon,asr,maghrib:at(0.833,1),isha:at(17.5,1)};
+}
+
+
+const CITIES=[["القاهرة",30.0444,31.2357],["الجيزة",30.0131,31.2089],["الإسكندرية",31.2001,29.9187],["بورسعيد",31.2653,32.3019],["السويس",29.9668,32.5498],["الإسماعيلية",30.5965,32.2715],["دمياط",31.4165,31.8133],["المنصورة",31.0409,31.3785],["الزقازيق",30.5877,31.502],["بنها",30.466,31.1848],["طنطا",30.7865,31.0004],["شبين الكوم",30.5972,30.9876],["دمنهور",31.0341,30.4682],["كفر الشيخ",31.1107,30.9388],["الفيوم",29.3084,30.8428],["بني سويف",29.0661,31.0994],["المنيا",28.1099,30.7503],["أسيوط",27.1809,31.1837],["سوهاج",26.5591,31.6957],["قنا",26.1551,32.716],["الأقصر",25.6872,32.6396],["أسوان",24.0889,32.8998],["الغردقة",27.2579,33.8116],["شرم الشيخ",27.9158,34.33],["العريش",31.1316,33.7984],["مرسى مطروح",31.3543,27.2373]];
+const NAMES=[["fajr","الفجر"],["sunrise","الشروق"],["dhuhr","الظهر"],["asr","العصر"],["maghrib","المغرب"],["isha","العشاء"]];
+const $=id=>document.getElementById(id);
+const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const pad=n=>String(n).padStart(2,'0');
+// Egypt DST: from last Friday of April to last Thursday of October (UTC+3), otherwise UTC+2
+function lastDow(y,m,dow){const d=new Date(Date.UTC(y,m+1,0));while(d.getUTCDay()!==dow)d.setUTCDate(d.getUTCDate()-1);return d.getUTCDate();}
+function offsetFor(y,m,d){const s=lastDow(y,3,5),e=lastDow(y,9,4);const v=Date.UTC(y,m-1,d);return(v>=Date.UTC(y,3,s)&&v<=Date.UTC(y,9,e))?3:2;}
+function dayTimes(y,m,d,c){const t=prayerTimes(y,m,d,c[1],c[2]);const off=offsetFor(y,m,d);const base=Date.UTC(y,m-1,d);const r={};for(const[k]of NAMES){r[k]=base+(t[k]+0)*3600000;}
+  // t is UTC hours of that date; normalise into absolute ms
+  return r;}
+function fmt(ms,off){let s=Math.round(ms/60000)+off*60;let mm=((s%1440)+1440)%1440;let h=Math.floor(mm/60),mi=mm%60;const ap=h>=12?'م':'ص';h=h%12||12;return AR(pad(h))+':'+AR(pad(mi))+' '+ap;}
+function cairoNow(){const n=new Date();const o=offsetFor(n.getUTCFullYear(),n.getUTCMonth()+1,n.getUTCDate());const c=new Date(n.getTime()+o*3600000);return{y:c.getUTCFullYear(),m:c.getUTCMonth()+1,d:c.getUTCDate()};}
+
+const CITIES2=CITIES;
+const NAMES2=[["fajr","الفجر"],["dhuhr","الظهر"],["asr","العصر"],["maghrib","المغرب"],["isha","العشاء"]];
+function cairoNow2(){const n=new Date();const o=offsetFor(n.getUTCFullYear(),n.getUTCMonth()+1,n.getUTCDate());const c=new Date(n.getTime()+o*3600000);return{y:c.getUTCFullYear(),m:c.getUTCMonth()+1,d:c.getUTCDate(),h:c.getUTCHours()};}
+function tms(y,m,d,c){const t=prayerTimes(y,m,d,c[1],c[2]);const r={};for(const[k]of NAMES2)r[k]=Date.UTC(y,m-1,d)+t[k]*3600000;return r;}
+let city=0;try{const s=+localStorage.getItem('prayer_city');if(s>=0&&s<CITIES.length)city=s}catch(e){}
+CITIES.forEach((c,i)=>{const o=document.createElement('option');o.value=i;o.textContent=c[0];$('hcity').appendChild(o)});$('hcity').value=city;
+$('hcity').onchange=()=>{city=+$('hcity').value;try{localStorage.setItem('prayer_city',city)}catch(e){}tick()};
+function nxt(){const n=Date.now(),cn=cairoNow2(),c=CITIES[city];const t=tms(cn.y,cn.m,cn.d,c);for(const[k,nm]of NAMES2){if(t[k]>n)return{nm,at:t[k],off:offsetFor(cn.y,cn.m,cn.d)}}
+const x=new Date(Date.UTC(cn.y,cn.m-1,cn.d+1));const t2=tms(x.getUTCFullYear(),x.getUTCMonth()+1,x.getUTCDate(),c);return{nm:'الفجر',at:t2.fajr,off:offsetFor(x.getUTCFullYear(),x.getUTCMonth()+1,x.getUTCDate())}}
+function tick(){const ni=nxt();const diff=Math.max(0,Math.round((ni.at-Date.now())/1000));$('hpn').textContent=ni.nm;$('hpt').textContent=fmt(ni.at,ni.off);$('hcd').textContent=pad(Math.floor(diff/3600))+':'+pad(Math.floor(diff%3600/60))+':'+pad(diff%60)}
+tick();setInterval(tick,1000);
+// adhkar now
+const cn=cairoNow2();const ev=cn.h>=15||cn.h<3;const sl=cn.h>=21||cn.h<3;
+$('hat').textContent=sl?'أذكار النوم':(ev?'أذكار المساء':'أذكار الصباح');$('ha').href='https://mategenaaraf.github.io/site/adhkar.html#'+(sl?'s':(ev?'e':'m'));
+// khatma
+try{const k=JSON.parse(localStorage.getItem('khatma_v1'));if(k&&k.days){const p=k.start.split('-').map(Number);const a=new Date(p[0],p[1]-1,p[2]);const n=new Date();const cd=Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate())-a)/86400000)+1;const dn=new Set(k.done);
+let t=Math.min(Math.max(cd,1),k.days);for(let d=1;d<=Math.min(Math.max(cd,1),k.days);d++){if(!dn.has(d)){t=d;break}}
+if(dn.size>=k.days){$('hkt').textContent='الختمة خلصت'}else{const r=[Math.floor((t-1)*604/k.days)+1,Math.floor(t*604/k.days)];$('hkt').textContent='ص '+AR(r[0])+' إلى '+AR(r[1]);$('hk').href='https://mategenaaraf.github.io/site/quran.html#page/'+r[0]}}}catch(e){}
+// search
+const norm=t=>(t||'').replace(/[\u064B-\u0652\u0640]/g,'').replace(/[إأآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').toLowerCase();
+const items=[...document.querySelectorAll('.tile,#games .gcard,#eg .card,#episodes .eplist li')].map(e=>({e,t:norm(e.getAttribute('data-s')||e.textContent)}));
+const secs=[...document.querySelectorAll('main > section')].filter(x=>x.id!=='today');
+$('q').addEventListener('input',()=>{const q=norm($('q').value.trim());let any=false;
+items.forEach(i=>{const m=!q||i.t.includes(q);i.e.classList.toggle('hid',!m);if(m&&q)any=true});
+secs.forEach(x=>{const its=items.filter(i=>x.contains(i.e));if(!q){x.classList.remove('hid');return}x.classList.toggle('hid',!its.some(i=>!i.e.classList.contains('hid')))});
+const d=document.querySelector('.allep');if(d&&q)d.open=true;
+$('qno').hidden=!(q&&!any)});
+})();
+</script></body></html>
