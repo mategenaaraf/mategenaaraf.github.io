@@ -219,6 +219,11 @@
   .srcrow{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed #1e5843;font-size:14px}
   .srcrow:last-child{border-bottom:0}
   .srcrow a{color:#f0d27a;font-size:12.5px;text-decoration:none;white-space:nowrap}
+  .endrow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+  .endrow .btn{flex:1 1 0;min-width:0;padding-left:6px;padding-right:6px;font-size:15px;text-align:center;white-space:nowrap}
+  .endrow .btn.share{flex:1 1 100%;font-size:18px;padding-top:13px;padding-bottom:13px}
+  #fEndLine{font-size:26px!important;letter-spacing:.5px}
+  #wEndLine{font-size:22px!important;line-height:1.8}
 </style>
 </head>
 <body>
@@ -362,9 +367,9 @@
       <span class="chip gold">الأحكام والمصادر</span>
       <div id="fSrcList" style="margin-top:10px"></div>
     </div>
-    <div class="row">
-      <button class="btn" onclick="startFatwa()">العب تاني</button>
+    <div class="endrow">
       <button class="btn share" type="button" onclick="shareResult('f')">شارك نتيجتك</button>
+      <button class="btn" onclick="startFatwa()">العب تاني</button>
       <button class="btn ghost" onclick="startWasel()">جرّب «وصّل»</button>
       <button class="btn ghost" onclick="goHome()">الرئيسية</button>
     </div>
@@ -399,9 +404,9 @@
   <section id="wend" class="screen">
     <h1 id="wEndTitle"></h1>
     <div class="card"><p id="wEndLine" style="margin:0;font-size:17px"></p></div>
-    <div class="row">
-      <button class="btn" id="wAgain">العب تاني</button>
+    <div class="endrow">
       <button class="btn share" type="button" onclick="shareResult('w')">شارك نتيجتك</button>
+      <button class="btn" id="wAgain">العب تاني</button>
       <button class="btn ghost" id="wNextRound" style="display:none">الجولة التانية</button>
       <button class="btn ghost" onclick="goHome()">الرئيسية</button>
     </div>
