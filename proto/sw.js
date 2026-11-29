@@ -1,5 +1,5 @@
 /* ماتيجي نعرف — service worker للبروتوتايب */
-const VERSION = 'proto-2026-11-29b';
+const VERSION = 'proto-2026-11-29c';
 const CACHE = 'mategi-' + VERSION;
 const SHELL = ['./', './index.html', './manifest.json'];
 
