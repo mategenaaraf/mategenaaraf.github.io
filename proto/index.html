@@ -70,6 +70,7 @@
   .sitelink:active{transform:scale(.99)}
   .wrap{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:16px 16px 44px}
   .screen{display:none}
+  #wasel,#fatwa{padding-bottom:70px}
   .screen.active{display:block;animation:enter .3s ease}
   @keyframes enter{from{opacity:.45;transform:translateY(10px)}to{opacity:1;transform:none}}
 
@@ -159,10 +160,15 @@
   .dot.no{border-color:var(--bad);background:#2a1310;color:#f0b1a6}
   .bar{flex:1;height:2px;background:#1e5843;border-radius:2px}
 
-  .fb{margin:2px 0 14px;padding:13px 14px;border-radius:15px;font-size:15px;line-height:1.75;
-      background:#0a2d23;border:1px dashed #2b6a51;animation:pop .25s ease both}
-  .fb.ok{border-color:var(--ok);background:linear-gradient(180deg,#0e3a2b,#0a2d23)}
-  .fb.no{border-color:var(--bad);background:linear-gradient(180deg,#2a1310,#1e0f0c)}
+  .fb{margin:2px 0 14px;padding:13px 14px 14px;border-radius:15px;font-size:15px;line-height:1.75;
+      background:linear-gradient(180deg,#0b2b3a,#081e28);border:1px solid #1f5a74;border-right:5px solid #2f8fb3;
+      animation:pop .25s ease both}
+  .fb .flab{display:inline-block;font-size:12px;font-weight:700;color:#bfe6f5;background:#0d3a4d;
+      border:1px solid #2f8fb3;border-radius:999px;padding:2px 11px;margin-bottom:8px}
+  .fb .frt{font-weight:700;color:#eaf6fb;font-size:16px;line-height:1.8}
+  .fb .ffb{color:#c9e0e8;font-size:14px;margin-top:6px}
+  .fb.ok{border-right-color:var(--ok)}
+  .fb.no{border-right-color:var(--bad)}
   .src{font-size:12.5px;color:var(--dim);line-height:1.8;border-top:1px solid #1e5843;margin-top:12px;padding-top:10px}
   .src a{color:#f0d27a}
 
@@ -524,7 +530,11 @@ function choose(opt, btn, box){
   sc._ok=opt.ok;
   const fb=$('fFb');
   fb.className='fb '+(opt.ok?'ok':'no');
-  fb.textContent=(opt.ok?'قرار في محله. ':'خد بالك. ')+opt.fb;
+  fb.innerHTML='';
+  const _lab=document.createElement('span'); _lab.className='flab'; _lab.textContent='الإجابة';
+  const _rt=document.createElement('div'); _rt.className='frt'; _rt.textContent=sc.ruling;
+  const _ff=document.createElement('div'); _ff.className='ffb'; _ff.textContent=(opt.ok?'قرار في محله. ':'خد بالك. ')+opt.fb;
+  fb.appendChild(_lab); fb.appendChild(_rt); fb.appendChild(_ff);
   $('fStreak').textContent = F.streak>1 ? ('متتالية '+ar(F.streak)+' 🔥') : 'صح: '+ar(F.score);
   renderPath();
   const nx=$('fNext');
