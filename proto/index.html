@@ -84,6 +84,12 @@
   .iconbtn{background:#0b2f24;border:1px solid #22614a;color:var(--cream);border-radius:12px;
     padding:8px 12px;font:inherit;font-size:14px;cursor:pointer}
   .iconbtn:active{transform:scale(.97)}
+  .top{gap:8px}
+  .tools{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+  #siteBtn{display:inline-flex;align-items:center;background:#0b2f24;border:1px solid #22614a;color:var(--cream);
+    border-radius:12px;padding:7px 10px;font-size:13px;font-weight:700;text-decoration:none;line-height:1.1}
+  #siteBtn:active{transform:scale(.97)}
+  @media (max-width:385px){ .brand b{font-size:13.5px;letter-spacing:0} }
 
   h1{font-size:26px;margin:6px 0 6px;line-height:1.35}
   h2{font-size:19px;margin:0 0 8px}
@@ -295,8 +301,11 @@
 <div class="wrap">
   <div class="top">
     <div class="brand"><img class="logo" src="data:image/png;base64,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" alt="شعار ماتيجي نعرف" width="34" height="34"><b>ماتيجي نعرف</b></div>
-    <button class="iconbtn" id="installBtn" type="button" hidden>تثبيت اللعبة</button>
-    <button class="iconbtn" id="muteBtn" type="button" aria-label="الصوت"></button>
+    <div class="tools">
+      <a id="siteBtn" href="https://mategenaaraf.github.io/site/" target="_blank" rel="noopener">الموقع</a>
+      <button class="iconbtn" id="installBtn" type="button" hidden>تثبيت</button>
+      <button class="iconbtn" id="muteBtn" type="button" aria-label="الصوت"></button>
+    </div>
   </div>
 
   <!-- HOME -->
@@ -317,7 +326,7 @@
       <span class="tag">تحدي سرعة</span>
       <h2>٢) وصّل</h2>
       <p style="margin:0">بطاقات لازم تتلاقى في ٦٠ ثانية: اسم السورة وعدد آياتها، واسم السورة وترتيبها في المصحف.</p>
-      <div class="stats"><span>١١٤ بطاقة</span><span>٤ جولات</span><span>٦٠ ثانية</span></div>
+      <div class="stats"><span>٤٦٩ بطاقة</span><span>٧ جولات</span><span>٦٠ ثانية</span></div>
     </div>
 
     <p class="footer">المحتوى من مصادر موثقة، ومكتوب مع كل حكم مصدره.<br>الألعاب تعليمية وليست فتوى.</p>
@@ -567,11 +576,39 @@ function endFatwa(){
 }
 
 /* ================= GAME 2: وصّل ================= */
+/* ===== محتوى الدفعة الأولى: الصحابة والخلفاء والسيرة ===== */
+Object.assign(DATA,{
+  E:[
+    {v:'خديجة بنت خويلد', a:'أول من أسلم مطلقًا'},
+    {v:'مصعب بن عمير', a:'أول سفير في الإسلام'},
+    {v:'زيد بن ثابت', a:'ترجمان رسول الله ﷺ'},
+    {v:'سلمان الفارسي', a:'«سلمان منا أهل البيت»'},
+    {v:'سعد بن أبي وقاص', a:'أول من رمى بسهم في سبيل الله'},
+    {v:'بلال بن رباح', a:'مؤذن رسول الله ﷺ'}
+  ],
+  F:[
+    {v:'أبو بكر الصديق', a:'أمر بجمع القرآن في مصحف'},
+    {v:'عمر بن الخطاب', a:'الفاروق'},
+    {v:'عثمان بن عفان', a:'جمع الناس على مصحف واحد'},
+    {v:'علي بن أبي طالب', a:'رابع الخلفاء الراشدين'}
+  ],
+  G:[
+    {v:'غزوة بدر', a:'السنة الثانية للهجرة'},
+    {v:'عودة النبي ﷺ من تبوك', a:'السنة التاسعة للهجرة'},
+    {v:'الهجرة إلى الحبشة', a:'السنة الخامسة من البعثة'}
+  ]
+});
 const ROUNDS=[
   {k:'A', title:'السورة وعدد آياتها', hint:'دوس على اسم السورة، وبعدها على عدد آياتها'},
   {k:'B', title:'السورة وترتيبها في المصحف', hint:'دوس على اسم السورة، وبعدها على رقم ترتيبها'},
   {k:'C', title:'أول آية والسورة', hint:'دوس على الآية، وبعدها على اسم السورة'},
-  {k:'D', title:'آخر آية والسورة', hint:'دوس على الآية، وبعدها على اسم السورة'}
+  {k:'D', title:'آخر آية والسورة', hint:'دوس على الآية، وبعدها على اسم السورة'},
+  {k:'E', title:'صحابي وموقفه', hint:'دوس على اسم الصحابي، وبعدها على موقفه',
+   src:'المواقف من كتاب «حياة الصحابة» وصفحات دار الإفتاء المصرية.'},
+  {k:'F', title:'خليفة وأثره', hint:'دوس على اسم الخليفة، وبعدها على أشهر ما يُعرف به',
+   src:'من صفحات دار الإفتاء المصرية عن الخلفاء الراشدين.'},
+  {k:'G', title:'حدث وسنته', hint:'دوس على الحدث، وبعدها على سنته',
+   src:'التواريخ من صفحة دار الإفتاء المصرية.'}
 ];
 const WSRC_DEF='أسماء السور وعدد الآيات وترتيبها من مشروع المصحف الإلكتروني بجامعة الملك سعود.';
 const WSRC_AYAT='نص المصحف من مشروع تنزيل، وأسماء السور من مشروع المصحف الإلكتروني بجامعة الملك سعود.';
@@ -589,8 +626,8 @@ function startRound(n){
   $('wRoundLab').textContent='الجولة '+ar(n+1)+' من '+ar(ROUNDS.length);
   $('wRoundTitle').textContent=R.title;
   $('wHint').textContent=R.hint;
-  const _s=$('wSrc'); if(_s) _s.textContent=(R.k==='C'||R.k==='D')?WSRC_AYAT:WSRC_DEF;
-  $('wMatched').textContent='٠ / ٦';
+  const _s=$('wSrc'); if(_s) _s.textContent=R.src||((R.k==='C'||R.k==='D')?WSRC_AYAT:WSRC_DEF);
+  $('wMatched').textContent='٠ / '+ar(W.pairs.length);
   $('wTime').textContent=ar(60);
   $('wTimerRing').style.strokeDashoffset='0';
   $('wTimerBox').classList.remove('low');
