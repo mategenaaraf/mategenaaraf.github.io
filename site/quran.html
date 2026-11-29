@@ -39,7 +39,7 @@ main{ max-width:960px; margin:0 auto; padding:0 1rem 3rem; }
 .rb-nav .pill{ flex:1 1 auto; min-width:0; text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .navbtn{ flex:0 0 auto; }
 .reader-bar .navbtn{ font-size:.78rem; padding:.24rem .6rem; }
-html,body{ overscroll-behavior-x:none; }
+html,body{ overscroll-behavior:none; }
 .page-wrap{ overscroll-behavior-x:contain; }
 .swipe-hint{ display:none; text-align:center; font-size:.78rem; color:#7a7157; margin:0; padding-top:.1rem; }
 @media (max-width:700px){ .swipe-hint{ display:block; } }
@@ -49,7 +49,7 @@ html,body{ overscroll-behavior-x:none; }
 .zoomgroup{ display:flex; gap:.25rem; }
 .zoomgroup button{ width:2.2rem; padding:.35rem 0; font-size:1.05rem; line-height:1; }
 .page-wrap{ position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:.4rem 0 .1rem; touch-action:pan-y; overflow-x:auto; -webkit-overflow-scrolling:touch; }
-.page-wrap.wide{ touch-action:auto; }
+.page-wrap.wide{ touch-action:pan-y; }
 .page-wrap.wide .page-sheet{ margin:0; }
 .page-sheet{ background:#fffdf7; border:1px solid #d8cba6; box-shadow:0 0 0 4px #fffdf7,0 0 0 5px #d8cba6,0 8px 20px rgba(0,0,0,.08); border-radius:4px; padding:.7rem .55rem; display:flex; justify-content:center; overflow:visible; flex:0 0 auto; margin:0 auto; }
 .page-sheet quran-madina-html{ --qmh-background:#fffdf7; }
@@ -427,13 +427,21 @@ const muallimURL=n=>`https://www.el-hosary.com/Elmoalem/${pad3(n)}.mp3`;
 
 const TOTAL_PAGES=604, DB='qmh/assets/db/v2/Madina-1441H.json';
 const SIZES=[14,16,18,20,22,24,26,28,30,34];
-const DEF_SIZE=(window.innerWidth>=900)?30:20;
+const DEF_SIZE=(function(){
+  if(window.innerWidth>=900) return 30;
+  const w=Math.min(window.innerWidth,960)-40;
+  const fit=Math.floor((w-20)/15.9375);
+  const ok=SIZES.filter(s=>s<=fit);
+  return ok.length?ok[ok.length-1]:14;
+})();
 let fontSize=(function(){ const q=new URLSearchParams(location.search).get('size'); let stored=null; try{ stored=localStorage.getItem('qmh-size'); }catch(e){}
 const s=parseInt(q||stored||String(DEF_SIZE),10); return SIZES.includes(s)?s:DEF_SIZE; })();
 const pageHost=document.getElementById('pageHost');
 const pageLabel=document.getElementById('pageLabel');
 const pageNum=document.getElementById('pageNum');
 const pageState=document.getElementById('pageState');
+let userSized=(function(){ try{ return !!(new URLSearchParams(location.search).get('size')||localStorage.getItem('qmh-size')); }catch(e){ return !!new URLSearchParams(location.search).get('size'); } })();
+let autoFitDone=false;
 const prevBtn=document.getElementById('prevPage'), nextBtn=document.getElementById('nextPage');
 let currentPage=1, rendered=null;
 
@@ -481,6 +489,17 @@ function dropDupTitle(el){
 
 function renderPage(p){
   p=Math.min(TOTAL_PAGES,Math.max(1,p|0));
+  if(!userSized && !autoFitDone){
+    /* first render: pick the size that actually fits this screen (desktop capped at 30) */
+    const cw=(document.getElementById('pageWrap').clientWidth||0);
+    if(cw<200) return;            /* layout not ready yet, retry on the next render */
+    autoFitDone=true;
+    const fit=Math.floor((cw-20)/15.9375);
+    const ok=SIZES.filter(s=>s<=fit);
+    const best=ok.length?ok[ok.length-1]:14;
+    const target=Math.min(best, cw>=700?30:best);
+    if(fontSize!==target) fontSize=target;
+  }
   currentPage=p;
   renderLabel(p);
   prevBtn.disabled=(p===1); nextBtn.disabled=(p===TOTAL_PAGES);
@@ -501,36 +520,81 @@ function renderPage(p){
     requestAnimationFrame(wait);
   })();
 }
-/* swipe navigation: direction as on a paper mushaf, swipe right = next page */
+/* swipe navigation: touch swipe and mouse drag. swipe right = next page, left = previous */
 (function(){
-  const host=document.getElementById('pageWrap');
-  const MIN=45, MAXMS=800, RATIO=1.5;
-  let st=null;
-  const inControl=t=>!!(t&&t.closest&&t.closest('button,input,a,textarea,select'));
-  host.addEventListener('touchstart',e=>{
+  const MIN_T=40, MIN_M=60, RATIO_T=1.2, RATIO_M=1.5, MAXMS_T=900, MAXMS_M=1500, MAXDY=110, COOLDOWN=350;
+  const skipEl=t=>!!(t&&t.closest&&t.closest('button,input,a,select,textarea,label,.audio-row,#playerBar,#mushafIndex,#mushafSearchPanel,#gotoPage'));
+  const off=()=>document.getElementById('mushafView').style.display==='none'
+    || !document.getElementById('panel-mushaf').classList.contains('active');
+  let st=null, last=0;
+  function start(x,y,id,kind){
     st=null;
-    if(e.touches.length!==1) return;
-    if(inControl(e.target)) return;
-    const t=e.touches[0];
-    st={x:t.clientX,y:t.clientY,t:Date.now(),
-        wide:host.classList.contains('wide'),
-        panel:document.getElementById('mushafView').style.display==='none'};
-  },{passive:true});
-  host.addEventListener('touchmove',e=>{ if(st&&e.touches.length>1) st=null; },{passive:true});
-  host.addEventListener('touchend',e=>{
+    if(off()) return;
+    const wrap=document.getElementById('pageWrap');
+    st={x,y,t:Date.now(),id,kind,lastX:x,scroll0:wrap.scrollLeft,wide:wrap.classList.contains('wide')};
+  }
+  function move(x){
+    if(!st||!st.wide) return;
+    const wrap=document.getElementById('pageWrap');
+    const d=x-st.lastX; st.lastX=x;
+    wrap.scrollLeft=wrap.scrollLeft-d;
+  }
+  function end(x,y,kind){
     const s=st; st=null;
-    if(!s||!e.changedTouches||!e.changedTouches.length) return;
-    const t=e.changedTouches[0];
-    const dx=t.clientX-s.x, dy=t.clientY-s.y, dt=Date.now()-s.t;
-    if(s.panel||s.wide) return;
-    if(dt>MAXMS) return;
-    if(Math.abs(dx)<MIN) return;
-    if(Math.abs(dx)<Math.abs(dy)*RATIO) return;
-    if(Math.abs(dy)>80) return;
+    if(!s) return;
+    const dx=x-s.x, dy=y-s.y, dt=Date.now()-s.t;
+    if(off()) return;
+    const wrap=document.getElementById('pageWrap');
+    if(s.wide){
+      /* zoomed page: swipe pans first, turns only once the page sits at an edge */
+      const range=Math.max(0,wrap.scrollWidth-wrap.clientWidth);
+      const pos=Math.abs(wrap.scrollLeft);
+      if(range>4 && pos>3 && pos<range-3) return;
+    }
+    if(dt>(kind==='mouse'?MAXMS_M:MAXMS_T)) return;
+    const min=(kind==='mouse'?MIN_M:MIN_T), ratio=(kind==='mouse'?RATIO_M:RATIO_T);
+    if(Math.abs(dx)<min) return;
+    if(Math.abs(dx)<Math.abs(dy)*ratio) return;
+    if(Math.abs(dy)>MAXDY) return;
     const sel=window.getSelection&&window.getSelection();
-    if(sel&&String(sel).length) return;
+    if(kind==='mouse'){ if(sel&&sel.removeAllRanges) sel.removeAllRanges(); }
+    else if(sel&&!sel.isCollapsed&&String(sel).length>2) return;
+    if(Date.now()-last<COOLDOWN) return;
+    last=Date.now();
     if(dx>0) renderPage(currentPage+1); else renderPage(currentPage-1);
+  }
+  if(window.PointerEvent){
+    document.addEventListener('pointerdown',e=>{
+      if(skipEl(e.target)) return;
+      start(e.clientX,e.clientY,e.pointerId,e.pointerType==='mouse'?'mouse':'touch');
+    },{passive:true});
+    document.addEventListener('pointerup',e=>{
+      if(!st||st.id!==e.pointerId) return;
+      end(e.clientX,e.clientY,st.kind);
+    },{passive:true});
+    document.addEventListener('pointermove',e=>{ if(!st||st.id!==e.pointerId) return; move(e.clientX); },{passive:true});
+    document.addEventListener('pointercancel',()=>{ st=null; },{passive:true});
+  }
+  /* touch fallback for browsers where pointerup never fires */
+  document.addEventListener('touchstart',e=>{
+    if(st||e.touches.length!==1) return;
+    if(skipEl(e.target)) return;
+    const t=e.touches[0]; start(t.clientX,t.clientY,'t','touch');
   },{passive:true});
+  document.addEventListener('touchmove',e=>{
+    if(!st||!e.touches.length) return;
+    if(e.touches.length>1){ st=null; return; }
+    move(e.touches[0].clientX);
+  },{passive:true});
+  document.addEventListener('touchend',e=>{
+    const t=e.changedTouches&&e.changedTouches[0];
+    if(!t||!st) return;
+    end(t.clientX,t.clientY,'touch');
+  },{passive:true});
+  document.addEventListener('touchcancel',()=>{ st=null; },{passive:true});
+  /* keep native text drag-and-drop from hijacking a horizontal drag */
+  const host=document.getElementById('pageHost');
+  if(host) host.addEventListener('dragstart',e=>e.preventDefault());
 })();
 prevBtn.addEventListener('click',()=>renderPage(currentPage-1));
 nextBtn.addEventListener('click',()=>renderPage(currentPage+1));
