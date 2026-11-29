@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>أذكار الصباح والمساء | ماتيجي نعرف</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --green-1:#0b3d2e; --green-2:#146c50; --green-3:#1e8a66;
+  --cream:#f8f4e8; --gold:#c9a24b; --ink:#1d2a24;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Cairo',system-ui,sans-serif;
+  background:linear-gradient(160deg,var(--green-1),var(--green-2) 60%,#0d4a37);
+  background-attachment:fixed;
+  color:var(--ink); min-height:100vh;
+}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; opacity:.06;
+  background-image:radial-gradient(circle at 25% 25%, var(--gold) 1.5px, transparent 1.5px),radial-gradient(circle at 75% 75%, #fff 1px, transparent 1px);
+  background-size:44px 44px, 30px 30px;
+}
+.topbar{ display:flex; justify-content:flex-start; padding:1rem 1.1rem 0; }
+.siteback{ display:inline-flex; align-items:center; gap:.35rem; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.4); color:var(--cream); text-decoration:none; border-radius:999px; padding:.5rem 1.05rem; font-size:.92rem; font-weight:600; transition:all .2s; }
+.siteback:hover{ background:var(--gold); color:var(--green-1); border-color:var(--gold); }
+header{ text-align:center; padding:1.1rem 1rem 1.2rem; color:var(--cream); }
+header h1{ font-size:1.9rem; font-weight:700; letter-spacing:.5px; }
+header p{ opacity:.85; margin-top:.3rem; font-size:.95rem; line-height:1.8; }
+.tabs{ display:flex; justify-content:center; gap:.5rem; flex-wrap:wrap; padding:0 1rem 1rem; }
+.tabs button{
+  font-family:inherit; font-size:1rem; font-weight:600; cursor:pointer;
+  background:rgba(255,255,255,.12); color:var(--cream); border:1px solid rgba(255,255,255,.25);
+  padding:.55rem 1.2rem; border-radius:999px; transition:all .2s;
+}
+.tabs button.active{ background:var(--gold); color:var(--green-1); border-color:var(--gold); }
+main{ max-width:960px; margin:0 auto; padding:0 1rem 3rem; }
+.panel{ display:none; }
+.panel.active{ display:block; }
+.card{
+  background:var(--cream); border-radius:16px; padding:1rem 1.2rem;
+  box-shadow:0 6px 24px rgba(0,0,0,.25); margin-bottom:1rem;
+}
+.search{ width:100%; padding:.7rem 1rem; border-radius:12px; border:1px solid #d9d2bd; font-family:inherit; font-size:1rem; margin-bottom:1rem; background:#fff; }
+.grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:.6rem; }
+.grid button{
+  font-family:inherit; cursor:pointer; border:1px solid #ddd4bb; background:#fff;
+  border-radius:12px; padding:.7rem .5rem; font-size:1rem; font-weight:600; color:var(--green-1);
+  transition:all .15s; text-align:right;
+}
+.grid button:hover{ background:var(--green-2); color:#fff; border-color:var(--green-2); }
+.grid button .num{ display:inline-block; background:var(--green-2); color:#fff; border-radius:8px; min-width:2rem; padding:.05rem .3rem; margin-left:.35rem; font-size:.85rem; }
+.grid button .pg{ display:block; font-size:.78rem; font-weight:400; color:#7a7157; margin-top:.15rem; }
+.grid button:hover .pg{ color:#e8f0ec; }
+.grid button:hover .num{ background:var(--gold); color:var(--green-1); }
+
+footer{ text-align:center; color:rgba(255,255,255,.75); font-size:.8rem; padding:0 1rem 2rem; line-height:1.9; }
+footer a{ color:var(--gold); }
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:.5rem;margin:.6rem 0}
+.opts button{font-family:inherit;cursor:pointer;border:1px solid #ddd4bb;background:#fff;border-radius:12px;padding:.6rem .3rem;font-weight:700;color:var(--green-1);font-size:1rem}
+.opts button.on{background:var(--green-2);color:#fff;border-color:var(--green-2)}
+.row{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin:.5rem 0}
+.row label{font-weight:600;color:var(--green-1)}
+.row input[type=number],.row input[type=date]{padding:.5rem .6rem;border-radius:10px;border:1px solid #d9d2bd;font-family:inherit;font-size:1rem;background:#fff;width:8.5rem}
+.big{font-size:1.5rem;font-weight:700;color:var(--green-1);line-height:1.7}
+.sub{color:#6d6549;font-size:.92rem;line-height:1.8}
+.btn{font-family:inherit;cursor:pointer;border:none;border-radius:12px;background:var(--green-2);color:#fff;padding:.65rem 1.2rem;font-size:1rem;font-weight:700;text-decoration:none;display:inline-block}
+.btn.alt{background:#fff;color:var(--green-2);border:1px solid var(--green-2)}
+.btn.gold{background:var(--gold);color:var(--green-1)}
+.bar{height:12px;background:#e6dfc9;border-radius:99px;overflow:hidden;margin:.6rem 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green-3),var(--gold));width:0;transition:width .3s}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.5rem;margin-top:.7rem}
+.parts a{display:block;text-decoration:none;background:#fff;border:1px solid #e2dcc8;border-radius:12px;padding:.55rem .7rem;color:var(--green-1);font-weight:600;font-size:.92rem}
+.parts a small{display:block;font-weight:400;color:#7a7157}
+.days{display:flex;flex-direction:column;gap:.4rem;margin-top:.6rem}
+.day{display:flex;align-items:center;gap:.6rem;background:#fff;border:1px solid #e2dcc8;border-radius:12px;padding:.5rem .7rem;flex-wrap:wrap}
+.day.today{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset}
+.day.done{background:#eaf4ee}
+.day input{width:1.3rem;height:1.3rem;accent-color:var(--green-2)}
+.day .dn{font-weight:700;color:var(--green-1);min-width:4.5rem}
+.day .dr{flex:1 1 140px;font-size:.92rem}
+.day a{color:var(--green-2);font-weight:600;font-size:.9rem;text-decoration:none}
+footer{ text-align:center; color:rgba(255,255,255,.75); font-size:.8rem; padding:0 1rem 2rem; line-height:1.9; }
+footer a{ color:var(--gold); }
+.hidden{display:none!important}
+.dua{background:#fff8e1;border:1px solid #ecd9a0;border-radius:12px;padding:.7rem 1rem;color:#5b4a14;line-height:2;margin-top:.8rem}
+
+.zk{background:#fff;border:1px solid #e2dcc8;border-radius:16px;padding:.9rem 1rem;margin-bottom:.8rem}
+.zk h3{color:var(--green-1);font-size:1.05rem;margin-bottom:.4rem}
+.zk .tx{font-size:1.25rem;line-height:2.2;color:#10261d}
+.zk .fd{font-size:.88rem;color:#6d6549;line-height:1.9;margin-top:.4rem}
+.zk .src{font-size:.82rem;margin-top:.3rem}.zk .src a{color:var(--green-2);font-weight:600}
+.cnt{display:flex;align-items:center;gap:.6rem;margin-top:.7rem;flex-wrap:wrap}
+.cnt .tap{font-family:inherit;cursor:pointer;border:none;border-radius:999px;background:var(--green-2);color:#fff;font-weight:700;font-size:1.05rem;padding:.7rem 1.6rem;min-width:9rem}
+.cnt .tap.done{background:var(--gold);color:var(--green-1)}
+.cnt .rs{font-family:inherit;cursor:pointer;background:#fff;border:1px solid var(--green-2);color:var(--green-2);border-radius:999px;padding:.5rem .9rem;font-weight:600}
+.zk.fin{background:#eaf4ee}
+.note{margin-top:1rem}
+.tabs button{min-width:6rem}
+</style>
+</head>
+<body>
+<div class="topbar"><a class="siteback" href="https://mategenaaraf.github.io/site/">→ الرجوع للموقع</a></div>
+<header>
+  <h1>أذكار الصباح والمساء</h1>
+  <p>أذكار من صحيح البخاري وصحيح مسلم، مع عداد لكل ذكر ومصدره ورقم حديثه.</p>
+</header>
+<div class="tabs" id="tabs"></div>
+<main>
+<div class="card" id="list"></div>
+<div class="card note"><b>وقت الأذكار:</b> <span class="sub">وقت أذكار الصباح من ثلث الليل أو نصفه إلى الزوال وأفضله بعد صلاة الصبح إلى طلوع الشمس، ووقت أذكار المساء من زوال الشمس إلى الصباح وأفضله بعد العصر إلى غروب الشمس، وتجوز أذكار الصباح بعد طلوع الشمس وأذكار المساء بعد الغروب بأجر كامل (دار الإفتاء المصرية). <a href="https://www.dar-alifta.org/ar/fatwa/details/20149/" target="_blank" rel="noopener" style="color:var(--green-2)">نص الفتوى</a></span></div>
+</main>
+<footer>نصوص الأحاديث من <a href="https://ihadis.com/ar" target="_blank" rel="noopener">ihadis</a>: صحيح البخاري وصحيح مسلم. عدد مرات الذكر كما ورد في كل حديث.</footer>
+<script>
+const DATA={"m": [{"id": "a1", "title": "أصبحنا وأصبح الملك لله", "text": "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ وَالْحَمْدُ لِلَّهِ لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَىْءٍ قَدِيرٌ", "n": 1, "src": "صحيح مسلم ٢٧٢٣", "url": "https://ihadis.com/ar/muslim/hadith/2723b", "fad": "في الحديث: كان النبي ﷺ إذا أمسى قال هذا الذكر وزاد في آخره دعاء، وإذا أصبح قال ذلك أيضا \"أصبحنا وأصبح الملك لله\". هنا الجزء الأول من نص الحديث، وتكملة الدعاء في نص المساء.", "link": null}, {"id": "sayyid", "title": "سيد الاستغفار", "text": "اللَّهُمَّ أَنْتَ رَبِّي، لاَ إِلَهَ إِلاَّ أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَىَّ وَأَبُوءُ لَكَ بِذَنْبِي، فَاغْفِرْ لِي، فَإِنَّهُ لاَ يَغْفِرُ الذُّنُوبَ إِلاَّ أَنْتَ", "n": 1, "src": "صحيح البخاري ٦٣٠٦", "url": "https://ihadis.com/ar/bukhari/hadith/6306", "fad": "في الحديث: من قالها في النهار موقنا بها فمات من يومه قبل أن يمسي فهو من أهل الجنة، ومن قالها في الليل موقنا بها فمات قبل أن يصبح فهو من أهل الجنة.", "link": null}, {"id": "sub", "title": "التسبيح", "text": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ", "n": 100, "src": "صحيح مسلم ٢٦٩٢", "url": "https://ihadis.com/ar/muslim/hadith/2692", "fad": "في الحديث: من قالها حين يصبح وحين يمسي مائة مرة، لم يأت أحد يوم القيامة بأفضل مما جاء به إلا أحد قال مثل ما قال أو زاد عليه.", "link": null}, {"id": "lai", "title": "التهليل مائة مرة", "text": "لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَىْءٍ قَدِيرٌ", "n": 100, "src": "صحيح مسلم ٢٦٩١", "url": "https://ihadis.com/ar/muslim/hadith/2691", "fad": "في الحديث: من قالها في يوم مائة مرة كانت له عدل عشر رقاب، وكتبت له مائة حسنة، ومحيت عنه مائة سيئة، وكانت له حرزا من الشيطان يومه ذلك حتى يمسي.", "link": null}], "e": [{"id": "a1", "title": "أمسينا وأمسى الملك لله", "text": "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ وَالْحَمْدُ لِلَّهِ لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَىْءٍ قَدِيرٌ رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ", "n": 1, "src": "صحيح مسلم ٢٧٢٣", "url": "https://ihadis.com/ar/muslim/hadith/2723b", "fad": "في الحديث: كان النبي ﷺ إذا أمسى قال هذا الذكر.", "link": null}, {"id": "sayyid", "title": "سيد الاستغفار", "text": "اللَّهُمَّ أَنْتَ رَبِّي، لاَ إِلَهَ إِلاَّ أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَىَّ وَأَبُوءُ لَكَ بِذَنْبِي، فَاغْفِرْ لِي، فَإِنَّهُ لاَ يَغْفِرُ الذُّنُوبَ إِلاَّ أَنْتَ", "n": 1, "src": "صحيح البخاري ٦٣٠٦", "url": "https://ihadis.com/ar/bukhari/hadith/6306", "fad": "في الحديث: من قالها في النهار موقنا بها فمات من يومه قبل أن يمسي فهو من أهل الجنة، ومن قالها في الليل موقنا بها فمات قبل أن يصبح فهو من أهل الجنة.", "link": null}, {"id": "sub", "title": "التسبيح", "text": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ", "n": 100, "src": "صحيح مسلم ٢٦٩٢", "url": "https://ihadis.com/ar/muslim/hadith/2692", "fad": "في الحديث: من قالها حين يصبح وحين يمسي مائة مرة، لم يأت أحد يوم القيامة بأفضل مما جاء به إلا أحد قال مثل ما قال أو زاد عليه.", "link": null}, {"id": "lai", "title": "التهليل مائة مرة", "text": "لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَىْءٍ قَدِيرٌ", "n": 100, "src": "صحيح مسلم ٢٦٩١", "url": "https://ihadis.com/ar/muslim/hadith/2691", "fad": "في الحديث: من قالها في يوم مائة مرة كانت له عدل عشر رقاب، وكتبت له مائة حسنة، ومحيت عنه مائة سيئة، وكانت له حرزا من الشيطان يومه ذلك حتى يمسي.", "link": null}], "s": [{"id": "kursi", "title": "آية الكرسي", "text": "اقرأ آية الكرسي كاملة من المصحف (سورة البقرة، الآية ٢٥٥).", "n": 1, "src": "صحيح البخاري ٢٣١١", "url": "https://ihadis.com/ar/bukhari/hadith/2311", "fad": "في الحديث: إذا أويت إلى فراشك فاقرأ آية الكرسي حتى تختم الآية، فإنه لن يزال عليك من الله حافظ ولا يقربك شيطان حتى تصبح.", "link": ["https://mategenaaraf.github.io/site/quran.html#page/42", "افتح آية الكرسي في المصحف"]}, {"id": "muaw", "title": "المعوذات", "text": "قراءة {قُلْ هُوَ اللَّهُ أَحَدٌ} و{قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ} و{قُلْ أَعُوذُ بِرَبِّ النَّاسِ} مع النفث في الكفين ومسح الجسد، ثلاث مرات.", "n": 3, "src": "صحيح البخاري ٥٠١٧", "url": "https://ihadis.com/ar/bukhari/hadith/5017", "fad": "في الحديث: كان النبي ﷺ إذا أوى إلى فراشه كل ليلة جمع كفيه ثم نفث فيهما فقرأ فيهما هذه السور، ثم مسح بهما ما استطاع من جسده، يبدأ برأسه ووجهه وما أقبل من جسده، يفعل ذلك ثلاث مرات.", "link": ["https://mategenaaraf.github.io/site/quran.html#page/604", "افتح المعوذات في المصحف"]}]};
+const TABS=[['m','الصباح'],['e','المساء'],['s','النوم']];
+const $=id=>document.getElementById(id);
+const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+function today(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+function load(){try{const s=JSON.parse(localStorage.getItem('adhkar_v1'));if(s&&s.day===today())return s}catch(e){}return{day:today(),c:{}}}
+function save(s){try{localStorage.setItem('adhkar_v1',JSON.stringify(s))}catch(e){}}
+let tab=(new Date().getHours()>=15||new Date().getHours()<3)?'e':'m';
+const hh=location.hash.replace('#','');if(['m','e','s'].includes(hh))tab=hh;
+function render(){
+  const s=load();
+  $('tabs').innerHTML='';
+  TABS.forEach(([k,n])=>{const b=document.createElement('button');b.textContent=n;b.className=k===tab?'active':'';b.onclick=()=>{tab=k;render()};$('tabs').appendChild(b)});
+  $('list').innerHTML='';
+  DATA[tab].forEach(x=>{
+    const key=tab+'_'+x.id;const c=s.c[key]||0;const fin=c>=x.n;
+    const d=document.createElement('div');d.className='zk'+(fin?' fin':'');
+    let h='<h3>'+x.title+(x.n>1?' ('+AR(x.n)+(x.n<=10?' مرات':' مرة')+')':'')+'</h3><div class="tx">'+x.text+'</div><div class="fd">'+x.fad+'</div><div class="src">المصدر: <a href="'+x.url+'" target="_blank" rel="noopener">'+x.src+'</a>'+(x.link?' · <a href="'+x.link[0]+'">'+x.link[1]+'</a>':'')+'</div>';
+    h+='<div class="cnt"><button class="tap'+(fin?' done':'')+'">'+(fin?'تم ✓':(x.n>1?AR(c)+' / '+AR(x.n):'تم'))+'</button>'+(c>0?'<button class="rs">إعادة</button>':'')+'</div>';
+    d.innerHTML=h;
+    d.querySelector('.tap').onclick=()=>{const t=load();const cur=t.c[key]||0;if(cur<x.n){t.c[key]=cur+1;save(t);render()}};
+    const r=d.querySelector('.rs');if(r)r.onclick=()=>{const t=load();t.c[key]=0;save(t);render()};
+    $('list').appendChild(d);
+  });
+}
+render();
+</script>
+</body>
+</html>
