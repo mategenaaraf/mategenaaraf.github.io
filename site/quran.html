@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>القرآن الكريم | ماتيجي نعرف</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green-1:#0b3d2e; --green-2:#146c50; --green-3:#1e8a66;
+  --cream:#f8f4e8; --gold:#c9a24b; --ink:#1d2a24;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Cairo',system-ui,sans-serif;
+  background:linear-gradient(160deg,var(--green-1),var(--green-2) 60%,#0d4a37);
+  background-attachment:fixed;
+  color:var(--ink); min-height:100vh;
+}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; opacity:.06;
+  background-image:radial-gradient(circle at 25% 25%, var(--gold) 1.5px, transparent 1.5px),radial-gradient(circle at 75% 75%, #fff 1px, transparent 1px);
+  background-size:44px 44px, 30px 30px;
+}
+header{ text-align:center; padding:2.2rem 1rem 1.2rem; color:var(--cream); }
+header h1{ font-size:1.9rem; font-weight:700; letter-spacing:.5px; }
+header p{ opacity:.85; margin-top:.3rem; font-size:.95rem; }
+.tabs{ display:flex; justify-content:center; gap:.5rem; flex-wrap:wrap; padding:0 1rem 1rem; }
+.tabs button{
+  font-family:inherit; font-size:1rem; font-weight:600; cursor:pointer;
+  background:rgba(255,255,255,.12); color:var(--cream); border:1px solid rgba(255,255,255,.25);
+  padding:.55rem 1.2rem; border-radius:999px; transition:all .2s;
+}
+.tabs button.active{ background:var(--gold); color:var(--green-1); border-color:var(--gold); }
+main{ max-width:960px; margin:0 auto; padding:0 1rem 3rem; }
+.panel{ display:none; }
+.panel.active{ display:block; }
+.card{
+  background:var(--cream); border-radius:16px; padding:1rem 1.2rem;
+  box-shadow:0 6px 24px rgba(0,0,0,.25); margin-bottom:1rem;
+}
+.search{ width:100%; padding:.7rem 1rem; border-radius:12px; border:1px solid #d9d2bd; font-family:inherit; font-size:1rem; margin-bottom:1rem; background:#fff; }
+.grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:.6rem; }
+.grid button{
+  font-family:inherit; cursor:pointer; border:1px solid #ddd4bb; background:#fff;
+  border-radius:12px; padding:.7rem .5rem; font-size:1rem; font-weight:600; color:var(--green-1);
+  transition:all .15s;
+}
+.grid button:hover{ background:var(--green-2); color:#fff; border-color:var(--green-2); }
+.grid button .num{ display:inline-block; background:var(--green-2); color:#fff; border-radius:8px; min-width:2rem; padding:.05rem .3rem; margin-left:.35rem; font-size:.85rem; }
+.grid button:hover .num{ background:var(--gold); color:var(--green-1); }
+/* mushaf view */
+.mushaf-head{ text-align:center; border-bottom:2px solid var(--gold); padding-bottom:.8rem; margin-bottom:1.2rem; }
+.mushaf-head h2{ font-size:1.5rem; color:var(--green-1); }
+.mushaf-head .meta{ color:#7a7157; font-size:.9rem; margin-top:.2rem; }
+.mushaf-text{
+  font-family:'Amiri Quran','Amiri',serif; font-size:1.75rem; line-height:2.6;
+  text-align:justify; color:#12251c;
+}
+.ayah-num{
+  display:inline-flex; align-items:center; justify-content:center;
+  min-width:2.1rem; height:2.1rem; margin:0 .25rem; font-size:1.05rem;
+  border:1.5px solid var(--gold); border-radius:50%; color:var(--green-2);
+  font-family:'Cairo',sans-serif; vertical-align:middle; line-height:1;
+}
+.mushaf-nav{ display:flex; justify-content:space-between; gap:.6rem; margin-top:1.2rem; flex-wrap:wrap; }
+.mushaf-nav button{ font-family:inherit; cursor:pointer; border:none; border-radius:10px; background:var(--green-2); color:#fff; padding:.55rem 1.1rem; font-size:.95rem; font-weight:600; }
+.mushaf-nav button:disabled{ opacity:.4; cursor:default; }
+.backlink{ display:inline-block; margin-bottom:.8rem; color:var(--green-2); cursor:pointer; font-weight:600; background:none; border:none; font-family:inherit; font-size:1rem; }
+/* audio rows */
+.audio-row{
+  display:flex; align-items:center; gap:.7rem; background:#fff; border:1px solid #e2dcc8;
+  border-radius:12px; padding:.6rem .8rem; margin-bottom:.5rem; flex-wrap:wrap;
+}
+.audio-row .sname{ font-weight:700; color:var(--green-1); flex:1 1 130px; }
+.audio-row .snum{ background:var(--green-2); color:#fff; border-radius:8px; min-width:2rem; text-align:center; padding:.1rem .3rem; font-size:.85rem; }
+.audio-row button.play{
+  font-family:inherit; cursor:pointer; border:none; background:var(--green-2); color:#fff;
+  border-radius:999px; padding:.35rem 1rem; font-size:.9rem; font-weight:600;
+}
+.audio-row button.play.playing{ background:var(--gold); color:var(--green-1); }
+.audio-row a.dl{ font-size:.85rem; color:var(--green-2); text-decoration:none; border:1px solid var(--green-2); border-radius:999px; padding:.3rem .8rem; font-weight:600; }
+.audio-row a.dl:hover{ background:var(--green-2); color:#fff; }
+.audio-row.playing-row{ border-color:var(--gold); box-shadow:0 0 0 2px var(--gold) inset; }
+.player-bar{
+  position:sticky; bottom:0; background:var(--green-1); color:var(--cream);
+  border-radius:14px 14px 0 0; padding:.6rem 1rem; display:none; align-items:center; gap:.8rem;
+  box-shadow:0 -4px 18px rgba(0,0,0,.3);
+}
+.player-bar audio{ width:100%; height:36px; }
+.player-bar.show{ display:flex; }
+.player-bar .ptitle{ font-weight:700; white-space:nowrap; font-size:.95rem; }
+.srcnote{ font-size:.85rem; color:#6d6549; margin:.4rem 0 1rem; line-height:1.7; }
+.srcnote a{ color:var(--green-2); }
+footer{ text-align:center; color:rgba(255,255,255,.75); font-size:.8rem; padding:0 1rem 2rem; line-height:1.9; }
+footer a{ color:var(--gold); }
+@media (max-width:600px){ .mushaf-text{ font-size:1.35rem; line-height:2.4; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>القرآن الكريم</h1>
+  <p>مصحف مقروء بنص مصحف المدينة النبوية، وتلاوة مرتلة بصوت الشيخ محمد صديق المنشاوي، والمصحف المعلم بصوت الشيخ محمود خليل الحصري</p>
+</header>
+<div class="tabs">
+  <button data-tab="mushaf" class="active">المصحف المقروء</button>
+  <button data-tab="murattal">التلاوة المرتلة — المنشاوي</button>
+  <button data-tab="muallim">المصحف المعلم — الحصري</button>
+</div>
+<main>
+  <section id="panel-mushaf" class="panel active">
+    <div class="card" id="mushafIndex">
+      <input class="search" id="mushafSearch" placeholder="ابحث عن سورة...">
+      <div class="grid" id="mushafGrid"></div>
+      <p class="srcnote" style="margin-top:1rem">النص القرآني بالرسم العثماني الموافق لمصحف المدينة النبوية الصادر عن مجمع الملك فهد لطباعة المصحف الشريف. مصدر الملف النصي: مشروع تنزيل (Tanzil)، نسخة 1.1، رخصة المشاع الإبداعي CC-BY 3.0 — <a href="https://tanzil.net" target="_blank" rel="noopener">tanzil.net</a></p>
+    </div>
+    <div class="card" id="mushafReader" style="display:none">
+      <button class="backlink" id="backToIndex">→ فهرس السور</button>
+      <div class="mushaf-head"><h2 id="surahTitle"></h2><div class="meta" id="surahMeta"></div></div>
+      <div class="mushaf-text" id="surahText"></div>
+      <div class="mushaf-nav">
+        <button id="prevSurah">السورة السابقة</button>
+        <button id="nextSurah">السورة التالية</button>
+      </div>
+    </div>
+  </section>
+  <section id="panel-murattal" class="panel">
+    <div class="card">
+      <p class="srcnote">التلاوة المرتلة برواية حفص عن عاصم بصوت الشيخ محمد صديق المنشاوي رحمه الله. الاستماع والتحميل مباشرة من مكتبة MP3Quran — <a href="https://www.mp3quran.net/ar/minsh" target="_blank" rel="noopener">mp3quran.net</a></p>
+      <input class="search" id="murattalSearch" placeholder="ابحث عن سورة...">
+      <div id="murattalList"></div>
+    </div>
+  </section>
+  <section id="panel-muallim" class="panel">
+    <div class="card">
+      <p class="srcnote">المصحف المعلم برواية حفص عن عاصم بصوت الشيخ محمود خليل الحصري رحمه الله، للمراجعة والتحفيظ. الاستماع والتحميل مباشرة من الموقع الرسمي لفضيلة الشيخ محمود خليل الحصري — <a href="https://el-hosary.com/el-moalem/" target="_blank" rel="noopener">el-hosary.com</a></p>
+      <input class="search" id="muallimSearch" placeholder="ابحث عن سورة...">
+      <div id="muallimList"></div>
+    </div>
+  </section>
+</main>
+<div class="player-bar" id="playerBar">
+  <span class="ptitle" id="playerTitle"></span>
+  <audio id="audioEl" controls preload="none"></audio>
+</div>
+<footer>
+  ماتيجي نعرف — في عباداتنا ومعاملاتنا<br>
+  نص المصحف: <a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil Project</a> (CC-BY 3.0) | صوت المنشاوي: <a href="https://www.mp3quran.net" target="_blank" rel="noopener">MP3Quran</a> | صوت الحصري المعلم: <a href="https://el-hosary.com/el-moalem/" target="_blank" rel="noopener">الموقع الرسمي للشيخ الحصري</a>
+</footer>
+<script src="quran-data.js"></script>
+<script>
+const AR_DIGITS = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+const arNum = n => String(n).split('').map(d=>AR_DIGITS[+d]??d).join('');
+const pad3 = n => String(n).padStart(3,'0');
+const murattalURL = n => `https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/${pad3(n)}.mp3`;
+const muallimURL  = n => `https://www.el-hosary.com/Elmoalem/${pad3(n)}.mp3`;
+
+// Tabs
+function showTab(name){
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active', b.dataset.tab===name));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active', p.id==='panel-'+name));
+  if(location.hash !== '#'+name) history.replaceState(null,'','#'+name);
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+
+// Surah index (mushaf)
+const grid = document.getElementById('mushafGrid');
+function renderIndex(filter=''){
+  grid.innerHTML='';
+  SURAHS.filter(s=>s.name.includes(filter)).forEach(s=>{
+    const b=document.createElement('button');
+    b.innerHTML=`<span class="num">${arNum(s.n)}</span> ${s.name}`;
+    b.addEventListener('click',()=>openSurah(s.n));
+    grid.appendChild(b);
+  });
+}
+document.getElementById('mushafSearch').addEventListener('input',e=>renderIndex(e.target.value.trim()));
+
+// Mushaf reader
+let currentSurah = 0;
+function openSurah(n){
+  currentSurah = n;
+  const s = SURAHS[n-1];
+  document.getElementById('mushafIndex').style.display='none';
+  document.getElementById('mushafReader').style.display='block';
+  document.getElementById('surahTitle').textContent = 'سورة ' + s.name;
+  document.getElementById('surahMeta').textContent = `عدد آياتها ${arNum(s.ayahs.length)}`;
+  const holder = document.getElementById('surahText');
+  holder.innerHTML='';
+  s.ayahs.forEach((t,i)=>{
+    holder.appendChild(document.createTextNode(t+' '));
+    const num=document.createElement('span');
+    num.className='ayah-num'; num.textContent=arNum(i+1);
+    holder.appendChild(num);
+    holder.appendChild(document.createTextNode(' '));
+  });
+  document.getElementById('prevSurah').disabled = (n===1);
+  document.getElementById('nextSurah').disabled = (n===114);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.getElementById('backToIndex').addEventListener('click',()=>{
+  document.getElementById('mushafIndex').style.display='block';
+  document.getElementById('mushafReader').style.display='none';
+});
+document.getElementById('prevSurah').addEventListener('click',()=>{ if(currentSurah>1) openSurah(currentSurah-1); });
+document.getElementById('nextSurah').addEventListener('click',()=>{ if(currentSurah<114) openSurah(currentSurah+1); });
+
+// Audio lists
+const audioEl = document.getElementById('audioEl');
+const playerBar = document.getElementById('playerBar');
+const playerTitle = document.getElementById('playerTitle');
+let currentBtn = null, currentRow = null;
+function renderAudioList(elId, urlFn, label){
+  const list = document.getElementById(elId);
+  list.innerHTML='';
+  SURAHS.forEach(s=>{
+    const row=document.createElement('div'); row.className='audio-row'; row.dataset.name=s.name;
+    row.innerHTML=`<span class="snum">${arNum(s.n)}</span><span class="sname">${s.name}</span>`;
+    const btn=document.createElement('button');
+    btn.className='play'; btn.textContent='استماع';
+    btn.addEventListener('click',()=>{
+      if(currentBtn===btn && !audioEl.paused){ audioEl.pause(); return; }
+      if(currentBtn){ currentBtn.textContent='استماع'; currentBtn.classList.remove('playing'); }
+      if(currentRow){ currentRow.classList.remove('playing-row'); }
+      currentBtn=btn; currentRow=row;
+      btn.textContent='إيقاف مؤقت'; btn.classList.add('playing'); row.classList.add('playing-row');
+      playerTitle.textContent = label + ' — سورة ' + s.name;
+      audioEl.src = urlFn(s.n);
+      audioEl.play();
+      playerBar.classList.add('show');
+    });
+    const dl=document.createElement('a');
+    dl.className='dl'; dl.href=urlFn(s.n); dl.target='_blank'; dl.rel='noopener'; dl.textContent='تحميل';
+    row.appendChild(btn); row.appendChild(dl);
+    list.appendChild(row);
+  });
+}
+audioEl.addEventListener('pause',()=>{ if(currentBtn){ currentBtn.textContent='استماع'; currentBtn.classList.remove('playing'); } if(currentRow){ currentRow.classList.remove('playing-row'); } });
+function bindSearch(inputId, listId){
+  document.getElementById(inputId).addEventListener('input',e=>{
+    const f=e.target.value.trim();
+    document.querySelectorAll('#'+listId+' .audio-row').forEach(r=>{ r.style.display = r.dataset.name.includes(f)?'':'none'; });
+  });
+}
+renderIndex();
+renderAudioList('murattalList', murattalURL, 'المنشاوي المرتل');
+renderAudioList('muallimList', muallimURL, 'الحصري المعلم');
+bindSearch('murattalSearch','murattalList');
+bindSearch('muallimSearch','muallimList');
+
+// Hash routing
+const h = location.hash.replace('#','');
+if(['mushaf','murattal','muallim'].includes(h)) showTab(h);
+const m = h.match(/^surah\/(\d{1,3})$/);
+if(m){ const n=+m[1]; if(n>=1&&n<=114){ showTab('mushaf'); openSurah(n); } }
+</script>
+</body>
+</html>
