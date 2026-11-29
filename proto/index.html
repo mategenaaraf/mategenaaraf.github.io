@@ -48,8 +48,8 @@
 
   .wrap{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:16px 16px 44px}
   .screen{display:none}
-  .screen.active{display:block;animation:enter .3s ease both}
-  @keyframes enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .screen.active{display:block;animation:enter .3s ease}
+  @keyframes enter{from{opacity:.45;transform:translateY(10px)}to{opacity:1;transform:none}}
 
   .top{display:flex;align-items:center;justify-content:space-between;margin:2px 0 16px}
   .brand{display:flex;align-items:center;gap:10px}
@@ -72,12 +72,23 @@
   .gamecard{position:relative;overflow:hidden;cursor:pointer;transition:transform .15s,border-color .15s}
   .gamecard:active{transform:scale(.99)}
   .gamecard:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .gamecard.g1{border-radius:20px;border:1px solid #2f8f6b;
+    background:linear-gradient(160deg,#0f3d2d 0%,#08251b 100%)}
+  .gamecard.g2{border-radius:10px;border:1.5px solid #c79a24;border-top:3px solid #e6c25a;
+    background:linear-gradient(160deg,#1a1408 0%,#070504 100%)}
+  .gamecard .ico{position:absolute;top:14px;left:14px;width:44px;height:44px;border-radius:14px;
+    display:grid;place-items:center}
+  .gamecard.g1 .ico{background:radial-gradient(circle at 30% 25%,#8fe8c2,#2fb37c)}
+  .gamecard.g2 .ico{background:radial-gradient(circle at 30% 25%,#f0d27a,#8a6d17);border-radius:10px}
+  .gamecard.g2 h2{color:#f0d27a}
   .gamecard .tag{display:inline-block;font-size:12px;color:#0b2f24;background:var(--gold);
     border-radius:999px;padding:3px 10px;margin-bottom:10px;font-weight:700}
-  .gamecard.g2 .tag{background:#7fe3c0}
+  .gamecard.g1 .tag{background:#3ecf95;color:#06251b}
+  .gamecard.g2 .tag{background:#e6c25a;color:#1a1206}
   .gamecard::after{content:"";position:absolute;inset:auto -30% -60% -30%;height:120px;
     background:radial-gradient(closest-side,rgba(230,194,90,.22),transparent);pointer-events:none}
-  .gamecard.g2::after{background:radial-gradient(closest-side,rgba(127,227,192,.18),transparent)}
+  .gamecard.g1::after{background:radial-gradient(closest-side,rgba(62,207,149,.20),transparent)}
+  .gamecard.g2::after{background:radial-gradient(closest-side,rgba(230,194,90,.18),transparent)}
   .stats{display:flex;gap:14px;font-size:12.5px;color:var(--dim);margin-top:10px}
 
   .pick{display:block;width:100%;text-align:right;background:#0a2d23;color:var(--cream);
@@ -252,7 +263,8 @@
     <h1 class="glow">ألعاب نلعبها مع بعض</h1>
     <p class="muted">لعبتين على الموبايل، من غير تحميل ومن غير حساب.</p>
 
-    <div class="card gamecard" role="button" tabindex="0" onclick="startFatwa()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();startFatwa()}">
+    <div class="card gamecard g1" role="button" tabindex="0" onclick="startFatwa()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();startFatwa()}">
+      <span class="ico" aria-hidden="true"><svg viewBox="0 0 32 32" width="26" height="26"><rect x="4" y="23.5" width="24" height="4" rx="2" fill="#06251b"/><path d="M7 23.5a9 9 0 0 1 18 0z" fill="#06251b"/><rect x="15.2" y="9.5" width="1.6" height="4.4" fill="#06251b"/><circle cx="16" cy="8.2" r="1.7" fill="#06251b"/></svg></span>
       <span class="tag">قرارات</span>
       <h2>١) طريق الفتوى</h2>
       <p style="margin:0">موقف من الحياة، وقرر إنت هتعمل إيه… وفي الآخر تشوف الحكم ودليله.</p>
@@ -260,6 +272,7 @@
     </div>
 
     <div class="card gamecard g2" role="button" tabindex="0" onclick="startWasel()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();startWasel()}">
+      <span class="ico" aria-hidden="true"><svg viewBox="0 0 32 32" width="26" height="26"><rect x="9" y="8" width="14" height="16" rx="1.5" fill="#0b0906"/><rect x="9" y="13" width="14" height="3" fill="#e6c25a"/><rect x="17.5" y="18.5" width="3" height="5.5" fill="#e6c25a"/></svg></span>
       <span class="tag">تحدي سرعة</span>
       <h2>٢) وصّل</h2>
       <p style="margin:0">بطاقات لازم تتلاقى في ٦٠ ثانية: آية وسورتها، وسورة وعدد آياتها.</p>
