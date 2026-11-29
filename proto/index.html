@@ -109,7 +109,7 @@
   <section id="fEnd" class="screen">
     <h1 id="fEndTitle">خلصت الموقف</h1>
     <div class="card">
-      <p id="fEndLine" style="margin:0 0 6px"></p>
+      <p id="fEndLine" style="margin:0 0 6px;font-size:18px;font-weight:600"></p>
       <p class="muted" id="fEndNote" style="margin:0"></p>
     </div>
     <div class="card" style="border-color:#c39c22">
@@ -244,7 +244,7 @@ function endFatwa(){
   show('fEnd');
   var total=SCENES.length;
   document.getElementById('fEndTitle').textContent=(fScore===total)?'ما شاء الله، مسارك كله صح':'خلصت الموقف';
-  document.getElementById('fEndLine').textContent='قراراتك الصح: '+ar(fScore)+' من '+ar(total)+'.';
+  document.getElementById('fEndLine').textContent='إجاباتك الصح: '+ar(fScore)+' من '+ar(total)+'.';
   document.getElementById('fEndNote').textContent=(fScore===total)
     ? 'الأمانة زي ما هي، من غير منّة ولا تأخير.'
     : 'المهم تعرف الصح، وتصلّح لو حصل العكس.';
