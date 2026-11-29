@@ -29,6 +29,9 @@
   .brand b{font-size:15px;letter-spacing:.4px}
   .card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid #1d5540;
     border-radius:18px;padding:16px;margin:0 0 14px;box-shadow:0 10px 24px rgba(0,0,0,.28)}
+  .card[role=button]{cursor:pointer;transition:transform .12s,border-color .12s}
+  .card[role=button]:active{transform:scale(.99)}
+  .card[role=button]:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
   .pick{display:block;width:100%;text-align:right;background:#0b2f24;color:var(--cream);
     border:1px solid #23634b;border-radius:16px;padding:16px 16px;margin:0 0 12px;font:inherit;
     font-size:16.5px;line-height:1.6;cursor:pointer;transition:transform .12s,border-color .12s,background .12s}
@@ -55,7 +58,9 @@
   .col{display:flex;flex-direction:column;gap:10px}
   .tile{background:#0b2f24;border:1px solid #23634b;border-radius:14px;padding:12px 10px;min-height:64px;
     display:flex;align-items:center;justify-content:center;text-align:center;font-size:15px;line-height:1.6;
+    font-family:inherit;color:inherit;width:100%;
     cursor:pointer;transition:transform .1s,border-color .1s,background .1s;user-select:none}
+  .tile:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
   .tile.verse{font-size:14.5px}
   .tile.sel{border-color:var(--gold);background:#123c2d;box-shadow:0 0 0 1px var(--gold) inset}
   .tile.done{border-color:var(--ok);background:#0e3a2b;color:#9fd8bf;pointer-events:none;opacity:.85}
@@ -75,13 +80,13 @@
     <h1>ألعاب نلعبها مع بعض</h1>
     <p class="muted">لعبتين على الموبايل، من غير تحميل ومن غير حساب.</p>
 
-    <div class="card" onclick="startFatwa()" style="cursor:pointer">
+    <div class="card" role="button" tabindex="0" onclick="startFatwa()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();startFatwa()}">
       <h2>١) طريق الفتوى</h2>
       <p style="margin:0">موقف من الحياة، وقرر إنت هتعمل إيه… وفي الآخر تشوف الحكم ودليله.</p>
       <div class="row" style="margin-top:14px"><span class="btn">ابدأ الموقف</span></div>
     </div>
 
-    <div class="card" onclick="startWasel()" style="cursor:pointer">
+    <div class="card" role="button" tabindex="0" onclick="startWasel()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();startWasel()}">
       <h2>٢) وصّل</h2>
       <p style="margin:0">بطاقات لازم تتلاقى في ٦٠ ثانية: آية وسورتها، وسورة وعدد آياتها.</p>
       <div class="row" style="margin-top:14px"><span class="btn">ابدأ التحدي</span></div>
@@ -158,6 +163,8 @@ function show(id){
   window.scrollTo(0,0);
 }
 function goHome(){ show('home'); }
+var AR='٠١٢٣٤٥٦٧٨٩';
+function ar(n){ return String(n).replace(/[0-9]/g,function(d){return AR[+d]}); }
 var AC=null;
 function beep(freq,dur,type){
   try{
@@ -201,8 +208,8 @@ function startFatwa(){ fIdx=0; fScore=0; show('fatwa'); renderScene(); }
 
 function renderScene(){
   var sc=SCENES[fIdx];
-  document.getElementById('fStep').textContent='الموقف '+(fIdx+1)+' من '+SCENES.length;
-  document.getElementById('fScore').textContent='قرارات صح: '+fScore;
+  document.getElementById('fStep').textContent='الموقف '+ar(fIdx+1)+' من '+ar(SCENES.length);
+  document.getElementById('fScore').textContent='قرارات صح: '+ar(fScore);
   document.getElementById('fText').textContent=sc.text;
   document.getElementById('fFb').innerHTML='';
   document.getElementById('fNextWrap').style.display='none';
@@ -223,7 +230,7 @@ function choose(sc,ch,i,box){
   var fb=document.getElementById('fFb');
   fb.className='fb '+(ch.good?'ok':'no');
   fb.textContent=(ch.good?'قرار في محله. ':'خد بالك. ')+ch.fb;
-  document.getElementById('fScore').textContent='قرارات صح: '+fScore;
+  document.getElementById('fScore').textContent='قرارات صح: '+ar(fScore);
   var nx=document.getElementById('fNext');
   nx.textContent=(fIdx===SCENES.length-1)?'شوف الحكم':'كمّل';
   nx.onclick=function(){
@@ -237,7 +244,7 @@ function endFatwa(){
   show('fEnd');
   var total=SCENES.length;
   document.getElementById('fEndTitle').textContent=(fScore===total)?'ما شاء الله، مسارك كله صح':'خلصت الموقف';
-  document.getElementById('fEndLine').textContent='قراراتك الصح: '+fScore+' من '+total+'.';
+  document.getElementById('fEndLine').textContent='قراراتك الصح: '+ar(fScore)+' من '+ar(total)+'.';
   document.getElementById('fEndNote').textContent=(fScore===total)
     ? 'الأمانة زي ما هي، من غير منّة ولا تأخير.'
     : 'المهم تعرف الصح، وتصلّح لو حصل العكس.';
@@ -287,10 +294,10 @@ function buildRound(){
   show('wasel');
   var R=ROUNDS[wRoundIdx];
   wLeftSel=null; wMatched=0; wTime=60; wLock=false;
-  document.getElementById('wRound').textContent='الجولة '+(wRoundIdx+1)+' من '+ROUNDS.length+' — '+R.title;
+  document.getElementById('wRound').textContent='الجولة '+ar(wRoundIdx+1)+' من '+ar(ROUNDS.length)+' — '+R.title;
   document.getElementById('wHint').textContent=R.hint;
-  document.getElementById('wMatched').textContent='0';
-  document.getElementById('wTime').textContent='60';
+  document.getElementById('wMatched').textContent=ar(0);
+  document.getElementById('wTime').textContent=ar(60);
 
   var left=R.pairs.map(function(p,i){return {id:i,text:p[0]}});
   var right=R.pairs.map(function(p,i){return {id:i,text:p[1]}});
@@ -303,13 +310,14 @@ function buildRound(){
 
   clearInterval(wTimer);
   wTimer=setInterval(function(){
-    wTime--; document.getElementById('wTime').textContent=wTime;
+    wTime--; document.getElementById('wTime').textContent=ar(wTime);
     if(wTime<=0){ clearInterval(wTimer); endWasel(false); }
   },1000);
 }
 
 function makeTile(it,side){
-  var d=document.createElement('div');
+  var d=document.createElement('button');
+  d.type='button';
   d.className='tile'+(side==='L'?' verse':'');
   d.textContent=it.text;
   d.dataset.pair=it.id; d.dataset.side=side;
@@ -331,7 +339,7 @@ function tapTile(el,side){
   if(wLeftSel.dataset.pair===el.dataset.pair){
     wLeftSel.classList.remove('sel'); wLeftSel.classList.add('done');
     el.classList.add('done'); wLeftSel=null; wMatched++;
-    document.getElementById('wMatched').textContent=wMatched;
+    document.getElementById('wMatched').textContent=ar(wMatched);
     beep(760,0.12);
     if(wMatched===ROUNDS[wRoundIdx].pairs.length){ clearInterval(wTimer); setTimeout(function(){ endWasel(true); },320); }
   } else {
@@ -346,7 +354,7 @@ function endWasel(finished){
   show('wEnd');
   var total=ROUNDS[wRoundIdx].pairs.length;
   document.getElementById('wEndTitle').textContent=finished?'وصلت كلهم!':'خلص الوقت';
-  document.getElementById('wEndLine').textContent='وصلت '+wMatched+' من '+total+' بطاقات في الجولة '+(wRoundIdx+1)+' ('+ROUNDS[wRoundIdx].title+').';
+  document.getElementById('wEndLine').textContent='وصلت '+ar(wMatched)+' من '+ar(total)+' بطاقات في الجولة '+ar(wRoundIdx+1)+' ('+ROUNDS[wRoundIdx].title+').';
   var again=document.getElementById('wAgain');
   again.onclick=function(){ startRound(wRoundIdx); };
   var next=document.getElementById('wNextRound');
