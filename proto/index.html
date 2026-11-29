@@ -11,6 +11,7 @@
     --bg0:#04211a; --bg1:#072b21; --card:#0d3a2b; --card2:#114836;
     --gold:#e6c25a; --gold2:#c79a24; --cream:#f7f1e1; --dim:#a9c2b4;
     --ok:#2fb37c; --bad:#cf5a48; --teal:#1f8f6e;
+    --acc:#3ecf95; --acc2:#1f8f6e; --btn1:#8fe8c2; --btn2:#2fb37c;
   }
   body.theme-green{--acc:#3ecf95;--acc2:#1f8f6e;--btn1:#8fe8c2;--btn2:#2fb37c;--gold:#8fe8c2;--gold2:#2fb37c}
   body.theme-gold{--acc:#e6c25a;--acc2:#c79a24;--btn1:#f0d27a;--btn2:#c79a24;--gold:#e6c25a;--gold2:#c79a24}
@@ -358,6 +359,7 @@ function setScene(id){
 }
 function show(id){ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active')); $(id).classList.add('active'); setScene(id); window.scrollTo(0,0); }
 function goHome(){ stopTimer(); show('home'); }
+setScene('home');
 function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; }
 function pick(arr,n){ return shuffle(arr).slice(0,n); }
 
