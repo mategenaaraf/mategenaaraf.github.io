@@ -49,6 +49,7 @@ main{ max-width:960px; margin:0 auto; padding:0 1rem 3rem; }
 .page-sheet{ background:#fffdf7; border:1px solid #d8cba6; box-shadow:0 0 0 4px #fffdf7,0 0 0 5px #d8cba6,0 8px 20px rgba(0,0,0,.08); border-radius:4px; padding:.7rem .55rem; display:flex; justify-content:center; overflow:visible; flex:0 0 auto; margin:0 auto; }
 .page-sheet quran-madina-html{ --qmh-background:#fffdf7; }
 quran-madina-html{ box-shadow:none !important; }
+quran-madina-html .quran-madina-html-space{ white-space:pre; }
 quran-madina-html .quran-madina-html-icon{ display:none !important; }
 quran-madina-html quran-madina-html-header{ display:flex !important; align-items:center; justify-content:center !important; width:100%; background:linear-gradient(90deg,#e9dfc2,#f6efdc 50%,#e9dfc2); border-top:1px solid #cbb87f; border-bottom:1px solid #cbb87f; border-radius:3px; padding:.12em 0; margin-bottom:.3em; text-align:center; }
 quran-madina-html .quran-madina-html-sura-name{ color:#0b3d2e; font-size:.92em; flex:0 0 auto; margin:0 auto; text-align:center; }
@@ -467,8 +468,9 @@ function dropDupTitle(el){
   const key=x=>norm(x).replace(/\s+/g,'');
   const ht=key(h.textContent||'');
   if(!ht) return;
-  const first=el.querySelector('quran-madina-html-line');
-  if(first && key(first.textContent||'')===ht) first.remove();
+  el.querySelectorAll('quran-madina-html-line').forEach(l=>{
+    if(key(l.textContent||'')===ht) l.remove();
+  });
 }
 
 function renderPage(p){
@@ -553,7 +555,7 @@ document.getElementById('mushafSearch').addEventListener('input',e=>renderIndex(
 const norm=s=>s.replace(/[\u064B-\u0652\u0670\u06D6-\u06ED\u0640\u06DD\u06DE\u06DF]/g,'')
   .replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي')
   .replace(/[٠-٩]/g,'').replace(/\s+/g,' ').trim();
-let ENTRIES=null;
+let ENTRIES=null, PAGELINES=null;
 async function ensureIndex(){
   if(ENTRIES) return ENTRIES;
   document.getElementById('searchHint').textContent='جارٍ تجهيز فهرس البحث…';
@@ -562,13 +564,37 @@ async function ensureIndex(){
   d.suras.forEach((s,si)=>{
     s.ayas.forEach(a=>{
       const text=a.r.map(x=>x.t).join(' ').trim();
-      out.push({page:a.p, sura:si+1, name:s.name, text, key:norm(text)});
+      out.push({page:a.p, sura:si+1, name:(SURAHS[si]?SURAHS[si].name:s.name), text, key:norm(text)});
     });
   });
   ENTRIES=out;
+  PAGELINES={};
+  d.suras.forEach(su=>su.ayas.forEach(a=>{
+    const pg=a.p; PAGELINES[pg]=PAGELINES[pg]||{};
+    a.r.forEach(r=>{ (PAGELINES[pg][r.l]=PAGELINES[pg][r.l]||[]).push(r.t); });
+  }));
   document.getElementById('searchHint').textContent='اكتب كلمة أو جزء آية، ويظهر لك موضعها في أي صفحة.';
   return ENTRIES;
 }
+function pageText(p){
+  if(!PAGELINES || !PAGELINES[p]) return null;
+  const lines=PAGELINES[p];
+  return Object.keys(lines).map(Number).sort((a,b)=>a-b)
+    .map(l=>lines[l].join(' ').replace(/\s+/g,' ').trim()).filter(Boolean).join('\n');
+}
+document.addEventListener('copy', e=>{
+  const sel=window.getSelection();
+  if(!sel || sel.isCollapsed || !e.clipboardData) return;
+  const el=document.querySelector('quran-madina-html');
+  if(!el || !el.contains(sel.anchorNode) || !el.contains(sel.focusNode)) return;
+  const t=pageText(currentPage);
+  if(!t) return;
+  const n2=x=>(x||'').replace(/\s+/g,' ').trim();
+  if(n2(sel.toString())!==n2(el.innerText)) return;
+  e.clipboardData.setData('text/plain', t);
+  e.preventDefault();
+});
+
 const resultsEl=document.getElementById('searchResults');
 let searchTimer=null;
 document.getElementById('textSearch').addEventListener('input',e=>{
@@ -580,14 +606,21 @@ document.getElementById('textSearch').addEventListener('input',e=>{
 async function runSearch(q){
   const list=await ensureIndex();
   const nq=norm(q);
-  const hits=list.filter(x=>x.key.includes(nq)).slice(0,40);
+  const all=list.filter(x=>x.key.includes(nq));
+  const hits=all.slice(0,40);
   resultsEl.innerHTML='';
-  if(!hits.length){ resultsEl.innerHTML='<p class="hint">مفيش نتيجة للكلمة دي. جرّب كلمة أقصر أو من غير تشكيل.</p>'; return; }
+  if(!all.length){ resultsEl.innerHTML='<p class="hint">مفيش نتيجة للكلمة دي. جرّب كلمة أقصر أو من غير تشكيل.</p>'; return; }
+  const count=document.createElement('p'); count.className='hint';
+  count.textContent = all.length>40
+    ? `أول ${arNum(40)} نتيجة من ${arNum(all.length)}. ضيّق البحث لو مش ظاهر اللي بتدور عليه.`
+    : `${arNum(all.length)} نتيجة.`;
+  resultsEl.appendChild(count);
   hits.forEach(h=>{
     const b=document.createElement('button'); b.className='result';
-    const i=h.text.indexOf(q);
-    let snip=h.text;
-    if(i>60) snip='…'+h.text.slice(i-50,i+90)+'…';
+    const clean=h.text.replace(/\u06DD\s*([٠-٩]+)/g,'($1)').replace(/\u06DD/g,'');
+    const i=clean.indexOf(q);
+    let snip=clean;
+    if(i>60) snip='…'+clean.slice(i-50,i+90)+'…';
     else if(snip.length>160) snip=snip.slice(0,160)+'…';
     if(i>=0 && snip.includes(q)) snip=snip.split(q).join('<mark>'+q+'</mark>');
     b.innerHTML=`<div class="meta">سورة ${h.name} — صفحة ${arNum(h.page)}</div><div class="snip">${snip}</div>`;
@@ -627,6 +660,7 @@ function showTab(name){
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
 
 renderIndex();
+ensureIndex().catch(()=>{});
 renderAudioList('murattalList',murattalURL,'المنشاوي المرتل');
 renderAudioList('muallimList',muallimURL,'الحصري المعلم');
 bindSearch('murattalSearch','murattalList');
