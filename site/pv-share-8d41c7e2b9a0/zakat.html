@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حاسبة الزكاة | ماتيجي نعرف</title>
+<link rel="canonical" href="https://mategenaaraf.github.io/site/zakat.html">
+<meta name="description" content="احسب زكاة مالك حسب فتاوى دار الإفتاء المصرية: النصاب وحولان الحول والديون.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ماتيجي نعرف"><meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="حاسبة زكاة المال | ماتيجي نعرف"><meta property="og:description" content="احسب زكاة مالك حسب فتاوى دار الإفتاء المصرية: النصاب وحولان الحول والديون."><meta property="og:url" content="https://mategenaaraf.github.io/site/zakat.html">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="حاسبة زكاة المال | ماتيجي نعرف"><meta name="twitter:description" content="احسب زكاة مالك حسب فتاوى دار الإفتاء المصرية: النصاب وحولان الحول والديون.">
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --green-1:#0b3d2e; --green-2:#146c50; --green-3:#1e8a66;
+  --cream:#f8f4e8; --gold:#c9a24b; --ink:#1d2a24;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Cairo',system-ui,sans-serif;
+  background:linear-gradient(160deg,var(--green-1),var(--green-2) 60%,#0d4a37);
+  background-attachment:fixed;
+  color:var(--ink); min-height:100vh;
+}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; opacity:.06;
+  background-image:radial-gradient(circle at 25% 25%, var(--gold) 1.5px, transparent 1.5px),radial-gradient(circle at 75% 75%, #fff 1px, transparent 1px);
+  background-size:44px 44px, 30px 30px;
+}
+.topbar{ display:flex; justify-content:flex-start; padding:1rem 1.1rem 0; }
+.siteback{ display:inline-flex; align-items:center; gap:.35rem; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.4); color:var(--cream); text-decoration:none; border-radius:999px; padding:.5rem 1.05rem; font-size:.92rem; font-weight:600; transition:all .2s; }
+.siteback:hover{ background:var(--gold); color:var(--green-1); border-color:var(--gold); }
+header{ text-align:center; padding:1.1rem 1rem 1.2rem; color:var(--cream); }
+header h1{ font-size:1.9rem; font-weight:700; letter-spacing:.5px; }
+header p{ opacity:.85; margin-top:.3rem; font-size:.95rem; line-height:1.8; }
+.tabs{ display:flex; justify-content:center; gap:.5rem; flex-wrap:wrap; padding:0 1rem 1rem; }
+.tabs button{
+  font-family:inherit; font-size:1rem; font-weight:600; cursor:pointer;
+  background:rgba(255,255,255,.12); color:var(--cream); border:1px solid rgba(255,255,255,.25);
+  padding:.55rem 1.2rem; border-radius:999px; transition:all .2s;
+}
+.tabs button.active{ background:var(--gold); color:var(--green-1); border-color:var(--gold); }
+main{ max-width:960px; margin:0 auto; padding:0 1rem 3rem; }
+.panel{ display:none; }
+.panel.active{ display:block; }
+.card{
+  background:var(--cream); border-radius:16px; padding:1rem 1.2rem;
+  box-shadow:0 6px 24px rgba(0,0,0,.25); margin-bottom:1rem;
+}
+.search{ width:100%; padding:.7rem 1rem; border-radius:12px; border:1px solid #d9d2bd; font-family:inherit; font-size:1rem; margin-bottom:1rem; background:#fff; }
+.grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:.6rem; }
+.grid button{
+  font-family:inherit; cursor:pointer; border:1px solid #ddd4bb; background:#fff;
+  border-radius:12px; padding:.7rem .5rem; font-size:1rem; font-weight:600; color:var(--green-1);
+  transition:all .15s; text-align:right;
+}
+.grid button:hover{ background:var(--green-2); color:#fff; border-color:var(--green-2); }
+.grid button .num{ display:inline-block; background:var(--green-2); color:#fff; border-radius:8px; min-width:2rem; padding:.05rem .3rem; margin-left:.35rem; font-size:.85rem; }
+.grid button .pg{ display:block; font-size:.78rem; font-weight:400; color:#7a7157; margin-top:.15rem; }
+.grid button:hover .pg{ color:#e8f0ec; }
+.grid button:hover .num{ background:var(--gold); color:var(--green-1); }
+
+footer{ text-align:center; color:rgba(255,255,255,.75); font-size:.8rem; padding:0 1rem 2rem; line-height:1.9; }
+footer a{ color:var(--gold); }
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:.5rem;margin:.6rem 0}
+.opts button{font-family:inherit;cursor:pointer;border:1px solid #ddd4bb;background:#fff;border-radius:12px;padding:.6rem .3rem;font-weight:700;color:var(--green-1);font-size:1rem}
+.opts button.on{background:var(--green-2);color:#fff;border-color:var(--green-2)}
+.row{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin:.5rem 0}
+.row label{font-weight:600;color:var(--green-1)}
+.row input[type=number],.row input[type=date]{padding:.5rem .6rem;border-radius:10px;border:1px solid #d9d2bd;font-family:inherit;font-size:1rem;background:#fff;width:8.5rem}
+.big{font-size:1.5rem;font-weight:700;color:var(--green-1);line-height:1.7}
+.sub{color:#6d6549;font-size:.92rem;line-height:1.8}
+.btn{font-family:inherit;cursor:pointer;border:none;border-radius:12px;background:var(--green-2);color:#fff;padding:.65rem 1.2rem;font-size:1rem;font-weight:700;text-decoration:none;display:inline-block}
+.btn.alt{background:#fff;color:var(--green-2);border:1px solid var(--green-2)}
+.btn.gold{background:var(--gold);color:var(--green-1)}
+.bar{height:12px;background:#e6dfc9;border-radius:99px;overflow:hidden;margin:.6rem 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green-3),var(--gold));width:0;transition:width .3s}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.5rem;margin-top:.7rem}
+.parts a{display:block;text-decoration:none;background:#fff;border:1px solid #e2dcc8;border-radius:12px;padding:.55rem .7rem;color:var(--green-1);font-weight:600;font-size:.92rem}
+.parts a small{display:block;font-weight:400;color:#7a7157}
+.days{display:flex;flex-direction:column;gap:.4rem;margin-top:.6rem}
+.day{display:flex;align-items:center;gap:.6rem;background:#fff;border:1px solid #e2dcc8;border-radius:12px;padding:.5rem .7rem;flex-wrap:wrap}
+.day.today{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset}
+.day.done{background:#eaf4ee}
+.day input{width:1.3rem;height:1.3rem;accent-color:var(--green-2)}
+.day .dn{font-weight:700;color:var(--green-1);min-width:4.5rem}
+.day .dr{flex:1 1 140px;font-size:.92rem}
+.day a{color:var(--green-2);font-weight:600;font-size:.9rem;text-decoration:none}
+footer{ text-align:center; color:rgba(255,255,255,.75); font-size:.8rem; padding:0 1rem 2rem; line-height:1.9; }
+footer a{ color:var(--gold); }
+.hidden{display:none!important}
+.dua{background:#fff8e1;border:1px solid #ecd9a0;border-radius:12px;padding:.7rem 1rem;color:#5b4a14;line-height:2;margin-top:.8rem}
+
+.sub{color:#6d6549;font-size:.92rem;line-height:1.8}
+input[type=number],input[type=text]{padding:.55rem .7rem;border-radius:10px;border:1px solid #d9d2bd;font-family:inherit;font-size:1rem;background:#fff;width:100%;max-width:14rem}
+select{padding:.5rem .6rem;border-radius:10px;border:1px solid #d9d2bd;font-family:inherit;font-size:1rem;background:#fff}
+.row label{flex:1 1 220px}
+</style>
+</head>
+<body>
+<div class="topbar"><a class="siteback" href="https://mategenaaraf.github.io/site/">→ الرجوع للموقع</a></div>
+<header><h1>حاسبة زكاة المال</h1><p>احسب نصاب الزكاة والقدر الواجب بحسب فتاوى دار الإفتاء المصرية.</p></header>
+<main>
+<section class="card"><div class="big" style="font-size:1.1rem;font-weight:700;color:var(--green-1)">سعر الذهب</div>
+<div class="row"><label for="p21">سعر جرام الذهب عيار ٢١ اليوم بالجنيه:</label><input type="number" id="p21" min="0" step="any" placeholder="اكتب السعر"></div>
+<p class="sub">اكتب سعر اليوم من مصدر تثق فيه، الموقع مش بيجيب الأسعار لوحده.</p></section>
+<section class="card"><div class="big" style="font-size:1.1rem;font-weight:700;color:var(--green-1)">أموالك</div>
+<div class="row"><label for="cash">نقود وحسابات بنكية وشهادات (جنيه):</label><input type="number" id="cash" min="0" step="any"></div>
+<div class="row"><label for="gold">ذهب للادخار أو الاستثمار (سبائك وجنيهات) بالجرام:</label><input type="number" id="gold" min="0" step="any"><select id="gk"><option value="1">عيار ٢١</option><option value="1.1428571">عيار ٢٤</option><option value="0.8571429">عيار ١٨</option></select></div>
+<div class="row"><label for="jw">حلي (ذهب للزينة المستعمل) بالجرام:</label><input type="number" id="jw" min="0" step="any"><select id="jk"><option value="1">عيار ٢١</option><option value="1.1428571">عيار ٢٤</option><option value="0.8571429">عيار ١٨</option></select></div>
+<div class="row"><label><input type="checkbox" id="jin"> أريد حساب زكاة الحلي أيضا (خروجا من الخلاف، وليس واجبا)</label></div>
+<div class="row"><label for="trade">بضاعة تجارة (قيمتها بالجنيه):</label><input type="number" id="trade" min="0" step="any"></div>
+<div class="row"><label for="recv">ديون لك مرجو سدادها (جنيه):</label><input type="number" id="recv" min="0" step="any"></div>
+<div class="row"><label for="debt">ديون عليك حالّة (جنيه):</label><input type="number" id="debt" min="0" step="any"></div>
+<div class="row"><label><input type="checkbox" id="hawl"> مرّ على هذه الأموال عام هجري (قمري) كامل وهي فائضة عن حاجتي وحاجة من أعول</label></div>
+</section>
+<section class="card"><div class="big" style="font-size:1.1rem;font-weight:700;color:var(--green-1)">النتيجة</div>
+<div id="res" class="sub" style="font-size:1rem;line-height:2"></div></section>
+<section class="card"><div class="sub"><b>مرجع الأحكام:</b> فتاوى دار الإفتاء المصرية: النصاب خمسة وثمانون جرامًا من الذهب عيار ٢١، والمقدار ربع العشر (٢٫٥٪)، بشرط حولان الحول والخلو من الدين وأن يكون المال فائضًا عن الحاجة الأصلية، وحلي المرأة المستعمل في الزينة لا زكاة فيه على المعتمد للفتوى.
+<br><a href="https://www.dar-alifta.org/ar/fatwa/details/18349/" target="_blank" rel="noopener" style="color:var(--green-2)">نصاب زكاة المال والمقدار الواجب</a> · <a href="https://www.dar-alifta.org/ar/fatwa/details/17238/" target="_blank" rel="noopener" style="color:var(--green-2)">زكاة حلي المرأة</a> · <a href="https://www.dar-alifta.org/ar/Fatwa/Details/14460/" target="_blank" rel="noopener" style="color:var(--green-2)">شروط وجوب الزكاة والديون</a>
+<br>الحاسبة تقدير مساعد، وللحالات الخاصة اسأل دار الإفتاء أو أهل العلم.</div></section>
+</main>
+<style>.shr{max-width:640px;margin:22px auto;padding:14px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;background:#fffdf8;border:1px solid #e6dcc3;border-radius:16px;font-family:inherit;direction:rtl}.shr span{font-weight:700;color:#0d4a3a}.shr a,.shr button{font:inherit;font-weight:700;border:0;border-radius:24px;padding:8px 18px;color:#fff;cursor:pointer;text-decoration:none;line-height:1.5}.shr .w{background:#1aa34f}.shr .f{background:#1877F2}.shr .c{background:#0d4a3a;color:#f2c14e}</style>
+<div class="shr" data-u="https://mategenaaraf.github.io/site/zakat.html" data-t="حاسبة زكاة المال على ماتيجي نعرف"><span>شارك الصفحة:</span><a class="w" href="https://wa.me/?text=%D8%AD%D8%A7%D8%B3%D8%A8%D8%A9%20%D8%B2%D9%83%D8%A7%D8%A9%20%D8%A7%D9%84%D9%85%D8%A7%D9%84%20%D8%B9%D9%84%D9%89%20%D9%85%D8%A7%D8%AA%D9%8A%D8%AC%D9%8A%20%D9%86%D8%B9%D8%B1%D9%81%20https%3A%2F%2Fmategenaaraf.github.io%2Fsite%2Fzakat.html" target="_blank" rel="noopener">واتساب</a><a class="f" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmategenaaraf.github.io%2Fsite%2Fzakat.html" target="_blank" rel="noopener">فيسبوك</a><button type="button" class="c" id="shc">نسخ الرابط</button></div>
+<script>(function(){var b=document.getElementById("shc"),d=b.parentNode,u=d.dataset.u,t=d.dataset.t;if(navigator.share)b.textContent="مشاركة";b.onclick=function(){if(navigator.share){navigator.share({title:t,text:t,url:u}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){b.textContent="تم النسخ"})}else{prompt("انسخ الرابط",u)}}})();</script>
+<footer>الأحكام من دار الإفتاء المصرية. المدخلات لا تُحفظ إلا سعر الذهب على جهازك.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const F=['p21','cash','gold','jw','trade','recv','debt'];
+const KEY='zakat_v1';
+function num(id){const v=parseFloat($(id).value);return isFinite(v)&&v>0?v:0}
+function fmt(n){return AR(n.toLocaleString('en-US',{maximumFractionDigits:2}))}
+function calc(){
+  const p=num('p21');
+  try{localStorage.setItem(KEY,JSON.stringify({p21:$('p21').value}))}catch(e){}
+  const goldVal=num('gold')*parseFloat($('gk').value)*p;
+  const jwVal=$('jin').checked?num('jw')*parseFloat($('jk').value)*p:0;
+  const total=num('cash')+goldVal+jwVal+num('trade')+num('recv')-num('debt');
+  const nis=85*p;
+  let h='';
+  if(!p){$('res').innerHTML='اكتب سعر جرام الذهب عيار ٢١ علشان نحسب النصاب.';return}
+  h+='النصاب: ٨٥ جرام × '+fmt(p)+' = <b>'+fmt(nis)+' جنيه</b><br>صافي أموالك الخاضعة للحساب: <b>'+fmt(Math.max(0,total))+' جنيه</b><br>';
+  if(total<nis){h+='أموالك أقل من النصاب، فلا زكاة عليك الآن.'}
+  else if(!$('hawl').checked){h+='أموالك بلغت النصاب، لكن الزكاة لا تجب إلا بعد مرور عام هجري كامل وكونها فائضة عن حاجتك. علّم المربع لما يتحقق ذلك.'}
+  else{h+='الزكاة الواجبة (٢٫٥٪): <b style="color:var(--green-2);font-size:1.3rem">'+fmt(total*0.025)+' جنيه</b>'}
+  if(num('jw')>0&&!$('jin').checked)h+='<br>الحلي لم تدخل في الحساب، بحسب القول المعتمد للفتوى.';
+  $('res').innerHTML=h;
+}
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.p21)$('p21').value=s.p21}catch(e){}
+document.querySelectorAll('input,select').forEach(e=>{e.oninput=calc;e.onchange=calc});
+calc();
+</script>
+</body>
+</html>
