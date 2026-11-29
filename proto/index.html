@@ -114,9 +114,9 @@
   .gamecard.g2::after{background:radial-gradient(closest-side,rgba(230,194,90,.18),transparent)}
   .stats{display:flex;gap:14px;font-size:12.5px;color:var(--dim);margin-top:10px}
 
-  .pick{display:block;width:100%;text-align:right;background:#0a2d23;color:var(--cream);
-    border:1px solid #23634b;border-radius:16px;padding:15px 15px;margin:0 0 11px;font:inherit;
-    font-size:16.5px;line-height:1.65;cursor:pointer;transition:transform .12s,border-color .12s,background .15s;
+  .pick{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:right;background:#0a2d23;color:var(--cream);
+    border:1px solid #23634b;border-radius:16px;padding:12px 13px;margin:0 0 11px;font:inherit;
+    font-size:15.5px;line-height:1.7;cursor:pointer;transition:transform .12s,border-color .12s,background .15s;
     animation:pop .32s ease both}
   @keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
   .pick:active{transform:scale(.985)}
@@ -127,6 +127,16 @@
   @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}60%{transform:translateX(7px)}}
   .pick:disabled{opacity:.6}
   .pick.sel{opacity:1}
+  .pick .mk{flex:0 0 27px;height:27px;border-radius:50%;background:#123a2d;border:1px solid #2b6a51;
+    color:#cfe8dc;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .pick .tx{flex:1 1 auto}
+  .pick.good .mk{background:var(--ok);border-color:var(--ok);color:#04231a}
+  .pick.bad .mk{background:var(--bad);border-color:var(--bad);color:#2a0f0a}
+  .qcard{border:1px solid #6b5518;border-right:5px solid var(--gold);padding:14px 16px 16px;
+    background:linear-gradient(180deg,#221a0a,#130f06);box-shadow:0 12px 26px rgba(0,0,0,.36),0 0 0 1px rgba(230,194,90,.12) inset}
+  .qlab{display:inline-block;font-size:12px;font-weight:700;color:var(--gold);background:#3a2d0d;
+    border:1px solid #8a6d17;border-radius:999px;padding:3px 12px;margin-bottom:9px}
+  #fText{font-size:19.5px;line-height:1.95;font-weight:700}
 
   .btn{display:inline-block;background:linear-gradient(180deg,var(--btn1),var(--btn2));color:#12241c;border:0;
     border-radius:15px;padding:14px 22px;font:inherit;font-weight:800;font-size:16px;cursor:pointer;
@@ -178,7 +188,7 @@
     padding:11px 9px;min-height:62px;display:flex;align-items:center;justify-content:center;text-align:center;
     font-size:15px;line-height:1.6;font-family:inherit;color:var(--cream);width:100%;
     cursor:pointer;transition:transform .12s,border-color .12s,background .15s,box-shadow .15s;user-select:none}
-  .tile.verse{font-size:14px;line-height:1.6;max-height:132px;overflow:hidden;font-size:14px}
+  .tile.verse{font-size:14px;line-height:1.6;max-height:132px;overflow:hidden;background:linear-gradient(180deg,#241c0c,#171106);border-color:#6b5518;color:#f0e4c4}
   .tile:active{transform:scale(.97)}
   .tile.sel{border-color:var(--gold);background:linear-gradient(180deg,#154a38,#103a2c);
     box-shadow:0 0 0 1px var(--gold) inset,0 0 22px rgba(230,194,90,.28);transform:translateY(-2px)}
@@ -313,7 +323,7 @@
   <section id="fatwa" class="screen">
     <div class="path" id="fPath"></div>
     <div class="hud"><span class="chip" id="fTheme"></span><span class="chip gold" id="fStreak"></span></div>
-    <div class="card"><p id="fText" style="font-size:17.5px;margin:0;line-height:1.85"></p></div>
+    <div class="card qcard"><span class="qlab">الموقف</span><p id="fText" style="margin:0"></p></div>
     <div id="fChoices"></div>
     <div id="fFb"></div>
     <div id="fNextWrap" style="display:none;margin-bottom:12px"><button class="btn pulse" id="fNext">كمّل</button></div>
@@ -495,7 +505,10 @@ function renderScene(){
   const box=$('fChoices'); box.innerHTML='';
   shuffle(sc.opts.map((o,i)=>({o:o, i:i}))).forEach((x,pos)=>{
     const b=document.createElement('button');
-    b.type='button'; b.className='pick'; b.textContent=x.o.t;
+    b.type='button'; b.className='pick';
+    const mk=document.createElement('span'); mk.className='mk'; mk.textContent='أبجد'[pos]||'•';
+    const tx=document.createElement('span'); tx.className='tx'; tx.textContent=x.o.t;
+    b.appendChild(mk); b.appendChild(tx);
     b.style.animationDelay=(pos*0.06)+'s';
     b.onclick=()=>choose(x.o, b, box);
     box.appendChild(b);
