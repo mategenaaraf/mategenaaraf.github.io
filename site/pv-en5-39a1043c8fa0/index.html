@@ -45,7 +45,7 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:8}
 
 .brandbar{padding:6px 2px}.brandbar a{margin-inline-end:6px;color:#fde68a;font-weight:800;text-decoration:none;background:#ffffff22;border-radius:999px;padding:4px 12px;display:inline-block}
 
-</style></head>
+.opts[dir=ltr] .opt{text-align:left}</style></head>
 <body><canvas id="cv" style="position:fixed;inset:0;pointer-events:none;z-index:5"></canvas><div class="wrap" id="app"></div><noscript><p style="color:#fff;padding:16px">يلزم تفعيل JavaScript لتشغيل اللعبة.</p></noscript><script>
 (function(){
 
@@ -58,7 +58,7 @@ let S=ldS()||{done:{},xp:0,mute:false,best:0};if(!S.done)S.done={};
 const save=()=>{var j=JSON.stringify(S);MEM[KEY]=j;try{window.localStorage.setItem(KEY,j)}catch(e){}};
 const $=(h)=>{const d=document.createElement('div');d.innerHTML=h;return d.firstElementChild};
 const app=document.getElementById('app');
-const AR='أبجد',DIG=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const AR='ABCD',DIG=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 let ac;function snd(f,d=.12,t='sine',v=.15){if(S.mute||!AUD)return;try{ac=ac||new AUD();if(ac.resume&&ac.state=='suspended')ac.resume();const o=ac.createOscillator(),g=ac.createGain();o.type=t;o.frequency.value=f;g.gain.value=v;g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
 const SC=[523,587,659,784,880,1047];
 const sOK=function(n){var a=SC[Math.min(n||0,5)];snd(a,.14,'triangle',.18);setTimeout(function(){snd(a*1.5,.18,'triangle',.14)},80);if(FXC.nd>=3)setTimeout(function(){snd(a*2,.2,'triangle',.12)},170)},sNO=function(){snd(262,.16,'triangle',.1);setTimeout(function(){snd(208,.22,'triangle',.08)},120)},sTick=function(k){snd(660+k*160,.1,'square',.05)},sLvl=function(){[392,523,659,784,1047].forEach(function(f,k){setTimeout(function(){snd(f,.16,'triangle',.14)},k*90)})},sWIN=function(){[523,659,784,1047,1319].forEach(function(f,k){setTimeout(function(){snd(f,.22,'triangle',.15)},k*110)})};
@@ -113,7 +113,7 @@ function ask(){const g=G,q=g.q[g.i];g.cur={q,tried:[],hinted:false,done:false,le
 const o=g.opts.map((t,i)=>`<button class="opt" data-t="${i}" data-oc="pick(${i})">${AR[i]||'•'}) ${t}</button>`).join('');
 app.innerHTML=`<div class="top"><button class="btn ghost" data-oc="home()">← الخريطة</button><div class="stat"><button class="btn ghost" id="mt" data-oc="mut()" style="padding:4px 10px;margin-inline-end:8px">${S.mute?'🔇':'🔊'}</button><span class="flame ${g.streak>=3?'hot':''}">🔥</span> ${DIG(g.streak)} &nbsp; ⭐ ${DIG(g.pts)}</div></div>
 <div class="bar" style="margin:8px 0"><i style="width:${g.i/g.q.length*100}%"></i></div><div class="stat" style="font-size:.9rem">${g.v.title} · سؤال ${DIG(g.i+1)} من ${DIG(g.q.length)}</div>
-<div class="card"><span class="chip">${D.L[q.l].split(' (')[0]}</span><div class="q">${q.t}</div><div class="opts" id="opts">${o}</div><div id="fb"></div>
+<div class="card"><span class="chip">${D.L[q.l].split(' (')[0]}</span><div class="q" dir="ltr" style="text-align:left">${q.t}</div><div class="opts" id="opts" dir="ltr">${o}</div><div id="fb"></div>
 <div class="pw"><button class="btn sec" id="lens" data-oc="lens()">🔍 عدسة (${DIG(g.lens)})</button><button class="btn sec" id="book" data-oc="book()">📖 افتح الكتاب (−٥ نقاط)</button></div></div>`}
 function note(t){var fb=document.getElementById('fb');if(!fb)return;var o=fb.querySelector('.msg');if(o)o.parentNode.removeChild(o);fb.insertAdjacentHTML('afterbegin','<div class="msg">'+t+'</div>')}
 function lens(){var g=G,c=g.cur;if(!c||c.done)return;if(c.lensUsed){note('🔍 استخدمت العدسة في السؤال ده');return}if(g.lens<1){note('🔍 خلصت عدسات المستوى ده');return}var w=[].slice.call(document.querySelectorAll('.opt')).filter(function(b){return g.opts[b.dataset.t]!=c.q.c&&!b.classList.contains('no')});if(w.length<2){note('🔍 مفيش خيارات كفاية للعدسة');return}
