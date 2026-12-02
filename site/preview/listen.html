@@ -266,10 +266,27 @@ function setRate(r){rate=r;document.querySelectorAll('.rates button').forEach(b=
  if(mode==='tts'&&playing){synth.cancel();speakPara();}}
 document.getElementById('rates').innerHTML=RATE_OPTS.map(r=>`<button data-r="${r}" class="${r===1?'on':''}" onclick="setRate(${r})">${r}x</button>`).join('');
 function renderVoices(){document.getElementById('voices').innerHTML=VOICES.map(v=>`<button data-k="${v.k}" class="${v.k===voice?'on':''}" onclick="setVoice('${v.k}')">🎙 ${v.n}</button>`).join('');}
-function setVoice(k){voice=k;localStorage.setItem('lstn-voice',k);renderVoices();
- if(mode==='audio'&&audioEl){const t=audioEl.currentTime,was=playing;
-  audioEl.src=audioUrl(BOOKS[curBook].chapters[curCh]);
-  audioEl.addEventListener('canplay',function h(){audioEl.removeEventListener('canplay',h);audioEl.currentTime=t;if(was)audioEl.play().catch(()=>{});});}}
+function setVoice(k){
+ if(k===voice)return;
+ const oldVoice=voice;
+ const c=BOOKS[curBook].chapters[curCh];
+ let frac=0;
+ if(mode==='audio'&&audioEl){
+  const mkOld=MARKS[oldVoice+'/'+c.audio.replace(/\.mp3$/,'')];
+  if(mkOld){const t=audioEl.currentTime,p=curPara;
+   const start=mkOld[p]||0;
+   const end=(p+1<mkOld.length)?mkOld[p+1]:(audioEl.duration&&isFinite(audioEl.duration)?audioEl.duration:start+1);
+   frac=Math.min(Math.max((t-start)/Math.max(end-start,0.001),0),1);}}
+ voice=k;localStorage.setItem('lstn-voice',k);renderVoices();
+ if(mode==='audio'&&audioEl){
+  const was=playing;
+  audioEl.src=audioUrl(c);
+  audioEl.addEventListener('canplay',function h(){audioEl.removeEventListener('canplay',h);
+   const mkNew=marksFor(c);
+   if(mkNew){const p=curPara,start=mkNew[p]||0;
+    const end=(p+1<mkNew.length)?mkNew[p+1]:(audioEl.duration&&isFinite(audioEl.duration)?audioEl.duration:start);
+    audioEl.currentTime=start+frac*Math.max(end-start,0);}
+   if(was)audioEl.play().catch(()=>{});});}}
 renderVoices();
 (function(){const s=localStorage.getItem('lstn-pos');if(s){try{const o=JSON.parse(s);
  const b=BOOKS[o.b],c=b&&b.chapters[o.c];if(c){const n=document.getElementById('resumeGlobal');
