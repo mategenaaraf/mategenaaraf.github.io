@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+<meta name="robots" content="noindex,nofollow">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex,nofollow">
 <title>اسمع كتابك — ماتيجي نعرف</title>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital@0;1&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
 <style>
@@ -105,8 +105,11 @@ footer b{color:var(--green)}
         <button class="pbtn main" id="playBtn" onclick="togglePlay()">▶</button>
         <button class="pbtn" onclick="nextChapter()" title="الفصل التالي">⏭</button>
       </div>
+      <div class="rates" style="margin-top:10px"><span style="font-size:11.5px;color:var(--gold-l);font-weight:700">صوت الراوي</span></div>
+      <div class="rates" id="voices" style="margin-top:6px"></div>
       <div class="rates" id="rates"></div>
       <div class="progress-line" id="progLine"></div>
+      <div style="font-size:11.5px;color:var(--gold-l);text-align:center;margin-top:8px">النسخة النهائية بصوت راوٍ مسجل من اختيارك — يشتغل على أي جهاز</div>
       <div id="voiceMsg" style="display:none;background:#fde8e8;border:1px solid #e5a0a0;color:#8a2b2b;border-radius:10px;padding:9px 13px;font-size:13px;margin-top:10px;text-align:center"></div>
     </div>
   </div>
@@ -116,7 +119,7 @@ footer b{color:var(--green)}
 
 <script>const BOOKS=[
 {id:'bukhala',title:'البخلاء',author:'الجاحظ',chapters:[
- {t:'قصة العراقي مع المروزي',d:'أشهر نوادر البخل: ضيف يتنكر لصاحبه',src:'كتاب البخلاء — نص ويكي مصدر (ملك عام)',audio:'audio/bukhala-001.mp3',marks:null,paras:[
+ {t:'قصة العراقي مع المروزي',d:'أشهر نوادر البخل: ضيف يتنكر لصاحبه',src:'كتاب البخلاء — نص ويكي مصدر (ملك عام)',audio:'bukhala-001.mp3',paras:[
 'ومن أعاجيب أهل مرو ما سمعناه من مشايخنا على وجه الدهر: أن رجلًا من أهل مرو كان لا يزال يحج ويتاجر وينزل على رجل من أهل العراق، فيكرمه ويكفيه مؤنته.',
 'وكان كثيرًا ما يقول لذلك العراقي: ليت أني رأيتك بمرو حتى أكافئك على قديم إحسانك، وما تجدد لي من البر في كل قِدْمة.',
 'فعرضت لذلك العراقي بعد دهر طويل حاجة في تلك الناحية، فكان مما هون عليه مكابدة السفر ووحشة الاغتراب مكانُ المروزي هناك.',
@@ -127,14 +130,14 @@ footer b{color:var(--green)}
 'قال: فلعله إنما أُتي من قبل القلنسوة! وعلم المروزي أنه لم يبق شيء يتعلق به المتغافل المتجاهل.',
 'فقال له: لو خرجت من جلدك لم أعرفك!'
  ]},
- {t:'المشاركة في طبخ اللحم',d:'شراكة البخلاء في قدر واحدة',src:'كتاب البخلاء — نص ويكي مصدر (ملك عام)',audio:'audio/bukhala-002.mp3',marks:null,paras:[
+ {t:'المشاركة في طبخ اللحم',d:'شراكة البخلاء في قدر واحدة',src:'كتاب البخلاء — نص ويكي مصدر (ملك عام)',audio:'bukhala-002.mp3',paras:[
 'وزعموا أنهم ربما ترافقوا وتزاملوا فتناهدوا وتلازقوا في شراء اللحم. وإذا اشتروا اللحم قسموه قبل الطبخ، وأخذ كل إنسان منهم نصيبه فشكه بخوصة أو بخيط، ثم أرسله في خل القدر والتوابل.',
 'فإذا طبخوا تناول كل إنسان خيطه وقد علمه بعلامة، ثم اقتسموا المرق. ثم لا يزال أحدهم يسل من الخيط القطعة بعد القطعة حتى يبقى الحبل لا شيء فيه.',
 'ثم يجمعون خيوطهم، فإن أعادوا الملازقة أعادوا تلك الخيوط، لأنها قد تشربت الدسم ورويت!',
 'وليس تناهدهم من طريق الرغبة في المشاركة، ولكن لأن بضاعة كل واحد منهم لا تبلغ مقدار الذي يحتمل أن يطبخ وحده، ولأن المؤنة تخف أيضًا في الحطب والخل والثوم والتوابل.',
 'فإنما يختارون السكباج لأنه أبقى على الأيام وأبعد من الفساد.'
  ]},
- {t:'طلاق بسبب غسل الخوان',d:'بخيل طلق زوجته لأنها غسلت السفرة',src:'كتاب البخلاء — نص ويكي مصدر (ملك عام)',audio:'audio/bukhala-003.mp3',marks:null,paras:[
+ {t:'طلاق بسبب غسل الخوان',d:'بخيل طلق زوجته لأنها غسلت السفرة',src:'كتاب البخلاء — نص ويكي مصدر (ملك عام)',audio:'bukhala-003.mp3',paras:[
 'وقال أبو إسحاق إبراهيم بن سيار النظام: دعانا جار لنا فأطعمنا تمرًا وسمن سلاء، ونحن على خوان ليس عليه إلا ما ذكرت، والخراساني معنا يأكل.',
 'فرأيته يقطر السمن على الخوان حتى أكثر من ذلك، فقلت لرجل إلى جنبي: ما لأبي فلان يضيع سمن القوم، ويسيء المؤاكلة، ويغرف فوق الحق؟',
 'قال: وما عرفت علته؟ قلت: لا والله. قال: الخوان خوانه، فهو يريد أن يدسمه ليكون كالدبغ له!',
@@ -144,7 +147,7 @@ footer b{color:var(--green)}
  ]}
 ]},
 {id:'kalila',title:'كليلة ودمنة',author:'ابن المقفع',chapters:[
- {t:'باب الجرذ والسنور',d:'عدوان يصطلحان للنجاة من الشرك',src:'كليلة ودمنة — نص ويكي مصدر (ملك عام)',audio:'audio/kalila-001.mp3',marks:null,paras:[
+ {t:'باب الجرذ والسنور',d:'عدوان يصطلحان للنجاة من الشرك',src:'كليلة ودمنة — نص ويكي مصدر (ملك عام)',audio:'kalila-001.mp3',paras:[
 'قال دبشليم الملك لبيدبا الفيلسوف: اضرب لي مثل رجل كثر أعداؤه وأحدقوا به من كل جانب، فأشرف معهم على الهلاك، فالتمس النجاة بموالاة بعض أعدائه ومصالحته، فسلم من الخوف وأمن، ثم وفى لمن صالحه منهم.',
 'قال الفيلسوف: إن المودة والعداوة لا تثبتان على حالة واحدة أبدًا، وربما حالت المودة إلى العداوة، وصارت العداوة ولاية وصداقة. ومن عمل في ذلك بالحزم ظفر بحاجته.',
 'ومثل ذلك مثل الجرذ والسنور حين وقعا في الورطة فنجوا باصطلاحهما جميعًا. قال الملك: وكيف كان ذلك؟',
@@ -163,6 +166,11 @@ let curBook=0,curCh=0,curPara=0,playing=false,rate=1,utter=null,mode=null;
 const synth=window.speechSynthesis;
 let audioEl=null;
 const RATE_OPTS=[0.75,1,1.25,1.5];
+const VOICES=[{k:'charon',n:'هادئ'},{k:'sulafat',n:'دافئ'},{k:'orus',n:'واضح'}];
+let voice=localStorage.getItem('lstn-voice')||'charon';
+if(!VOICES.some(v=>v.k===voice))voice='charon';
+const MARKS={"charon/bukhala-001":[0,16.08,29.12,42.76,57.72,68.88,81.92,95.36,107.12],"charon/bukhala-002":[0,21.56,37.24,46.84,64.8],"charon/bukhala-003":[0,16.24,31.28,44.32,56.32,70.04],"charon/kalila-001":[0,22.84,42.56,55.08,68.72,84.96,97.4,118.64,135.76,149.04],"sulafat/bukhala-001":[0,18.92,32.68,47.6,61.96,73.0,86.28,98.0,110.32],"sulafat/bukhala-002":[0,19.48,37.36,48.04,65.88],"sulafat/bukhala-003":[0,16.2,31.32,42.76,54.28,68.52],"sulafat/kalila-001":[0,22.96,41.96,53.52,67.92,85.04,97.76,118.84,135.2,148.04],"orus/bukhala-001":[0,16.04,29.48,43.88,57.12,68.32,80.0,93.44,106.2],"orus/bukhala-002":[0,21.48,37.64,48.76,66.16],"orus/bukhala-003":[0,14.28,28.08,40.48,52.68,66.32],"orus/kalila-001":[0,22.84,41.92,54.64,69.88,86.52,100.04,123.44,141.0,153.2]};
+function marksFor(c){return MARKS[voice+'/'+c.audio.replace(/\.mp3$/,'')]||null;}
 
 function show(id){['view-books','view-chapters','view-reader'].forEach(v=>document.getElementById(v).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');}
 function openBook(i){curBook=i;const b=BOOKS[i];document.getElementById('bookTitle').textContent=b.title+' — '+b.author;
@@ -187,20 +195,22 @@ function showMsg(txt){const m=document.getElementById('voiceMsg');m.textContent=
 
 /* ---- audio-file engine (real product) ---- */
 function ensureAudio(){if(!audioEl){audioEl=new Audio();
- audioEl.addEventListener('timeupdate',()=>{const c=BOOKS[curBook].chapters[curCh];
-   if(c.marks){let k=0;for(let i=0;i<c.marks.length;i++){if(audioEl.currentTime>=c.marks[i])k=i;}
+ audioEl.addEventListener('timeupdate',()=>{const c=BOOKS[curBook].chapters[curCh];const mk=marksFor(c);
+   if(mk){let k=0;for(let i=0;i<mk.length;i++){if(audioEl.currentTime>=mk[i])k=i;}
     if(k!==curPara){curPara=k;highlight();updateProg();}}});
  audioEl.addEventListener('ended',()=>finishChapter());
  audioEl.addEventListener('error',()=>{stopAll();showMsg('ملف الصوت لسه بيتجهز — جرب قريب');});}
  return audioEl;}
+function audioUrl(c){return 'audio/'+voice+'/'+c.audio;}
 function tryAudio(c){return new Promise(res=>{if(!c.audio)return res(false);
- const a=ensureAudio();a.src=c.audio;a.load();
+ const a=ensureAudio();a.src=audioUrl(c);a.load();
  const ok=()=>{cleanup();res(true);},bad=()=>{cleanup();res(false);};
  const cleanup=()=>{a.removeEventListener('canplaythrough',ok);a.removeEventListener('error',bad);};
  a.addEventListener('canplaythrough',ok);a.addEventListener('error',bad);
  setTimeout(()=>{cleanup();res(false);},4000);});}
 function playAudio(){const a=ensureAudio();a.playbackRate=rate;
- if(curPara>0&&BOOKS[curBook].chapters[curCh].marks){a.currentTime=BOOKS[curBook].chapters[curCh].marks[curPara];}
+ const mk0=marksFor(BOOKS[curBook].chapters[curCh]);
+ if(curPara>0&&mk0){a.currentTime=mk0[curPara];}
  a.play().catch(()=>{stopAll();showMsg('المتصفح منع التشغيل — اضغط ▶ تاني');});
  highlight();updateProg();}
 
@@ -255,6 +265,12 @@ function setRate(r){rate=r;document.querySelectorAll('.rates button').forEach(b=
  if(mode==='audio'&&audioEl)audioEl.playbackRate=r;
  if(mode==='tts'&&playing){synth.cancel();speakPara();}}
 document.getElementById('rates').innerHTML=RATE_OPTS.map(r=>`<button data-r="${r}" class="${r===1?'on':''}" onclick="setRate(${r})">${r}x</button>`).join('');
+function renderVoices(){document.getElementById('voices').innerHTML=VOICES.map(v=>`<button data-k="${v.k}" class="${v.k===voice?'on':''}" onclick="setVoice('${v.k}')">🎙 ${v.n}</button>`).join('');}
+function setVoice(k){voice=k;localStorage.setItem('lstn-voice',k);renderVoices();
+ if(mode==='audio'&&audioEl){const t=audioEl.currentTime,was=playing;
+  audioEl.src=audioUrl(BOOKS[curBook].chapters[curCh]);
+  audioEl.addEventListener('canplay',function h(){audioEl.removeEventListener('canplay',h);audioEl.currentTime=t;if(was)audioEl.play().catch(()=>{});});}}
+renderVoices();
 (function(){const s=localStorage.getItem('lstn-pos');if(s){try{const o=JSON.parse(s);
  const b=BOOKS[o.b],c=b&&b.chapters[o.c];if(c){const n=document.getElementById('resumeGlobal');
  n.style.display='block';n.textContent='▶ كمّل من حيث وقفت: '+b.title+' — '+c.t;
