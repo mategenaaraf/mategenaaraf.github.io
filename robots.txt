@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mategenaaraf.github.io/sitemap.xml
