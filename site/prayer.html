@@ -119,6 +119,8 @@ tr.today td{background:#fff8e1;font-weight:700}
 <section class="card">
   <div class="row"><label for="city">المدينة:</label><select id="city"></select></div>
   <div class="sub" id="dateLine"></div>
+  <div class="sub" id="hijriLine" style="font-weight:700;color:#0b3d2e"></div>
+  <div class="sub" style="font-size:.82rem">التاريخ الهجري محسوب تقريبًا وقد يختلف يومًا، وبداية الشهور الرسمية بإعلان دار الإفتاء المصرية بعد استطلاع الأهلة.</div>
   <div class="next"><div class="sub">الصلاة الجاية</div><div class="big" id="nextName">...</div><div class="cd" id="cd">--:--:--</div></div>
   <div class="times" id="times"></div>
   <p class="sub" style="margin-top:.8rem">المواقيت محسوبة على جهازك بتوقيت مصر (بما فيه التوقيت الصيفي)، وقورنت بجدول دار الإفتاء المصرية للقاهرة، والفرق لا يزيد على دقيقة. للمدن البعيدة عن القاهرة تختلف المواقيت بدقائق، وللاحتياط وقت الإقامة في مسجدك هو المعتمد.</p>
@@ -188,6 +190,7 @@ function renderToday(){
   const cn=cairoNow();const off=offsetFor(cn.y,cn.m,cn.d);
   const wd=new Date(Date.UTC(cn.y,cn.m-1,cn.d)).getUTCDay();
   $('dateLine').textContent=DAYS[wd]+' '+AR(cn.d)+' '+MONTHS[cn.m-1]+' '+AR(cn.y)+' م، بتوقيت مصر (UTC+'+off+')';
+  try{const hj=new Intl.DateTimeFormat('ar-EG-u-ca-islamic-civil-nu-arab',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(Date.UTC(cn.y,cn.m-1,cn.d,12)));$('hijriLine').textContent=hj+' (تقريبي)';}catch(e){$('hijriLine').textContent='';}
   const ni=nextInfo();
   $('times').innerHTML='';
   for(const[k,nm]of NAMES){const el=document.createElement('div');el.className='t'+(k==='sunrise'?' sun':'')+(k===ni.k?' nx':'');el.innerHTML='<b>'+nm+'</b><span>'+fmt(ni.today[k],off)+'</span>';$('times').appendChild(el);}
