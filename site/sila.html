@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+<meta name="robots" content="noindex,nofollow">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مذكّر صلة الرحم — مجانًا | ماتيجي نعرف</title>
@@ -10,6 +11,9 @@
 <meta property="og:image" content="https://mategenaaraf.github.io/site/og.png">
 <meta property="og:url" content="https://mategenaaraf.github.io/site/sila.html">
 <meta property="og:type" content="website">
+<link rel="manifest" href="/site/site.webmanifest">
+<meta name="theme-color" content="#0d4a3a">
+<link rel="apple-touch-icon" href="/site/icons/sila-192.png">
 <style>
   :root{--g:#0d4a3a;--g2:#082d24;--gold:#f2c14e;--cream:#f7f0e4;--ink:#16302a}
   *{box-sizing:border-box;font-family:"Noto Sans Arabic","Segoe UI",Tahoma,sans-serif}
@@ -93,10 +97,33 @@
 </section>
 
 <section>
-  <h2>ذكّرني في المناسبات</h2>
-  <div id="occs"></div>
+  <h2>ذكّرني إمتى؟</h2>
+  <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:10px">
+    <label style="background:#fffdf8;border:1px solid #d8cba8;border-radius:10px;padding:10px;font-size:14px;font-weight:700"><input type="radio" name="rfreq" value="daily" onchange="freqUI()"> 🔁 كل يوم — كلمة لحد من حبايبك</label>
+    <label style="background:#fffdf8;border:1px solid #d8cba8;border-radius:10px;padding:10px;font-size:14px;font-weight:700"><input type="radio" name="rfreq" value="weekly" onchange="freqUI()"> 📅 كل جمعة — تذكير أسبوعي</label>
+    <label style="background:#fffdf8;border:1px solid #d8cba8;border-radius:10px;padding:10px;font-size:14px;font-weight:700"><input type="radio" name="rfreq" value="occ" checked onchange="freqUI()"> 🎉 في المناسبات بس</label>
+  </div>
+  <div id="occWrap">
+    <div style="font-size:13px;color:#7a6a45;margin-bottom:4px">اختار المناسبات اللي تحب تفتكر فيها (وأعياد ميلاد أحبابك بتتضاف لوحدها):</div>
+    <div id="occs"></div>
+  </div>
+  <div style="display:flex;gap:8px;margin-top:10px">
+    <select id="rtime" style="flex:1;margin:0">
+      <option value="am">المنبّه ١٠:٠٠ صباحًا</option>
+      <option value="pm">المنبّه ٨:٠٠ مساءً</option>
+    </select>
+  </div>
   <button class="ics" onclick="dl()">📅 تنزيل ملف التقويم (يعمل على أندرويد وآيفون)</button>
-  <div class="note">الملف يضيف المناسبات لتقويم تليفونك، وتليفونك هو اللي هيفكرك — من غير حساب ومن غير نت. مواعيد رمضان والأعياد تقريبية بالحساب الفلكي، والموعد الرسمي بإعلان دار الإفتاء المصرية.</div>
+  <div class="note">الملف يضيف المناسبات لتقويم تليفونك، وتليفونك هو اللي هيفكرك — من غير حساب ومن غير نت. التواريخ بعلامة * تقريبية بالحساب الفلكي، والموعد الرسمي بإعلان دار الإفتاء المصرية. التواريخ بتتحدّث تلقائيًا لأقرب موعد جاي.</div>
+</section>
+
+<section>
+  <h2>🔔 إشعارات من الأداة نفسها</h2>
+  <div style="font-size:13px;color:#7a6a45;line-height:1.8;margin-bottom:10px">لو سطّبت الأداة على الشاشة الرئيسية، تقدر توصلك رسالة تفكير بصلة الرحم من غير ما تفتحها. من غير اسم ومن غير رقم — الاشتراك مجهول تمامًا.</div>
+  <div class="note" style="margin-bottom:8px">الإشعارات هتتبعت بنفس اختيارك فوق: كل يوم، أو كل جمعة، أو في المناسبات.</div>
+  <button class="add" id="pushBtn" onclick="enablePush()">🔔 فعّل إشعارات التفكير</button>
+  <button class="dlbtn" id="pushOff" style="display:none;background:#eee3c8;color:var(--g2)" onclick="disablePush()">إيقاف الإشعارات</button>
+  <div class="note" id="pushMsg" style="display:none"></div>
 </section>
 
 <section>
@@ -120,15 +147,31 @@
 
 <script>
 const OCC=[
- {id:"ramadan",n:"أول رمضان",d:"18 فبراير 2026*",dt:"20260218"},
- {id:"fitr",n:"عيد الفطر",d:"20 مارس 2026*",dt:"20260320"},
- {id:"um",n:"عيد الأم",d:"21 مارس (كل سنة)",dt:"20260321",yr:1},
- {id:"arafa",n:"يوم عرفة",d:"26 مايو 2026*",dt:"20260526"},
- {id:"adha",n:"عيد الأضحى",d:"27 مايو 2026*",dt:"20260527"},
- {id:"hijri",n:"رأس السنة الهجرية",d:"16 يونيو 2026*",dt:"20260616"},
- {id:"mawlid",n:"المولد النبوي",d:"25 أغسطس 2026*",dt:"20260825"},
- {id:"jomaa",n:"تذكير أسبوعي: صلة الرحم يوم الجمعة",d:"كل جمعة",dt:"20260220",wk:1}
+ {id:"ramadan",n:"أول رمضان",dates:{2027:"20270208"},hijri:1},
+ {id:"fitr",n:"عيد الفطر",dates:{2027:"20270309"},hijri:1},
+ {id:"um",n:"عيد الأم",mdy:"0321",yr:1},
+ {id:"arafa",n:"يوم عرفة",dates:{2027:"20270515"},hijri:1},
+ {id:"adha",n:"عيد الأضحى",dates:{2027:"20270516"},hijri:1},
+ {id:"hijri",n:"رأس السنة الهجرية",dates:{2027:"20270606"},hijri:1},
+ {id:"mawlid",n:"المولد النبوي",dates:{2027:"20270814"},hijri:1},
+ {id:"jomaa",n:"تذكير أسبوعي: صلة الرحم يوم الجمعة",wk:1}
 ];
+const AR_MONTHS={1:"يناير",2:"فبراير",3:"مارس",4:"أبريل",5:"مايو",6:"يونيو",7:"يوليو",8:"أغسطس",9:"سبتمبر",10:"أكتوبر",11:"نوفمبر",12:"ديسمبر"};
+function todayNum(){const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();}
+function occNext(o){
+ const t=todayNum();
+ if(o.wk){const d=new Date();const add=(5-d.getDay()+7)%7;d.setDate(d.getDate()+add);return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();}
+ if(o.mdy){const y=new Date().getFullYear();for(const yy of [y,y+1]){const v=yy*10000+parseInt(o.mdy);if(v>=t)return v;}return null;}
+ if(o.dates){const ks=Object.keys(o.dates).sort();for(const k of ks){const v=parseInt(o.dates[k]);if(v>=t)return v;}return null;}
+ return null;
+}
+function occLabel(o){
+ if(o.wk)return "كل جمعة";
+ if(o.mdy)return "21 مارس (كل سنة)";
+ const v=occNext(o);
+ if(!v)return "يتحدد قرب موعده بإعلان دار الإفتاء";
+ return (v%100)+" "+AR_MONTHS[Math.floor(v/100)%100]+" "+Math.floor(v/10000)+"*";
+}
 const TMPL=[
  {t:"اطمئنان عام",m:"السلام عليكم {name}، وحشتوني والله… عاملين إيه؟ اطمنت عليكم وقوليلي أخباركم."},
  {t:"جمعة مباركة",m:"جمعة مباركة {name} 🌸 ربنا يبارك فيكم وفي أهلكم، ولا تنسونا من صالح دعائكم."},
@@ -145,18 +188,27 @@ function addC(){const n=nm.value.trim();if(!n)return;C.push({n,p:ph.value.trim()
 function delC(i){C.splice(i,1);save();draw()}
 function draw(){
  list.innerHTML=C.map((c,i)=>`<div class="contact"><span class="nm">${c.n}</span>${c.p?`<a class="wa" target="_blank" href="https://wa.me/${c.p.replace(/[^0-9]/g,"")}">واتساب</a>`:""}<button class="del" onclick="delC(${i})">🗑</button></div>`).join("");
- occs.innerHTML=OCC.map(o=>`<label class="occ"><input type="checkbox" ${S[o.id]?"checked":""} onchange="S['${o.id}']=this.checked?1:0;save()"> ${o.n} <span class="d">${o.d}</span></label>`).join("");
+ occs.innerHTML=OCC.map(o=>`<label class="occ"><input type="checkbox" ${S[o.id]?"checked":""} onchange="S['${o.id}']=this.checked?1:0;save()"> ${o.n} <span class="d">${occLabel(o)}</span></label>`).join("");
  tmpls.innerHTML=TMPL.map((t,i)=>`<div class="tmpl"><b>${t.t}:</b> ${t.m}<div class="acts"><button class="cp" onclick="cp(${i})">نسخ</button><a class="ws" target="_blank" href="https://wa.me/?text=${encodeURIComponent(t.m)}">إرسال واتساب</a></div></div>`).join("");
 }
 function cp(i){navigator.clipboard.writeText(TMPL[i].m).then(()=>alert("اتنسخت ✔"))}
+function freq(){const r=document.querySelector("input[name=rfreq]:checked");return r?r.value:"occ"}
+function freqUI(){document.getElementById("occWrap").style.display=freq()==="occ"?"block":"none"}
 function dl(){
+ const H=document.getElementById("rtime").value==="pm"?"200000":"100000";
+ const F=freq();
  const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//mategenaaraf//sila//AR"];
- C.forEach(c=>{if(c.b){const md=c.b.slice(5).replace("-","");L.push("BEGIN:VEVENT","UID:b"+md+c.n+"@sila","DTSTART;VALUE=DATE:2026"+md,"RRULE:FREQ=YEARLY","SUMMARY:عيد ميلاد "+c.n+" — كلمه وطمن عليه","BEGIN:VALARM","TRIGGER:-PT9H","ACTION:DISPLAY","END:VALARM","END:VEVENT")}});
- OCC.forEach(o=>{if(!S[o.id])return;
-  if(o.wk){L.push("BEGIN:VEVENT","UID:wk@sila","DTSTART:"+o.dt+"T100000","RRULE:FREQ=WEEKLY","SUMMARY:صلة الرحم: كلمة طيبة لأحد أهلك اليوم","BEGIN:VALARM","TRIGGER:-PT10M","ACTION:DISPLAY","END:VALARM","END:VEVENT")}
-  else if(o.yr){L.push("BEGIN:VEVENT","UID:"+o.id+"@sila","DTSTART;VALUE=DATE:"+o.dt,"RRULE:FREQ=YEARLY","SUMMARY:"+o.n+" — هنّئ أمك وأهلك","BEGIN:VALARM","TRIGGER:-PT9H","ACTION:DISPLAY","END:VALARM","END:VEVENT")}
-  else{L.push("BEGIN:VEVENT","UID:"+o.id+"@sila","DTSTART;VALUE=DATE:"+o.dt,"SUMMARY:"+o.n+" — هنّئ أحبابك (الموعد الرسمي بإعلان دار الإفتاء)","BEGIN:VALARM","TRIGGER:-PT9H","ACTION:DISPLAY","END:VALARM","END:VEVENT")}
- });
+ if(F==="daily"){L.push("BEGIN:VEVENT","UID:daily@sila","DTSTART:"+todayNum()+"T"+H,"RRULE:FREQ=DAILY","SUMMARY:كلمت حد من حبايبك النهارده؟ 💛","BEGIN:VALARM","TRIGGER:PT0M","ACTION:DISPLAY","END:VALARM","END:VEVENT")}
+ if(F==="weekly"){L.push("BEGIN:VEVENT","UID:wk@sila","DTSTART:"+occNext(OCC[7])+"T"+H,"RRULE:FREQ=WEEKLY","SUMMARY:صلة الرحم: كلمة طيبة لأحد أهلك اليوم","BEGIN:VALARM","TRIGGER:PT0M","ACTION:DISPLAY","END:VALARM","END:VEVENT")}
+ if(F==="occ"){
+  C.forEach(c=>{if(c.b){const md=c.b.slice(5).replace("-","");const y0=new Date().getFullYear();const by=(y0*10000+parseInt(md))>=todayNum()?y0:y0+1;L.push("BEGIN:VEVENT","UID:b"+md+c.n+"@sila","DTSTART:"+by+md+"T"+H,"RRULE:FREQ=YEARLY","SUMMARY:عيد ميلاد "+c.n+" — كلمه وطمن عليه","BEGIN:VALARM","TRIGGER:PT0M","ACTION:DISPLAY","END:VALARM","END:VEVENT")}});
+  OCC.forEach(o=>{if(!S[o.id])return;
+   const dt=occNext(o);if(!dt)return;
+   if(o.wk){L.push("BEGIN:VEVENT","UID:wk@sila","DTSTART:"+dt+"T"+H,"RRULE:FREQ=WEEKLY","SUMMARY:صلة الرحم: كلمة طيبة لأحد أهلك اليوم","BEGIN:VALARM","TRIGGER:PT0M","ACTION:DISPLAY","END:VALARM","END:VEVENT")}
+   else if(o.yr){L.push("BEGIN:VEVENT","UID:"+o.id+"@sila","DTSTART:"+dt+"T"+H,"RRULE:FREQ=YEARLY","SUMMARY:"+o.n+" — هنّئ أمك وأهلك","BEGIN:VALARM","TRIGGER:PT0M","ACTION:DISPLAY","END:VALARM","END:VEVENT")}
+   else{L.push("BEGIN:VEVENT","UID:"+o.id+"@sila","DTSTART:"+dt+"T"+H,"SUMMARY:"+o.n+" — هنّئ أحبابك (الموعد الرسمي بإعلان دار الإفتاء)","BEGIN:VALARM","TRIGGER:PT0M","ACTION:DISPLAY","END:VALARM","END:VEVENT")}
+  });
+ }
  L.push("END:VCALENDAR");
  const b=new Blob([L.join("\r\n")],{type:"text/calendar"});
  const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="sila-alrahem.ics";a.click();
@@ -197,6 +249,41 @@ function shareCard(){document.getElementById("card").toBlob(async b=>{
  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:"كارت تهنئة — مذكّر صلة الرحم"})}catch(e){}}
  else{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="card.png";a.click();window.open("https://wa.me/","_blank")}
 },"image/png")}
+/* ==== الإشعارات (PWA + Web Push) ==== */
+const VAPID_PUBLIC_KEY="BN11m8b4CVfQsGr2Qa3mPqeRnju_n_ibS0aDEQ0Tb_qkhCQCK_1sYuvl4pqTiCzgCuqxVkjhXLrgFjT0_4_iTxs"; /* يتحط مفتاح VAPID العام هنا وقت نشر الـ Worker */
+const WORKER_URL="https://silah-push.m-ahmed101044.workers.dev"; /* مثال: https://sila-push.example.workers.dev */
+function pMsg(t,ok){const m=document.getElementById("pushMsg");m.style.display="block";m.style.color=ok?"#0d4a3a":"#8a2b2b";m.textContent=t}
+function urlB64(t){const p="=".repeat((4-t.length%4)%4);return Uint8Array.from(atob((t+p).replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0))}
+async function enablePush(){
+ if(!("serviceWorker" in navigator)||!("PushManager" in window)){pMsg("متصفحك مش بيدعم الإشعارات — الحل المضمون تحت: ملف التقويم 📅");return}
+ if(!VAPID_PUBLIC_KEY||!WORKER_URL){pMsg("الإشعارات لسه بتتجهز — جرّب ملف التقويم تحت، شغال ١٠٠٪ من غير نت 📅");return}
+ try{
+  const perm=await Notification.requestPermission();
+  if(perm!=="granted"){pMsg("إذن الإشعارات اترفض — تقدر تسمح بيه من إعدادات المتصفح");return}
+  const reg=await navigator.serviceWorker.ready;
+  const sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:urlB64(VAPID_PUBLIC_KEY)});
+  const f=freq();
+  const time=document.getElementById("rtime").value;
+  const r=await fetch(WORKER_URL+"/subscribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({sub,freq:f,time})});
+  if(!r.ok)throw 0;
+  document.getElementById("pushOff").style.display="block";
+  pMsg("اتفعلت ✔ هيفكرك "+(f==="daily"?"كل يوم":f==="weekly"?"كل جمعة":"في المناسبات")+" "+(time==="pm"?"٨ مساءً":"١٠ صباحًا"),true);
+ }catch(e){pMsg("حصلت مشكلة في التفعيل — جرّب تاني أو استخدم ملف التقويم")}
+}
+async function disablePush(){
+ try{
+  const reg=await navigator.serviceWorker.ready;
+  const sub=await reg.pushManager.getSubscription();
+  if(sub){if(WORKER_URL)await fetch(WORKER_URL+"/unsubscribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({endpoint:sub.endpoint})});await sub.unsubscribe()}
+  document.getElementById("pushOff").style.display="none";pMsg("الإشعارات اتوقفت",true);
+ }catch(e){pMsg("حصلت مشكلة — جرّب تاني")}
+}
+if("serviceWorker" in navigator){navigator.serviceWorker.register("/site/sw.js").catch(()=>{})}
+/* اقتراح التسطيب على الشاشة الرئيسية */
+let deferredPrompt=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;const b=document.getElementById("pushBtn");if(b)b.textContent="📲 سطّب الأداة وفعّل الإشعارات";});
+if(document.getElementById("pushBtn")){document.getElementById("pushBtn").addEventListener("click",()=>{if(deferredPrompt){deferredPrompt.prompt();deferredPrompt=null}})}
+
 draw();drawCard();
 </script>
 </body>
