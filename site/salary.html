@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة صافي المرتب والضرائب والتأمينات مصر 2026 — مجانًا | ماتيجي نعرف</title>
+<meta name="theme-color" content="#0d4a3a">
+<style>
+:root{--g:#0d4a3a;--g2:#f2c14e;--bg:#f7f0e4;--ink:#16302a;--mut:#64748b;--card:#fff;--bd:#e2e8f0;--red:#dc2626}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Sans Arabic","Noto Naskh Arabic",Arial,sans-serif;line-height:1.7}
+header{background:linear-gradient(135deg,#0d4a3a,#082d24);color:#fff;padding:28px 16px 70px;text-align:center}
+header h1{margin:0 0 6px;font-size:26px}
+header p{margin:0;opacity:.92}
+main{max-width:860px;margin:-48px auto 40px;padding:0 14px}
+.card{background:var(--card);border-radius:16px;padding:20px;box-shadow:0 6px 24px rgba(15,23,42,.08);margin-bottom:16px}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tabs button{flex:1;padding:10px;border:2px solid var(--bd);background:#fff;border-radius:12px;font:inherit;font-weight:700;cursor:pointer;color:var(--mut)}
+.tabs button.on{border-color:var(--g);color:var(--g);background:#fffdf8}
+label{display:block;font-weight:700;margin:12px 0 4px}
+input[type=number]{width:100%;padding:12px;font:inherit;font-size:20px;border:2px solid var(--bd);border-radius:12px;direction:ltr;text-align:right}
+input[type=number]:focus{outline:none;border-color:var(--g2)}
+.hint{color:var(--mut);font-size:13px}
+.opt{display:flex;align-items:center;gap:8px;margin-top:10px;font-weight:600}
+.opt input{width:18px;height:18px}
+.big{background:linear-gradient(135deg,#0d4a3a,#082d24);color:#fff;text-align:center;border-radius:16px;padding:22px}
+.big .n{font-size:42px;font-weight:800;letter-spacing:.5px}
+.big .n span,.l span{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.big .l{opacity:.9}
+.row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--bd)}
+.row:last-child{border:0}
+.row b{direction:ltr;unicode-bidi:isolate}
+.neg{color:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px;text-align:center;border-bottom:1px solid var(--bd)}
+th{background:#f8fafc;color:var(--mut)}
+.warn{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:10px}
+.foot{font-size:13px;color:var(--mut)}
+.bar{display:flex;height:16px;border-radius:8px;overflow:hidden;margin:12px 0 4px;background:#e2e8f0}
+.bar i{display:block}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut)}
+.leg span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:5px;background:var(--c)}
+@media print{header{background:#fff;color:#000;padding:8px}.tabs,button{display:none}}
+</style>
+</head>
+<body>
+<div style="max-width:860px;margin:0 auto;padding:10px 12px 0;text-align:left"><a href="https://mategenaaraf.github.io/site/" style="display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #0d4a3a;color:#0d4a3a;text-decoration:none;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700">→ الرجوع للموقع</a></div>
+<header>
+<h1>حاسبة صافي المرتب</h1>
+<p>التأمينات والضريبة بأرقام ٢٠٢٦ - مجانية وتعمل على جهازك</p>
+</header>
+<main>
+<div class="card">
+<div class="tabs">
+<button id="t1" class="on" onclick="setMode('g')">عندي الإجمالي وعايز الصافي</button>
+<button id="t2" onclick="setMode('n')">عندي الصافي وعايز الإجمالي</button>
+</div>
+<label id="lbl" for="amt">إجمالي المرتب الشهري (جنيه)</label>
+<input type="number" id="amt" inputmode="decimal" min="0" step="any" value="10000" oninput="calc()">
+<label for="ins">أجر الاشتراك في التأمينات (اختياري)</label>
+<input type="number" id="ins" inputmode="decimal" min="0" step="any" placeholder="اتركه فارغًا لو هو نفس الإجمالي" oninput="calc()">
+<div class="hint">أجر الاشتراك المسجل في التأمينات قد يختلف عن الإجمالي (بعض البدلات مستبعدة). لو مش عارف اتركه فارغًا.</div>
+<label class="opt"><input type="checkbox" id="insured" checked onchange="calc()"> أنا مؤمن عليّ (خصم حصة الموظف 11%)</label>
+<label class="opt"><input type="checkbox" id="martyr" onchange="calc()"> خصم صندوق تكريم الشهداء (0.05% من الإجمالي)</label>
+</div>
+
+<div class="big"><div class="l">صافي المرتب الشهري</div><div class="n" id="net">-</div><div class="l" id="netY"></div></div>
+
+<div class="card" style="margin-top:16px">
+<div class="bar" id="bar"></div>
+<div class="leg"><span style="--c:#0d4a3a">صافي</span><span style="--c:#f59e0b">تأمينات</span><span style="--c:#dc2626">ضريبة</span></div>
+<div id="rows" style="margin-top:8px"></div>
+<div id="warn"></div>
+</div>
+
+<div class="card">
+<b>تفاصيل شرائح الضريبة (سنويًا)</b>
+<table><thead><tr><th>الشريحة</th><th>النسبة</th><th>الجزء الخاضع</th><th>الضريبة</th></tr></thead><tbody id="tb"></tbody></table>
+</div>
+
+<div class="card foot">
+<b>طريقة الحساب:</b> أجر الاشتراك (بين حد أدنى 2,700 وحد أقصى 16,700 جنيه شهريًا من 1 يناير 2026) × 11% = حصة الموظف. الوعاء الضريبي السنوي = الإجمالي × 12 − التأمينات السنوية − إعفاء شخصي 20,000 جنيه، يُقرَّب لأقرب 10 جنيهات أقل، ثم تُطبَّق الشرائح (قانون 7 لسنة 2024)، ومن يتجاوز وعاؤه 600 ألف جنيه تسقط عنه الشرائح الأدنى بالتدريج. حصة صاحب العمل 18.75% + 1% صندوق إعانات الطوارئ (للمنشآت التي بها 30 عاملًا فأكثر) وتظهر كتكلفة عليه فقط.<br><br>
+<b>المصادر الرسمية:</b> الهيئة القومية للتأمين الاجتماعي — <a href="https://www.nosi.gov.eg/ar/News/Pages/2025-11-30.aspx" target="_blank" rel="noopener">رفع حدَّي أجر الاشتراك من 1 يناير 2026 ↗</a> · مصلحة الضرائب المصرية — <a href="https://portal.eta.gov.eg/sites/default/files/2024-03/law_no.7-2024.pdf" target="_blank" rel="noopener">القانون 7 لسنة 2024 (الشرائح والإعفاء الشخصي) ↗</a> · صندوق تكريم الشهداء: القانون 16 لسنة 2018 المعدل بالقانون 4 لسنة 2021 (0.05% من الراتب يتحملها الموظف).<br><br>
+<b>تنبيه:</b> هذه الحاسبة للتقدير والتوضيح ولا تغني عن مراجعة مسؤول الحسابات في شركتك أو محاسب. بعض الحالات لها قواعد خاصة (عمل ثانٍ، حوافز سنوية، خصومات أخرى). لا تُرسل أي بيانات من هذه الصفحة، كل الحساب يتم على جهازك.
+</div>
+</div>
+<div style="text-align:center;font-size:12.5px;color:#7a6a45;margin:18px 0 6px">مجانًا · من أدوات ماتيجي نعرف — بياناتك محفوظة على جهازك فقط</div>
+</main>
+<script>
+var MIN=2700,MAX=16700,EMP=0.11,ER=0.1875,EXEMPT=20000;
+var B=[[40000,0],[15000,10],[15000,15],[130000,20],[200000,22.5],[800000,25],[Infinity,27.5]];
+var mode='g';
+function fmt(x){return x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function taxAnnual(t){
+  if(t<=0)return {tax:0,rows:[]};
+  var k=t>1200000?5:t>900000?4:t>800000?3:t>700000?2:t>600000?1:0;
+  var rows=[],rem=t,tax=0,from=0;
+  for(var i=0;i<B.length&&rem>0;i++){
+    var w=B[i][0],r=B[i][1];
+    if(i<k){ // dropped bracket: taxed at the floor rate
+      r=B[k][1];
+    }
+    var part=Math.min(rem,w);
+    var tx=part*r/100;
+    rows.push({from:from,to:isFinite(w)?from+w:null,rate:r,part:part,tax:tx});
+    tax+=tx;rem-=part;from+=isFinite(w)?w:0;
+  }
+  return {tax:tax,rows:rows,k:k};
+}
+function core(gross,insW,insured,martyr){
+  var base=insW>0?insW:gross;
+  var capped=Math.min(Math.max(base,MIN),MAX);
+  var ins=insured?capped*EMP:0;
+  var mart=martyr?gross*0.0005:0;
+  var taxable=gross*12-ins*12-EXEMPT;if(taxable>0)taxable=Math.floor(taxable/10)*10;
+  var t=taxAnnual(taxable);
+  var taxM=t.tax/12;
+  return {gross:gross,ins:ins,mart:mart,taxM:taxM,taxable:taxable,t:t,capped:capped,
+    net:gross-ins-taxM-mart,er:insured?capped*ER:0,emerg:insured?capped*0.01:0};
+}
+function setMode(m){
+  mode=m;
+  document.getElementById('t1').className=m=='g'?'on':'';
+  document.getElementById('t2').className=m=='n'?'on':'';
+  document.getElementById('lbl').textContent=m=='g'?'إجمالي المرتب الشهري (جنيه)':'صافي المرتب الشهري اللي عايزه (جنيه)';
+  calc();
+}
+function calc(){
+  var v=parseFloat(document.getElementById('amt').value)||0;
+  var iv=parseFloat(document.getElementById('ins').value)||0;
+  var insured=document.getElementById('insured').checked;
+  var martyr=document.getElementById('martyr').checked;
+  var res,gross=v;
+  if(mode=='n'){
+    var lo=0,hi=Math.max(v*4,1000);
+    for(var i=0;i<80;i++){var mid=(lo+hi)/2;var r=core(mid,iv,insured,martyr);if(r.net<v)lo=mid;else hi=mid;}
+    gross=(lo+hi)/2;
+  }
+  res=core(gross,iv,insured,martyr);
+  document.getElementById('net').innerHTML='<span>'+fmt(res.net)+'</span> ج.م';
+  document.getElementById('netY').innerHTML='سنويًا: <span>'+fmt(res.net*12)+'</span> ج.م';
+  var rows=[];
+  if(mode=='n')rows.push(['الإجمالي المطلوب',fmt(res.gross),'']);
+  else rows.push(['الإجمالي',fmt(res.gross),'']);
+  rows.push(['أجر الاشتراك المحسوب عليه',fmt(res.capped),'']);
+  rows.push(['التأمينات (حصة الموظف)','- '+fmt(res.ins),'neg']);
+  rows.push(['ضريبة كسب العمل (شهريًا)','- '+fmt(res.taxM),'neg']);
+  if(martyr)rows.push(['صندوق تكريم الشهداء','- '+fmt(res.mart),'neg']);
+  rows.push(['الوعاء الضريبي السنوي',fmt(Math.max(res.taxable,0)),'']);
+  rows.push(['حصة صاحب العمل في التأمينات (لا تُخصم منك)',fmt(res.er),'']);
+  rows.push(['صندوق إعانات الطوارئ 1% (على صاحب العمل، منشآت 30 عاملًا فأكثر)',fmt(res.emerg),'']);rows.push(['تكلفتك على صاحب العمل (إجمالي + حصته + الطوارئ)',fmt(res.gross+res.er+res.emerg),'']);
+  document.getElementById('rows').innerHTML=rows.map(function(r){return '<div class="row"><span>'+r[0]+'</span><b class="'+r[2]+'">'+r[1]+'</b></div>'}).join('');
+  var g=res.gross||1;
+  document.getElementById('bar').innerHTML='<i style="width:'+(res.net/g*100)+'%;background:#0d4a3a"></i><i style="width:'+((res.ins+res.mart)/g*100)+'%;background:#f59e0b"></i><i style="width:'+(res.taxM/g*100)+'%;background:#dc2626"></i>';
+  var w='';
+  if(gross>0&&gross<MIN&&insured)w+='<div class="warn">المرتب أقل من الحد الأدنى لأجر الاشتراك (2,700)، فالتأمين محسوب على الحد الأدنى.</div>';
+  if(res.t.k>0)w+='<div class="warn">الوعاء الضريبي فوق 600 ألف جنيه سنويًا: القانون يلغي الشرائح الأدنى. الحساب هنا تقريبي، راجع محاسبك.</div>';
+  document.getElementById('warn').innerHTML=w;
+  var tb=res.t.rows.map(function(r){
+    return '<tr><td>'+fmt(r.from).replace('.00','')+(r.to?' - '+fmt(r.to).replace('.00',''):' فأكثر')+'</td><td>'+r.rate+'%</td><td>'+fmt(r.part)+'</td><td>'+fmt(r.tax)+'</td></tr>';
+  }).join('');
+  document.getElementById('tb').innerHTML=tb||'<tr><td colspan="4">لا توجد ضريبة مستحقة</td></tr>';
+}
+calc();
+</script>
+</body>
+</html>
