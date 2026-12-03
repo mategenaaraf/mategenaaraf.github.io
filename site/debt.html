@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مدير الديون والأقساط والجمعيات — مجانًا | ماتيجي نعرف</title>
+<meta name="theme-color" content="#0d4a3a">
+<style>
+:root{--c:#0d4a3a;--bg:#f7f0e4;--ink:#16302a;--mut:#6b7280;--bd:#e5e7eb;--ok:#16a34a;--bad:#dc2626}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Sans Arabic","Noto Naskh Arabic",Arial,sans-serif;line-height:1.6}
+header{background:linear-gradient(135deg,#0d4a3a,#082d24);color:#fff;padding:22px 16px 56px;text-align:center}
+header h1{margin:0;font-size:24px}header p{margin:4px 0 0;opacity:.92}
+main{max-width:860px;margin:-40px auto 40px;padding:0 12px}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.sum div{background:#fff;border-radius:14px;padding:12px;text-align:center;box-shadow:0 4px 16px rgba(22,48,42,.08)}
+.sum small{display:block;color:var(--mut);font-size:12px}.sum b{font-size:19px;direction:ltr;display:inline-block}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tabs button{flex:1;padding:10px;border:2px solid transparent;background:#fff;border-radius:12px;font:inherit;font-weight:700;cursor:pointer;color:var(--mut)}
+.tabs button.on{border-color:var(--c);color:var(--c)}
+.card{background:#fff;border-radius:14px;padding:14px;margin-bottom:10px;box-shadow:0 3px 12px rgba(22,48,42,.07)}
+.alert{background:#fef3c7;border:1px solid #fcd34d;color:#92400e;border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:14px}
+.alert.bad{background:#fee2e2;border-color:#fca5a5;color:#991b1b}
+.h{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.h b{font-size:16px}
+.tag{font-size:12px;padding:2px 9px;border-radius:99px;background:#eee3c8;color:var(--c);font-weight:700}
+.tag.g{background:#dcfce7;color:var(--ok)}.tag.r{background:#fee2e2;color:var(--bad)}
+.prog{height:9px;background:#eee3c8;border-radius:9px;overflow:hidden;margin:8px 0 4px}.prog i{display:block;height:100%;background:var(--c)}
+.small{font-size:13px;color:var(--mut)}
+.btn{border:0;background:var(--c);color:#fff;border-radius:10px;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer}
+.btn.s{background:#eee3c8;color:var(--c)}.btn.d{background:#fee2e2;color:var(--bad)}
+.btn.sm{padding:5px 10px;font-size:13px}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.form{display:none;background:#fffdf8;border:1.5px dashed #d8cba8}
+.form.on{display:block}
+label{display:block;font-size:13px;font-weight:700;margin:8px 0 3px}
+input,select,textarea{width:100%;padding:9px 10px;font:inherit;border:1.5px solid var(--bd);border-radius:9px;background:#fff}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{padding:4px 10px;border-radius:9px;border:1.5px solid var(--bd);background:#fff;font:inherit;font-size:13px;cursor:pointer}
+.chip.p{background:#dcfce7;border-color:#86efac;color:#166534}
+.chip.late{background:#fee2e2;border-color:#fca5a5;color:#991b1b}
+table{border-collapse:collapse;font-size:13px;width:100%}
+th,td{border:1px solid var(--bd);padding:5px;text-align:center}
+th{background:#fffdf8;position:sticky}
+.sc{overflow-x:auto}
+td.me{background:#fef9c3}
+.empty{text-align:center;color:var(--mut);padding:24px}
+.foot{font-size:12.5px;color:var(--mut);margin-top:16px}
+.ltr{direction:ltr;display:inline-block}
+</style>
+</head>
+<body>
+<div style="max-width:860px;margin:0 auto;padding:10px 12px 0;text-align:left"><a href="https://mategenaaraf.github.io/site/" style="display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #0d4a3a;color:#0d4a3a;text-decoration:none;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700">→ الرجوع للموقع</a></div>
+<header><h1>مدير الديون والأقساط والجمعيات</h1><p>مين دفع ومين لسه - كل شيء في مكان واحد، وبياناتك على جهازك فقط</p></header>
+<main>
+<div class="sum"><div><small>ليّا عند الناس</small><b id="s1" style="color:var(--ok)">0</b></div><div><small>عليّا للناس</small><b id="s2" style="color:var(--bad)">0</b></div><div><small>أقساط متبقية</small><b id="s3">0</b></div></div>
+<div id="alerts"></div>
+<div class="tabs"><button id="tb0" class="on" onclick="tab(0)">الديون</button><button id="tb1" onclick="tab(1)">الأقساط</button><button id="tb2" onclick="tab(2)">الجمعيات</button></div>
+<div id="view"></div>
+<div class="foot">
+<div class="acts"><button class="btn s sm" onclick="exp()">حفظ نسخة احتياطية</button><button class="btn s sm" onclick="document.getElementById('imp').click()">استرجاع نسخة</button><input type="file" id="imp" accept=".json" style="display:none" onchange="imp(this)"></div>
+<p>البيانات محفوظة في متصفحك على هذا الجهاز فقط ولا تُرسل لأي مكان. لو مسحت بيانات المتصفح أو غيّرت الجهاز ستضيع، فاحتفظ بنسخة احتياطية من وقت لآخر. التنبيهات تظهر هنا في الصفحة عند فتحها.</p>
+</div>
+<div style="text-align:center;font-size:12.5px;color:#7a6a45;margin:18px 0 6px">مجانًا · من أدوات ماتيجي نعرف — بياناتك محفوظة على جهازك فقط</div>
+</main>
+<script>
+var K='debtmgr_v1',D={debts:[],inst:[],gam:[]},T=0,open={};
+try{var x=JSON.parse(localStorage.getItem(K)||'null');if(x)D=x}catch(e){}
+function $(i){return document.getElementById(i)}
+function save(){try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}render()}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function m(x){return Math.round(x).toLocaleString('en-US')}
+function today(){return new Date().toISOString().slice(0,10)}
+function days(d){return Math.round((new Date(d+'T00:00:00')-new Date(today()+'T00:00:00'))/864e5)}
+function addM(d,n){var t=new Date(d+'T00:00:00');var day=t.getDate();t.setDate(1);t.setMonth(t.getMonth()+n);var l=new Date(t.getFullYear(),t.getMonth()+1,0).getDate();t.setDate(Math.min(day,l));
+  return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')}
+function rel(n){return n<0?'متأخر '+(-n)+' يوم':n==0?'النهاردة':n==1?'بكرة':'بعد '+n+' يوم'}
+function tab(i){T=i;for(var k=0;k<3;k++)$('tb'+k).className=k==i?'on':'';render()}
+function paidD(d){return d.pay.reduce(function(a,p){return a+p.a},0)}
+function toggle(id){open[id]=!open[id];render()}
+/* alerts + summary */
+function summary(){
+  var a=0,b=0,rem=0,al=[];
+  D.debts.forEach(function(d){var r=d.amount-paidD(d);if(r<=0)return;if(d.dir=='me')a+=r;else b+=r;
+    if(d.due){var n=days(d.due);if(n<=7)al.push([n,(d.dir=='me'?'تحصيل من ':'سداد ل')+d.person+' ('+m(r)+' ج)'])}});
+  D.inst.forEach(function(s){s.paid.forEach(function(p,i){if(!p){rem++;}});
+    var i=s.paid.indexOf(false);if(i>=0){var n=days(addM(s.start,i));if(n<=7)al.push([n,'قسط '+s.name+' ('+m(s.monthly)+' ج)'])}});
+  D.gam.forEach(function(g){var i=nextMonth(g);if(i>=0){var n=days(addM(g.start,i));if(n<=7&&!g.me[i])al.push([n,'قسط جمعية '+g.name+' ('+m(g.amount)+' ج)']);
+    if(i==g.turn-1&&n<=7&&!g.got)al.push([n,'دورك تقبض في جمعية '+g.name+' ('+m(g.amount*g.n)+' ج)'])}});
+  $('s1').textContent=m(a);$('s2').textContent=m(b);$('s3').textContent=rem;
+  al.sort(function(x,y){return x[0]-y[0]});
+  $('alerts').innerHTML=al.map(function(x){return '<div class="alert '+(x[0]<0?'bad':'')+'"><b>'+rel(x[0])+':</b> '+esc(x[1])+'</div>'}).join('');
+}
+function nextMonth(g){for(var i=0;i<g.n;i++){if(!g.me[i])return i}return -1}
+/* debts */
+function debtForm(){
+  return '<div class="card form '+(open.fd?'on':'')+'" id="fd"><div class="g2"><div><label>الاسم</label><input id="dp"></div><div><label>النوع</label><select id="dd"><option value="me">ليّا عنده (هو مديون ليا)</option><option value="him">عليّا (أنا مديون ليه)</option></select></div></div><div class="g2"><div><label>المبلغ (جنيه)</label><input type="number" id="da" min="0"></div><div><label>ميعاد السداد (اختياري)</label><input type="date" id="du"></div></div><label>ملاحظة</label><input id="dn"><div class="acts"><button class="btn" onclick="addDebt()">حفظ</button><button class="btn s" onclick="open.fd=0;render()">إلغاء</button></div></div>';
+}
+function addDebt(){var p=$('dp').value.trim(),a=parseFloat($('da').value);if(!p||!(a>0))return alert('اكتب الاسم والمبلغ');
+  D.debts.push({id:uid(),person:p,dir:$('dd').value,amount:a,due:$('du').value,note:$('dn').value,pay:[]});open.fd=0;save()}
+function payDebt(id){var d=D.debts.filter(function(x){return x.id==id})[0];var r=d.amount-paidD(d);var v=parseFloat(prompt('المبلغ المدفوع (المتبقي '+m(r)+')',r));if(!(v>0))return;d.pay.push({d:today(),a:Math.min(v,r)});save()}
+function delItem(k,id){if(confirm('متأكد من الحذف؟')){D[k]=D[k].filter(function(x){return x.id!=id});save()}}
+function viewDebts(){
+  var h='<div class="acts" style="margin:0 0 10px"><button class="btn" onclick="open.fd=1;render()">+ دين جديد</button></div>'+debtForm();
+  if(!D.debts.length)return h+'<div class="empty">لسه ما سجلتش ديون</div>';
+  D.debts.slice().sort(function(a,b){return (paidD(a)>=a.amount)-(paidD(b)>=b.amount)}).forEach(function(d){
+    var p=paidD(d),r=d.amount-p,done=r<=0,pc=Math.round(p/d.amount*100);
+    var n=d.due&&!done?days(d.due):null;
+    h+='<div class="card"><div class="h"><b>'+esc(d.person)+'</b><span class="tag '+(d.dir=='me'?'g':'r')+'">'+(d.dir=='me'?'ليّا عنده':'عليّا')+'</span></div>'+
+    '<div class="prog"><i style="width:'+pc+'%"></i></div><div class="small">'+m(p)+' من '+m(d.amount)+' ج - '+(done?'<b style="color:var(--ok)">تم السداد</b>':'متبقي <b>'+m(r)+'</b> ج')+(n!=null?' - '+rel(n):'')+(d.note?' - '+esc(d.note):'')+'</div>'+
+    '<div class="acts">'+(done?'':'<button class="btn sm" onclick="payDebt(\''+d.id+'\')">تسجيل دفعة</button>')+'<button class="btn d sm" onclick="delItem(\'debts\',\''+d.id+'\')">حذف</button></div></div>';
+  });return h;
+}
+/* installments */
+function instForm(){
+  return '<div class="card form '+(open.fi?'on':'')+'"><label>اسم القسط (مثال: تلاجة، عربية)</label><input id="in"><div class="g2"><div><label>القسط الشهري (جنيه)</label><input type="number" id="im" min="0"></div><div><label>عدد الأقساط</label><input type="number" id="ic" min="1" value="12"></div></div><label>ميعاد أول قسط</label><input type="date" id="is"><div class="acts"><button class="btn" onclick="addInst()">حفظ</button><button class="btn s" onclick="open.fi=0;render()">إلغاء</button></div></div>';
+}
+function addInst(){var n=$('in').value.trim(),mm=parseFloat($('im').value),c=parseInt($('ic').value),s=$('is').value;if(!n||!(mm>0)||!(c>0)||!s)return alert('كمل كل الخانات');
+  var p=[];for(var i=0;i<c;i++)p.push(false);D.inst.push({id:uid(),name:n,monthly:mm,start:s,paid:p});open.fi=0;save()}
+function togInst(id,i){var s=D.inst.filter(function(x){return x.id==id})[0];s.paid[i]=!s.paid[i];save()}
+function viewInst(){
+  var h='<div class="acts" style="margin:0 0 10px"><button class="btn" onclick="open.fi=1;render()">+ قسط جديد</button></div>'+instForm();
+  if(!D.inst.length)return h+'<div class="empty">لسه ما سجلتش أقساط</div>';
+  D.inst.forEach(function(s){
+    var pd=s.paid.filter(Boolean).length,tot=s.paid.length,left=(tot-pd)*s.monthly,nx=s.paid.indexOf(false);
+    h+='<div class="card"><div class="h"><b>'+esc(s.name)+'</b><span class="tag">'+m(s.monthly)+' ج / شهر</span></div><div class="prog"><i style="width:'+(pd/tot*100)+'%"></i></div><div class="small">دفعت '+pd+' من '+tot+' - متبقي <b>'+m(left)+'</b> ج'+(nx>=0?' - القسط الجاي '+rel(days(addM(s.start,nx))):' - <b style="color:var(--ok)">خلصت الأقساط</b>')+'</div><div class="chips">';
+    s.paid.forEach(function(p,i){var dt=addM(s.start,i);var late=!p&&days(dt)<0;h+='<button class="chip '+(p?'p':late?'late':'')+'" onclick="togInst(\''+s.id+'\','+i+')">'+(i+1)+' - '+dt.slice(5)+(p?' ✓':'')+'</button>'});
+    h+='</div><div class="acts"><button class="btn d sm" onclick="delItem(\'inst\',\''+s.id+'\')">حذف</button></div></div>';
+  });return h;
+}
+/* gam3eya */
+function gamForm(){
+  return '<div class="card form '+(open.fg?'on':'')+'"><label>اسم الجمعية</label><input id="gn"><div class="g2"><div><label>القسط الشهري لكل فرد (جنيه)</label><input type="number" id="ga" min="0"></div><div><label>عدد الأفراد (= عدد الشهور)</label><input type="number" id="gc" min="2" value="10"></div></div><div class="g2"><div><label>دوري أنا (رقم الشهر)</label><input type="number" id="gt" min="1" value="1"></div><div><label>ميعاد أول شهر</label><input type="date" id="gs"></div></div><label>أسماء الأفراد (اسم في كل سطر، اختياري، أنت أولهم)</label><textarea id="gm" rows="4" placeholder="أنا&#10;أحمد&#10;منى"></textarea><div class="acts"><button class="btn" onclick="addGam()">حفظ</button><button class="btn s" onclick="open.fg=0;render()">إلغاء</button></div></div>';
+}
+function addGam(){var n=$('gn').value.trim(),a=parseFloat($('ga').value),c=parseInt($('gc').value),t=parseInt($('gt').value),s=$('gs').value;
+  if(!n||!(a>0)||!(c>=2)||!(t>=1&&t<=c)||!s)return alert('كمل كل الخانات (دورك لازم يكون ضمن عدد الشهور)');
+  var names=$('gm').value.split('\n').map(function(x){return x.trim()}).filter(Boolean);
+  while(names.length<c)names.push('فرد '+(names.length+1));names=names.slice(0,c);if(!$('gm').value.trim())names[0]='أنا';
+  var me=[],grid=[];for(var i=0;i<c;i++)me.push(false);
+  for(var j=0;j<c;j++){var r=[];for(var i2=0;i2<c;i2++)r.push(false);grid.push(r)}
+  D.gam.push({id:uid(),name:n,amount:a,n:c,turn:t,start:s,names:names,me:me,grid:grid,got:false});open.fg=0;save()}
+function togMe(id,i){var g=D.gam.filter(function(x){return x.id==id})[0];g.me[i]=!g.me[i];save()}
+function togG(id,j,i){var g=D.gam.filter(function(x){return x.id==id})[0];g.grid[j][i]=!g.grid[j][i];save()}
+function togGot(id){var g=D.gam.filter(function(x){return x.id==id})[0];g.got=!g.got;save()}
+function viewGam(){
+  var h='<div class="acts" style="margin:0 0 10px"><button class="btn" onclick="open.fg=1;render()">+ جمعية جديدة</button></div>'+gamForm();
+  if(!D.gam.length)return h+'<div class="empty">لسه ما سجلتش جمعيات</div>';
+  D.gam.forEach(function(g){
+    var pd=g.me.filter(Boolean).length,nx=nextMonth(g),pot=g.amount*g.n;
+    h+='<div class="card"><div class="h"><b>'+esc(g.name)+'</b><span class="tag">'+m(g.amount)+' ج × '+g.n+' = '+m(pot)+' ج</span></div><div class="prog"><i style="width:'+(pd/g.n*100)+'%"></i></div>'+
+    '<div class="small">دفعت '+pd+' من '+g.n+' - دورك الشهر رقم '+g.turn+' ('+addM(g.start,g.turn-1).slice(0,7)+') - '+(nx>=0?'القسط الجاي '+rel(days(addM(g.start,nx))):'<b style="color:var(--ok)">الجمعية خلصت</b>')+'</div>'+
+    '<div class="chips"><span class="small" style="align-self:center">أقساطي:</span>';
+    for(var i=0;i<g.n;i++){var dt=addM(g.start,i),late=!g.me[i]&&days(dt)<0;h+='<button class="chip '+(g.me[i]?'p':late?'late':'')+'" onclick="togMe(\''+g.id+'\','+i+')">'+(i+1)+(i==g.turn-1?' (دوري)':'')+(g.me[i]?' ✓':'')+'</button>'}
+    h+='</div><div class="acts"><button class="btn s sm" onclick="toggle(\'g'+g.id+'\')">'+(open['g'+g.id]?'إخفاء':'مين دفع ومين لسه')+'</button><button class="btn s sm" onclick="togGot(\''+g.id+'\')">'+(g.got?'✓ قبضت دوري':'قبضت دوري؟')+'</button><button class="btn d sm" onclick="delItem(\'gam\',\''+g.id+'\')">حذف</button></div>';
+    if(open['g'+g.id]){
+      h+='<div class="sc" style="margin-top:10px"><table><tr><th>الفرد</th>';
+      for(var i2=0;i2<g.n;i2++)h+='<th'+(i2==g.turn-1?' style="background:#fef9c3"':'')+'>'+(i2+1)+'</th>';
+      h+='</tr>';
+      g.names.forEach(function(nm,j){h+='<tr><td>'+esc(nm)+'</td>';for(var k=0;k<g.n;k++)h+='<td'+(k==g.turn-1?' class="me"':'')+'><input type="checkbox" style="width:auto" '+(g.grid[j][k]?'checked':'')+' onchange="togG(\''+g.id+'\','+j+','+k+')"></td>';h+='</tr>'});
+      h+='<tr><td><b>تم تجميع</b></td>';
+      for(var k2=0;k2<g.n;k2++){var c=0;for(var j2=0;j2<g.n;j2++)if(g.grid[j2][k2])c++;h+='<td><b'+(c==g.n?' style="color:var(--ok)"':'')+'>'+c+'/'+g.n+'</b></td>'}
+      h+='</tr></table></div><div class="small">العمود المظلل = شهر دورك. استخدم الجدول لتتبع مين دفع في كل شهر.</div>';
+    }
+    h+='</div>';
+  });return h;
+}
+function render(){summary();$('view').innerHTML=T==0?viewDebts():T==1?viewInst():viewGam()}
+function exp(){var b=new Blob([JSON.stringify(D)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='backup-'+today()+'.json';a.click()}
+function imp(el){var f=el.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(o.debts&&o.inst&&o.gam){if(confirm('هيتم استبدال البيانات الحالية. متأكد؟')){D=o;save()}}else alert('ملف غير صالح')}catch(e){alert('ملف غير صالح')}};r.readAsText(f)}
+render();
+</script>
+</body>
+</html>
