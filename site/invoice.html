@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مولد الفواتير وعروض الأسعار — مجانًا | ماتيجي نعرف</title>
+<meta name="theme-color" content="#0d4a3a">
+<style>
+:root{--c:#0d4a3a;--bg:#f7f0e4;--ink:#16302a;--mut:#64748b;--bd:#e2e8f0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Sans Arabic","Noto Naskh Arabic",Arial,sans-serif;line-height:1.6}
+header{background:linear-gradient(135deg,#0d4a3a,#082d24);color:#fff;padding:22px 16px;text-align:center}
+header h1{margin:0;font-size:24px}header p{margin:4px 0 0;opacity:.92}
+.wrap{max-width:1180px;margin:16px auto;padding:0 12px;display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}}
+.panel{background:#fff;border-radius:14px;padding:16px;box-shadow:0 4px 18px rgba(22,48,42,.07)}
+.panel h3{margin:14px 0 6px;font-size:15px;color:var(--c)}
+.panel h3:first-child{margin-top:0}
+label{display:block;font-size:13px;font-weight:700;margin:8px 0 3px;color:#16302a}
+input,select,textarea{width:100%;padding:9px 10px;font:inherit;border:1.5px solid var(--bd);border-radius:9px;background:#fff}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#0d4a3a}
+textarea{resize:vertical;min-height:56px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.item{display:grid;grid-template-columns:1fr 62px 84px 30px;gap:6px;margin-bottom:6px}
+.item button{border:0;background:#fee2e2;color:#b91c1c;border-radius:8px;cursor:pointer;font-size:16px}
+.btn{display:inline-block;border:0;background:var(--c);color:#fff;border-radius:10px;padding:11px 16px;font:inherit;font-weight:700;cursor:pointer}
+.btn.sec{background:#eee3c8;color:#0d4a3a}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.hint{font-size:12px;color:var(--mut)}
+.seg{display:flex;gap:6px}.seg button{flex:1;padding:9px;border:2px solid var(--bd);border-radius:10px;background:#fff;font:inherit;font-weight:700;cursor:pointer}
+.seg button.on{border-color:var(--c);background:#fffdf8;color:var(--c)}
+/* A4 preview */
+#sheet{background:#fff;width:100%;max-width:794px;margin:0 auto;padding:36px 38px;box-shadow:0 4px 18px rgba(22,48,42,.1);border-radius:6px;min-height:560px;color:#0f172a}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;border-bottom:3px solid var(--c);padding-bottom:14px}
+.top img{max-height:70px;max-width:160px;object-fit:contain}
+.title{font-size:28px;font-weight:800;color:var(--c)}
+.meta{font-size:13px;color:#475569;text-align:left}
+.parties{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+.box{background:#f8fafc;border-radius:8px;padding:10px 12px;font-size:13px;min-height:70px}
+.box b{display:block;color:var(--c);margin-bottom:2px}
+table.it{width:100%;border-collapse:collapse;font-size:13.5px}
+table.it th{background:var(--c);color:#fff;padding:8px;text-align:center}
+table.it td{padding:8px;border-bottom:1px solid var(--bd);text-align:center}
+table.it td:nth-child(2){text-align:right}
+.tot{margin:14px 0 0 auto;width:280px;font-size:14px}
+.tot div{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--bd)}
+.tot .gt{background:var(--c);color:#fff;padding:9px 10px;font-weight:800;font-size:16px;border-radius:6px;border:0;margin-top:6px}
+.words{margin-top:14px;font-size:13px;background:#f9f3e3;padding:8px 12px;border-radius:8px}
+.notes{margin-top:14px;font-size:12.5px;color:#475569;white-space:pre-wrap}
+.sign{display:flex;justify-content:space-between;margin-top:36px;font-size:13px;color:#475569}
+.sign div{border-top:1px solid #94a3b8;padding-top:4px;width:180px;text-align:center}
+.num{direction:ltr;unicode-bidi:embed;display:inline-block}
+@media(max-width:560px){
+ #sheet{padding:16px 12px}
+ .sign div{width:44%}
+ .top{flex-wrap:wrap}
+ .title{font-size:22px}
+ .tot{width:100%}
+}
+@page{size:A4;margin:10mm}
+@media print{
+ body{background:#fff}header,.panel,.noprint{display:none!important}
+ .wrap{display:block;margin:0;padding:0;max-width:none}
+ #sheet{box-shadow:none;max-width:none;padding:0;border-radius:0}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div style="max-width:860px;margin:0 auto;padding:10px 12px 0;text-align:left"><a href="https://mategenaaraf.github.io/site/" style="display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #0d4a3a;color:#0d4a3a;text-decoration:none;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700">→ الرجوع للموقع</a></div>
+<header><h1>مولد الفواتير وعروض الأسعار</h1><p>اكتب البيانات، شوف النتيجة قدامك، واحفظها PDF من زر الطباعة - مجاني وعلى جهازك</p></header>
+<div class="wrap">
+<div class="panel noprint">
+<div class="seg"><button id="bInv" class="on" onclick="setType('inv')">فاتورة</button><button id="bQuo" onclick="setType('quo')">عرض سعر</button></div>
+
+<h3>بيانات نشاطك (تتحفظ على جهازك)</h3>
+<label>اسم النشاط / الاسم</label><input id="sName" oninput="upd()">
+<div class="g2"><div><label>التليفون</label><input id="sPhone" oninput="upd()"></div><div><label>الرقم الضريبي (اختياري)</label><input id="sTax" oninput="upd()"></div></div>
+<label>العنوان</label><input id="sAddr" oninput="upd()">
+<label>الشعار (اختياري)</label><label class="btn sec" style="display:block;text-align:center;cursor:pointer;padding:9px">اختيار صورة الشعار<input type="file" id="logo" accept="image/*" onchange="loadLogo(this)" style="display:none"></label>
+
+<h3>العميل</h3>
+<label>اسم العميل</label><input id="cName" oninput="upd()">
+<div class="g2"><div><label>تليفون العميل</label><input id="cPhone" oninput="upd()"></div><div><label>عنوان العميل</label><input id="cAddr" oninput="upd()"></div></div>
+
+<h3>بيانات المستند</h3>
+<div class="g2"><div><label>الرقم</label><input id="dNo" oninput="upd()"></div><div><label>التاريخ</label><input type="date" id="dDate" oninput="upd()"></div></div>
+<div class="g2"><div><label>ضريبة القيمة المضافة</label><select id="vat" onchange="upd()"><option value="0">بدون</option><option value="14">14%</option></select></div><div><label>خصم %</label><input type="number" id="disc" value="0" min="0" max="100" oninput="upd()"></div></div>
+
+<h3>البنود</h3>
+<div id="items"></div>
+<button class="btn sec" onclick="addItem()">+ إضافة بند</button>
+
+<h3>ملاحظات وشروط</h3>
+<textarea id="notes" oninput="upd()" placeholder="مثال: الدفع خلال 7 أيام، العرض ساري 15 يوم"></textarea>
+
+<div class="btns">
+<button class="btn" onclick="window.print()">حفظ PDF / طباعة</button>
+<button class="btn sec" onclick="newDoc()">مستند جديد</button>
+</div>
+<p class="hint">في نافذة الطباعة اختر "حفظ كـ PDF" (Save as PDF) كوجهة. بياناتك لا تُرسل لأي مكان.</p>
+</div>
+
+<div id="sheet">
+<div class="top">
+ <div><div class="title" id="pTitle"></div><div class="meta" style="text-align:right"><span id="pNo"></span> &nbsp;|&nbsp; <span id="pDate"></span></div></div>
+ <div style="text-align:left"><img id="pLogo" style="display:none"><div id="pSname" style="font-weight:800;font-size:17px"></div><div class="meta" style="text-align:left" id="pSinfo"></div></div>
+</div>
+<div class="parties"><div class="box"><b>بيانات العميل</b><div id="pC"></div></div><div class="box"><b id="pTLabel">بيانات النشاط</b><div id="pS"></div></div></div>
+<table class="it"><thead><tr><th>#</th><th>البيان</th><th>الكمية</th><th>السعر</th><th>الإجمالي</th></tr></thead><tbody id="pRows"></tbody></table>
+<div class="tot" id="pTot"></div>
+<div class="words" id="pWords"></div>
+<div class="notes" id="pNotes"></div>
+<div class="sign"><div>توقيع المستلم</div><div>توقيع المسؤول</div></div>
+</div>
+<div style="text-align:center;font-size:12.5px;color:#7a6a45;margin:18px 0 6px">مجانًا · من أدوات ماتيجي نعرف — بياناتك محفوظة على جهازك فقط</div>
+</div>
+<script>
+var type='inv',items=[{d:'',q:1,p:0}],logo='';
+var K='invgen_v1';
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function n2(x){return x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+/* tafqeet */
+var ones=['','واحد','اثنان','ثلاثة','أربعة','خمسة','ستة','سبعة','ثمانية','تسعة','عشرة','أحد عشر','اثنا عشر','ثلاثة عشر','أربعة عشر','خمسة عشر','ستة عشر','سبعة عشر','ثمانية عشر','تسعة عشر'];
+var tens=['','','عشرون','ثلاثون','أربعون','خمسون','ستون','سبعون','ثمانون','تسعون'];
+var hund=['','مائة','مائتان','ثلاثمائة','أربعمائة','خمسمائة','ستمائة','سبعمائة','ثمانمائة','تسعمائة'];
+function below1000(n){
+  var p=[],h=Math.floor(n/100),r=n%100;
+  if(h)p.push(hund[h]);
+  if(r){ if(r<20)p.push(ones[r]); else{var o=r%10,t=Math.floor(r/10);p.push(o?ones[o]+' و'+tens[t]:tens[t]);} }
+  return p.join(' و');
+}
+function words(n){
+  if(n===0)return 'صفر';
+  var parts=[],b=Math.floor(n/1e9),m=Math.floor(n%1e9/1e6),t=Math.floor(n%1e6/1e3),r=n%1000;
+  function grp(v,one,two,few,many){
+    if(v===1)return one; if(v===2)return two;
+    if(v>=3&&v<=10)return below1000(v)+' '+few;
+    return below1000(v)+' '+many;
+  }
+  if(b)parts.push(grp(b,'مليار','ملياران','مليارات','مليار'));
+  if(m)parts.push(grp(m,'مليون','مليونان','ملايين','مليون'));
+  if(t)parts.push(grp(t,'ألف','ألفان','آلاف','ألف'));
+  if(r)parts.push(below1000(r));
+  return parts.join(' و');
+}
+function unit(n,one,two,few,many){
+  if(n===1)return one; if(n===2)return two;
+  var r=n%100; if(r>=3&&r<=10)return words(n)+' '+few;
+  return words(n)+' '+many;
+}
+function tafqeet(x){
+  var c=Math.round(x*100),g=Math.floor(c/100),p=c%100;
+  var s=g?unit(g,'جنيه واحد','جنيهان','جنيهات','جنيهًا'):'';
+  if(p)s+=(s?' و':'')+unit(p,'قرش واحد','قرشان','قروش','قرشًا');
+  return 'فقط '+s+' مصري لا غير';
+}
+/* ui */
+function setType(t){type=t;$('bInv').className=t=='inv'?'on':'';$('bQuo').className=t=='quo'?'on':'';upd()}
+function addItem(){items.push({d:'',q:1,p:0});drawItems();upd()}
+function delItem(i){items.splice(i,1);if(!items.length)items.push({d:'',q:1,p:0});drawItems();upd()}
+function drawItems(){
+  $('items').innerHTML=items.map(function(it,i){
+    return '<div class="item"><input placeholder="البيان" value="'+esc(it.d)+'" oninput="items['+i+'].d=this.value;upd()"><input type="number" min="0" step="any" value="'+it.q+'" oninput="items['+i+'].q=parseFloat(this.value)||0;upd()"><input type="number" min="0" step="any" value="'+it.p+'" oninput="items['+i+'].p=parseFloat(this.value)||0;upd()"><button onclick="delItem('+i+')">×</button></div>';
+  }).join('');
+}
+function loadLogo(el){
+  var f=el.files[0];if(!f)return;var r=new FileReader();
+  r.onload=function(){var im=new Image();im.onload=function(){
+    var s=Math.min(1,300/im.width),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;
+    c.getContext('2d').drawImage(im,0,0,c.width,c.height);logo=c.toDataURL('image/png');upd();};im.src=r.result};
+  r.readAsDataURL(f);
+}
+var F=['sName','sPhone','sTax','sAddr'];
+function upd(){
+  var isInv=type=='inv';
+  $('pTitle').textContent=isInv?'فاتورة':'عرض سعر';
+  $('pNo').textContent=($('dNo').value?'رقم: '+$('dNo').value:'');
+  $('pDate').textContent=$('dDate').value?'التاريخ: '+$('dDate').value:'';
+  $('pSname').textContent=$('sName').value;
+  var si=[];if($('sPhone').value)si.push('<span class="num">'+esc($('sPhone').value)+'</span>');if($('sAddr').value)si.push(esc($('sAddr').value));if($('sTax').value)si.push('الرقم الضريبي: <span class="num">'+esc($('sTax').value)+'</span>');
+  $('pSinfo').innerHTML=si.join('<br>');
+  $('pLogo').style.display=logo?'block':'none';if(logo)$('pLogo').src=logo;
+  var c=[];c.push('<b style="color:#0f172a">'+esc($('cName').value||'-')+'</b>');if($('cPhone').value)c.push('<span class="num">'+esc($('cPhone').value)+'</span>');if($('cAddr').value)c.push(esc($('cAddr').value));
+  $('pC').innerHTML=c.join('<br>');
+  $('pTLabel').textContent='من';$('pS').innerHTML='<b style="color:#0f172a">'+esc($('sName').value||'-')+'</b>'+(si.length?si.join('<br>'):'');
+  var sub=0,rows='';
+  items.forEach(function(it,i){var t=it.q*it.p;sub+=t;rows+='<tr><td>'+(i+1)+'</td><td>'+esc(it.d||'-')+'</td><td>'+it.q+'</td><td>'+n2(it.p)+'</td><td>'+n2(t)+'</td></tr>'});
+  $('pRows').innerHTML=rows;
+  var dp=Math.min(Math.max(parseFloat($('disc').value)||0,0),100),dv=sub*dp/100,af=sub-dv,vr=parseFloat($('vat').value)||0,vv=af*vr/100,gt=af+vv;
+  var h='<div><span>الإجمالي الفرعي</span><b>'+n2(sub)+'</b></div>';
+  if(dp)h+='<div><span>خصم '+dp+'%</span><b>- '+n2(dv)+'</b></div>';
+  if(vr)h+='<div><span>ضريبة القيمة المضافة '+vr+'%</span><b>'+n2(vv)+'</b></div>';
+  h+='<div class="gt"><span>الإجمالي المستحق</span><span>'+n2(gt)+' ج.م</span></div>';
+  $('pTot').innerHTML=h;
+  $('pWords').textContent=gt>0?tafqeet(gt):'';
+  $('pWords').style.display=gt>0?'block':'none';
+  $('pNotes').textContent=$('notes').value;
+  try{var o={};F.forEach(function(f){o[f]=$(f).value});o.logo=logo;o.no=$('dNo').value;localStorage.setItem(K,JSON.stringify(o))}catch(e){}
+}
+function newDoc(){
+  items=[{d:'',q:1,p:0}];['cName','cPhone','cAddr','notes'].forEach(function(f){$(f).value=''});
+  var n=parseInt(($('dNo').value||'0').replace(/\D/g,''))||0;$('dNo').value=String(n+1);
+  $('disc').value=0;drawItems();upd();
+}
+(function init(){
+  try{var o=JSON.parse(localStorage.getItem(K)||'null');if(o){F.forEach(function(f){$(f).value=o[f]||''});logo=o.logo||'';$('dNo').value=o.no||'1'}else $('dNo').value='1'}catch(e){$('dNo').value='1'}
+  $('dDate').value=new Date().toISOString().slice(0,10);
+  drawItems();upd();
+})();
+</script>
+</body>
+</html>
