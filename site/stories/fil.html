@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index,follow">
+<title>قصة أصحاب الفيل — ركن الحكايات | ماتيجي نعرف</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;800&family=Amiri+Quran&display=swap" rel="stylesheet">
+<style>
+:root{--g1:#082d24;--g2:#0d4a3a;--ink:#16302a;--gold:#f2c14e;--cream:#fffdf8;--sand:#f7f0e4;--beige:#d8cba8;--mut:#7a6a45;}
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Noto Sans Arabic","Segoe UI",Tahoma,sans-serif}
+body{background:var(--sand);color:var(--ink);line-height:1.9}
+.hero{background:linear-gradient(160deg,var(--g2),var(--g1));color:#fff;text-align:center;padding:34px 18px 26px;border-radius:0 0 28px 28px}
+.hero .badge{display:inline-block;background:rgba(242,193,78,.16);border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:4px 16px;font-size:14px;font-weight:600;margin-bottom:12px}
+.hero h1{color:var(--gold);font-size:30px;font-weight:800}
+.hero p{color:#e9dfc8;font-size:15px;margin-top:6px}
+.wrap{max-width:520px;margin:0 auto;padding:18px 14px 140px}
+.scene{background:var(--cream);border:1px solid #eee3c8;border-radius:20px;overflow:hidden;margin-bottom:16px;transition:box-shadow .3s,border-color .3s}
+.scene svg{display:block;width:100%;height:auto}
+.ptext{padding:14px 18px 16px;font-size:18px;font-weight:600;border-right:4px solid transparent}
+.scene.playing,.moral.playing{border-color:var(--gold);box-shadow:0 6px 22px rgba(13,74,58,.14)}
+.scene.playing .ptext{background:#fdf6e0;border-right-color:var(--gold)}
+.moral.playing{background:#fdf6e0;border-right:4px solid var(--gold)}
+.surah{background:linear-gradient(160deg,var(--g2),var(--g1));border:2px solid var(--gold);border-radius:20px;padding:22px 18px;margin:6px 0 16px;text-align:center}
+.surah h2{color:var(--gold);font-size:20px;margin-bottom:10px}
+.ayah{font-family:"Amiri Quran","Noto Sans Arabic",serif;color:#fff;font-size:24px;line-height:2.4}
+.ayah .n{color:var(--gold);font-size:18px}
+.sbtn{display:inline-block;margin-top:14px;background:var(--gold);color:var(--g1);border:none;border-radius:999px;padding:12px 26px;font-size:17px;font-weight:800;cursor:pointer;font-family:inherit}
+.sbtn:disabled{opacity:.6}
+.moral{background:#eef7ef;border:1px solid #cfe7d2;border-radius:20px;padding:16px 18px;margin-bottom:16px}
+.moral b{color:var(--g2)}
+.src{text-align:center;color:var(--mut);font-size:13px;line-height:2;margin-top:8px}
+.back{display:block;text-align:center;margin:14px 0;color:var(--g2);text-decoration:none;font-weight:600;font-size:15px}
+.bar{position:fixed;bottom:0;right:0;left:0;background:var(--g1);padding:10px 14px 14px;display:flex;flex-direction:column;gap:8px;border-radius:20px 20px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.25);z-index:5}
+.bar .row{display:flex;align-items:center;gap:10px;max-width:520px;margin:0 auto;width:100%}
+.play{width:52px;height:52px;border-radius:50%;background:var(--gold);border:none;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.play svg{width:22px;height:22px;fill:var(--g1)}
+.prog{flex:1;height:6px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden;cursor:pointer}
+.prog i{display:block;height:100%;width:0;background:var(--gold);border-radius:99px}
+.voices{display:flex;gap:8px;justify-content:center}
+.vchip{background:rgba(255,255,255,.1);color:#e9dfc8;border:1px solid transparent;border-radius:999px;padding:5px 14px;font-size:13.5px;font-weight:600;cursor:pointer;font-family:inherit}
+.vchip.on{background:rgba(242,193,78,.18);border-color:var(--gold);color:var(--gold)}
+.vlabel{color:#9fb3ab;font-size:12px}
+</style>
+</head>
+<body>
+<header class="hero">
+ <span class="badge">📖 ركن الحكايات — قصص من القرآن للأطفال</span>
+ <h1>قصة أصحاب الفيل</h1>
+ <p>حكاية حقيقية حكاها لنا ربنا في سورة الفيل</p>
+</header>
+<div class="wrap">
+
+<div class="scene" data-p="1">
+<img src="../preview/stories-fil/scene-1.jpg" alt="جيش معه فيلة قرب مكة" loading="lazy" style="display:block;width:100%;height:auto">
+<p class="ptext">من زمان قديم جدًا، جه جيش كبير قوي، ومعاه فيلة ضخمة ومخيفة. الجيش ده كان ناوي على حاجة وحشة أوي: عايز يهدّ بيت الله الحرام، الكعبة المشرفة، في مكة.</p>
+</div>
+
+<div class="scene" data-p="2">
+<img src="../preview/stories-fil/scene-2.jpg" alt="أهل مكة خايفين" loading="lazy" style="display:block;width:100%;height:auto">
+<p class="ptext">أهل مكة اتخضّوا. جيش كبير وفيلة ضخمة، مين يقدر يوقفهم؟ بس كانوا عارفين حاجة مهمة: ربنا أقوى من أي جيش، وهو حافظ بيته.</p>
+</div>
+
+<div class="scene" data-p="3">
+<img src="../preview/stories-fil/scene-3.jpg" alt="السما امتليت طيور أبابيل" loading="lazy" style="display:block;width:100%;height:auto">
+<p class="ptext">وفجأة، بصوا لفوق، لقوا السما امتليت طيور كتير أوي، اسمها الأبابيل، جاية أسراب ورا أسراب، زي السحاب!</p>
+</div>
+
+<div class="scene" data-p="4">
+<img src="../preview/stories-fil/scene-4.jpg" alt="الطيور بترمي حجارة من سجيل" loading="lazy" style="display:block;width:100%;height:auto">
+<p class="ptext">كل طاير شايل حجارة صلبة من سجيل. ورمت الطيور الحجارة على الجيش، فوقعت عليهم زي المطر. لا الجيش قدر يستحمل، ولا الفيلة قدرت تهرب.</p>
+</div>
+
+<div class="scene" data-p="5">
+<img src="../preview/stories-fil/scene-5.jpg" alt="الكعبة في أمان ليلًا" loading="lazy" style="display:block;width:100%;height:auto">
+<p class="ptext">وبقى الجيش الكبير زي ورق الشجر اللي كله الدود، مفضلش منه حاجة. ربنا حما الكعبة، وحما مكة كلها.</p>
+</div>
+
+<div class="moral" data-p="6">
+<b>العبرة يا حبايبي:</b> مهما كانت الحاجة اللي بتخوّفنا كبيرة، ربنا أكبر وأقوى. هو حافظ بيته، وهو حافظنا كلنا. والحكاية دي ربنا حكاها لنا بنفسه في القرآن، في سورة الفيل. اقرأها واسمعها تحت.
+</div>
+
+<div class="surah">
+<h2>سورة الفيل</h2>
+<div class="ayah">أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَٰبِ ٱلْفِيلِ <span class="n">﴿١﴾</span> أَلَمْ يَجْعَلْ كَيْدَهُمْ فِى تَضْلِيلٍ <span class="n">﴿٢﴾</span> وَأَرْسَلَ عَلَيْهِمْ طَيْرًا أَبَابِيلَ <span class="n">﴿٣﴾</span> تَرْمِيهِم بِحِجَارَةٍ مِّن سِجِّيلٍ <span class="n">﴿٤﴾</span> فَجَعَلَهُمْ كَعَصْفٍ مَّأْكُولٍۭ <span class="n">﴿٥﴾</span></div>
+<button class="sbtn" id="surahBtn">▶ اسمع السورة بصوت الشيخ المنشاوي</button>
+</div>
+
+<p class="src">نص السورة من مصحف تنزيل (معتمد) — التلاوة: الشيخ محمد صديق المنشاوي (مرتل) عبر mp3quran.net<br>حكايتنا مبسطة من معنى السورة من غير أي إضافات — ماتيجي نعرف 🌙 في عباداتنا ومعاملاتنا<br>الصور والأصوات مولّدة بالذكاء الاصطناعي، والتلاوة من المصدر المذكور</p>
+<a class="back" href="../index.html">→ العودة للموقع</a>
+</div>
+
+<div class="bar">
+ <div class="row voices" id="voices"></div>
+ <div class="row">
+  <button class="play" id="playBtn" aria-label="تشغيل"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+  <div class="prog" id="prog"><i id="progFill"></i></div>
+  <span class="vlabel">🎧 اسمع الحكاية</span>
+ </div>
+</div>
+
+<audio id="storyAudio" preload="none"></audio>
+<audio id="surahAudio" preload="none" src="https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/105.mp3"></audio>
+<script>
+const VOICES=[
+ {id:"sadaltager",label:"صوت عمو"},
+ {id:"gacrux",label:"صوت تانت"},
+ {id:"sulafat",label:"صوت هادية"}
+];
+// Paragraph start times per voice (seconds); filled after audio generation. Index 0 = intro, 1..6 = scenes.
+const MARKS={sadaltager:[0,10.28,26.74,39.14,48.21,62.94,73.19],gacrux:[0,10.31,29.76,40.85,50.11,63.59,73.93],sulafat:[0,11.0,25.35,38.86,50.41,58.27,68.11]};
+let voice=localStorage.getItem("hikaya_voice")||"sadaltager";
+if(!VOICES.some(v=>v.id===voice))voice="sadaltager";
+const A=document.getElementById("storyAudio"),SB=document.getElementById("surahAudio");
+const playBtn=document.getElementById("playBtn"),progFill=document.getElementById("progFill");
+const ICON_PLAY="M8 5v14l11-7z",ICON_PAUSE="M6 5h4v14H6zM14 5h4v14h-4z";
+function setIcon(p){playBtn.querySelector("path").setAttribute("d",p?ICON_PAUSE:ICON_PLAY)}
+function srcFor(v){return "../preview/audio/stories/"+v+"/fil-001.mp3"}
+function drawVoices(){
+ document.getElementById("voices").innerHTML='<span class="vlabel">صوت الحكاية:</span> '+VOICES.map(v=>`<button class="vchip ${v.id===voice?"on":""}" onclick="pick('${v.id}')">${v.label}</button>`).join("");
+}
+let pendingSeek=null;
+A.addEventListener("loadedmetadata",()=>{
+ if(pendingSeek==null||!A.duration)return;
+ const {cur,frac,marks}=pendingSeek;pendingSeek=null;
+ const start=marks[cur],end=cur+1<marks.length?marks[cur+1]:A.duration;
+ A.currentTime=start+frac*Math.max(0.001,end-start);
+});
+function curScene(){
+ const marks=MARKS[voice]||[];if(!marks.length)return -1;
+ let cur=-1;for(let i=0;i<marks.length;i++){if(A.currentTime>=marks[i]-0.05)cur=i}
+ return cur;
+}
+function pick(v){
+ if(v===voice)return;
+ const wasPlaying=!A.paused;
+ const om=MARKS[voice]||[],cur=curScene();
+ if(cur>=0&&om.length&&A.duration){
+  const start=om[cur],end=cur+1<om.length?om[cur+1]:A.duration;
+  const frac=Math.min(1,Math.max(0,(A.currentTime-start)/Math.max(0.001,end-start)));
+  const nm=MARKS[v]||[];
+  if(nm.length>cur)pendingSeek={cur,frac,marks:nm};
+ }
+ voice=v;localStorage.setItem("hikaya_voice",v);drawVoices();
+ A.src=srcFor(v);A.load();
+ if(wasPlaying){A.play().catch(()=>{});}else setIcon(false);
+}
+function hl(p){document.querySelectorAll("[data-p]").forEach(s=>s.classList.toggle("playing",+s.dataset.p===p))}
+A.addEventListener("timeupdate",()=>{
+ if(A.duration)progFill.style.width=(A.currentTime/A.duration*100)+"%";
+ const marks=MARKS[voice]||[];
+ if(!marks.length)return;
+ let cur=-1;for(let i=0;i<marks.length;i++){if(A.currentTime>=marks[i]-0.05)cur=i}
+ // marks[0] is intro (no scene); scenes are paragraphs 1..6
+ hl(cur>=1?cur:-1);
+ if(cur>=1){const el=document.querySelector(`[data-p="${cur}"]`);if(el){const r=el.getBoundingClientRect();if(r.top<70||r.top>innerHeight-200)el.scrollIntoView({behavior:"smooth",block:"center"})}}
+});
+A.addEventListener("play",()=>{SB.pause();setSurahBtn(false);setIcon(true)});
+A.addEventListener("pause",()=>setIcon(false));
+A.addEventListener("ended",()=>{setIcon(false);hl(-1);progFill.style.width="0"});
+playBtn.onclick=()=>{
+ if(!A.src)A.src=srcFor(voice);
+ if(A.paused){A.play().catch(()=>{});}else A.pause();
+};
+document.getElementById("prog").onclick=e=>{
+ if(!A.duration)return;
+ const r=e.currentTarget.getBoundingClientRect();
+ const f=Math.min(1,Math.max(0,1-(e.clientX-r.left)/r.width));A.currentTime=f*A.duration;
+};
+const surahBtn=document.getElementById("surahBtn");
+function setSurahBtn(p){surahBtn.textContent=p?"⏸ وقف التلاوة":"▶ اسمع السورة بصوت الشيخ المنشاوي"}
+surahBtn.onclick=()=>{
+ if(SB.paused){A.pause();SB.play().catch(()=>{});}else SB.pause();
+};
+SB.addEventListener("play",()=>setSurahBtn(true));
+SB.addEventListener("pause",()=>setSurahBtn(false));
+SB.addEventListener("ended",()=>setSurahBtn(false));
+drawVoices();
+A.src=srcFor(voice);A.load();
+</script>
+</body>
+</html>
