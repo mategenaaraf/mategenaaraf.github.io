@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اسمع كتابك — ماتيجي نعرف</title>
+<meta property="og:title" content="اسمع كتابك — ماتيجي نعرف">
+<meta property="og:description" content="كلاسيكيات الأدب العربي صوتًا… مجانًا. البخلاء للجاحظ وكليلة ودمنة، بثلاث أصوات والقراءة بتمشي معاك سطر بسطر. من غير تحميل ولا حساب.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mategenaaraf.github.io/site/og.png">
+<meta property="og:url" content="https://mategenaaraf.github.io/site/listen.html">
+<meta name="description" content="كلاسيكيات الأدب العربي صوتًا… مجانًا. البخلاء للجاحظ وكليلة ودمنة، بثلاث أصوات والقراءة بتمشي معاك سطر بسطر.">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital@0;1&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#0e5c3f; --green-d:#093f2c; --gold:#c9a227; --gold-l:#e8cf7a;
+  --cream:#faf7ef; --ink:#1f2937; --mut:#6b7280; --card:#ffffff;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Cairo',sans-serif;background:var(--cream);color:var(--ink);min-height:100vh}
+header{background:linear-gradient(135deg,var(--green),var(--green-d));color:#fff;padding:22px 18px 26px;text-align:center;position:relative;overflow:hidden}
+header .heart{font-size:34px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.25))}
+header h1{font-size:24px;font-weight:900;margin-top:4px}
+header p{color:var(--gold-l);font-size:14px;margin-top:2px}
+header .stars{position:absolute;inset:0;pointer-events:none;opacity:.5}
+.wrap{max-width:640px;margin:0 auto;padding:18px 14px 60px}
+.section-title{font-size:15px;color:var(--green);font-weight:700;margin:18px 4px 10px}
+.book-card{background:var(--card);border-radius:16px;padding:16px;display:flex;gap:14px;align-items:center;box-shadow:0 2px 10px rgba(14,92,63,.08);border:1px solid #eee6d3;cursor:pointer;transition:transform .15s}
+.book-card:active{transform:scale(.98)}
+.book-card .cover{width:64px;height:84px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:30px;color:#fff;font-family:'Amiri',serif;flex-shrink:0}
+.book-card h3{font-size:17px;font-weight:800}
+.book-card .author{font-size:13px;color:var(--mut)}
+.book-card .meta{font-size:12px;color:var(--gold);font-weight:700;margin-top:4px}
+.chapter{background:var(--card);border:1px solid #eee6d3;border-radius:12px;padding:13px 15px;margin-bottom:9px;display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+.chapter .t{font-weight:700;font-size:15px}
+.chapter .d{font-size:12px;color:var(--mut);margin-top:2px}
+.chapter .play-ic{width:36px;height:36px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.chapter .done{font-size:11px;color:var(--green);font-weight:700}
+.back{background:none;border:none;color:var(--green);font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;padding:6px 4px}
+.reader{background:var(--card);border:1px solid #eee6d3;border-radius:16px;padding:20px;margin-top:10px}
+.reader h2{font-family:'Amiri',serif;font-size:21px;color:var(--green-d);margin-bottom:4px}
+.reader .src{font-size:12px;color:var(--mut);margin-bottom:14px}
+.reader .para{font-family:'Amiri',serif;font-size:19px;line-height:2;margin-bottom:12px;color:#374151;border-radius:8px;padding:4px 8px;transition:background .3s}
+.reader .para.active{background:linear-gradient(90deg,#fdf3d7,#fbeec0);color:#111}
+.player-bar{position:sticky;bottom:0;background:var(--green-d);color:#fff;border-radius:18px;padding:14px 16px;margin-top:14px;box-shadow:0 -4px 20px rgba(0,0,0,.2)}
+.player-bar .row{display:flex;align-items:center;justify-content:center;gap:14px}
+.pbtn{width:44px;height:44px;border-radius:50%;border:none;background:rgba(255,255,255,.12);color:#fff;font-size:16px;cursor:pointer}
+.pbtn.main{width:60px;height:60px;background:var(--gold);color:var(--green-d);font-size:24px;font-weight:900}
+.rates{display:flex;gap:8px;justify-content:center;margin-top:10px}
+.rates button{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:20px;padding:4px 13px;font-size:12px;font-family:inherit;cursor:pointer}
+.rates button.on{background:var(--gold);color:var(--green-d);border-color:var(--gold);font-weight:800}
+.progress-line{text-align:center;font-size:12px;color:var(--gold-l);margin-top:8px}
+.resume-note{background:#fdf3d7;border:1px dashed var(--gold);color:#7a611b;border-radius:10px;padding:9px 13px;font-size:13px;margin:12px 0;display:none;cursor:pointer}
+.tts-note{font-size:11.5px;color:var(--mut);text-align:center;margin-top:10px}
+footer{text-align:center;padding:24px;font-size:13px;color:var(--mut)}
+footer b{color:var(--green)}
+.topbar{display:flex;justify-content:flex-start;padding:12px 14px 0;max-width:640px;margin:0 auto}
+.siteback{display:inline-flex;align-items:center;gap:.35rem;background:#fff;border:1px solid var(--green);color:var(--green);text-decoration:none;border-radius:999px;padding:.45rem 1rem;font-size:.85rem;font-weight:700;transition:all .2s}
+.siteback:hover{background:var(--green);color:#fff}
+
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="topbar"><a class="siteback" href="https://mategenaaraf.github.io/site/">→ الرجوع للموقع</a></div>
+<header>
+  <div class="stars">✦ ‧ ✦ ‧ ‧ ✦ ‧ ✦</div>
+  <svg width="48" height="40" viewBox="0 0 26 22" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M13 4.5C11 2.8 8.3 2 5 2c-1.2 0-2.4.1-3.5.4-.3.1-.5.4-.5.7v13.2c0 .4.4.8.8.7 1.1-.2 2.2-.3 3.2-.3 3 0 6 .8 8 2.3 2-1.5 5-2.3 8-2.3 1 0 2.1.1 3.2.3.4.1.8-.3.8-.7V3.1c0-.3-.2-.6-.5-.7C23.4 2.1 22.2 2 21 2c-3.3 0-6 .8-8 2.5z" fill="#fff" stroke="#c9a227" stroke-width="1"/><path d="M13 4.5v14" stroke="#c9a227" stroke-width="1.2"/><path d="M4.5 6.5c2-.3 4.5 0 6.5 1.2M4.5 10c2-.3 4.5 0 6.5 1.2M21.5 6.5c-2-.3-4.5 0-6.5 1.2M21.5 10c-2-.3-4.5 0-6.5 1.2" stroke="#0e5c3f" stroke-width=".9" stroke-linecap="round"/></svg>
+  <h1>اسمع كتابك</h1>
+  <p>كلاسيكيات الأدب العربي صوتًا… مجانًا</p>
+</header>
+<div class="wrap">
+
+  <!-- BOOK LIST -->
+  <div id="view-books">
+    <div class="section-title">المكتبة</div>
+    <div class="book-card" onclick="openBook(0)">
+      <div class="cover" style="background:linear-gradient(160deg,#0e5c3f,#0a4530)">ب</div>
+      <div>
+        <h3>البخلاء</h3>
+        <div class="author">الجاحظ (ت 255هـ)</div>
+        <div class="meta">٣ قصص جاهزة الآن · والباقي جاي تباعًا</div>
+      </div>
+    </div>
+    <div style="height:10px"></div>
+    <div class="book-card" onclick="openBook(1)">
+      <div class="cover" style="background:linear-gradient(160deg,#8a6d1d,#5f4a12)">ك</div>
+      <div>
+        <h3>كليلة ودمنة</h3>
+        <div class="author">عبد الله بن المقفع (ت 142هـ)</div>
+        <div class="meta">باب واحد جاهز الآن · والباقي جاي تباعًا</div>
+      </div>
+    </div>
+    <div id="resumeGlobal" class="resume-note"></div>
+  </div>
+
+  <!-- CHAPTER LIST -->
+  <div id="view-chapters" class="hidden">
+    <button class="back" onclick="show('view-books')">‹ رجوع للمكتبة</button>
+    <div class="section-title" id="bookTitle"></div>
+    <div id="chapterList"></div>
+  </div>
+
+  <!-- READER -->
+  <div id="view-reader" class="hidden">
+    <button class="back" onclick="stopAll();backToChapters()">‹ رجوع للفصول</button>
+    <div class="reader">
+      <h2 id="chTitle"></h2>
+      <div class="src" id="chSrc"></div>
+      <div id="paras"></div>
+    </div>
+    <div class="player-bar">
+      <div class="row">
+        <button class="pbtn" onclick="prevChapter()" title="الفصل السابق">⏮</button>
+        <button class="pbtn main" id="playBtn" onclick="togglePlay()">▶</button>
+        <button class="pbtn" onclick="nextChapter()" title="الفصل التالي">⏭</button>
+      </div>
+      <div class="rates" style="margin-top:10px"><span style="font-size:11.5px;color:var(--gold-l);font-weight:700">صوت الراوي</span></div>
+      <div class="rates" id="voices" style="margin-top:6px"></div>
+      <div class="rates" id="rates"></div>
+      <div class="progress-line" id="progLine"></div>
+      <div style="font-size:11.5px;color:var(--gold-l);text-align:center;margin-top:8px">الأصوات مولَّدة بالذكاء الاصطناعي — يشتغل على أي جهاز</div>
+      <div id="voiceMsg" style="display:none;background:#fde8e8;border:1px solid #e5a0a0;color:#8a2b2b;border-radius:10px;padding:9px 13px;font-size:13px;margin-top:10px;text-align:center"></div>
+    </div>
+  </div>
+
+</div>
+<footer>مجانًا · من أدوات <b>ماتيجي نعرف</b> · الأصوات مولَّدة بالذكاء الاصطناعي</footer>
+
+<script>const BOOKS=[
+{id:'bukhala',title:'البخلاء',author:'الجاحظ',chapters:[
+ {t:'قصة العراقي مع المروزي',d:'أشهر نوادر البخل: ضيف يتنكر لصاحبه',src:'كتاب البخلاء — نص ويكي مصدر (ملك عام)',audio:'bukhala-001.mp3',paras:[
+'ومن أعاجيب أهل مرو ما سمعناه من مشايخنا على وجه الدهر: أن رجلًا من أهل مرو كان لا يزال يحج ويتاجر وينزل على رجل من أهل العراق، فيكرمه ويكفيه مؤنته.',
+'وكان كثيرًا ما يقول لذلك العراقي: ليت أني رأيتك بمرو حتى أكافئك على قديم إحسانك، وما تجدد لي من البر في كل قِدْمة.',
+'فعرضت لذلك العراقي بعد دهر طويل حاجة في تلك الناحية، فكان مما هون عليه مكابدة السفر ووحشة الاغتراب مكانُ المروزي هناك.',
+'فلما قدم، مضى نحوه في ثياب سفره وعمامته وقلنسوته وكسائه، ليحط رحله عنده كما يصنع الرجل بثقته وموضع أنسه.',
+'فلما وجده قاعدًا في أصحابه أكبَّ عليه وعانقه، فلم يره أثبته، وسأل به سؤال من رآه قط!',
+'قال العراقي في نفسه: لعل إنكاره إياي لمكان القناع. فرمى بقناعته وابتدأ مسألته، فكان له أنكر.',
+'فقال: لعله إنما أُتي من قبل العمامة، فنزعها، ثم انتسب وجدَّد مسألته، فوجده أشد ما كان إنكارًا.',
+'قال: فلعله إنما أُتي من قبل القلنسوة! وعلم المروزي أنه لم يبق شيء يتعلق به المتغافل المتجاهل.',
+'فقال له: لو خرجت من جلدك لم أعرفك!'
+ ]},
+ {t:'المشاركة في طبخ اللحم',d:'شراكة البخلاء في قدر واحدة',src:'كتاب البخلاء — نص ويكي مصدر (ملك عام)',audio:'bukhala-002.mp3',paras:[
+'وزعموا أنهم ربما ترافقوا وتزاملوا فتناهدوا وتلازقوا في شراء اللحم. وإذا اشتروا اللحم قسموه قبل الطبخ، وأخذ كل إنسان منهم نصيبه فشكه بخوصة أو بخيط، ثم أرسله في خل القدر والتوابل.',
+'فإذا طبخوا تناول كل إنسان خيطه وقد علمه بعلامة، ثم اقتسموا المرق. ثم لا يزال أحدهم يسل من الخيط القطعة بعد القطعة حتى يبقى الحبل لا شيء فيه.',
+'ثم يجمعون خيوطهم، فإن أعادوا الملازقة أعادوا تلك الخيوط، لأنها قد تشربت الدسم ورويت!',
+'وليس تناهدهم من طريق الرغبة في المشاركة، ولكن لأن بضاعة كل واحد منهم لا تبلغ مقدار الذي يحتمل أن يطبخ وحده، ولأن المؤنة تخف أيضًا في الحطب والخل والثوم والتوابل.',
+'فإنما يختارون السكباج لأنه أبقى على الأيام وأبعد من الفساد.'
+ ]},
+ {t:'طلاق بسبب غسل الخوان',d:'بخيل طلق زوجته لأنها غسلت السفرة',src:'كتاب البخلاء — نص ويكي مصدر (ملك عام)',audio:'bukhala-003.mp3',paras:[
+'وقال أبو إسحاق إبراهيم بن سيار النظام: دعانا جار لنا فأطعمنا تمرًا وسمن سلاء، ونحن على خوان ليس عليه إلا ما ذكرت، والخراساني معنا يأكل.',
+'فرأيته يقطر السمن على الخوان حتى أكثر من ذلك، فقلت لرجل إلى جنبي: ما لأبي فلان يضيع سمن القوم، ويسيء المؤاكلة، ويغرف فوق الحق؟',
+'قال: وما عرفت علته؟ قلت: لا والله. قال: الخوان خوانه، فهو يريد أن يدسمه ليكون كالدبغ له!',
+'ولقد طلق امرأته — وهي أم أولاده — لأنه رآها غسلت له خوانًا له بماء حار، فقال لها: هلا مسحته!',
+'وقال أبو نواس: كان معنا في السفينة ونحن نريد بغداد رجل من أهل خراسان، وكان من عقلائهم وفقهائهم، فكان يأكل وحده.',
+'فقلت له: لم تأكل وحدك؟ قال: ليس علي في هذا الوضع مسألة، إنما المسألة على من أكل مع الجماعة لأن ذلك هو التكلف، وأكلي وحدي هو الأصل، وأكلي مع غيري زيادة في الأصل!'
+ ]}
+]},
+{id:'kalila',title:'كليلة ودمنة',author:'ابن المقفع',chapters:[
+ {t:'باب الجرذ والسنور',d:'عدوان يصطلحان للنجاة من الشرك',src:'كليلة ودمنة — نص ويكي مصدر (ملك عام)',audio:'kalila-001.mp3',paras:[
+'قال دبشليم الملك لبيدبا الفيلسوف: اضرب لي مثل رجل كثر أعداؤه وأحدقوا به من كل جانب، فأشرف معهم على الهلاك، فالتمس النجاة بموالاة بعض أعدائه ومصالحته، فسلم من الخوف وأمن، ثم وفى لمن صالحه منهم.',
+'قال الفيلسوف: إن المودة والعداوة لا تثبتان على حالة واحدة أبدًا، وربما حالت المودة إلى العداوة، وصارت العداوة ولاية وصداقة. ومن عمل في ذلك بالحزم ظفر بحاجته.',
+'ومثل ذلك مثل الجرذ والسنور حين وقعا في الورطة فنجوا باصطلاحهما جميعًا. قال الملك: وكيف كان ذلك؟',
+'قال بيدبا: زعموا أن شجرة عظيمة كان في أصلها جحر سنور يقال له رومي، وكان قريبًا منه جحر جرذ يقال له فريدون.',
+'وكان الصيادون كثيرًا يتداولون ذلك المكان يصيدون فيه الوحش والطير، فنزل ذات يوم صياد فنصب حبالته قريبًا من موضع رومي، فلم يلبث أن وقع فيها.',
+'فخرج الجرذ يدب ويطلب ما يأكل، وهو حذر من رومي. فبينما هو يسعى إذ بصر به في الشرك، فسرّ واستبشر.',
+'ثم التفت فرأى خلفه ابن عرس يريد أخذه، وفي الشجرة بومًا يريد اختطافه، فتحير في أمره: وخاف إن رجع وراءه أخذه ابن عرس، وإن ذهب يمينًا أو شمالًا اختطفه البوم، وإن تقدم أمامه افترسه السنور.',
+'فقال في نفسه: هذا بلاء قد اكتنفني، وشرور تظاهرت علي، ومحن قد أحاطت بي. وبعد ذلك فمعي عقلي، فلا يفزعني أمري ولا يهولني شأني.',
+'فالعاقل لا يفرط عند سداد رأيه، ولا يعزب عنه ذهنه على حال. وإنما العقل شبيه بالبحر الذي لا يدرك غوره.',
+'ولست أرى لي من هذا البلاء مخلصًا إلا مصالحة السنور، فإنه قد نزل به من البلاء مثل ما قد نزل بي أو بعضه.'
+ ]}
+]}
+];</script>
+<script>
+let curBook=0,curCh=0,curPara=0,playing=false,rate=1,utter=null,mode=null;
+const synth=window.speechSynthesis;
+let audioEl=null;
+const RATE_OPTS=[0.75,1,1.25,1.5];
+const VOICES=[{k:'charon',n:'هادئ'},{k:'sulafat',n:'دافئ'},{k:'orus',n:'واضح'}];
+let voice=localStorage.getItem('lstn-voice')||'charon';
+if(!VOICES.some(v=>v.k===voice))voice='charon';
+const MARKS={"charon/bukhala-001":[0,16.08,29.12,42.76,57.72,68.88,81.92,95.36,107.12],"charon/bukhala-002":[0,21.56,37.24,46.84,64.8],"charon/bukhala-003":[0,16.24,31.28,44.32,56.32,70.04],"charon/kalila-001":[0,22.84,42.56,55.08,68.72,84.96,97.4,118.64,135.76,149.04],"sulafat/bukhala-001":[0,18.92,32.68,47.6,61.96,73.0,86.28,98.0,110.32],"sulafat/bukhala-002":[0,19.48,37.36,48.04,65.88],"sulafat/bukhala-003":[0,16.2,31.32,42.76,54.28,68.52],"sulafat/kalila-001":[0,22.96,41.96,53.52,67.92,85.04,97.76,118.84,135.2,148.04],"orus/bukhala-001":[0,16.04,29.48,43.88,57.12,68.32,80.0,93.44,106.2],"orus/bukhala-002":[0,21.48,37.64,48.76,66.16],"orus/bukhala-003":[0,14.28,28.08,40.48,52.68,66.32],"orus/kalila-001":[0,22.84,41.92,54.64,69.88,86.52,100.04,123.44,141.0,153.2]};
+function marksFor(c){return MARKS[voice+'/'+c.audio.replace(/\.mp3$/,'')]||null;}
+
+function show(id){['view-books','view-chapters','view-reader'].forEach(v=>document.getElementById(v).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');}
+function openBook(i){curBook=i;const b=BOOKS[i];document.getElementById('bookTitle').textContent=b.title+' — '+b.author;
+ document.getElementById('chapterList').innerHTML=b.chapters.map((c,j)=>{
+  const done=localStorage.getItem('lstn-'+b.id+'-'+j);
+  return `<div class="chapter" onclick="openChapter(${j})"><div><div class="t">${c.t}</div><div class="d">${c.d}</div>${done?'<div class="done">✓ سمعته قبل كده</div>':''}</div><div class="play-ic">▶</div></div>`;}).join('');
+ show('view-chapters');}
+function backToChapters(){openBook(curBook);}
+function openChapter(j,startPara){
+ stopAll();curCh=j;const c=BOOKS[curBook].chapters[j];
+ document.getElementById('chTitle').textContent=c.t;
+ document.getElementById('chSrc').textContent=c.src;
+ document.getElementById('paras').innerHTML=c.paras.map((p,k)=>`<p class="para" id="p${k}">${p}</p>`).join('');
+ document.getElementById('voiceMsg').style.display='none';
+ curPara=startPara||0;playing=false;mode=null;
+ document.getElementById('playBtn').textContent='▶';
+ updateProg();show('view-reader');window.scrollTo(0,0);}
+
+/* ---- voice availability, never silent ---- */
+function arVoices(){return synth?synth.getVoices().filter(v=>/^ar([-_]|$)/i.test(v.lang)):[];}
+function showMsg(txt){const m=document.getElementById('voiceMsg');m.textContent=txt;m.style.display='block';}
+
+/* ---- audio-file engine (real product) ---- */
+function ensureAudio(){if(!audioEl){audioEl=new Audio();
+ audioEl.addEventListener('timeupdate',()=>{const c=BOOKS[curBook].chapters[curCh];const mk=marksFor(c);
+   if(mk){let k=0;for(let i=0;i<mk.length;i++){if(audioEl.currentTime>=mk[i])k=i;}
+    if(k!==curPara){curPara=k;highlight();updateProg();}}});
+ audioEl.addEventListener('ended',()=>finishChapter());
+ audioEl.addEventListener('error',()=>{stopAll();showMsg('ملف الصوت لسه بيتجهز — جرب قريب');});}
+ return audioEl;}
+function audioUrl(c){return 'audio/'+voice+'/'+c.audio;}
+function tryAudio(c){return new Promise(res=>{if(!c.audio)return res(false);
+ const a=ensureAudio();a.src=audioUrl(c);a.load();
+ const ok=()=>{cleanup();res(true);},bad=()=>{cleanup();res(false);};
+ const cleanup=()=>{a.removeEventListener('canplaythrough',ok);a.removeEventListener('error',bad);};
+ a.addEventListener('canplaythrough',ok);a.addEventListener('error',bad);
+ setTimeout(()=>{cleanup();res(false);},4000);});}
+function playAudio(){const a=ensureAudio();a.playbackRate=rate;
+ const mk0=marksFor(BOOKS[curBook].chapters[curCh]);
+ if(curPara>0&&mk0){a.currentTime=mk0[curPara];}
+ a.play().catch(()=>{stopAll();showMsg('المتصفح منع التشغيل — اضغط ▶ تاني');});
+ highlight();updateProg();}
+
+/* ---- device TTS fallback (demo only) ---- */
+function pickVoice(){const vs=arVoices();return vs.find(v=>/google|natural|online/i.test(v.name))||vs[0]||null;}
+function speakPara(){
+ if(curPara>=BOOKS[curBook].chapters[curCh].paras.length){finishChapter();return;}
+ highlight();
+ utter=new SpeechSynthesisUtterance(BOOKS[curBook].chapters[curCh].paras[curPara]);
+ const v=pickVoice();if(v)utter.voice=v;utter.lang='ar-SA';utter.rate=rate;
+ utter.onend=()=>{if(!playing||mode!=='tts')return;curPara++;saveProgress();speakPara();};
+ utter.onerror=()=>{if(mode==='tts'){stopAll();showMsg('الصوت التجريبي مش متاح على جهازك — النسخة النهائية هتشتغل بصوت راوي مسجل على أي جهاز');}};
+ synth.speak(utter);updateProg();}
+
+function highlight(){document.querySelectorAll('.para').forEach(p=>p.classList.remove('active'));
+ const el=document.getElementById('p'+curPara);if(el){el.classList.add('active');el.scrollIntoView({behavior:'smooth',block:'center'});}}
+
+function togglePlay(){
+ const btn=document.getElementById('playBtn');
+ if(playing){pauseAll();return;}
+ const c=BOOKS[curBook].chapters[curCh];
+ btn.textContent='⏳';
+ tryAudio(c).then(has=>{
+  if(has){mode='audio';playing=true;btn.textContent='⏸';playAudio();}
+  else{
+   const vs=arVoices();
+   if(vs.length===0){showMsg('الصوت التجريبي مش متاح على جهازك لأن متصفحك مفيهوش صوت عربي — ده طبيعي. النسخة النهائية هتشتغل بصوت راوي مسجل على أي جهاز ✔');return;}
+   mode='tts';playing=true;btn.textContent='⏸';
+   if(curPara>=c.paras.length)curPara=0;
+   synth.cancel();speakPara();}
+ });}
+function pauseAll(){playing=false;
+ if(mode==='audio'&&audioEl)audioEl.pause();
+ if(mode==='tts')synth.cancel();
+ document.getElementById('playBtn').textContent='▶';}
+function stopAll(){playing=false;mode=null;
+ if(audioEl){audioEl.pause();}
+ if(synth)synth.cancel();
+ const b=document.getElementById('playBtn');if(b)b.textContent='▶';}
+function nextChapter(){if(curCh<BOOKS[curBook].chapters.length-1)openChapter(curCh+1);}
+function prevChapter(){if(curCh>0)openChapter(curCh-1);}
+function finishChapter(){
+ stopAll();
+ localStorage.setItem('lstn-'+BOOKS[curBook].id+'-'+curCh,'done');
+ document.querySelectorAll('.para').forEach(p=>p.classList.remove('active'));
+ document.getElementById('progLine').textContent='✓ خلصت الفصل';
+ if(curCh<BOOKS[curBook].chapters.length-1)setTimeout(()=>openChapter(curCh+1),1200);}
+function saveProgress(){localStorage.setItem('lstn-pos',JSON.stringify({b:curBook,c:curCh,p:curPara}));}
+function updateProg(){const total=BOOKS[curBook].chapters[curCh].paras.length;
+ document.getElementById('progLine').textContent='الفقرة '+Math.min(curPara+1,total)+' من '+total;}
+function setRate(r){rate=r;document.querySelectorAll('.rates button').forEach(b=>b.classList.toggle('on',parseFloat(b.dataset.r)===r));
+ if(mode==='audio'&&audioEl)audioEl.playbackRate=r;
+ if(mode==='tts'&&playing){synth.cancel();speakPara();}}
+document.getElementById('rates').innerHTML=RATE_OPTS.map(r=>`<button data-r="${r}" class="${r===1?'on':''}" onclick="setRate(${r})">${r}x</button>`).join('');
+function renderVoices(){document.getElementById('voices').innerHTML=VOICES.map(v=>`<button data-k="${v.k}" class="${v.k===voice?'on':''}" onclick="setVoice('${v.k}')">🎙 ${v.n}</button>`).join('');}
+function setVoice(k){
+ if(k===voice)return;
+ const oldVoice=voice;
+ const c=BOOKS[curBook].chapters[curCh];
+ let frac=0;
+ if(mode==='audio'&&audioEl){
+  const mkOld=MARKS[oldVoice+'/'+c.audio.replace(/\.mp3$/,'')];
+  if(mkOld){const t=audioEl.currentTime,p=curPara;
+   const start=mkOld[p]||0;
+   const end=(p+1<mkOld.length)?mkOld[p+1]:(audioEl.duration&&isFinite(audioEl.duration)?audioEl.duration:start+1);
+   frac=Math.min(Math.max((t-start)/Math.max(end-start,0.001),0),1);}}
+ voice=k;localStorage.setItem('lstn-voice',k);renderVoices();
+ if(mode==='audio'&&audioEl){
+  const was=playing;
+  audioEl.src=audioUrl(c);
+  audioEl.addEventListener('canplay',function h(){audioEl.removeEventListener('canplay',h);
+   const mkNew=marksFor(c);
+   if(mkNew){const p=curPara,start=mkNew[p]||0;
+    const end=(p+1<mkNew.length)?mkNew[p+1]:(audioEl.duration&&isFinite(audioEl.duration)?audioEl.duration:start);
+    audioEl.currentTime=start+frac*Math.max(end-start,0);}
+   if(was)audioEl.play().catch(()=>{});});}}
+renderVoices();
+(function(){const s=localStorage.getItem('lstn-pos');if(s){try{const o=JSON.parse(s);
+ const b=BOOKS[o.b],c=b&&b.chapters[o.c];if(c){const n=document.getElementById('resumeGlobal');
+ n.style.display='block';n.textContent='▶ كمّل من حيث وقفت: '+b.title+' — '+c.t;
+ n.onclick=()=>{curBook=o.b;openChapter(o.c,o.p);};}}catch(e){}}})();
+if(synth&&synth.onvoiceschanged!==undefined)synth.onvoiceschanged=()=>{};
+</script>
+</body>
+</html>
