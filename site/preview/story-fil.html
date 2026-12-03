@@ -201,10 +201,30 @@ function srcFor(v){return "audio/stories/"+v+"/fil-001.mp3"}
 function drawVoices(){
  document.getElementById("voices").innerHTML='<span class="vlabel">صوت الحكاية:</span> '+VOICES.map(v=>`<button class="vchip ${v.id===voice?"on":""}" onclick="pick('${v.id}')">${v.label}</button>`).join("");
 }
+let pendingSeek=null;
+A.addEventListener("loadedmetadata",()=>{
+ if(pendingSeek==null||!A.duration)return;
+ const {cur,frac,marks}=pendingSeek;pendingSeek=null;
+ const start=marks[cur],end=cur+1<marks.length?marks[cur+1]:A.duration;
+ A.currentTime=start+frac*Math.max(0.001,end-start);
+});
+function curScene(){
+ const marks=MARKS[voice]||[];if(!marks.length)return -1;
+ let cur=-1;for(let i=0;i<marks.length;i++){if(A.currentTime>=marks[i]-0.05)cur=i}
+ return cur;
+}
 function pick(v){
+ if(v===voice)return;
  const wasPlaying=!A.paused;
+ const om=MARKS[voice]||[],cur=curScene();
+ if(cur>=0&&om.length&&A.duration){
+  const start=om[cur],end=cur+1<om.length?om[cur+1]:A.duration;
+  const frac=Math.min(1,Math.max(0,(A.currentTime-start)/Math.max(0.001,end-start)));
+  const nm=MARKS[v]||[];
+  if(nm.length>cur)pendingSeek={cur,frac,marks:nm};
+ }
  voice=v;localStorage.setItem("hikaya_voice",v);drawVoices();
- A.src=srcFor(v);A.load();hl(-1);
+ A.src=srcFor(v);A.load();
  if(wasPlaying){A.play().catch(()=>{});}else setIcon(false);
 }
 function hl(p){document.querySelectorAll("[data-p]").forEach(s=>s.classList.toggle("playing",+s.dataset.p===p))}
