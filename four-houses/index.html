@@ -213,6 +213,51 @@ button.card{font-family:inherit;width:100%;display:block;appearance:none;-webkit
 .sitebtn:focus-visible{outline:3px solid #ffd54a;outline-offset:3px}
 body{padding-top:max(0px,env(safe-area-inset-top))}
 .hero{padding-top:56px}
+
+/* ===== v24: إيقاع أسرع وواجهة أنضف ===== */
+.hud{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:10px;margin-bottom:6px}
+.hgroup{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;justify-content:flex-start;min-width:0}
+.pill{padding:6px 10px;font-size:.86rem;white-space:nowrap}
+.pill.hide0{display:none}
+.timer{width:46px;height:46px}
+.timer b{font-size:.95rem}
+.qhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 2px 6px;font-size:.82rem;color:#ffeec2;font-weight:700;opacity:.95}
+.qh1{display:flex;align-items:center;gap:7px}
+.qexit{width:27px;height:27px;border-radius:50%;background:rgba(0,0,0,.38);border:1px solid var(--line);color:var(--ink);font-size:.78rem;line-height:1;cursor:pointer;display:grid;place-items:center}
+.actbar .sndbtn,.actbar .mbtn{position:static;width:48px;height:48px;flex:none;border-radius:14px;font-size:1.2rem}
+.step{display:flex;gap:3px;margin:0 0 10px}
+.step i{flex:1;height:7px;border-radius:99px;background:rgba(255,255,255,.16);transition:background .3s,transform .3s}
+.step i.done{background:var(--acc)}
+.step i.cur{background:#fff;flex:1.9;transform:scaleY(1.5);box-shadow:0 0 12px var(--acc)}
+.step i.safe{box-shadow:inset 0 0 0 1.5px var(--acc)}
+.qq{font-size:1.18rem;line-height:1.85;margin-bottom:14px}
+.opt{min-height:60px;font-size:1.06rem;padding:13px 12px;display:flex;align-items:center;gap:10px;justify-content:flex-start;text-align:right}
+.opt .idx{flex:none;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:.85rem;font-weight:800}
+.opt .txt{flex:1;min-width:0}
+.opt .mk{flex:none;width:22px;font-size:1.15rem;font-weight:900;text-align:center;opacity:0;transform:scale(.4);transition:opacity .2s,transform .25s}
+.opt.right .mk,.opt.wrong .mk{opacity:1;transform:scale(1)}
+.fb{display:flex;align-items:center;gap:8px;border-radius:14px;padding:11px 13px;margin:2px 0 10px;font-weight:800;font-size:1rem;line-height:1.6;animation:fbIn .35s cubic-bezier(.2,.9,.3,1.3) both}
+.fb.ok{background:rgba(23,178,106,.3);border:1.5px solid #7dffbf;color:#e9fff4}
+.fb.bad{background:rgba(211,59,77,.32);border:1.5px solid #ff9aa8;color:#ffe9ed}
+@keyframes fbIn{from{opacity:0;transform:translateY(-8px) scale(.96)}}
+.exbody{margin-top:2px}
+.actbar{position:fixed;left:0;right:0;bottom:0;z-index:66;display:flex;gap:10px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.5) 35%,rgba(0,0,0,.8));animation:barIn .22s ease both}
+.actbar .btn{margin:0;flex:1;min-height:54px;font-size:1.06rem}
+.actbar .auto{position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--acc);transform-origin:right;animation:autoRun 2s linear forwards}
+@keyframes autoRun{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes barIn{from{transform:translateY(100%)}}
+body.hasbar .wrap{padding-bottom:196px}
+body.hasbar .sndbtn,body.hasbar .mbtn{bottom:calc(94px + env(safe-area-inset-bottom))}
+.rung.fail{background:rgba(255,90,110,.3);opacity:1}.rung.fail.cur{background:rgba(255,90,110,.6)}
+.modes .card{padding:16px 6px;font-size:1.06rem}
+.modes .card small{font-size:.82rem;line-height:1.6}
+.card small{font-size:.82rem}
+.btn.small{padding:10px 18px;font-size:.9rem;margin-top:14px;box-shadow:0 3px 0 #b88a1c}
+@media (prefers-reduced-motion:reduce){.actbar .auto{animation:none;transform:scaleX(1)}.actbar{animation:none}.fb{animation:none}.qbox{animation:none}}
+.screen{animation:rise .34s cubic-bezier(.2,.8,.2,1)}
+.qbox{animation:qIn .32s cubic-bezier(.2,.9,.3,1.15)}
+@keyframes qIn{from{opacity:0;transform:translateY(10px) scale(.985)}}
+@media (min-width:820px){.wrap{max-width:600px}.qq{font-size:1.3rem}.opt{min-height:64px;font-size:1.12rem}.hero h1{font-size:2.6rem}.ladder{max-width:520px;margin-inline:auto}}
 </style>
 </head>
 <body data-house="">
@@ -247,6 +292,7 @@ const Snd=(()=>{
     get on(){return on},
     toggle(){on=!on;try{localStorage.setItem('bh_sound',on?'on':'off')}catch(e){}return on},
     tap(){tone(520,0.06,'triangle',0.10)},
+    select(){tone(680,0.05,'triangle',0.07)},
     correct(){tone(523,0.12,'sine',0.20);tone(784,0.20,'sine',0.20,0.10)},
     streak(n){const b=523*Math.pow(1.122,Math.min(n,6));tone(b,0.1,'triangle',0.18);tone(b*1.26,0.1,'triangle',0.18,0.08);tone(b*1.5,0.22,'triangle',0.2,0.16)},
     wrong(){tone(240,0.3,'sawtooth',0.16,0,150)},
@@ -280,7 +326,7 @@ const LADDER=[100,200,300,500,1000,2000,4000,8000,16000,32000,64000,125000,25000
 const SAFE=[4,9];
 const SRCT=q=>AR(String(q.srcLabel||'').replace(/[،,]\s*مصدر غير رسمي\s*$/,''));
 const SRC=q=>`<div class="srcline" dir="rtl">${q.srcUrl?`<a href="${q.srcUrl}" target="_blank" rel="noopener"><bdi>${SRCT(q)}</bdi></a>`:`<span class="srcplain"><bdi>المصدر: ${SRCT(q)}</bdi></span>`}${UNOFF(q)}</div>`;
-const FH_VER='v23 · 2026-11-29';
+const FH_VER='v24 · 2026-12-04';
 const COPY='<div class="copyl">© ماتيجي نعرف، جميع الحقوق محفوظة. النسخة الرسمية من هذه اللعبة هي الرابط الرسمي الذي تنشره ماتيجي نعرف فقط، وأي نسخة أخرى أو معدّلة ليست منها. اللعبة تعليمية وليست فتوى.<br><small>الإصدار '+FH_VER+'</small></div>';
 const UNOFF=q=>q.unofficial?'<span class="badge-un">مصدر غير رسمي</span>':'';
 const qid=q=>{let h=5381;const s=q.q;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return h.toString(36)};
@@ -362,7 +408,7 @@ function floatPts(txt,el){const r=el.getBoundingClientRect(),d=document.createEl
 
 function stopTimer(){if(tId){clearInterval(tId);tId=null}}
 function home(){
-  stopTimer();mode=null;house=null;setHouse('');
+  hideBar();stopTimer();mode=null;house=null;setHouse('');
   app.innerHTML=`<div class="screen hero"><div class="logo"><span class="moon">🌙</span></div><h1>البيوت الأربعة</h1>
   <div class="sub">بنك ${AR(Object.keys(HOUSES).filter(k=>k!=='all').reduce((n,k)=>n+HOUSES[k].questions.length,0))} سؤالًا موثّقًا — أربعة بيوت، كل بيت له عالمه. اختر سن اللاعب وبيته، واكسب النقاط قبل ما الوقت يخلص، وابنِ سلسلة إجابات صحيحة 🔥</div>
   <h2 class="sec">اختر سن اللاعب</h2>
@@ -374,7 +420,7 @@ function home(){
   paintInst();
 }
 function pickMode(i){
-  Snd.tap();stopTimer();setHouse('');
+  hideBar();Snd.tap();stopTimer();setHouse('');
   mode=MODES[i];
   const keys=mode.ladder?['all','ibadat','sira','quran','hadith']:['ibadat','sira','quran','hadith'];
   let best={};try{best=JSON.parse(localStorage.getItem('bh_best')||'{}')}catch(e){}
@@ -386,7 +432,7 @@ function pickMode(i){
 }
 function enterHouse(el,k){Snd.whoosh();el.classList.add('go');setTimeout(()=>pickHouse(k),320)}
 function pickHouse(k){
-  house=k;setHouse(k);
+  hideBar();house=k;setHouse(k);
   const pool=HOUSES[k].questions.filter(q=>mode.levels.includes(q.lvl));
   const flag=mode.id;
   if(mode.ladder){round=ladderRound(pool)}else
@@ -409,25 +455,31 @@ function useFifty(){if(!LF.fifty||picked!==-1)return;LF.fifty=0;Snd.tap();const 
 function useSwap(){if(!LF.swap||picked!==-1||!swapPool.length)return;LF.swap=0;Snd.whoosh();const q=swapPool.shift();round[idx]={...q,order:shuffle(q.o.map((_,i)=>i))};gone=[];renderQ(true)}
 function useFam(){if(!LF.fam||picked!==-1)return;LF.fam=0;Snd.tap();tPause=null;const add=30;tTotal+=add;document.getElementById('lf3').disabled=true;const n=document.createElement('div');n.className='famnote';n.textContent='👨‍👩‍👧 اتشاوروا مع بعض. اتضاف ٣٠ ثانية على وقتك، والقرار الأخير ليك.';document.getElementById('qb').prepend(n)}
 function timerHTML(){return `<div class="timer" id="tm"><svg width="54" height="54" viewBox="0 0 54 54"><circle class="bgc" cx="27" cy="27" r="22"/><circle class="fg" id="tfg" cx="27" cy="27" r="22" stroke-dasharray="${R}" stroke-dashoffset="0"/></svg><b id="tnum">${AR(mode.time)}</b></div>`}
+function stepperHTML(){return `<div class="step" aria-hidden="true">${round.map((_,i)=>`<i class="${i<idx?'done':''} ${i===idx?'cur':''} ${(mode.ladder&&SAFE.includes(i))?'safe':''}"></i>`).join('')}</div>`}
 function renderQ(sw){
   const q=round[idx];
-  const hn=HOUSES[house].name;
-  app.innerHTML=`<div class="screen"><div class="hud">
-    <div class="pill">${houseIcon(house).startsWith('<svg')?'':HOUSES[house].icon} ${AR(idx+1)}/${AR(round.length)}</div>
-    <div class="pill streak ${streak>=2?'hot':''}" id="stk">🔥 <span id="stkn">${AR(streak)}</span></div>
-    <div class="pill">⭐ <span id="score">${AR(mode.ladder?(idx>0?LADDER[idx-1]:0).toLocaleString('en-US'):points)}</span></div>
-    ${timerHTML()}</div>
+  hideBar();clearFx();
+  const scoreTxt=mode.ladder?AR((idx>0?LADDER[idx-1]:0).toLocaleString('en-US')):AR(points);
+  app.innerHTML=`<div class="screen">
+   <div class="hud">
+    <div class="timer" id="tm"><svg width="46" height="46" viewBox="0 0 54 54"><circle class="bgc" cx="27" cy="27" r="22"/><circle class="fg" id="tfg" cx="27" cy="27" r="22" stroke-dasharray="${R}" stroke-dashoffset="0"/></svg><b id="tnum">${AR(mode.time)}</b></div>
+    <div class="hgroup">
+     <span class="pill">${AR(idx+1)} من ${AR(round.length)}</span>
+     ${mode.ladder?'':`<span class="pill">★ <span id="score">${scoreTxt}</span></span>`}
+     <span class="pill streak ${streak>=2?'hot':'hide0'}" id="stk">سلسلة <span id="stkn">${AR(streak)}</span></span>
+    </div>
+   </div>
+   <div class="qhead"><span class="qh1"><button class="qexit" onclick="quitRound()" aria-label="إنهاء الجولة">✕</button>${HOUSES[house].name}</span><span>${mode.ladder?`الخطوة ${AR(idx+1)} · ${AR(LADDER[idx].toLocaleString('en-US'))} نقطة`:'&nbsp;'}</span></div>
+   ${stepperHTML()}
    ${mode.ladder?lifeHTML():''}
-   <div class="qbox" id="qb"><div class="prog"><i style="width:${Math.round(idx/round.length*100)}%"></i></div>
-   <div class="qq">${mode.ladder?`<small style="color:var(--gold)">الخطوة ${AR(idx+1)} · ${AR(LADDER[idx].toLocaleString('en-US'))} نقطة</small><br>`:''}${q.q}</div>
-   ${q.order.map((oi,pos)=>`<button class="opt" id="o${pos}" onclick="pick(${pos})">${q.o[oi]}</button>`).join('')}
-   <div id="ex" class="hidden"></div>
-   <div id="next" class="hidden"></div>
-  </div>
-  ${mode.ladder?ladderHTML():''}
-  <button class="btn outline" onclick="pickMode(MODES.indexOf(mode))">إنهاء الجولة</button></div>`;
+   <div class="qbox" id="qb">
+    <div class="qq">${q.q}</div>
+    ${q.order.map((oi,pos)=>`<button class="opt" id="o${pos}" onclick="pick(${pos})"><span class="idx">${AR(pos+1)}</span><span class="txt">${q.o[oi]}</span><span class="mk"></span></button>`).join('')}
+    <div id="ex" class="hidden"></div>
+   </div></div>`;
   startTimer();
 }
+function quitRound(){if(confirm('تسيب الجولة وترجع تختار من جديد؟')){hideBar();pickMode(MODES.indexOf(mode))}}
 function startTimer(){
   stopTimer();tTotal=mode.time;tLeft=tTotal;tStart=Date.now();
   tId=setInterval(()=>{
@@ -445,21 +497,33 @@ function startTimer(){
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&tId){tPause=Date.now()}else if(tId&&typeof tPause==='number'){tStart+=Date.now()-tPause;tPause=null}});
 let tPause=null;
 function reveal(pos,ok,timedOut){
+  const ex0=document.getElementById('ex');
+  if(!ex0||!document.getElementById('qb'))return; /* اتسابت الشاشة قبل ما التأثير يوصل */
   const q=round[idx];
-  q.order.forEach((oi,p)=>{const b=document.getElementById('o'+p);b.disabled=true;
-    if(oi===q.a)b.classList.add('right');else if(p===pos)b.classList.add('wrong');else b.classList.add('dim');});
-  const prog=document.querySelector('.prog i');if(prog)prog.style.width=Math.round((idx+1)/round.length*100)+'%';
+  q.order.forEach((oi,p)=>{const b=document.getElementById('o'+p);if(!b)return;b.disabled=true;
+    if(oi===q.a){b.classList.add('right');const m=b.querySelector('.mk');if(m)m.textContent='✓'}
+    else if(p===pos){b.classList.add('wrong');const m=b.querySelector('.mk');if(m)m.textContent='✕'}
+    else b.classList.add('dim');});
   const kids=mode.id==='kids';
-  const head=timedOut?(kids?'الوقت خلص! الصح: ':'⏰ انتهى الوقت. الصحيح: ')+q.o[q.a]:ok?(kids?'برافو عليك! إجابة صح 🌟':'✔ إجابة صحيحة'):(kids?'مش مشكلة يا بطل! الصح: ':'✘ الصحيح: ')+q.o[q.a];
+  const head=timedOut?(kids?'الوقت خلص! الصح: ':'انتهى الوقت · الصح: ')+q.o[q.a]
+    :ok?(kids?'برافو يا بطل! 🌟':'إجابة صح'):(kids?'مش مشكلة! الصح: ':'الصح: ')+q.o[q.a];
   const ex=document.getElementById('ex');ex.className='ex';
-  ex.innerHTML=`<b>${head}</b><br>${q.ex}<br>${SRC(q)}`;
-  const nx=document.getElementById('next');nx.className='';
-  const lastQ=idx+1>=round.length||(mode.ladder&&!ok);nx.innerHTML=`<button class="btn" onclick="${lastQ?(mode.ladder?'ladderEnd()':'result()'):'goNext()'}">${lastQ?'شوف نتيجتك 🏁':'السؤال التالي'}</button>`;
-  const stk=document.getElementById('stk');document.getElementById('stkn').textContent=AR(streak);stk.classList.toggle('hot',streak>=2);
-  const sc=document.getElementById('score');sc.textContent=AR(points);
+  ex.setAttribute('role','status');ex.setAttribute('aria-live','polite');
+  ex.innerHTML=`<div class="fb ${ok?'ok':'bad'}">${ok?'✓':'✕'} <span>${head}</span></div><div class="exbody">${q.ex}</div>${SRC(q)}`;
+  const stk=document.getElementById('stk'),stkn=document.getElementById('stkn');
+  if(stkn)stkn.textContent=AR(streak);
+  if(stk){stk.classList.toggle('hot',streak>=2);stk.classList.toggle('hide0',streak<2)}
+  const sc=document.getElementById('score');if(sc)sc.textContent=AR(points);
+  const lastQ=idx+1>=round.length||(mode.ladder&&!ok);
+  showBar(lastQ?'شوف نتيجتك':'السؤال التالي',lastQ?(mode.ladder?'ladderEnd()':'result()'):'goNext()',ok&&!lastQ);
+  requestAnimationFrame(()=>{try{
+    const bar=document.getElementById('actbar');const bh=bar?bar.offsetHeight:0;
+    const r=ex.getBoundingClientRect();const room=innerHeight-bh-10;
+    if(r.bottom>room)window.scrollBy({top:Math.min(r.bottom-room,ex.offsetHeight),behavior:'smooth'});
+  }catch(e){}})
 }
 function pick(pos){
-  if(picked!==-1)return;picked=pos;stopTimer();
+  if(picked!==-1)return;picked=pos;stopTimer();Snd.select();
   const q=round[idx];const ok=q.order[pos]===q.a;answers.push(ok);markSeen(q);if(mode.ladder){const o=seenGet(),k='ladder_'+house;(o[k]=o[k]||[]).push(qid(q));seenSet(o)}
   const qb=document.getElementById('qb');
   if(ok){
@@ -471,10 +535,10 @@ function pick(pos){
     vib(30);qb.classList.add('glow');
     floatPts('+'+AR(gain),document.getElementById('o'+pos));
     if(streak>=2)toast('🔥 '+AR(streak)+' إجابات صح متتالية!');
-    document.getElementById('score').classList.add('bump');
+    {const scEl=document.getElementById('score');if(scEl)scEl.classList.add('bump');}
     confetti(streak>=3?40:14,streak>=3?12:7);
   }else{streak=0;Snd.wrong();vib([60,40,60]);qb.classList.add('shake')}
-  reveal(pos,ok,false);
+  setTimeout(()=>reveal(pos,ok,false),ok?80:140);
 }
 function timeUp(){
   if(picked!==-1)return;picked=-2;answers.push(false);markSeen(round[idx]);streak=0;Snd.timeout();vib([80,40,80]);
@@ -482,7 +546,7 @@ function timeUp(){
   reveal(-1,false,true);
 }
 function ladderEnd(){
-  stopTimer();const won=answers.length===15&&answers.every(Boolean);
+  stopTimer();hideBar();clearFx();const won=answers.length===15&&answers.every(Boolean);
   const reached=answers.filter(Boolean).length;
   let prize=0;if(won)prize=LADDER[14];else{const safe=SAFE.filter(s=>reached>s);prize=safe.length?LADDER[Math.max(...safe)]:0}
   if(reached>=1)Snd.finish();else Snd.sad();
@@ -496,12 +560,12 @@ function ladderEnd(){
    <button class="btn" onclick="pickHouse(house)">رحلة جديدة</button>
    <button class="btn outline" onclick="pickMode(MODES.indexOf(mode))">المسارات</button>
    <button class="btn outline" onclick="home()">البداية</button></div>
-   ${misses.map(q=>`<div class="miss"><b>${q.q}</b><br>الصحيح: ${q.o[q.a]}<br>${q.ex} — ${SRC(q)}</div>`).join('')}<div class="foot">اللعبة تعليمية وليست فتوى</div>${COPY}</div>`;
+   ${mode.ladder?ladderMapHTML():''}${misses.map(q=>`<div class="miss"><b>${q.q}</b><br>الصحيح: ${q.o[q.a]}<br>${q.ex} — ${SRC(q)}</div>`).join('')}<div class="foot">اللعبة تعليمية وليست فتوى</div>${COPY}</div>`;
   try{const b=JSON.parse(localStorage.getItem('bh_best')||'{}');const key='ladder_'+house;if(!b[key]||prize>b[key]){b[key]=prize;localStorage.setItem('bh_best',JSON.stringify(b))}}catch(e){}
 }
-function goNext(){Snd.next();idx++;picked=-1;renderQ()}
+function goNext(){hideBar();Snd.next();idx++;picked=-1;renderQ()}
 function result(){
-  stopTimer();document.querySelectorAll('.toast,.pts').forEach(e=>e.remove());
+  stopTimer();hideBar();clearFx();document.querySelectorAll('.toast,.pts').forEach(e=>e.remove());
   const score=answers.filter(Boolean).length;const kids=mode.id==='kids';const n=round.length;
   const ratio=score/n;const st=ratio===1?3:ratio>=.6?2:ratio>=.3?1:0;
   if(st>=2){Snd.finish();confetti(st===3?160:90,18);if(st===3)setTimeout(()=>confetti(100,16),600)}else Snd.sad();
@@ -516,7 +580,7 @@ function result(){
    <button class="btn" onclick="pickHouse(house)">العب تاني</button>
    <button class="btn outline" onclick="pickMode(MODES.indexOf(mode))">البيوت</button>
    <button class="btn outline" onclick="home()">البداية</button></div>
-   ${misses.map(q=>`<div class="miss"><b>${q.q}</b><br>الصحيح: ${q.o[q.a]}<br>${q.ex} — ${SRC(q)}</div>`).join('')}<div class="foot">اللعبة تعليمية وليست فتوى</div>${COPY}</div>`;
+   ${mode.ladder?ladderMapHTML():''}${misses.map(q=>`<div class="miss"><b>${q.q}</b><br>الصحيح: ${q.o[q.a]}<br>${q.ex} — ${SRC(q)}</div>`).join('')}<div class="foot">اللعبة تعليمية وليست فتوى</div>${COPY}</div>`;
   try{const best=JSON.parse(localStorage.getItem('bh_best')||'{}');const key=mode.id+'_'+house;
     if(!best[key]||score>best[key]){best[key]=score;localStorage.setItem('bh_best',JSON.stringify(best));}}catch(e){}
 }
@@ -555,6 +619,28 @@ async function shareImgFH(k,a,b){
 }
 function shareFB(){window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent('https://mategenaaraf.github.io/four-houses/'),'_blank','noopener')}
 function toastFH(m){const d=document.createElement('div');d.textContent=m;d.style.cssText='position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#0d4a3a;color:#f2c14e;padding:12px 20px;border-radius:24px;z-index:99;font-weight:700;max-width:90%;text-align:center';document.body.appendChild(d);setTimeout(()=>d.remove(),4000)}
+
+/* ===== v24: شريط التالي الثابت + التقدم التلقائي ===== */
+let barT=null;const AUTO_MS=2000;
+function hideBar(){if(barT){clearTimeout(barT);barT=null}const b=document.getElementById('actbar');if(b){const sb=document.getElementById('snd'),mb=document.getElementById('mot');if(sb)document.body.appendChild(sb);if(mb)document.body.appendChild(mb);b.remove()}document.body.classList.remove('hasbar')}
+function showBar(label,fn,auto){
+  hideBar();
+  const d=document.createElement('div');d.className='actbar';d.id='actbar';
+  d.innerHTML=`<button class="btn" id="actnext" onclick="${fn}">${label}</button>${auto?'<i class="auto"></i>':''}`;
+  const sb=document.getElementById('snd'),mb=document.getElementById('mot');
+  if(sb)d.appendChild(sb);if(mb)d.appendChild(mb);
+  document.body.appendChild(d);document.body.classList.add('hasbar');
+  const cancel=()=>{if(barT){clearTimeout(barT);barT=null;const a=document.querySelector('.actbar .auto');if(a)a.remove()}};
+  addEventListener('pointerdown',cancel,{once:true});
+  if(auto)barT=setTimeout(()=>{barT=null;const b=document.getElementById('actnext');if(b)b.click();else cancel()},AUTO_MS);
+}
+function clearFx(){parts=[];try{fctx.clearRect(0,0,fx.width,fx.height)}catch(e){}}
+function ladderMapHTML(){return `<div class="ladder">${LADDER.map((p,i)=>{const st=i<answers.length?(answers[i]?'done':'fail'):'';return `<div class="rung ${SAFE.includes(i)?'safe':''} ${st} ${i===answers.length-1?'cur':''}"><span>${AR(i+1)}${SAFE.includes(i)?' 🛡':''}</span><span>${AR(p.toLocaleString('en-US'))}</span></div>`}).join('')}</div>`}
+addEventListener('keydown',e=>{
+  const bar=document.getElementById('actnext');
+  if(bar&&(e.key==='Enter'||e.key===' ')){e.preventDefault();bar.click();return}
+  if(document.getElementById('qb')){const n={'1':0,'2':1,'3':2,'4':3}[e.key];if(n!=null){const b=document.getElementById('o'+n);if(b&&!b.disabled)b.click()}}
+});
 
 home();
 (()=>{const b=document.getElementById('site');const f=()=>b.classList.toggle('on',!!app.querySelector('.hero'));new MutationObserver(f).observe(app,{childList:true});f()})();
