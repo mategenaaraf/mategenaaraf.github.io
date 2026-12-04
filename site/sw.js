@@ -1,17 +1,75 @@
-/* مذكّر صلة الرحم — service worker (push + offline fallback) */
-const CACHE = 'sila-v1';
-const ASSETS = ['/site/sila.html', '/site/icons/sila-192.png', '/site/icons/sila-512.png'];
+/* ماتيجي نعرف — service worker
+   بيدير تلات حاجات: تثبيت الموقع على الموبايل، فتح الصفحات بدون نت، وإشعارات مذكّر صلة الرحم.
+   لو حصل تعديل في الملف ده، غيّر رقم النسخة في CACHE. */
+const CACHE = 'site-v3';
+const SHELL = [
+  '/site/',
+  '/site/index.html',
+  '/site/sila.html',
+  '/site/manifest.webmanifest',
+  '/site/pwa.js',
+  '/site/icons/icon-192.png',
+  '/site/icons/icon-512.png',
+  '/site/icons/apple-touch-icon.png',
+  '/site/icons/sila-192.png',
+  '/site/icons/sila-512.png'
+];
+const FALLBACK = '/site/';
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+  e.waitUntil(
+    caches.open(CACHE)
+      .then((c) => Promise.all(SHELL.map((u) => c.add(u).catch(() => null))))
+      .then(() => self.skipWaiting())
+  );
 });
+
 self.addEventListener('activate', (e) => {
-  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(
+    caches.keys()
+      .then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
 });
+
 self.addEventListener('fetch', (e) => {
-  if (e.request.mode === 'navigate') {
-    e.respondWith(fetch(e.request).catch(() => caches.match('/site/sila.html')));
+  const req = e.request;
+  if (req.method !== 'GET') return;
+
+  // فتح صفحة: من الشبكة الأول، ولو النت واقف من الكاش، وأخيرًا الصفحة الرئيسية
+  if (req.mode === 'navigate') {
+    e.respondWith(
+      fetch(req)
+        .then((res) => {
+          const copy = res.clone();
+          caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
+          return res;
+        })
+        .catch(() => caches.match(req).then((r) => r || caches.match(FALLBACK)))
+    );
+    return;
   }
+
+  // ملفات الموقع نفسها (شكل، سكربتات، صور): من الكاش فورًا مع تحديث في الخلفية
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+  if (req.headers.has('range')) return; // الصوت والفيديو بيفضلوا من الشبكة
+  if (!/\.(css|js|png|jpg|jpeg|svg|webp|ico|woff2?|webmanifest)$/.test(url.pathname)) return;
+
+  e.respondWith(
+    caches.match(req).then((hit) => {
+      const net = fetch(req)
+        .then((res) => {
+          if (res && res.status === 200) {
+            const copy = res.clone();
+            caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
+          }
+          return res;
+        })
+        .catch(() => hit);
+      return hit || net;
+    })
+  );
 });
 
 self.addEventListener('push', (e) => {
@@ -23,9 +81,10 @@ self.addEventListener('push', (e) => {
     badge: '/site/icons/sila-192.png',
     dir: 'rtl',
     lang: 'ar',
-    data: { url: '/site/sila.html' }
+    data: { url: (d.data && d.data.url) || '/site/sila.html' }
   }));
 });
+
 self.addEventListener('notificationclick', (e) => {
   e.notification.close();
   e.waitUntil(clients.openWindow((e.notification.data && e.notification.data.url) || '/site/sila.html'));
