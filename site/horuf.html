@@ -54,6 +54,9 @@ footer{text-align:center;font-size:12.5px;color:#7a6a45;margin:18px 0 6px}
 .vchip{border:2px solid var(--bd);background:#fff;color:var(--g);border-radius:999px;padding:6px 18px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
 .vchip.on{border-color:var(--g);background:var(--g);color:#fff}
 </style>
+<link rel="manifest" href="/site/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/site/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/site/icons/favicon-32.png">
 </head>
 <body>
 <div style="max-width:860px;margin:0 auto;padding:10px 12px 0;text-align:left"><a href="https://mategenaaraf.github.io/site/" style="display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #0d4a3a;color:#0d4a3a;text-decoration:none;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700">→ الرجوع للموقع</a></div>
@@ -240,5 +243,6 @@ var hsh=location.hash;
 if(/^#l=\d+$/.test(hsh))openLetter(Math.min(H.length-1,parseInt(hsh.slice(3))));
 if(hsh==='#q')document.getElementById('startq').click();
 </script>
+<script src="/site/pwa.js" defer></script>
 </body>
 </html>
