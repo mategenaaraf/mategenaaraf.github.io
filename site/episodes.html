@@ -21,7 +21,10 @@ input{width:100%;font:inherit;padding:10px 14px;border-radius:12px;border:2px so
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px}
 .t{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:56px;border-radius:10px;font-size:.78rem;text-decoration:none;padding:3px;text-align:center;line-height:1.3}
 .t b{font-size:1rem}.t.p{background:#047857;color:#fff}.t.pf{background:#a7f3d0;color:#064e3b}.t.s{background:#e5e7eb;color:#4b5563}.t.m{background:#fef3c7;color:#92400e;border:1px dashed #d97706}
-</style></head><body><div class="w"><div class="back"><a href="https://mategenaaraf.github.io/site/">→ الرجوع للموقع</a></div><h1>أرشيف الحلقات</h1><p class="sub">كل حلقات ماتيجي نعرف في مكان واحد. شوف خريطة الحلقات، وبعدها الحلقات المنشورة.</p>
+</style><link rel="manifest" href="/site/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/site/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/site/icons/favicon-32.png">
+</head><body><div class="w"><div class="back"><a href="https://mategenaaraf.github.io/site/">→ الرجوع للموقع</a></div><h1>أرشيف الحلقات</h1><p class="sub">كل حلقات ماتيجي نعرف في مكان واحد. شوف خريطة الحلقات، وبعدها الحلقات المنشورة.</p>
 <div class="map" id="map"><h2>الحلقات من ١ إلى ١٦٨</h2><p>المنشور منها ٤٨ حلقة الآن. الباقي بيتفتح حلقة بحلقة بعد مراجعته، وبنكتب هنا "قريبا" ولا نذكر عنوان حلقة قبل نزولها.</p><div class="leg"><span><i style="background:#047857"></i>منشورة وتشتغل</span><span><i style="background:#a7f3d0"></i>منشورة على فيسبوك</span><span><i style="background:#e5e7eb"></i>قريبا</span><span><i style="background:#fef3c7;border:1px dashed #d97706"></i>قيد الإعداد</span></div><div class="tiles" id="tiles"></div></div><h2 style="color:#fff;margin:6px 0">الحلقات المنشورة على القناة</h2><input id="q" type="search" placeholder="ابحث في الحلقات (مثلا: غيبة، أمانة، وضوء)" aria-label="بحث في الحلقات"><div class="cnt" id="cnt"></div><div class="grid" id="list"></div>
 <p class="foot">الحلقات بتتجاب من قناة ماتيجي نعرف على يوتيوب. تبسيط لمعنى الفتاوى، مش فتوى جديدة، ومحتوى تعليمي غير رسمي. راجع المصدر المكتوب مع كل حلقة. الصوت والرسم مولّدان بالذكاء الاصطناعي. <a href="https://www.youtube.com/@mategenaaraf" target="_blank" rel="noopener">القناة على يوتيوب</a></p></div>
 <script>
@@ -47,4 +50,5 @@ if(t[1]==='pl')return '<div class="t pf"><b>'+n+'</b><span>على فيسبوك</
 if(t[1]==='m')return '<div class="t m"><b>'+n+'</b><span>قيد الإعداد</span></div>';
 return '<div class="t s"><b>'+n+'</b><span>قريبا</span></div>'}).join('');
 document.getElementById('tiles').addEventListener('click',ev=>{const a=ev.target.closest('a.t');if(!a)return;ev.preventDefault();const q=document.getElementById('q');q.value='';q.dispatchEvent(new Event('input'));const el=document.getElementById('e-'+a.dataset.id);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.style.outline='4px solid #fbbf24';setTimeout(()=>el.style.outline='',2500)}});
-</script></body></html>
+</script><script src="/site/pwa.js" defer></script>
+</body></html>
