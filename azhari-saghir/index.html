@@ -101,7 +101,7 @@ body.flashbad{animation:flb .45s}@keyframes flb{30%{box-shadow:inset 0 0 90px 30
 <a id="siteBtn" href="https://mategenaaraf.github.io/site/" aria-label="العودة إلى موقع ماتيجي نعرف">🏠 الموقع</a>
 <div class="crescent"></div><div class="land" id="land"></div><div class="stars"></div><canvas id="cv"></canvas><canvas id="bg" style="position:fixed;inset:0;pointer-events:none;z-index:0"></canvas>
 <main id="app"></main>
-<script src="data.js"></script><script src="rel.js"></script>
+<script src="data.js"></script><script src="rel.js"></script><script src="nz.js"></script>
 <script>
 const $=s=>document.querySelector(s),app=$("#app");
 const S=JSON.parse(localStorage.getItem("az4")||"null")||{seen:{},stars:0,streak:0,best:0,played:0,rounds:0};S.grade=S.grade||4;S.mute=!!S.mute;
@@ -136,7 +136,8 @@ const ISL=g=>g===4?ISLA.map(a=>a[0]):[];
 const EXCL=new Set([123,128,132]); // مسائل خلافية بين المذاهب: خارج البنك
 const DQ=g=>REL.D.map((d,i)=>[d,i]).filter(([d,i])=>d[0]===g&&!EXCL.has(i));
 function ids(sec){
- const L=[];const R=ranges(sec);
+ const L=[];if(sec==="nz"){NZA(S.grade).forEach((x,i)=>L.push("z:"+i));return L}
+ const R=ranges(sec);
  if(sec==="islamic"||sec==="mix"){ISLA.forEach(a=>{if(S.grade===4)L.push("i4:"+a[1])});DQ(S.grade).forEach(([d,i])=>L.push("d:"+i))}
  if(sec!=="islamic"){
   [...new Set(R.map(x=>x[0]))].forEach(n=>{const V=SUR(n).verses;V.forEach((v,i)=>{if(!inR(R,n,i))return;const w=WCOUNT(v);
@@ -151,6 +152,7 @@ function ids(sec){
 function mk(id){const q=mk0(id);if(q&&q.pool){q.pool=[...new Set(q.pool)].filter(o=>o!==q.ans)}return q}
 function mk0(id){
  const p=id.split(":"),k=p[0];
+ if(k==="z")return mkNZ(+p[1]);
  if(k==="d")return mkD(+p[1]);
  if(k[0]==="i"){const x=(+k.slice(1)===4?B.islamic[p[1]]:null);return{gr:4,id,sec:"islamic",kind:x.tf?"tf":"mcq",q:x.q,opts:x.tf?["صح","خطأ"]:x.o,ans:x.tf?(x.a?0:1):x.a,off:x.off,src:x.src}}
  if(k==="x"){const x=B.exam[p[1]];return{id,kind:"surah",stem:x.text,ans:x.name,pool:x.opts.filter(o=>o!==x.name),n:3,tag:"أكمل الآية ثم تخير اسم السورة",off:false,src:"صيغة السؤال ونصه من نموذج شبابيك للصف الرابع (غير رسمي). نص الآية: api.quran.com"}}
@@ -172,6 +174,22 @@ function mkD(i){const d=REL.D[i],[g,mo,ty,q,a,w,sid]=d;
  if(ty==="t")return{gr:g,id:"d:"+i,sec:"islamic",kind:"tf",q:"صح أم خطأ: "+q,opts:["صح","خطأ"],ans:a?0:1,off:false,src};
  return{gr:g,id:"d:"+i,sec:"islamic",kind:"open",q,model:a,off:false,src};
 }
+function mkNZ(i){
+ const g=S.grade,it=NZA(g)[i];if(!it)return null;
+ const setT=it.set==="m"?"شهري أكتوبر ونوفمبر":"الفصل الأول";
+ const src=`نموذج الأزهر الاسترشادي الرسمي 2026/2027 — الصف ${GN[g]} الابتدائي، ${setT}، النموذج ${it.md} · نقلًا عن شبابيك shbabbek.com/show/${it.page}`;
+ if(it.k==="v"){const V=SUR(it.n).verses,nm=SUR(it.n).name;if(it.a<2||it.a>V.length)return null;
+  let pool=[...new Set(shuf(V.filter((x,j)=>j!==it.a-1&&j!==it.a-2&&x!==V[it.a-1]&&WCOUNT(x)<=28)))].slice(0,3);
+  if(pool.length<2){const extra=[];Object.keys(SUR).forEach(n=>{if(+n===it.n)return;SUR[n].verses.forEach(v=>{const w=WCOUNT(v);if(w>=6&&w<=28)extra.push(v)})});pool=pool.concat(shuf([...new Set(extra)]).slice(0,3-pool.length))}
+  return{id:"z:"+i,sec:"nz",kind:"verse",stem:V[it.a-2],ans:V[it.a-1],pool,tag:`أكمل الآيات من سورة ${nm} (نموذج الأزهر)`,off:true,src:src+" · نص الآيات: api.quran.com"}}
+ if(it.k==="s"){const nm=SUR(it.n).name;
+  return{id:"z:"+i,sec:"nz",kind:"surah",stem:SUR(it.n).verses[it.a-1],ans:nm,pool:it.opts.filter(o=>o!==nm),n:it.opts.length,tag:"تخير اسم السورة (نموذج الأزهر)",off:true,src:src+" · نص الآية: api.quran.com"}}
+ if(it.k==="m"){const o=shuf(it.opts.map((x,j)=>[x,j]));
+  return{id:"z:"+i,sec:"nz",kind:"mcq",q:it.q,opts:o.map(x=>x[0]),ans:o.findIndex(x=>x[0]===it.ans),tag:"تجويد (نموذج الأزهر)",off:true,src:src}}
+ if(it.k==="o"){const r=it.r,model=SUR(r[0]).verses.slice(r[1]-1,r[2]).join(" ﴿۞﴾ ");
+  return{id:"z:"+i,sec:"nz",kind:"open",q:it.q,model,tag:"سؤال كتابي (نموذج الأزهر)",off:true,src:src+" · الإجابة: نص المصحف من api.quran.com"}}
+ return null;
+}
 const okQ=q=>q&&(q.kind==="tf"||q.kind==="mcq"||q.kind==="open"||(q.pool&&q.pool.length>=2));
 function pick(sec,n){ // no repeats until the whole pool for this mode is used, then a new cycle starts
  const pool=ids(sec);
@@ -183,6 +201,7 @@ function pick(sec,n){ // no repeats until the whole pool for this mode is used, 
 
 // ---- religious-ed bank per month (rel.js) + monthly exams
 const REL=window.REL,MONTHS=REL.months;
+const NZ=window.NZ||{},NZA=g=>NZ["g"+g]||[];
 const GRN={1:"الأول",2:"الثاني",3:"الثالث",4:"الرابع",5:"الخامس",6:"السادس"};
 function mkRel(id){const [,g,p,k,x]=id.split(":");
  if(k==="N"){const n=+x,cnt=B.surahs[n].verses.length,set=new Set([cnt]);[-3,-2,-1,1,2,3,4,5].forEach(d=>{if(cnt+d>0)set.add(cnt+d)});const w=shuf([...set].filter(v=>v!==cnt)).slice(0,3);return{gr:+g,id,sec:"islamic",kind:"mcq",q:`كم عدد آيات سورة ${B.surahs[n].name}؟`,opts:[cnt,...w].map(String),ans:0,off:true,src:"السورة مقررة في الجدول الرسمي (mtrl.azhar.gov.eg/education/curr-2026). عدد الآيات من api.quran.com"}}}
@@ -267,15 +286,16 @@ function countUp(el,to){let n=0;const iv=setInterval(()=>{n++;el.textContent=n;i
 let deferred;addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;const b=$("#inst");b&&(b.style.display="block")});
 function home(){
  const g=S.grade,P=GP();
- const qn=ids("quran").length,isn=ids("islamic").length,isOff=(g===4?ISLA.filter(a=>a[0].off).length:0);
+ const qn=ids("quran").length,isn=ids("islamic").length,nzn=NZA(g).length,isOff=(g===4?ISLA.filter(a=>a[0].off).length:0);
  app.innerHTML=`<div class="hero">${heroSVG()}</div><h1>رحلة الأزهري الصغير</h1><div class="sub">تدريب القرآن الكريم والتربية الإسلامية، الصف ${GN[g]} الابتدائي</div>
  <div class="grades">${[1,2,3,4,5,6].map(x=>`<button class="gb ${x===g?"on":""}" onclick="setGrade(${x})">${x}</button>`).join("")}</div>
  <div class="lvl">${lvl(S.xp||0)} · ${S.xp||0} نقطة</div><div class="card stat"><div><b>⭐ ${S.stars}</b>نجوم</div><div><b>🔥 ${S.best}</b>أفضل سلسلة</div><div><b>${S.rounds}</b>جولات</div></div>
  <button class="big" onclick="start('q1')">📖 القرآن، الترم الأول</button><button class="big" onclick="start('q2')">📖 القرآن، الترم الثاني</button><button class="big" onclick="start('quran')">📖 القرآن، المقرر كله</button><div class="warn" style="margin:6px 0">حسب شهور المنهج الرسمي 2026/2027</div>${P.map(p=>`<button class="big" onclick="start('${p.id}')">🗓️ ${p.t}</button>`).join("")}
  ${isn?`<button class="big" onclick="start('islamic')">🕌 التربية الإسلامية</button><button class="big" onclick="start('mix')">🎲 جولة مشكلة</button>`:`<div class="warn">التربية الإسلامية لهذا الصف قيد الإعداد.</div>`}
+ ${nzn?`<button class="big" onclick="start('nz')">🏛️ نماذج الأزهر الاسترشادية (${nzn})</button>`:""}
  <button class="big" onclick="exams()">📝 الامتحانات الشهرية</button>
  <button class="big" id="inst" onclick="deferred&&deferred.prompt()">📲 ثبّت اللعبة على الموبايل</button>
- <div class="warn"><b>نسخة تجريبية صدقة جارية، وتحتاج إلى مراجعة معلم.</b> تطبيق تعليمي غير رسمي للتدريب، وليس فتوى ولا بديلا عن كتابك ومعلمك. بنك القرآن للصف ${GN[g]}: ${qn} سؤال من مقرر الأزهر الرسمي 2026/2027 (نص الآيات من api.quran.com). أسئلة التربية الدينية (${isn}) على نمط امتحانات الأزهر، ومصدر كل سؤال مكتوب تحته ${isOff?"(بعضها من نموذج رسمي وأغلبها من مواقع تعليمية غير رسمية)":"(من مواقع تعليمية غير رسمية)"}. تحقق من المصدر دائما، وأخبرنا بأي ملاحظة.</div>
+ <div class="warn"><b>نسخة تجريبية صدقة جارية، وتحتاج إلى مراجعة معلم.</b> تطبيق تعليمي غير رسمي للتدريب، وليس فتوى ولا بديلا عن كتابك ومعلمك. بنك القرآن للصف ${GN[g]}: ${qn} سؤال من مقرر الأزهر الرسمي 2026/2027 (نص الآيات من api.quran.com). أسئلة التربية الدينية (${isn}) على نمط امتحانات الأزهر، ومصدر كل سؤال مكتوب تحته ${isOff?"(بعضها من نموذج رسمي وأغلبها من مواقع تعليمية غير رسمية)":"(من مواقع تعليمية غير رسمية)"}. تحقق من المصدر دائما، وأخبرنا بأي ملاحظة.${nzn?` ومعها ${nzn} سؤالًا من نماذج الأزهر الاسترشادية الرسمية 2026/2027 (شهري أكتوبر ونوفمبر والفصل الأول).`:""}</div>
  <div class="ref">أسئلتك لا تتكرر حتى ينتهي البنك. الأسئلة والاختيارات بترتيب عشوائي.</div>`;
  if(deferred)$("#inst").style.display="block";
  muteBtn();theme();document.querySelectorAll("#app .big:not(#inst)").forEach((b,i)=>b.classList.add("m"+i%6));
@@ -417,7 +437,7 @@ function end(){
 if(false);
 home();
 new MutationObserver(()=>document.body.classList.toggle("ishome",!!app.querySelector(".hero"))).observe(app,{childList:true});document.body.classList.toggle("ishome",!!app.querySelector(".hero"));
-const AZS_VER="v19 · 2026-11-29";
+const AZS_VER="v20 · 2026-12-04";
 if("serviceWorker"in navigator){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!rl&&!document.querySelector(".opt,.exh,#tmw")){rl=true;location.reload()}});navigator.serviceWorker.register("sw.js").then(r=>r.update()).catch(()=>{})}
 setInterval(()=>{if(app.innerText.includes("القرآن، الترم الأول")&&!app.querySelector(".azsv"))app.insertAdjacentHTML("beforeend",'<div class="azsv" style="text-align:center;opacity:.6;font-size:12px;margin:14px 0 24px">الإصدار '+AZS_VER+'</div>')},400);
 </script></body></html>
