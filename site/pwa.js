@@ -42,7 +42,23 @@
     '#mn-bar .mn-go svg{width:18px;height:18px;flex:0 0 auto}' +
     '#mn-bar .mn-x{background:transparent;border:0;color:#d1fae5;font-size:1.3rem;min-width:44px;' +
     'min-height:44px;cursor:pointer;border-radius:999px;padding:0;line-height:1;font-family:inherit}' +
-    '#mn-bar .mn-go:active,#mn-bar .mn-x:active{transform:scale(.97)}';
+    '#mn-bar .mn-go:active,#mn-bar .mn-x:active{transform:scale(.97)}' +
+    '#mn-wrap{position:fixed;inset:0;z-index:9999;display:none;align-items:flex-end;justify-content:center;' +
+    'background:rgba(6,26,21,.55);direction:rtl}' +
+    '#mn-wrap.on{display:flex}' +
+    '#mn-card{background:#f7f0e4;color:#16302a;width:100%;max-width:430px;border-radius:22px 22px 0 0;' +
+    'padding:20px 20px 26px;font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",Arial,sans-serif;' +
+    'box-shadow:0 -10px 40px rgba(0,0,0,.25);max-height:86vh;overflow:auto;position:relative}' +
+    '#mn-card h3{margin:0 0 6px;font-size:19px;color:#0d4a3a}' +
+    '#mn-card p{margin:0 0 14px;font-size:14px;line-height:1.8;color:#4a5a53}' +
+    '#mn-card ol{margin:0 0 14px;padding-inline-start:22px;font-size:15px;line-height:2}' +
+    '#mn-card .mn-x{position:absolute;top:14px;left:16px;border:0;background:#e6ddc9;color:#0d4a3a;' +
+    'width:32px;height:32px;border-radius:50%;font-size:18px;font-weight:800;cursor:pointer}' +
+    '#mn-card .mn-note{font-size:12.5px;color:#7a6a45;border-top:1px solid #e6ddc9;padding-top:10px}' +
+    '#mn-card .mn-ico{width:64px;height:64px;border-radius:16px;display:block;margin:0 auto 10px}' +
+    '#mn-card .mn-open{display:block;text-align:center;background:#0d4a3a;color:#fff;text-decoration:none;' +
+    'font-weight:800;font-size:16px;padding:15px 18px;border-radius:999px;margin:4px 0 12px}' +
+    '@media(min-width:520px){#mn-card{border-radius:22px;margin-bottom:24px}}';
 
   function style() {
     if (document.getElementById('mn-style')) return;
@@ -58,7 +74,7 @@
         '<ol>' +
         '<li>اضغط زرار <b>⋯</b> أو زرار المشاركة فوق.</li>' +
         '<li>اختار <b>فتح في المتصفح</b> أو <b>فتح في كروم</b> (أو سفاري).</li>' +
-        '<li>من المتصفح اضغط <b>تثبيت</b> تاني، وهتلاقي الزر فوق الصفحة.</li>' +
+        '<li>من المتصفح اضغط <b>تثبيت</b> تاني، وهتلاقي كبسولة «ثبّت ماتيجي نعرف» تحت على الشمال.</li>' +
         '</ol>';
     }
     if (isIOS) {
@@ -84,6 +100,16 @@
       '</ol>';
   }
 
+
+  function openInBrowserHref() {
+    var u = 'https://mategenaaraf.github.io/site/';
+    if (isAndroid) {
+      return 'intent://mategenaaraf.github.io/site/#Intent;scheme=https;package=com.android.chrome;' +
+        'S.browser_fallback_url=' + encodeURIComponent(u) + ';end';
+    }
+    return 'x-safari-' + u;
+  }
+
   function openSheet() {
     style();
     if (!sheet) {
@@ -96,6 +122,7 @@
         '<h3>ثبّت ماتيجي نعرف على موبايلك</h3>' +
         '<p>أيقونة على الشاشة الرئيسية تفتح الموقع بلمسة واحدة وبشكل تطبيق كامل، من غير متجر ومن غير تحميل.</p>' +
         stepsHtml() +
+        (inApp ? '<a class="mn-open" href="' + openInBrowserHref() + '">افتح في المتصفح وثبّت</a>' : '') +
         '<p class="mn-note">مجانًا · بدون تسجيل · الصفحات اللي فتحتها بتشتغل حتى لو النت ضعف</p>' +
         '</div>';
       document.body.appendChild(sheet);
