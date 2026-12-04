@@ -32,34 +32,17 @@
   var sheet = null;
 
   var CSS = '' +
-    '#mn-bar{display:flex;align-items:center;gap:10px;direction:rtl;margin:10px 12px 4px;' +
-    'padding:10px 12px;background:#fff;border:2px solid #0d4a3a;border-radius:16px;' +
-    'box-shadow:0 4px 14px rgba(13,74,58,.12);' +
-    'font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",Arial,sans-serif;position:relative;z-index:60}' +
-    '#mn-bar img{width:44px;height:44px;border-radius:12px;flex:0 0 auto}' +
-    '#mn-bar .mn-t{flex:1 1 auto;min-width:0;text-align:right}' +
-    '#mn-bar .mn-t b{display:block;font-size:15px;color:#0d4a3a;line-height:1.35}' +
-    '#mn-bar .mn-t span{display:block;font-size:12.5px;color:#6b7a72;line-height:1.4;margin-top:2px}' +
-    '#mn-bar .mn-go{flex:0 0 auto;border:0;background:#0d4a3a;color:#fff;font:700 14.5px/1 inherit;' +
-    'padding:12px 18px;border-radius:999px;cursor:pointer;font-family:inherit}' +
-    '#mn-bar .mn-go:active{transform:scale(.97)}' +
-    '#mn-bar .mn-x{flex:0 0 auto;border:0;background:#f0ead9;color:#0d4a3a;width:30px;height:30px;' +
-    'border-radius:50%;font-size:15px;font-weight:800;cursor:pointer;line-height:1}' +
-    '@media(max-width:360px){#mn-bar .mn-t span{display:none}#mn-bar .mn-go{padding:11px 14px;font-size:14px}}' +
-    '#mn-wrap{position:fixed;inset:0;z-index:9999;display:none;align-items:flex-end;justify-content:center;' +
-    'background:rgba(6,26,21,.55);direction:rtl}' +
-    '#mn-wrap.on{display:flex}' +
-    '#mn-card{background:#f7f0e4;color:#16302a;width:100%;max-width:430px;border-radius:22px 22px 0 0;' +
-    'padding:20px 20px 26px;font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",Arial,sans-serif;' +
-    'box-shadow:0 -10px 40px rgba(0,0,0,.25);max-height:86vh;overflow:auto;position:relative}' +
-    '#mn-card h3{margin:0 0 6px;font-size:19px;color:#0d4a3a}' +
-    '#mn-card p{margin:0 0 14px;font-size:14px;line-height:1.8;color:#4a5a53}' +
-    '#mn-card ol{margin:0 0 14px;padding-inline-start:22px;font-size:15px;line-height:2}' +
-    '#mn-card .mn-x{position:absolute;top:14px;left:16px;border:0;background:#e6ddc9;color:#0d4a3a;' +
-    'width:32px;height:32px;border-radius:50%;font-size:18px;font-weight:800;cursor:pointer}' +
-    '#mn-card .mn-note{font-size:12.5px;color:#7a6a45;border-top:1px solid #e6ddc9;padding-top:10px}' +
-    '#mn-card .mn-ico{width:64px;height:64px;border-radius:16px;display:block;margin:0 auto 10px}' +
-    '@media(min-width:520px){#mn-card{border-radius:22px;margin-bottom:24px}}';
+    '#mn-bar{position:fixed;left:10px;bottom:calc(62px + env(safe-area-inset-bottom,0px));z-index:9997;' +
+    'display:flex;align-items:center;gap:2px;background:#065f46;color:#fff;border-radius:999px;' +
+    'box-shadow:0 4px 14px #0004;font-family:inherit;direction:rtl;' +
+    'max-width:calc(100vw - 28px);box-sizing:border-box}' +
+    '#mn-bar .mn-go{background:transparent;border:0;color:#fff;font-weight:800;font-size:.88rem;' +
+    'min-height:44px;line-height:44px;padding:0 4px 0 14px;white-space:nowrap;cursor:pointer;' +
+    'font-family:inherit;display:flex;align-items:center;gap:6px}' +
+    '#mn-bar .mn-go svg{width:18px;height:18px;flex:0 0 auto}' +
+    '#mn-bar .mn-x{background:transparent;border:0;color:#d1fae5;font-size:1.3rem;min-width:44px;' +
+    'min-height:44px;cursor:pointer;border-radius:999px;padding:0;line-height:1;font-family:inherit}' +
+    '#mn-bar .mn-go:active,#mn-bar .mn-x:active{transform:scale(.97)}';
 
   function style() {
     if (document.getElementById('mn-style')) return;
@@ -149,18 +132,13 @@
     bar = document.createElement('div');
     bar.id = 'mn-bar';
     bar.innerHTML =
-      '<img src="/site/icons/icon-192.png" alt="ماتيجي نعرف">' +
-      '<div class="mn-t"><b>ثبّت ماتيجي نعرف على موبايلك</b>' +
-      '<span>أيقونة على الشاشة الرئيسية، تفتح بلمسة، وبدون متجر</span></div>' +
-      '<button class="mn-go" type="button">تثبيت</button>' +
+      '<button class="mn-go" type="button">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="#d1fae5" stroke-width="2.4" stroke-linecap="round" ' +
+      'stroke-linejoin="round"><path d="M12 3v11"/><path d="M8 10l4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>' +
+      '<span>ثبّت ماتيجي نعرف</span></button>' +
       '<button class="mn-x" type="button" aria-label="إغلاق">✕</button>';
 
-    var nav = document.querySelector('.topnav') || document.querySelector('header');
-    if (nav && nav.parentNode) {
-      nav.parentNode.insertBefore(bar, nav.nextSibling);
-    } else {
-      document.body.insertBefore(bar, document.body.firstChild);
-    }
+    document.body.appendChild(bar);
 
     bar.querySelector('.mn-go').addEventListener('click', install);
     bar.querySelector('.mn-x').addEventListener('click', function () {
