@@ -1,7 +1,7 @@
 /* ماتيجي نعرف — service worker
    بيدير تلات حاجات: تثبيت الموقع على الموبايل، فتح الصفحات بدون نت، وإشعارات مذكّر صلة الرحم.
    لو حصل تعديل في الملف ده، غيّر رقم النسخة في CACHE. */
-const CACHE = 'site-v5';
+const CACHE = 'site-v6';
 const SHELL = [
   '/site/',
   '/site/index.html',
