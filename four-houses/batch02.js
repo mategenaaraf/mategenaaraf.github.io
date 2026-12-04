@@ -107,7 +107,6 @@ const NEW_QUESTIONS = {
       "ex": "يذكر «الرحيق المختوم» أن غزوة تبوك كانت في رجب سنة ٩هـ.",
       "srcLabel": "الرحيق المختوم للمباركفوري — ص ٣٩٤",
       "srcUrl": "https://shamela.ws/book/9820/387",
-      "unofficial": true,
       "lvl": 3
     },
     {
@@ -117,7 +116,6 @@ const NEW_QUESTIONS = {
       "ex": "يذكر «الرحيق المختوم» أن خيبر كانت في المحرم سنة ٧هـ.",
       "srcLabel": "الرحيق المختوم للمباركفوري — ص ٣٣٣",
       "srcUrl": "https://shamela.ws/book/9820/326",
-      "unofficial": true,
       "lvl": 3
     },
     {
@@ -127,7 +125,6 @@ const NEW_QUESTIONS = {
       "ex": "كانت خزاعة في عهد النبي ﷺ وبنو بكر في عهد قريش، فأغار بنو بكر على خزاعة وأعانتهم قريش بالسلاح، فكان ذلك نقضًا للعهد وسببًا لفتح مكة.",
       "srcLabel": "الرحيق المختوم للمباركفوري — ص ٣٦٢",
       "srcUrl": "https://shamela.ws/book/9820/355",
-      "unofficial": true,
       "lvl": 3
     }
   ],
@@ -166,3 +163,6 @@ const NEW_QUESTIONS = {
 
 /* دمج الدفعة ٠٢ في بنك البيوت (بدون تكرار) */
 (function(){try{if(typeof NEW_QUESTIONS==='object'&&NEW_QUESTIONS)for(const k in NEW_QUESTIONS){if(!HOUSES[k]||!Array.isArray(NEW_QUESTIONS[k]))continue;const have=new Set(HOUSES[k].questions.map(q=>q.q));NEW_QUESTIONS[k].forEach(q=>{if(q&&q.q&&Array.isArray(q.o)&&typeof q.a==='number'&&!have.has(q.q)){have.add(q.q);HOUSES[k].questions.push(q)}})}}catch(e){}})();
+
+/* «الرحيق المختوم» مصدر معتمد (قرار ٤ ديسمبر): لا شارة «غير رسمي» لأسئلته */
+(function(){function fix(){try{for(const k in HOUSES){const a=HOUSES[k]&&HOUSES[k].questions;if(!Array.isArray(a))continue;a.forEach(q=>{if(q&&/الرحيق المختوم/.test(q.srcLabel||'')&&(q.unofficial||/مصدر غير رسمي/.test(q.srcLabel))){delete q.unofficial;q.srcLabel=q.srcLabel.replace(/[،,]\s*مصدر غير رسمي\s*$/,'')}})}}catch(e){}}fix();document.addEventListener('DOMContentLoaded',fix);window.addEventListener('load',fix)})();
