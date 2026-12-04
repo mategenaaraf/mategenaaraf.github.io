@@ -50,5 +50,5 @@ if(t[1]==='pl')return '<div class="t pf"><b>'+n+'</b><span>على فيسبوك</
 if(t[1]==='m')return '<div class="t m"><b>'+n+'</b><span>قيد الإعداد</span></div>';
 return '<div class="t s"><b>'+n+'</b><span>قريبا</span></div>'}).join('');
 document.getElementById('tiles').addEventListener('click',ev=>{const a=ev.target.closest('a.t');if(!a)return;ev.preventDefault();const q=document.getElementById('q');q.value='';q.dispatchEvent(new Event('input'));const el=document.getElementById('e-'+a.dataset.id);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.style.outline='4px solid #fbbf24';setTimeout(()=>el.style.outline='',2500)}});
-</script><script src="/site/pwa.js?v=3" defer></script>
+</script><script src="/site/pwa.js?v=4" defer></script>
 </body></html>
