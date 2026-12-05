@@ -303,7 +303,7 @@ function finishChapter(){
 function saveProgress(){localStorage.setItem('lstn-pos',JSON.stringify({b:curBook,c:curCh,p:curPara}));}
 function updateProg(){const total=BOOKS[curBook].chapters[curCh].paras.length;
  document.getElementById('progLine').textContent='الفقرة '+Math.min(curPara+1,total)+' من '+total;}
-function setRate(r){rate=r;document.querySelectorAll('.rates button').forEach(b=>b.classList.toggle('on',parseFloat(b.dataset.r)===r));
+function setRate(r){rate=r;document.querySelectorAll('#rates button').forEach(b=>b.classList.toggle('on',parseFloat(b.dataset.r)===r));
  if(mode==='audio'&&audioEl)audioEl.playbackRate=r;
  if(mode==='tts'&&playing){synth.cancel();speakPara();}}
 document.getElementById('rates').innerHTML=RATE_OPTS.map(r=>`<button data-r="${r}" class="${r===1?'on':''}" onclick="setRate(${r})">${r}x</button>`).join('');
@@ -323,7 +323,9 @@ function setVoice(k){
  if(mode==='audio'&&audioEl){
   const was=playing;
   audioEl.src=audioUrl(c);
+  audioEl.playbackRate=rate;
   audioEl.addEventListener('canplay',function h(){audioEl.removeEventListener('canplay',h);
+   audioEl.playbackRate=rate;
    const mkNew=marksFor(c);
    if(mkNew){const p=curPara,start=mkNew[p]||0;
     const end=(p+1<mkNew.length)?mkNew[p+1]:(audioEl.duration&&isFinite(audioEl.duration)?audioEl.duration:start);
