@@ -1,5 +1,5 @@
-const CACHE = 'fh-stable-v27';
-const ASSETS = ['./', './index.html', './data.js', './extra.js', './batch02.js', './batch03.js', './manifest.webmanifest'];
+const CACHE = 'fh-stable-v28';
+const ASSETS = ['./', './index.html', './data.js', './extra.js', './batch02.js', './manifest.webmanifest'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS.map(u=>new Request(u,{cache:'reload'})))).then(() => self.skipWaiting()));
 });
