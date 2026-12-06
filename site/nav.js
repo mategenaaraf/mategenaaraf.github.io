@@ -64,7 +64,7 @@
    + ".mgn-s{order:2;flex:none;margin-inline-start:4px;background:#ffffff22;color:#fff;border-radius:6px;padding:3px 6px;font-size:13px;line-height:1.1}"
    + ".mgn-crumb{order:4;flex:1 0 100%;font-size:11px;color:#6b7280;font-family:Cairo,system-ui,sans-serif;padding:7px 10px;background:#f6f3ea;border-top:1px solid #d9e5dd}"
    + ".mgn-crumb a{color:#0d4a3a;text-decoration:none;font-weight:700}"
-   + ".mgn-rel,.mgn-why{max-width:1040px;margin:22px auto 8px;padding:0 14px;font-family:Cairo,system-ui,sans-serif}"
+   + ".mgn-rel,.mgn-why{max-width:1040px;margin:0 auto;padding:22px 14px 12px;font-family:Cairo,system-ui,sans-serif}"
    + ".mgn-rel{margin:26px auto 30px}"
    + ".mgn-rel h3,.mgn-why h2{font-size:15px;color:#0d4a3a;margin:0 0 10px;font-weight:800}"
    + ".mgn-why .cs,.mgn-rel .r{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}"
