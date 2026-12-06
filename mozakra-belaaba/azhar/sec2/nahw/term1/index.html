@@ -194,13 +194,16 @@ function showResult(){
     if (!wrong.length){
       rv.innerHTML = '<p class="line">مفيش ولا إجابة غلط — كل الأسئلة صح 👏</p>';
     } else {
-      rv.innerHTML = wrong.map((w, i) =>
-        '<div class="res bad">' +
+      rv.innerHTML = wrong.map((w, i) => {
+        const L0 = DATA.levels.filter(L => (L.q || []).indexOf(w.q) >= 0)[0] || {};
+        return '<div class="res bad">' +
           '<p class="line">' + ar(i+1) + '. ' + escapeHtml(arText(w.q.t)) + '</p>' +
           '<p class="line">إجابتك: ' + escapeHtml(arText(w.chosen || '—')) + '</p>' +
           '<p class="line">الصح: ' + escapeHtml(arText(w.q.c)) + '</p>' +
+          (L0.short ? '<span class="pg">' + escapeHtml(L0.short) + '</span> ' : '') +
           (w.q.p ? '<span class="pg">صفحة ' + arText(w.q.p) + '</span>' : '') +
-        '</div>').join('');
+        '</div>';
+      }).join('');
     }
   } else if (rc){ rc.style.display = 'none'; }
   if ($('again')) $('again').textContent = mixed ? 'امتحان جديد بأسئلة مختلفة' : 'أعد المحاولة من الأول';
