@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#04211a">
+<meta name="robots" content="noindex">
+<title>الصفحة اتغيّرت — ماتيجي نعرف</title>
+<meta http-equiv="refresh" content="4;url=https://mategenaaraf.github.io/mozakra-belaaba/">
+<style>
+  :root{--bg:#04211a;--bg2:#0a3327;--gold:#e6b95c;--mint:#7ee0c0;--ink:#eaf5ef}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif}
+  body{min-height:100vh;display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(120% 90% at 50% 0%,var(--bg2) 0%,var(--bg) 60%);padding:24px}
+  .card{width:100%;max-width:460px;text-align:center}
+  .mark{width:64px;height:64px;margin:0 auto 18px;border-radius:18px;
+    background:linear-gradient(160deg,#0d4a37,#072b21);border:1px solid rgba(230,185,92,.35);
+    display:flex;align-items:center;justify-content:center;font-size:30px;color:var(--gold)}
+  h1{font-size:22px;margin:0 0 10px;font-weight:700}
+  p{font-size:15px;line-height:1.9;margin:0 0 18px;color:#c9ded4}
+  .btn{display:inline-block;background:var(--mint);color:#04211a;text-decoration:none;
+    font-weight:700;font-size:16px;padding:14px 26px;border-radius:14px}
+  .small{font-size:12.5px;color:#8fb3a5;margin-top:16px;word-break:break-all}
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="mark">☾</div>
+    <h1>الصفحة اتغيّرت</h1>
+    <p id="msg">اللينك اللي فتحته قديم أو مش موجود. اختار صفك من صفحة المواد وهتلاقي كل حاجة في مكانها.</p>
+    <a class="btn" id="go" href="https://mategenaaraf.github.io/mozakra-belaaba/">اختار صفك</a>
+    <div class="small" id="path"></div>
+  </div>
+<script>
+(function(){
+  var P = location.pathname;
+  var dest = null;
+  if (/^\/(houses-v\d+|houses-v\d+-preview)(\/|$)/.test(P)) dest = "/four-houses/";
+  else if (/^\/proto(\/|$)/.test(P)) dest = "/games/";
+  else if (/^\/(azhari-v15-[0-9a-f]+|azhar4-[0-9a-f]+)(\/|$)/.test(P)) dest = "/azhari-saghir/";
+  else if (/^\/(site\/)?pv-/.test(P)) dest = "/mozakra-belaaba/";
+  else if (/^\/games\/games(\/|$)/.test(P)) dest = "/games/";
+  else if (/^\/(primary|azhar|ministry)(\/|$)/.test(P)) dest = "/mozakra-belaaba/" + P.replace(/^\//,"");
+  var full = "https://mategenaaraf.github.io" + (dest || "/mozakra-belaaba/");
+  try{
+    var m = document.querySelector('meta[http-equiv="refresh"]');
+    if (m) m.setAttribute('content', '2;url=' + full);
+    var g = document.getElementById('go');
+    g.setAttribute('href', full);
+    document.getElementById('path').textContent = P;
+    if (dest) {
+      document.getElementById('msg').textContent = 'الصفحة اللي كانت هنا اتغيّرت. بنوديك على مكانها الجديد دلوقتي.';
+      setTimeout(function(){ location.replace(full); }, 900);
+    } else {
+      setTimeout(function(){ location.replace(full); }, 1800);
+    }
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
