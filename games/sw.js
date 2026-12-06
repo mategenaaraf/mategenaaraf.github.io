@@ -1,7 +1,7 @@
 /* ماتيجي نعرف — service worker للبروتوتايب */
-const VERSION = 'games-2026-11-29d';
+const VERSION = 'games-2026-12-06a';
 const CACHE = 'mategi-' + VERSION;
-const SHELL = ['./', './index.html', './manifest.json'];
+const SHELL = ['./', './index.html', './manifest.json', './icon-192.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil((async () => {
