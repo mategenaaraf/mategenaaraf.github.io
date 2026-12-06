@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>فرس النهر والغزالة والزرافة — نموذج تجريبي | ماتيجي نعرف</title>
+<style>
+:root{--g1:#082d24;--g2:#0d4a3a;--ink:#16302a;--gold:#f2c14e;--cream:#fffdf8;--sand:#f7f0e4;--mut:#8a7a5a}
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:var(--sand);color:var(--ink);line-height:1.9}
+.top{background:var(--g1);color:#e9dfc8;font-size:12.5px;text-align:center;padding:6px 12px;letter-spacing:.2px}
+.wrap{max-width:520px;margin:0 auto;padding-bottom:120px}
+.stage{position:relative;background:var(--g2);overflow:hidden;border-radius:0 0 26px 26px;box-shadow:0 8px 26px rgba(13,74,58,.18)}
+.stage img{display:block;width:100%;aspect-ratio:1080/1585;object-fit:cover;transition:opacity .35s ease}
+.stage img.fade{opacity:0}
+.dots{position:absolute;bottom:10px;left:0;right:0;display:flex;gap:6px;justify-content:center}
+.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.45);display:block}
+.dots i.on{background:var(--gold);width:18px;border-radius:99px}
+.dots i.later{opacity:.35}
+.start{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:34px;background:linear-gradient(180deg,rgba(8,45,36,0) 45%,rgba(8,45,36,.55));border:none;cursor:pointer}
+.start span{background:var(--gold);color:var(--g1);font-weight:800;font-size:17px;padding:12px 26px;border-radius:999px;font-family:inherit;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.start.hide{display:none}
+.title{background:var(--cream);border:1px solid #eee3c8;border-radius:18px;margin:14px 14px 0;padding:12px 16px;display:flex;align-items:center;gap:10px}
+.title .v{background:rgba(13,74,58,.08);border:1px solid rgba(13,74,58,.18);color:var(--g2);font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 12px;white-space:nowrap}
+.title h1{font-size:16.5px;font-weight:800;color:var(--g2);line-height:1.5}
+.txt{background:var(--cream);border:1px solid #eee3c8;border-radius:18px;margin:10px 14px 0;padding:14px 18px 16px;font-size:19px;font-weight:600;line-height:2.3}
+.ln{display:block;margin-bottom:2px}
+.w{color:var(--mut);border-radius:6px;padding:0 2px;transition:background .14s,color .14s}
+.w.read{color:var(--ink)}
+.w.now{background:var(--gold);color:var(--g1);font-weight:800}
+.note{color:var(--mut);font-size:12.5px;line-height:1.9;text-align:center;margin:14px 18px 0}
+.note b{color:var(--g2)}
+.bar{position:fixed;bottom:0;right:0;left:0;background:var(--g1);padding:10px 14px 14px;border-radius:20px 20px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.25);z-index:5}
+.row{display:flex;align-items:center;gap:10px;max-width:520px;margin:0 auto;width:100%}
+.btn{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.1);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.btn svg{width:20px;height:20px;fill:#e9dfc8}
+.btn:disabled{opacity:.3}
+.play{width:54px;height:54px;background:var(--gold)}
+.play svg{width:22px;height:22px;fill:var(--g1)}
+.prog{flex:1;height:6px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden;cursor:pointer}
+.prog i{display:block;height:100%;width:0;background:var(--gold);border-radius:99px}
+.cnt{color:#9fb3ab;font-size:12px;white-space:nowrap;min-width:64px;text-align:left}
+</style>
+</head>
+<body>
+<div class="top">نموذج تجريبي للمراجعة — مشهدان من ثمانية</div>
+<div class="wrap">
+
+<div class="stage">
+ <img id="img" src="scene1.jpg" alt="غزالة وزرافة في الغابة">
+ <div class="dots" id="dots"></div>
+ <button class="start" id="startBtn"><span>▶ ابدأ الحكاية</span></button>
+</div>
+
+<div class="title"><span class="v">التعاون</span><h1>فرس النهر والغزالة والزرافة</h1></div>
+<div class="txt" id="txt"></div>
+
+<p class="note">الصور والأصوات مولّدة بالذكاء الاصطناعي، والفكرة مقتبسة من «حكايات عمو محمود للأطفال».<br><b>ركن الحكايات — ماتيجي نعرف</b></p>
+</div>
+
+<div class="bar">
+ <div class="row">
+  <button class="btn" id="prevBtn" aria-label="المشهد السابق"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zm3 7l9 7V5z"/></svg></button>
+  <button class="btn play" id="playBtn" aria-label="تشغيل"><svg viewBox="0 0 24 24"><path id="playPath" d="M8 5v14l11-7z"/></svg></button>
+  <button class="btn" id="nextBtn" aria-label="المشهد التالي"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM6 5v14l9-7z"/></svg></button>
+  <div class="prog" id="prog"><i id="progFill"></i></div>
+  <span class="cnt" id="cnt">١ / ٢</span>
+ </div>
+</div>
+
+<audio id="au" preload="auto"></audio>
+<script>
+/* كل مشهد: صورة + مقطع صوتي + جُمل (نصّها ووقت بدايتها ونهايتها داخل المقطع) */
+const SCENES=[
+ {img:"scene1.jpg",audio:"s1.mp3",alt:"غزالة وزرافة في الغابة",
+  lines:[
+   {s:0.08,e:1.34,text:"يا حبايب قلبي،"},
+   {s:1.85,e:5.25,text:"النهارده حكايتنا في الغابة، والبطلة فيها"},
+   {s:5.56,e:6.46,text:"فرس النهر."},
+   {s:6.84,e:9.72,text:"كان في الغابة غزالة وزرافة."}
+  ]},
+ {img:"scene2.jpg",audio:"s2.mp3",alt:"غزالة وزرافة واقفين عند الخرتيت",
+  lines:[
+   {s:0.08,e:3.05,text:"المطر كان قليل والعشب شحيح."},
+   {s:3.37,e:4.56,text:"وهم جعانين."},
+   {s:5.09,e:8.67,text:"مشيو دوروا على أكل، وقفوا عند بيت الخرتيت."}
+  ]}
+];
+const TOTAL=8;
+const AR="٠١٢٣٤٥٦٧٨٩";
+const ar=n=>String(n).split("").map(d=>AR[+d]).join("");
+const IMG=document.getElementById("img"),TXT=document.getElementById("txt"),AU=document.getElementById("au");
+const PLAY=document.getElementById("playBtn"),PATH=document.getElementById("playPath");
+const PREV=document.getElementById("prevBtn"),NEXT=document.getElementById("nextBtn");
+const FILL=document.getElementById("progFill"),CNT=document.getElementById("cnt"),DOTS=document.getElementById("dots"),START=document.getElementById("startBtn");
+let scene=0,words=[],wantPlay=false;
+
+function drawDots(){
+ let h="";
+ for(let i=0;i<TOTAL;i++){h+=`<i class="${i===scene?"on":""}${i>=SCENES.length?" later":""}"></i>`}
+ DOTS.innerHTML=h;
+}
+/* توزيع كلمات الجملة على مدة نطقها (كل حرف له وزن) */
+function buildWords(s){
+ words=[];
+ s.lines.forEach((ln,li)=>{
+  const parts=ln.text.split(/\s+/).filter(Boolean);
+  const w=parts.map(p=>Math.max(1,p.replace(/[\u064B-\u0652\u0670\u0640]/g,"").length));
+  const tot=w.reduce((a,b)=>a+b,0),dur=Math.max(0.15,ln.e-ln.s);
+  let acc=0;
+  parts.forEach((p,i)=>{
+   const st=ln.s+acc/tot*dur; acc+=w[i];
+   const en=ln.s+acc/tot*dur;
+   words.push({t:p,s:st,e:en,line:li});
+  });
+ });
+}
+function renderText(){
+ let h="",cur=-1;
+ words.forEach((w,i)=>{if(w.line!==cur){if(cur>=0)h+="</span>";h+=`<span class="ln">`;cur=w.line}
+  h+=`<span class="w" data-i="${i}">${w.t}</span> `;});
+ if(cur>=0)h+="</span>";
+ TXT.innerHTML=h;
+}
+function highlight(t){
+ const els=TXT.querySelectorAll(".w");
+ let idx=-1;
+ for(let i=0;i<words.length;i++){if(t>=words[i].s-0.02)idx=i}
+ for(let i=0;i<els.length;i++){
+  els[i].className="w"+(i===idx?" now":(idx>=0&&i<idx?" read":""));
+ }
+}
+function loadScene(i,autoplay){
+ scene=i;
+ buildWords(SCENES[i]);
+ renderText();
+ drawDots();
+ IMG.classList.add("fade");
+ setTimeout(()=>{IMG.src=SCENES[i].img;IMG.alt=SCENES[i].alt;IMG.onload=()=>IMG.classList.remove("fade")},160);
+ AU.src=SCENES[i].audio;
+ CNT.textContent=ar(i+1)+" / "+ar(SCENES.length);
+ PREV.disabled=i===0;
+ NEXT.disabled=i>=SCENES.length-1;
+ FILL.style.width="0";
+ if(autoplay){AU.play().catch(()=>{});}else{setIcon(false)}
+}
+function setIcon(p){PATH.setAttribute("d",p?"M6 5h4v14H6zM14 5h4v14h-4z":"M8 5v14l11-7z")}
+AU.addEventListener("timeupdate",()=>{
+ if(AU.duration)FILL.style.width=(AU.currentTime/AU.duration*100)+"%";
+ highlight(AU.currentTime);
+});
+AU.addEventListener("play",()=>{setIcon(true);START.classList.add("hide")});
+AU.addEventListener("pause",()=>setIcon(false));
+AU.addEventListener("ended",()=>{
+ setIcon(false);
+ if(scene<SCENES.length-1){loadScene(scene+1,true);}
+ else{highlight(999);FILL.style.width="100%";}
+});
+PLAY.onclick=()=>{if(AU.paused){AU.play().catch(()=>{})}else{AU.pause()}};
+PREV.onclick=()=>{if(scene>0)loadScene(scene-1,true)};
+NEXT.onclick=()=>{if(scene<SCENES.length-1)loadScene(scene+1,true)};
+document.getElementById("prog").onclick=e=>{
+ if(!AU.duration)return;
+ const r=e.currentTarget.getBoundingClientRect();
+ const f=Math.min(1,Math.max(0,1-(e.clientX-r.left)/r.width));
+ AU.currentTime=f*AU.duration;
+};
+START.onclick=()=>{AU.play().catch(()=>{});START.classList.add("hide")};
+loadScene(0,false);
+</script>
+</body>
+</html>
