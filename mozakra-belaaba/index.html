@@ -3,15 +3,19 @@
 .w{max-width:720px;margin:0 auto;padding:18px 14px 40px}h1{color:#fff;font-size:1.7rem;margin:10px 0 2px}.sub{color:#d1fae5;margin:0 0 14px;line-height:1.9}
 .note{background:#fffbeb;border:2px solid #f59e0b;border-radius:14px;padding:8px 12px;font-weight:700;color:#7c2d12;font-size:.92rem;margin-bottom:14px}
 .card{display:block;background:#fffdf5;border-radius:20px;padding:16px;margin:12px 0;text-decoration:none;color:inherit;box-shadow:0 6px 0 #0003}.card b{font-size:1.2rem;line-height:1.6}.card small{display:block;color:#4b5563;margin-top:6px;font-size:.92rem;line-height:1.8}
-.big b{font-size:1.3rem}.foot{color:#d1fae5;font-size:.8rem;text-align:center;margin-top:18px;line-height:1.8}.back a{color:#fde68a;font-weight:800;text-decoration:none;background:#ffffff22;border-radius:999px;padding:4px 12px;display:inline-block}
-.card.hl{background:#fef3c7}</style></head><body><div class="w">
+.big b{font-size:1.3rem}.foot{color:#d1fae5;font-size:.8rem;text-align:center;margin-top:18px;line-height:1.8}
+.back{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}.back a,.back button{color:#fde68a;font-weight:800;text-decoration:none;background:#ffffff22;border:0;border-radius:999px;padding:6px 12px;display:inline-block;font-family:inherit;font-size:.92rem;cursor:pointer}
+.card.hl{background:#fef3c7}.grid{display:grid;gap:10px;grid-template-columns:1fr 1fr}@media(max-width:520px){.grid{grid-template-columns:1fr}}
+.grid .card{margin:0}</style></head><body><div class="w">
 <div class="back"><a href="https://mategenaaraf.github.io/site/">← الرجوع للموقع</a></div>
 <h1>مذاكرة بلعبة</h1>
-<p class="sub">مراجعة واختبارات بالألعاب، مجانًا وبدون إعلانات. اختر مسارك:</p>
+<p class="sub">مراجعة واختبارات بالألعاب، مجانًا وبدون إعلانات. اختر المرحلة:</p>
 <div class="note">نسخة تجريبية: الأسئلة تحتاج مراجعة معلم قبل الاستخدام، وتقسيم الشهور اقتراحنا وليس رسميًا.</div>
-<a class="card big" href="ministry/index.html"><b>طلبة التربية والتعليم</b><small>الصفوف الرابع والخامس والسادس الابتدائي — مراجعات وبنوك أسئلة لكل مادة.</small></a>
-<a class="card big" href="azhar/index.html"><b>طلبة الأزهر</b><small>المرحلة الابتدائية (٤–٦) والمرحلة الثانوية (تانية وتالتة ثانوي) — القرآن والحديث والفقه والتوحيد والتفسير والميراث.</small></a>
-<a class="card big hl" href="azhar/index.html#secondary"><b>الثانوي الأزهري</b><small>الصف الثاني والثالث الثانوي الأزهري على طول: القرآن والحديث والفقه والتوحيد والتفسير والميراث، والنماذج الاسترشادية التفاعلية.</small></a>
-<div class="foot">لا نجمع أي بيانات عن التلميذ. التقدم يُحفظ على جهازك فقط.</div>
-</div></body></html>
-<script src="/site/nav.js" defer></script>
+<a class="card big" href="primary/index.html" onclick="mbSet('p','4')"><b>الابتدائي</b><small>الصفوف الرابع والخامس والسادس — مراجعات وبنوك أسئلة لكل مادة.</small></a>
+<a class="card big" href="azhar/index.html" onclick="mbSet('a','2')"><b>أزهر ثانوي</b><small>الصف الثاني والثالث الثانوي الأزهري — القرآن والحديث والفقه والتوحيد والتفسير والميراث والبلاغة والنحو والأدب.</small></a>
+<div class="foot">لا نجمع أي بيانات عن التلميذ.</div>
+</div><script>function mbSet(s,g){try{localStorage.setItem('mbStage',s);localStorage.setItem('mbGrade',g);}catch(e){}}
+(function(){try{var p=location.search.indexOf('pick=1')>=0;var s=localStorage.getItem('mbStage'),g=localStorage.getItem('mbGrade');
+if(p){localStorage.removeItem('mbGrade');return;}
+if(s==='p'&&/^[456]$/.test(g||''))location.replace('primary/grade'+g+'/index.html');
+if(s==='a'&&/^[23]$/.test(g||''))location.replace('azhar/sec'+g+'/index.html');}catch(e){}})();</script></body></html>
