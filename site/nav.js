@@ -29,7 +29,7 @@
 ["/site/wabil.html","quran","الوابل الصيب من الكلم الطيب","الوابل الصيب من الكلم الطيب لابن القيم: النص كاملا على الفصول مع بحث."],
 ["/site/walad.html","quran","رسالة أيها الولد","رسالة «أيها الولد» للإمام الغزالي: النص كاملا مقسما لفقرات مع بحث."],
 ["/site/worship.html","quran","سجل العبادات","تابع صلاتك وأذكارك وورد القرآن كل يوم في سجل واحد على جهازك."],
-["/site/zakat.html","quran","حاسبة الزكاة — احسب زكاتك بسهولة","أدخل أموالك واعرف زكاتك المستحقة في ثوانٍ حسب فتاوى دار الإفتاء المصرية، مجانًا."],
+["/site/zakat.html","tools","حاسبة الزكاة — احسب زكاتك بسهولة","أدخل أموالك واعرف زكاتك المستحقة في ثوانٍ حسب فتاوى دار الإفتاء المصرية، مجانًا."],
 ["/four-houses/","kids","البيوت الأربعة","أسئلة سهلة ومتوسطة وصعبة في أربعة بيوت: العبادات والأخلاق، السيرة والقصص، الحديث، القرآن. "],
 ["/site/sila.html","kids","مذكّر صلة الرحم — مجانًا","مذكّر صلة الرحم: سجّل أحبابك، اختر قالب رسالة أو كارت تهنئة باسمهم، وخلّي تقويم موبايلك يف"],
 ["/site/stories/","kids","ركن الحكايات — حكايات مصورة للأطفال","٢٠ حكاية مصورة للأطفال بالصوت والصورة: الرحمة، الأمانة، الصدق، الوفاء، الإيثار، العطاء، ال"],
@@ -43,9 +43,15 @@
 ["/site/salary.html","tools","حاسبة صافي المرتب والضرائب والتأمينات مصر 2026 — مجانًا","احسب صافي مرتبك في مصر ٢٠٢٦: تأمينات ١١٪ وشرائح ضريبة قانون ٧ لسنة ٢٠٢٤، أو اعكس الحساب من"],
 ["/site/episodes.html","episodes","حلقات ماتيجي نعرف — في عباداتنا ومعاملاتنا","حلقات قصيرة في العبادات والمعاملات بمصادر موثوقة، مع المسابقة الخاصة بكل حلقة."],
 ["/site/","home","ماتيجي نعرف","أسئلة من حياتنا اليومية في العبادات والمعاملات، وإجابات مبسّطة بمصدرها، مع أدوات وألعاب إس"],
-["/site/privacy.html","home","سياسة الخصوصية","سياسة الخصوصية لخدمة التنبيهات التشغيلية الخاصة بمشروع Project Investigation For All."]
+["/site/privacy.html","home","سياسة الخصوصية","سياسة الخصوصية لخدمة التنبيهات التشغيلية الخاصة بمشروع Project Investigation For All."],
+["/site/sections/quran.html","quran","فهرس القرآن والعبادات","كل صفحات القسم في مكان واحد: المصحف والتفسير، والأذكار والصلوات، والمتون والكتب."],
+["/site/sections/kids.html","kids","فهرس للأطفال","حكايات مصورة وألعاب مراجعة وجزء عم والحروف وصلة الرحم."],
+["/site/sections/study.html","study","فهرس المذاكرة","مسارات مراجعة بالألعاب لكل صف ولكل مادة."],
+["/site/sections/tools.html","tools","فهرس الأدوات","ديون وأقساط وفواتير ومرتب وزكاة وسيرة ذاتية — أدوات مجانية."],
+["/site/sections/episodes.html","episodes","فهرس الحلقات","حلقات ماتيجي نعرف في العبادات والمعاملات، مع المسابقة الخاصة بكل حلقة."]
 ];
   var REL = {"/site/quran.html": ["/site/tafsir.html","/site/khatma.html","/site/kalimat.html"],"/site/tafsir.html": ["/site/quran.html","/site/asbab.html","/site/kalimat.html"],"/site/zakat.html": ["/site/debt.html","/site/salary.html","/site/invoice.html"],"/site/prayer.html": ["/site/adhkar.html","/site/worship.html","/site/imsakiya.html"],"/site/adhkar.html": ["/site/prayer.html","/site/worship.html","/site/nawawi.html"],"/site/juz.html": ["/site/horuf.html","/site/tuhfa.html","/site/stories/"],"/site/horuf.html": ["/site/juz.html","/site/tuhfa.html","/site/stories/"],"/site/tuhfa.html": ["/site/juz.html","/site/horuf.html","/site/nawawi.html"],"/site/hifz.html": ["/site/khatma.html","/site/juz.html","/mozakra-belaaba/"],"/site/listen.html": ["/site/quran.html","/site/tafsir.html","/site/episodes.html"],"/site/episodes.html": ["/site/listen.html","/site/","/site/quran.html"],"/site/salary.html": ["/site/invoice.html","/site/debt.html","/site/cv/"],"/site/invoice.html": ["/site/salary.html","/site/debt.html","/site/cv/"],"/site/debt.html": ["/site/zakat.html","/site/salary.html","/site/invoice.html"],"/site/stories/": ["/site/juz.html","/site/horuf.html","/four-houses/"],"/site/sila.html": ["/site/stories/","/four-houses/","/site/adhkar.html"],"/four-houses/": ["/site/stories/","/site/juz.html","/site/sila.html"],"/mozakra-belaaba/": ["/azhari-saghir/","/knowledge-ladder/","/site/hifz.html"],"/azhari-saghir/": ["/mozakra-belaaba/","/knowledge-ladder/","/site/stories/"],"/knowledge-ladder/": ["/mozakra-belaaba/","/azhari-saghir/","/site/hifz.html"]};
+  var GU = {quran: "/site/sections/quran.html", kids: "/site/sections/kids.html", study: "/site/sections/study.html", tools: "/site/sections/tools.html", episodes: "/site/sections/episodes.html"};
   var p = location.pathname.replace(/\/index\.html$/, "/");
   if (p === "/site") p = "/site/";
   var cur = null, i, u;
@@ -102,12 +108,12 @@
   }
   var bar = document.createElement("div"); bar.className = "mgn-bar";
   var h = '<a class="mgn-b" href="/site/">ماتيجي نعرف</a><span class="mgn-gs">';
-  for (i = 0; i < G.length; i++) h += '<a data-k="' + G[i][0] + '" class="mgn-g' + (G[i][0] === gate ? " on" : "") + '" href="' + (G[i][0] === "quran" ? "/site/quran.html" : G[i][0] === "kids" ? "/site/stories/" : G[i][0] === "study" ? "/mozakra-belaaba/" : G[i][0] === "tools" ? "/site/zakat.html" : "/site/episodes.html") + '">' + G[i][1] + "</a>";
+  for (i = 0; i < G.length; i++) h += '<a data-k="' + G[i][0] + '" class="mgn-g' + (G[i][0] === gate ? " on" : "") + '" href="' + (GU[G[i][0]] || "/site/") + '">' + G[i][1] + "</a>";
   h += '</span><button class="mgn-s" aria-label="بحث"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4.2-4.2"></path></svg></button>';
   bar.innerHTML = h; document.body.appendChild(bar);
   if (p !== "/site/" && cur) {
     var c = document.createElement("div"); c.className = "mgn-crumb";
-    c.innerHTML = '<a href="/site/">الرئيسية</a> › <a href="' + (gate === "kids" ? "/site/stories/" : gate === "study" ? "/mozakra-belaaba/" : gate === "tools" ? "/site/zakat.html" : gate === "episodes" ? "/site/episodes.html" : "/site/quran.html") + '">' + glabel + "</a> › " + cur[2];
+    c.innerHTML = '<a href="/site/">الرئيسية</a> › <a href="' + (GU[gate] || "/site/") + '">' + glabel + "</a> › " + cur[2];
     bar.appendChild(c);
   }
   if (p === "/site/") {
