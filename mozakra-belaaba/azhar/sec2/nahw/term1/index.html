@@ -18,7 +18,7 @@ background-image:radial-gradient(circle at 20% 10%,#0f7a5a55 0,transparent 40%),
 h1{color:#fff;font-size:1.15rem;line-height:1.7;margin:6px 0 4px}
 .sub{color:#d1fae5;font-size:.92rem;margin:0 0 10px}
 .note{background:#fffbeb;border:2px solid #f59e0b;border-radius:14px;padding:9px 12px;font-weight:800;color:#7c2d12;font-size:.9rem;margin:0 0 12px}
-.src{color:#d1fae5;font-size:.78rem;line-height:1.7;margin:0 0 12px}
+.src{color:#d1fae5;font-size:.78rem;line-height:1.7;margin:0 0 12px;overflow-wrap:anywhere;word-break:break-word}
 .card{background:var(--card);border-radius:20px;padding:16px;margin:12px 0;box-shadow:0 6px 0 #0003}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#fff;font-weight:800;font-size:.9rem}
 .pill{background:#ffffff22;border-radius:999px;padding:4px 12px}
@@ -203,6 +203,7 @@ function showResult(){
         '</div>').join('');
     }
   } else if (rc){ rc.style.display = 'none'; }
+  if ($('again')) $('again').textContent = mixed ? 'امتحان جديد بأسئلة مختلفة' : 'أعد المحاولة من الأول';
   buildCards();
 }
 
