@@ -116,7 +116,7 @@ const FAIL=['قريب! جرّب تاني','مفيش مشكلة، الخطأ بي
 const STARI='<svg viewBox="0 0 48 48" width="1em" height="1em" aria-hidden="true" style="vertical-align:-.12em"><path d="M24 3l6 14 15 1-11 10 4 15-14-8-14 8 4-15L3 18l15-1z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
 function stars(n){return '<span class="'+(n>=1?'on':'')+'">'+STARI+'</span><span class="'+(n>=2?'on':'')+'">'+STARI+'</span><span class="'+(n>=3?'on':'')+'">'+STARI+'</span>'}
 function header(){const l=lvl(),nx=LV[l+1]||LV[l],pv=LV[l],p=nx==pv?100:(S.xp-pv)/(nx-pv)*100;
-return `<div class="brandbar"><a href="https://mategenaaraf.github.io/mozakra-belaaba/">← مذاكرة بلعبة</a> <a href="https://mategenaaraf.github.io/site/">← الرجوع للموقع</a></div><div class="top"><h1>🌙 رحلة الترم الأول: إنجليزي خامسة</h1><div><button class="pill btn ghost" data-oc="S.mute=!S.mute;save();home()">${S.mute?'🔇':'🔊'}</button></div></div>
+return `<div class="brandbar"><a href="https://mategenaaraf.github.io/mozakra-belaaba/primary/grade5/index.html">← الصف الخامس</a> <a href="https://mategenaaraf.github.io/mozakra-belaaba/primary/index.html">تغيير الصف</a> <a href="https://mategenaaraf.github.io/site/">← الرجوع للموقع</a></div><div class="top"><h1>🌙 رحلة الترم الأول: إنجليزي خامسة</h1><div><button class="pill btn ghost" data-oc="S.mute=!S.mute;save();home()">${S.mute?'🔇':'🔊'}</button></div></div>
 <div class="note" style="margin-top:6px">تجريبي، يحتاج مراجعة معلم قبل الاستخدام. المرجع للمعلومات وأرقام الصفحات: كتاب English للصف الخامس، الترم الأول، وزارة التربية والتعليم، طبعة 2026/2027. الأسئلة والمشتتات بصياغتنا وتحتاج مراجعة معلم.</div><div class="pw" style="margin-top:6px;justify-content:center"><span class="chip" style="background:#065f46;color:#fff">الترم الأول كامل</span></div>`}
 function foot(){return `<div class="foot">بدون إعلانات. لا نجمع أي بيانات عن التلميذ ولا نطلب اسمًا. التقدم محفوظ على هذا الجهاز فقط. <a href="#" data-oc="return rst(this)">ابدأ من جديد</a></div>`}
 var RS=0;function rst(e){if(!RS){RS=1;e.textContent='اضغط مرة أخرى لمسح التقدم';setTimeout(function(){RS=0},4000);return false}RS=0;S={done:{},xp:0,mute:S.mute,best:0};save();home();return false}
@@ -245,4 +245,5 @@ home();
 
 })();
 
-</script></body></html>
+</script><script>function mbClear(){try{localStorage.removeItem('mbGrade');}catch(e){}}(function(){try{localStorage.setItem('mbStage','p');localStorage.setItem('mbGrade','5');}catch(e){}})();</script>
+</body></html>
