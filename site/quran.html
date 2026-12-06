@@ -339,10 +339,10 @@ quran-madina-html[data-qmh-text-scheme="dark"] .quran-madina-html-letter{
    sura-name text rendered inside it. The pseudo-element paints first (behind the real DOM
    content, per normal paint order - no z-index needed), so the frame renders as a backdrop
    without touching the name text's own visibility. */
-quran-madina-html-line:has(.quran-madina-html-sura-start){
+quran-madina-html-header:has(.quran-madina-html-sura-name){
   position: relative;
 }
-quran-madina-html-line:has(.quran-madina-html-sura-start)::before{
+quran-madina-html-header:has(.quran-madina-html-sura-name)::before{
   content: "";
   position: absolute;
   inset: 0;
