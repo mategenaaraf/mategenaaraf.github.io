@@ -64,23 +64,35 @@
    + ".mgn-s{order:2;flex:none;margin-inline-start:4px;background:#ffffff22;color:#fff;border-radius:6px;padding:3px 6px;font-size:13px;line-height:1.1}"
    + ".mgn-crumb{order:4;flex:1 0 100%;font-size:11px;color:#6b7280;font-family:Cairo,system-ui,sans-serif;padding:7px 10px;background:#f6f3ea;border-top:1px solid #d9e5dd}"
    + ".mgn-crumb a{color:#0d4a3a;text-decoration:none;font-weight:700}"
-   + ".mgn-rel{max-width:820px;margin:26px auto 30px;padding:0 14px;font-family:Cairo,system-ui,sans-serif}"
-   + ".mgn-rel h3{font-size:13px;color:#0d4a3a;margin:0 0 8px}"
-   + ".mgn-rel .r{display:flex;gap:8px;flex-wrap:wrap}"
-   + ".mgn-rel .r a{flex:1 1 30%;min-width:96px;background:#fffdf7;border:1px solid #e2e8e4;border-radius:11px;padding:9px;font-size:11px;font-weight:700;color:#0d4a3a;text-decoration:none;text-align:center;line-height:1.45}"
-   + ".mgn-why{max-width:820px;margin:14px auto 4px;padding:0 14px;font-family:Cairo,system-ui,sans-serif}"
-   + ".mgn-why h2{font-size:16px;color:#0d4a3a;margin:0 0 9px}"
-   + ".mgn-why .c{display:flex;gap:9px;align-items:center;background:#fffdf7;border:1.5px solid #e8dfc4;border-radius:13px;padding:10px;margin-bottom:8px;text-decoration:none}"
-   + ".mgn-why .ic{width:36px;height:36px;border-radius:11px;background:#eef6f0;display:flex;align-items:center;justify-content:center;font-weight:900;color:#0e5c3f;flex:none}"
-   + ".mgn-why b{display:block;font-size:13.5px;color:#0d4a3a}.mgn-why span{display:block;font-size:10.5px;color:#6b7280;margin-top:2px;line-height:1.5}"
+   + ".mgn-rel,.mgn-why{max-width:1040px;margin:22px auto 8px;padding:0 14px;font-family:Cairo,system-ui,sans-serif}"
+   + ".mgn-rel{margin:26px auto 30px}"
+   + ".mgn-rel h3,.mgn-why h2{font-size:15px;color:#0d4a3a;margin:0 0 10px;font-weight:800}"
+   + ".mgn-why .cs,.mgn-rel .r{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}"
+   + ".mgn-why .c,.mgn-rel .r a{display:flex;align-items:center;gap:10px;min-width:0;margin:0;background:#fffdf7;border:1.5px solid #e8dfc4;border-radius:13px;padding:11px 12px;min-height:64px;text-decoration:none;color:#0d4a3a;line-height:1.45;box-sizing:border-box}"
+   + ".mgn-rel .r a{justify-content:center;text-align:center;font-size:12px;font-weight:700}"
+   + ".mgn-why .ic{width:38px;height:38px;border-radius:11px;background:#eef6f0;display:flex;align-items:center;justify-content:center;font-weight:900;color:#0e5c3f;flex:none}"
+   + ".mgn-why b{display:block;font-size:13.5px;color:#0d4a3a}"
+   + ".mgn-why span{display:block;font-size:10.5px;color:#6b7280;margin-top:2px;line-height:1.5}"
+   + "@media(max-width:760px){.mgn-why .cs{grid-template-columns:1fr}.mgn-rel .r{grid-template-columns:repeat(2,minmax(0,1fr))}}"
    + ".mgn-ov{position:fixed;inset:0;z-index:100000;background:#0b3a2aee;display:none;padding:18px;font-family:Cairo,system-ui,sans-serif}"
    + ".mgn-ov.on{display:block}.mgn-ov input{width:100%;padding:12px;border-radius:11px;border:0;font:inherit;font-size:15px}"
    + ".mgn-ov .res{margin-top:10px}.mgn-ov .res a{display:block;background:#fff;border-radius:11px;padding:10px 12px;margin-bottom:7px;text-decoration:none;color:#0d4a3a}"
    + ".mgn-ov .res b{font-size:13px}.mgn-ov .res i{display:block;font-size:10.5px;color:#6b7280;font-style:normal;margin-top:2px}"
    + "@media(max-width:420px){.mgn-b{font-size:10.5px}.mgn-g{font-size:9px;padding:4px 3.5px}}";
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
-  var kids = [].slice.call(document.body.children);
-  for (var z = 0; z < kids.length; z++) { var el = kids[z]; if (el.tagName === "SCRIPT" || el.tagName === "STYLE") continue; var tx = (el.textContent || "").trim(); if (tx.indexOf("الرجوع للموقع") > -1 && tx.length < 60 && el.querySelectorAll("a").length <= 1) el.parentNode.removeChild(el); }
+  var backs = [].slice.call(document.querySelectorAll("a"));
+  for (var z = 0; z < backs.length; z++) {
+    var ba = backs[z], bh = ba.getAttribute("href") || "";
+    if ((ba.textContent || "").indexOf("الرجوع للموقع") < 0) continue;
+    if (!/\/site\/?$/.test(bh)) continue;
+    var be = ba.parentNode, bu = 0, bdone = 0;
+    while (be && be !== document.body && bu < 3) {
+      var btx = (be.textContent || "").trim();
+      if (be.querySelectorAll("a").length === 1 && be.querySelectorAll("button,input,select,textarea").length === 0 && btx.length < 60) { be.parentNode.removeChild(be); bdone = 1; break; }
+      be = be.parentNode; bu++;
+    }
+    if (!bdone && ba.parentNode) ba.parentNode.removeChild(ba);
+  }
   var bar = document.createElement("div"); bar.className = "mgn-bar";
   var h = '<a class="mgn-b" href="/site/">ماتيجي نعرف</a><span class="mgn-gs">';
   for (i = 0; i < G.length; i++) h += '<a class="mgn-g' + (G[i][0] === gate ? " on" : "") + '" href="' + (G[i][0] === "quran" ? "/site/quran.html" : G[i][0] === "kids" ? "/site/stories/" : G[i][0] === "study" ? "/mozakra-belaaba/" : G[i][0] === "tools" ? "/site/zakat.html" : "/site/episodes.html") + '">' + G[i][1] + "</a>";
@@ -93,11 +105,12 @@
   }
   if (p === "/site/") {
     var w = document.createElement("div"); w.className = "mgn-why";
-    w.innerHTML = '<h2>إنت جاي النهاردة ليه؟</h2>'
+    w.innerHTML = '<h2>إنت جاي النهاردة ليه؟</h2><div class="cs">'
       + '<a class="c" href="/site/quran.html"><div class="ic">ع</div><div><b>طالب علم</b><span>مصحف وتفسير وأذكار وأحاديث ومتون</span></div></a>'
       + '<a class="c" href="/site/stories/"><div class="ic">أ</div><div><b>أب أو أم</b><span>حكايات مصورة وجزء عم والحروف وألعاب المراجعة</span></div></a>'
-      + '<a class="c" href="/site/zakat.html"><div class="ic">أد</div><div><b>محتاج أداة</b><span>زكاة ومرتب وفواتير وسيرة ذاتية وديون</span></div></a>';
-    document.body.insertBefore(w, document.body.firstChild);
+      + '<a class="c" href="/site/zakat.html"><div class="ic">أد</div><div><b>محتاج أداة</b><span>زكاة ومرتب وفواتير وسيرة ذاتية وديون</span></div></a></div>';
+    var wslot = document.getElementById("mgn-why-slot");
+    if (wslot) { wslot.appendChild(w); } else { document.body.insertBefore(w, document.body.firstChild); }
   }
   document.body.style.paddingTop = bar.offsetHeight + "px";
   var r = REL[cur ? cur[0] : ""];
