@@ -40,7 +40,7 @@ body{background:var(--sand);color:var(--ink);line-height:1.9}
 .play svg{width:22px;height:22px;fill:var(--g1)}
 .prog{flex:1;height:6px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden;cursor:pointer;position:relative}
 .prog i{position:absolute;top:0;right:0;height:100%;width:0;background:var(--gold);border-radius:99px}
-.cnt{color:#9fb3ab;font-size:12px;white-space:nowrap;min-width:64px;text-align:left}
+.cnt{color:#9fb3ab;font-size:11.5px;white-space:nowrap;text-align:left}
 </style>
 </head>
 <body>
@@ -139,7 +139,7 @@ function loadScene(i,autoplay){
  IMG.classList.add("fade");
  setTimeout(()=>{IMG.src=SCENES[i].img;IMG.alt=SCENES[i].alt;IMG.onload=()=>IMG.classList.remove("fade")},160);
  AU.src=SCENES[i].audio;
- CNT.textContent=ar(i+1)+" / "+ar(SCENES.length);
+ CNT.textContent="المشهد "+ar(i+1)+" من "+ar(SCENES.length);
  PREV.disabled=i===0;
  NEXT.disabled=i>=SCENES.length-1;
  FILL.style.width="0";
