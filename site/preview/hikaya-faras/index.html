@@ -12,7 +12,7 @@ body{background:var(--sand);color:var(--ink);line-height:1.9}
 .top{background:var(--g1);color:#e9dfc8;font-size:12.5px;text-align:center;padding:6px 12px;letter-spacing:.2px}
 .wrap{max-width:520px;margin:0 auto;padding-bottom:120px}
 .stage{position:relative;background:var(--g2);overflow:hidden;border-radius:0 0 26px 26px;box-shadow:0 8px 26px rgba(13,74,58,.18)}
-.stage img{display:block;width:100%;aspect-ratio:1080/1585;object-fit:cover;transition:opacity .35s ease}
+.stage img{display:block;width:100%;height:auto;max-height:52vh;object-fit:cover;object-position:center 22%;transition:opacity .35s ease}
 .stage img.fade{opacity:0}
 .dots{position:absolute;bottom:10px;left:0;right:0;display:flex;gap:6px;justify-content:center}
 .dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.45);display:block}
@@ -38,8 +38,8 @@ body{background:var(--sand);color:var(--ink);line-height:1.9}
 .btn:disabled{opacity:.3}
 .play{width:54px;height:54px;background:var(--gold)}
 .play svg{width:22px;height:22px;fill:var(--g1)}
-.prog{flex:1;height:6px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden;cursor:pointer}
-.prog i{display:block;height:100%;width:0;background:var(--gold);border-radius:99px}
+.prog{flex:1;height:6px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden;cursor:pointer;position:relative}
+.prog i{position:absolute;top:0;right:0;height:100%;width:0;background:var(--gold);border-radius:99px}
 .cnt{color:#9fb3ab;font-size:12px;white-space:nowrap;min-width:64px;text-align:left}
 </style>
 </head>
@@ -47,13 +47,13 @@ body{background:var(--sand);color:var(--ink);line-height:1.9}
 <div class="top">نموذج تجريبي للمراجعة — مشهدان من ثمانية</div>
 <div class="wrap">
 
+<div class="title"><span class="v">التعاون</span><h1>فرس النهر والغزالة والزرافة</h1></div>
 <div class="stage">
  <img id="img" src="scene1.jpg" alt="غزالة وزرافة في الغابة">
  <div class="dots" id="dots"></div>
  <button class="start" id="startBtn"><span>▶ ابدأ الحكاية</span></button>
 </div>
 
-<div class="title"><span class="v">التعاون</span><h1>فرس النهر والغزالة والزرافة</h1></div>
 <div class="txt" id="txt"></div>
 
 <p class="note">الصور والأصوات مولّدة بالذكاء الاصطناعي، والفكرة مقتبسة من «حكايات عمو محمود للأطفال».<br><b>ركن الحكايات — ماتيجي نعرف</b></p>
