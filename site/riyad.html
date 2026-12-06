@@ -33,4 +33,5 @@ L.innerHTML=h;document.getElementById('prog').textContent='حفظت '+AR(done.si
 function op(i){open=open===i?-1:i;draw();if(open>=0){const e=document.querySelectorAll('.bab')[i];e&&e.scrollIntoView()}}
 function tg(n){done.has(n)?done.delete(n):done.add(n);localStorage.setItem(K,JSON.stringify([...done]));draw()}
 Q.addEventListener('input',()=>{lim=50;draw()});draw();
-</script></body></html>
+</script><script src="/site/nav.js" defer></script>
+</body></html>

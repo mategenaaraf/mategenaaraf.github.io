@@ -23,4 +23,5 @@ try{const r=await fetch('https://quranenc.com/api/v1/translation/sura/arabic_moy
 O.innerHTML=d.map(a=>'<div class="card"><span class="num">'+AR(a.aya)+'</span><div class="ar">'+e(a.arabic_text)+'</div><div class="tf">'+e(a.translation)+'</div></div>').join('')}
 catch(x){O.innerHTML='<div class="card">تعذّر تحميل التفسير الآن. تأكد من الاتصال وحاول مرة أخرى.</div>'}}
 S.addEventListener('change',load);const h=+location.hash.slice(1);if(h>=1&&h<=114)S.value=h;load();
-</script></body></html>
+</script><script src="/site/nav.js" defer></script>
+</body></html>
