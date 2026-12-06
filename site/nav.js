@@ -79,13 +79,13 @@
    + ".mgn-ov .res{margin-top:10px}.mgn-ov .res a{display:block;background:#fff;border-radius:11px;padding:10px 12px;margin-bottom:7px;text-decoration:none;color:#0d4a3a}"
    + ".mgn-ov .res b{font-size:13px}.mgn-ov .res i{display:block;font-size:10.5px;color:#6b7280;font-style:normal;margin-top:2px}"
    + "@media(max-width:420px){.mgn-b{font-size:10.5px}.mgn-g{font-size:9px;padding:4px 3.5px}}";
-  css += ".mgn-gs{gap:6px;padding:2px 0 1px;justify-content:flex-start;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}"
-   + ".mgn-g{flex:1 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:34px;padding:5px 11px;border-radius:10px;font-size:12.5px;font-weight:800;color:#fff;border:2px solid transparent;scroll-snap-align:center;box-sizing:border-box;background:var(--gc,#14806f)}"
-   + ".mgn-g::before{content:var(--gi,\"\");font-size:14px;line-height:1}"
-   + ".mgn-g[data-k=quran]{--gc:#14806f;--gi:\"📖\"}.mgn-g[data-k=kids]{--gc:#c8661f;--gi:\"🧸\"}.mgn-g[data-k=study]{--gc:#7a4fb8;--gi:\"🎓\"}.mgn-g[data-k=tools]{--gc:#2f6fb5;--gi:\"🧰\"}.mgn-g[data-k=episodes]{--gc:#1b6b4a;--gi:\"🎬\"}"
-   + ".mgn-g.on{background:var(--gc);color:#fff;border-color:#f2c14e;box-shadow:0 0 0 2px #f2c14e55;font-weight:900}"
-   + ".mgn-g:not(.on){opacity:.88}"
-   + "@media(max-width:420px){.mgn-g{font-size:12px;padding:5px 10px}}";
+  css += ".mgn-bar .mgn-gs{gap:6px;padding:2px 0 1px;justify-content:flex-start;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}"
+   + ".mgn-bar .mgn-g{flex:1 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:34px;padding:5px 11px;border-radius:10px;font-size:12.5px;font-weight:800;color:#fff;border:2px solid transparent;scroll-snap-align:center;box-sizing:border-box;background:var(--gc,#14806f)}"
+   + ".mgn-bar .mgn-g::before{content:var(--gi,\"\");font-size:14px;line-height:1}"
+   + ".mgn-bar .mgn-g[data-k=quran]{--gc:#14806f;--gi:\"📖\"}.mgn-g[data-k=kids]{--gc:#c8661f;--gi:\"🧸\"}.mgn-g[data-k=study]{--gc:#7a4fb8;--gi:\"🎓\"}.mgn-g[data-k=tools]{--gc:#2f6fb5;--gi:\"🧰\"}.mgn-g[data-k=episodes]{--gc:#1b6b4a;--gi:\"🎬\"}"
+   + ".mgn-bar .mgn-g.on{background:var(--gc);color:#fff;border-color:#f2c14e;box-shadow:0 0 0 2px #f2c14e55;font-weight:900}"
+   + ".mgn-bar .mgn-g:not(.on){opacity:.88}"
+   + "@media(max-width:420px){.mgn-bar .mgn-g{font-size:12px;padding:5px 10px}}";
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
   var backs = [].slice.call(document.querySelectorAll("a"));
   for (var z = 0; z < backs.length; z++) {
