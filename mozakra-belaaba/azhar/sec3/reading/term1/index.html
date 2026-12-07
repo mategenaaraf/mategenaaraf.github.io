@@ -59,6 +59,9 @@ details .book{font-size:.95rem;line-height:2;margin:8px 0 0;color:#1f2937}
 .tab{font:inherit;border:0;border-radius:999px;padding:9px 16px;font-weight:800;font-size:.9rem;cursor:pointer;background:#ffffff22;color:#fff;min-height:44px}
 .tab.on{background:var(--gold);color:#3b2a00}
 @media (max-width:420px){.qtxt{font-size:1.02rem}.wrap{padding:12px 10px 40px}.card{padding:14px}}
+.sectabs{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap}
+.sectab{font:inherit;font-weight:700;font-size:.95rem;padding:9px 16px;border-radius:999px;border:2px solid #0f6b4f;background:#fff;color:#0f6b4f;cursor:pointer}
+.sectab.on{background:#0f6b4f;color:#fff}
 </style>
 </head>
 <body>
@@ -249,12 +252,25 @@ function startMixed(){
   buildTabs(); renderQuestion();
 }
 
+var SECT='';
 function buildTabs(){
   const box = $('tabs');
   box.classList.remove('hide');
   box.innerHTML = '';
   {
-    DATA.levels.forEach((l, i) => {
+    const bar = document.createElement('div');
+    bar.className = 'sectabs';
+    [['','كل الأسئلة'],['mot','📖 المطالعة'],['ins','✍️ الإنشاء']].forEach(function(pair){
+      const sb = document.createElement('button'); sb.type='button';
+      sb.className = 'sectab' + (SECT===pair[0] ? ' on' : '');
+      sb.textContent = pair[1];
+      sb.addEventListener('click', function(){ SECT = pair[0]; buildTabs(); });
+      bar.appendChild(sb);
+    });
+    box.appendChild(bar);
+  }
+  {
+    DATA.levels.filter(function(l){return !SECT || l.id.indexOf(SECT)===0;}).forEach((l) => { const i = DATA.levels.indexOf(l);
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'tab' + (!mixed && i === li ? ' on' : '');
