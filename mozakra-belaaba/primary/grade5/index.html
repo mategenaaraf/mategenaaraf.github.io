@@ -6,12 +6,12 @@
 .big b{font-size:1.3rem}.foot{color:#d1fae5;font-size:.8rem;text-align:center;margin-top:18px;line-height:1.8}
 .back{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}.back a,.back button{color:#fde68a;font-weight:800;text-decoration:none;background:#ffffff22;border:0;border-radius:999px;padding:6px 12px;display:inline-block;font-family:inherit;font-size:.92rem;cursor:pointer}
 .card.hl{background:#fef3c7}.grid{display:grid;gap:10px;grid-template-columns:1fr 1fr}@media(max-width:520px){.grid{grid-template-columns:1fr}}
-.grid .card{margin:0}</style></head><body><div class="w">
+.grid .card{margin:0}.tabs{display:flex;gap:8px;margin:0 0 12px}.tab{flex:1;font-family:inherit;font-size:1rem;font-weight:800;border:0;border-radius:14px;padding:10px 12px;background:#ffffff22;color:#fde68a;cursor:pointer}.tab.on{background:#fde68a;color:#065f46}.tab small{display:block;font-weight:600;font-size:.78rem;margin-top:2px}</style></head><body><div class="w">
 <div class="back"><a href="../index.html">← الابتدائي</a> <a href="../index.html" onclick="mbClear()">تغيير الصف</a></div>
 <h1>الصف الخامس الابتدائي</h1>
 <p class="sub">مواد الصف الخامس الابتدائي بس — اختر المادة:</p>
 <div class="note">نسخة تجريبية: الأسئلة تحتاج مراجعة معلم قبل الاستخدام، وتقسيم الشهور اقتراحنا وليس رسميًا.</div>
-<a class="card" href="exam/index.html" style="background:#fef3c7;border:2px solid #f59e0b"><b>🎯 امتحان مجمّع — كل المواد</b><small>٤٥ سؤالًا من ٩ مواد، بالنجوم على نتيجتك</small></a><a class="card" href="../../azhar/grade5/arabic/term1/index.html"><b>اللغة العربية</b><small>بنك الترم الأول</small></a>
+<div class="tabs" role="tablist"><button class="tab on" data-t="azhar" role="tab" aria-selected="true">أزهر<small>بنوك المراجعة</small></button><button class="tab" data-t="min" role="tab" aria-selected="false">منهج الوزارة<small>نفس المواد</small></button></div><div id="azharList"><a class="card" href="exam/index.html" style="background:#fef3c7;border:2px solid #f59e0b"><b>🎯 امتحان مجمّع — كل المواد</b><small>٤٥ سؤالًا من ٩ مواد، بالنجوم على نتيجتك</small></a><a class="card" href="../../azhar/grade5/arabic/term1/index.html"><b>اللغة العربية</b><small>بنك الترم الأول</small></a>
 <a class="card" href="../../azhar/grade5/english/term1/index.html"><b>اللغة الإنجليزية</b><small>بنك الترم الأول</small></a>
 <a class="card" href="../../azhar/grade5/math/december/index.html"><b>الرياضيات</b><small>مراجعة ديسمبر</small></a>
 <a class="card" href="../../azhar/grade5/science/october/index.html"><b>العلوم</b><small>مراجعة أكتوبر</small></a>
@@ -19,7 +19,15 @@
 <a class="card" href="../../azhar/grade5/science/december/index.html"><b>العلوم</b><small>مراجعة ديسمبر</small></a>
 <a class="card" href="../../azhar/grade5/social/october/index.html"><b>الدراسات الاجتماعية</b><small>مراجعة أكتوبر</small></a>
 <a class="card" href="../../azhar/grade5/social/november/index.html"><b>الدراسات الاجتماعية</b><small>مراجعة نوفمبر</small></a>
-<a class="card" href="../../azhar/grade5/social/december/index.html"><b>الدراسات الاجتماعية</b><small>مراجعة ديسمبر</small></a>
+<a class="card" href="../../azhar/grade5/social/december/index.html"><b>الدراسات الاجتماعية</b><small>مراجعة ديسمبر</small></a></div><div id="minList" hidden><a class="card" href="../../ministry/grade5/arabic/term1/index.html"><b>اللغة العربية</b><small>بنك الترم الأول</small></a>
+<a class="card" href="../../ministry/grade5/english/term1/index.html"><b>اللغة الإنجليزية</b><small>بنك الترم الأول</small></a>
+<a class="card" href="../../ministry/grade5/math/december/index.html"><b>الرياضيات</b><small>مراجعة ديسمبر</small></a>
+<a class="card" href="../../ministry/grade5/science/october/index.html"><b>العلوم</b><small>مراجعة أكتوبر</small></a>
+<a class="card" href="../../ministry/grade5/science/november/index.html"><b>العلوم</b><small>مراجعة نوفمبر</small></a>
+<a class="card" href="../../ministry/grade5/science/december/index.html"><b>العلوم</b><small>مراجعة ديسمبر</small></a>
+<a class="card" href="../../ministry/grade5/social/october/index.html"><b>الدراسات الاجتماعية</b><small>مراجعة أكتوبر</small></a>
+<a class="card" href="../../ministry/grade5/social/november/index.html"><b>الدراسات الاجتماعية</b><small>مراجعة نوفمبر</small></a>
+<a class="card" href="../../ministry/grade5/social/december/index.html"><b>الدراسات الاجتماعية</b><small>مراجعة ديسمبر</small></a></div>
 <div class="foot">لا نجمع أي بيانات عن التلميذ.</div>
 </div><script>function mbClear(){try{localStorage.removeItem('mbGrade');}catch(e){}}
-(function(){try{localStorage.setItem('mbStage','p');localStorage.setItem('mbGrade','5');}catch(e){}})();</script></body></html>
+(function(){try{localStorage.setItem('mbStage','p');localStorage.setItem('mbGrade','5');}catch(e){}})();</script><script>(function(){var b=document.querySelectorAll('.tab'),A=document.getElementById('azharList'),M=document.getElementById('minList');function go(k){A.hidden=(k!=='azhar');M.hidden=(k!=='min');for(var i=0;i<b.length;i++){var on=b[i].getAttribute('data-t')===k;b[i].className='tab'+(on?' on':'');b[i].setAttribute('aria-selected',on?'true':'false')}try{localStorage.setItem('mbTrack',k)}catch(e){}}for(var i=0;i<b.length;i++){b[i].onclick=function(){go(this.getAttribute('data-t'))}}var s='azhar';try{s=localStorage.getItem('mbTrack')||'azhar'}catch(e){}go(s)})();</script></body></html>
