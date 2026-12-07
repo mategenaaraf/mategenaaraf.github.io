@@ -1,18 +1,23 @@
 /* ماتيجي نعرف — service worker
    بيدير تلات حاجات: تثبيت الموقع على الموبايل، فتح الصفحات بدون نت، وإشعارات مذكّر صلة الرحم.
    لو حصل تعديل في الملف ده، غيّر رقم النسخة في CACHE. */
-const CACHE = 'site-v6';
+const CACHE = 'site-v7';
 const SHELL = [
   '/site/',
   '/site/index.html',
   '/site/sila.html',
   '/site/manifest.webmanifest',
+  '/site/sila.webmanifest',
+  '/site/cv/manifest.webmanifest',
+  '/site/install.js',
   '/site/pwa.js',
   '/site/icons/icon-192.png',
   '/site/icons/icon-512.png',
   '/site/icons/apple-touch-icon.png',
   '/site/icons/sila-192.png',
-  '/site/icons/sila-512.png'
+  '/site/icons/sila-512.png',
+  '/site/icons/cv-192.png',
+  '/site/icons/cv-512.png'
 ];
 const FALLBACK = '/site/';
 

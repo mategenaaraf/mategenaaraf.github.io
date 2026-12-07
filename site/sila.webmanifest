@@ -1,0 +1,19 @@
+{
+  "name": "مذكّر صلة الرحم — ماتيجي نعرف",
+  "short_name": "صلة الرحم",
+  "description": "سجّل أحبابك وخلّي موبايلك يفكّرك بصلة الرحم — مجانًا ومن غير حساب.",
+  "lang": "ar",
+  "dir": "rtl",
+  "id": "/site/sila.html",
+  "start_url": "/site/sila.html",
+  "scope": "/site/sila.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7f0e4",
+  "theme_color": "#0d4a3a",
+  "categories": ["lifestyle", "education"],
+  "icons": [
+    { "src": "/site/icons/sila-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/site/icons/sila-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
