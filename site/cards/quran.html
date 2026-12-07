@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-mgn="search">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -125,6 +125,69 @@ main{position:relative;max-width:620px;margin:-48px auto 0;padding:0 12px 26px}
 .ep .src{font-size:10.5px;color:#8a7a45;display:block;margin-top:3px}
 @media(max-width:380px){.times b{font-size:11px}.times small{font-size:9.5px}.times div{padding:5px 0}}
 @media(min-width:600px){.tile{min-height:104px}.tile h3{font-size:19px}}
+/* ===== item cards v2 — fix package ===== */
+.wrap{max-width:620px}
+.list{display:grid;grid-template-columns:1fr;gap:10px;background:none;border:0;box-shadow:none;border-radius:0;overflow:visible}
+.row{display:flex;align-items:center;gap:11px;padding:12px 13px;border:1px solid #e9dfc8;border-bottom:1px solid #e9dfc8;border-radius:16px;background:var(--card);box-shadow:0 4px 12px #0b3a2e0f;min-height:76px;transition:box-shadow .18s,transform .18s,border-color .18s}
+.row:last-child{border-bottom:1px solid #e9dfc8}
+.row .ic{width:42px;height:42px;flex:none;border-radius:13px;background:#f2ecdb;color:#0d4a3a;display:grid;place-items:center}
+.row .tx{min-width:0;flex:1}
+.row b{font-size:15px;line-height:1.45}
+.row small{font-size:11.5px;line-height:1.55}
+.row .ch{margin-inline-start:0;width:26px;height:26px;border-radius:50%;background:#0d4a3a12;color:#0d4a3a;display:grid;place-items:center;flex:none}
+.row .pill{margin-inline-start:0}
+.row .src a{text-decoration:none}
+.epcard{display:flex;flex-direction:column;gap:5px;min-width:0}
+.epcard .row{width:100%}
+.epcard>.src{font-size:10.5px;color:#8a7a45;text-decoration:none;padding:0 9px;display:block;line-height:1.55}
+@media(hover:hover){.epcard>.src:hover{text-decoration:underline}}
+.apps{display:grid;grid-template-columns:1fr;gap:10px}
+.srch{position:sticky;top:52px;z-index:20}
+@media(min-width:760px){
+ .wrap{max-width:1040px;padding:16px 20px 44px}
+ .list{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .apps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .row{min-height:88px;padding:14px 15px}
+ .row b{font-size:15.5px}
+ .row small{font-size:12px}
+ .row .ic{width:46px;height:46px;border-radius:14px}
+ .grp{font-size:14px;margin:22px 6px 10px}
+ .chead{padding:22px 22px 24px}
+ .chead h1{font-size:25px}
+ .chead p{font-size:13px}
+ .navend{margin-top:22px}
+}
+@media(hover:hover) and (min-width:760px){
+ .row:hover{transform:translateY(-2px);box-shadow:0 12px 24px #0b3a2e1c;border-color:#d9cba6}
+}
+@media(min-width:1180px){
+ .wrap{max-width:1180px}
+ .list{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .apps{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:400px){
+ .row{gap:9px;padding:11px;min-height:72px}
+ .row .ic{width:38px;height:38px;border-radius:11px}
+ .row b{font-size:14px}
+ .row small{font-size:11px}
+ .chead h1{font-size:20px}
+ .grp{font-size:12.5px}
+}
+
+/* ===== stories grid ===== */
+.stgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.stcard{display:flex;flex-direction:column;background:var(--card);border:1px solid #e9dfc8;border-radius:16px;overflow:hidden;box-shadow:0 4px 12px #0b3a2e0f;text-decoration:none;color:inherit;transition:box-shadow .18s,transform .18s,border-color .18s}
+.pst{position:relative;display:block;aspect-ratio:9/16;background:#0b1f1a;overflow:hidden}
+.pst img{width:100%;height:100%;object-fit:cover;display:block}
+.pst.fit img{object-fit:contain}
+.pst .ord{position:absolute;inset-block-start:7px;inset-inline-start:7px;background:#082d24d9;color:#f2c14e;font-size:9.5px;font-weight:800;border-radius:999px;padding:3px 8px;max-width:88%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pst .pl{position:absolute;inset-block-end:7px;inset-inline-end:7px;width:26px;height:26px;border-radius:50%;background:#f2c14ee6;color:#082d24;display:grid;place-items:center}
+.stx{display:block;padding:9px 10px 11px}
+.stx b{display:block;font-size:13px;font-weight:800;color:var(--g);line-height:1.4}
+.stx small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:10.5px;color:var(--muted);margin-top:3px;line-height:1.55}
+@media(min-width:760px){.stgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.stx b{font-size:14px}.stx small{font-size:11.5px}}
+@media(min-width:1180px){.stgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(hover:hover) and (min-width:760px){.stcard:hover{transform:translateY(-2px);box-shadow:0 12px 24px #0b3a2e1c;border-color:#d9cba6}}
 </style>
 </head>
 <body>
@@ -140,7 +203,7 @@ main{position:relative;max-width:620px;margin:-48px auto 0;padding:0 12px 26px}
   <span class="cnt">١١ صفحة</span>
 </header>
 <div class="wrap">
-  <div class="grp"><span class="dot"></span>المصحف والتلاوة</div><div class="list"><a class="row" href="../quran.html"><span class="tx"><b>المصحف</b><small>مصحف المدينة بالتلاوة ومعلّم التلاوة</small></span><span class="ch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span></a><a class="row" href="../khatma.html"><span class="tx"><b>ورد الختمة</b><small>اختر ختمتك ويحسب الورد اليومي</small></span><span class="ch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span></a><a class="row" href="../juz.html"><span class="tx"><b>حفظ جزء عمّ</b><small>بصوت الحصري المعلّم، آية بآية</small></span><span class="ch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span></a></div><div class="grp"><span class="dot"></span>العبادات اليومية</div><div class="list"><a class="row" href="../prayer.html"><span class="tx"><b>مواقيت الصلاة</b><small>مدن مصر، مع عداد للصلاة الجاية</small></span><span class="ch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span></a><a class="row" href="../adhkar.html"><span class="tx"><b>الأذكار</b><small>صباح ومساء ونوم، بمصادرها</small></span><span class="ch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span></a><a class="row" href="../worship.html"><span class="tx"><b>سجل العبادات</b><small>تابع صلاتك وأذكارك كل يوم</small></span><span class="ch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span></a><a class="row" href="../imsakiya.html"><span class="tx"><b>إمساكية رجب وشعبان ورمضان</b><small>١٤٤٨ هـ — الجدول كامل</small></span><span class="ch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span></a><a class="row" href="../zakat.html"><span class="tx"><b>حاسبة الزكاة</b><small>حسب فتاوى دار الإفتاء</small></span><span class="ch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span></a></div><div class="grp"><span class="dot"></span>التجويد والحروف</div><div class="list"><a class="row" href="../tuhfa.html"><span class="tx"><b>تحفة الأطفال</b><small>اسمع وكرر واختبر نفسك، مجانًا</small></span><span class="ch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span></a><a class="row" href="../horuf.html"><span class="tx"><b>الحروف مع الحركات</b><small>اسمع وكرر واختبر نفسك، مجانًا</small></span><span class="ch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span></a><a class="row" href="../hifz.html"><span class="tx"><b>خطة الحفظ</b><small>اختار من فين لفين وكم كل يوم</small></span><span class="ch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span></a></div>
+  <div class="grp"><span class="dot"></span>المصحف والتلاوة</div><div class="list"><a class="row" href="/site/quran.html"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 6.5C10.5 5 8.5 4.6 4 4.6v13.2c4.5 0 6.5.4 8 1.9 1.5-1.5 3.5-1.9 8-1.9V4.6c-4.5 0-6.5.4-8 1.9z"/><path d="M12 6.5v13.2"/></svg></span><span class="tx"><b>المصحف</b><small>مصحف المدينة بالتلاوة ومعلّم التلاوة</small></span><span class="ch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span></a><a class="row" href="/site/khatma.html"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 6.5C10.5 5 8.5 4.6 4 4.6v13.2c4.5 0 6.5.4 8 1.9 1.5-1.5 3.5-1.9 8-1.9V4.6c-4.5 0-6.5.4-8 1.9z"/><path d="M12 6.5v13.2"/></svg></span><span class="tx"><b>ورد الختمة</b><small>اختر ختمتك ويحسب الورد اليومي</small></span><span class="ch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span></a><a class="row" href="/site/juz.html"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 6.5C10.5 5 8.5 4.6 4 4.6v13.2c4.5 0 6.5.4 8 1.9 1.5-1.5 3.5-1.9 8-1.9V4.6c-4.5 0-6.5.4-8 1.9z"/><path d="M12 6.5v13.2"/></svg></span><span class="tx"><b>حفظ جزء عمّ</b><small>بصوت الحصري المعلّم، آية بآية</small></span><span class="ch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span></a></div><div class="grp"><span class="dot"></span>العبادات اليومية</div><div class="list"><a class="row" href="/site/prayer.html"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.4V12l3.3 2"/></svg></span><span class="tx"><b>مواقيت الصلاة</b><small>مدن مصر، مع عداد للصلاة الجاية</small></span><span class="ch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span></a><a class="row" href="/site/adhkar.html"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.4V12l3.3 2"/></svg></span><span class="tx"><b>الأذكار</b><small>صباح ومساء ونوم، بمصادرها</small></span><span class="ch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span></a><a class="row" href="/site/worship.html"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.4V12l3.3 2"/></svg></span><span class="tx"><b>سجل العبادات</b><small>تابع صلاتك وأذكارك كل يوم</small></span><span class="ch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span></a><a class="row" href="/site/imsakiya.html"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.4V12l3.3 2"/></svg></span><span class="tx"><b>إمساكية رجب وشعبان ورمضان</b><small>١٤٤٨ هـ — الجدول كامل</small></span><span class="ch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span></a><a class="row" href="/site/sila.html"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.4V12l3.3 2"/></svg></span><span class="tx"><b>مذكّر صلة الرحم</b><small>يفكّرك بأحبابك في الوقت الصح، مجانًا</small></span><span class="ch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span></a></div><div class="grp"><span class="dot"></span>التجويد والحروف</div><div class="list"><a class="row" href="/site/tuhfa.html"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4.2 14.5v-2.2a7.8 7.8 0 0 1 15.6 0v2.2"/><rect x="2.4" y="13.4" width="4.4" height="7" rx="2.2"/><rect x="17.2" y="13.4" width="4.4" height="7" rx="2.2"/></svg></span><span class="tx"><b>تحفة الأطفال</b><small>اسمع وكرر واختبر نفسك، مجانًا</small></span><span class="ch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span></a><a class="row" href="/site/horuf.html"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4.2 14.5v-2.2a7.8 7.8 0 0 1 15.6 0v2.2"/><rect x="2.4" y="13.4" width="4.4" height="7" rx="2.2"/><rect x="17.2" y="13.4" width="4.4" height="7" rx="2.2"/></svg></span><span class="tx"><b>الحروف مع الحركات</b><small>اسمع وكرر واختبر نفسك، مجانًا</small></span><span class="ch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span></a><a class="row" href="/site/hifz.html"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4.2 14.5v-2.2a7.8 7.8 0 0 1 15.6 0v2.2"/><rect x="2.4" y="13.4" width="4.4" height="7" rx="2.2"/><rect x="17.2" y="13.4" width="4.4" height="7" rx="2.2"/></svg></span><span class="tx"><b>خطة الحفظ</b><small>اختار من فين لفين وكم كل يوم</small></span><span class="ch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span></a></div>
   <div class="navend">
     <button onclick="mgnBack()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg> رجوع</button>
     <a class="home" href="../index.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 10.5L12 3l8 7.5"/><path d="M6.5 9.5V20h11V9.5"/></svg> رجوع للموقع</a>
@@ -156,4 +219,5 @@ function mgnExit(){ try{window.close();}catch(e){} setTimeout(function(){var t=d
  if(t){t.textContent='اقفل التاب من فوق، أو اضغط «الموقع» ترجع للرئيسية';t.classList.add('on');setTimeout(function(){t.classList.remove('on')},4000);}},250); }
 </script>
 
+<script src="/site/nav.js" defer></script>
 </body></html>

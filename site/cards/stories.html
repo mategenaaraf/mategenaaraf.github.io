@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-mgn="search">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -125,6 +125,69 @@ main{position:relative;max-width:620px;margin:-48px auto 0;padding:0 12px 26px}
 .ep .src{font-size:10.5px;color:#8a7a45;display:block;margin-top:3px}
 @media(max-width:380px){.times b{font-size:11px}.times small{font-size:9.5px}.times div{padding:5px 0}}
 @media(min-width:600px){.tile{min-height:104px}.tile h3{font-size:19px}}
+/* ===== item cards v2 — fix package ===== */
+.wrap{max-width:620px}
+.list{display:grid;grid-template-columns:1fr;gap:10px;background:none;border:0;box-shadow:none;border-radius:0;overflow:visible}
+.row{display:flex;align-items:center;gap:11px;padding:12px 13px;border:1px solid #e9dfc8;border-bottom:1px solid #e9dfc8;border-radius:16px;background:var(--card);box-shadow:0 4px 12px #0b3a2e0f;min-height:76px;transition:box-shadow .18s,transform .18s,border-color .18s}
+.row:last-child{border-bottom:1px solid #e9dfc8}
+.row .ic{width:42px;height:42px;flex:none;border-radius:13px;background:#f2ecdb;color:#0d4a3a;display:grid;place-items:center}
+.row .tx{min-width:0;flex:1}
+.row b{font-size:15px;line-height:1.45}
+.row small{font-size:11.5px;line-height:1.55}
+.row .ch{margin-inline-start:0;width:26px;height:26px;border-radius:50%;background:#0d4a3a12;color:#0d4a3a;display:grid;place-items:center;flex:none}
+.row .pill{margin-inline-start:0}
+.row .src a{text-decoration:none}
+.epcard{display:flex;flex-direction:column;gap:5px;min-width:0}
+.epcard .row{width:100%}
+.epcard>.src{font-size:10.5px;color:#8a7a45;text-decoration:none;padding:0 9px;display:block;line-height:1.55}
+@media(hover:hover){.epcard>.src:hover{text-decoration:underline}}
+.apps{display:grid;grid-template-columns:1fr;gap:10px}
+.srch{position:sticky;top:52px;z-index:20}
+@media(min-width:760px){
+ .wrap{max-width:1040px;padding:16px 20px 44px}
+ .list{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .apps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .row{min-height:88px;padding:14px 15px}
+ .row b{font-size:15.5px}
+ .row small{font-size:12px}
+ .row .ic{width:46px;height:46px;border-radius:14px}
+ .grp{font-size:14px;margin:22px 6px 10px}
+ .chead{padding:22px 22px 24px}
+ .chead h1{font-size:25px}
+ .chead p{font-size:13px}
+ .navend{margin-top:22px}
+}
+@media(hover:hover) and (min-width:760px){
+ .row:hover{transform:translateY(-2px);box-shadow:0 12px 24px #0b3a2e1c;border-color:#d9cba6}
+}
+@media(min-width:1180px){
+ .wrap{max-width:1180px}
+ .list{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .apps{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:400px){
+ .row{gap:9px;padding:11px;min-height:72px}
+ .row .ic{width:38px;height:38px;border-radius:11px}
+ .row b{font-size:14px}
+ .row small{font-size:11px}
+ .chead h1{font-size:20px}
+ .grp{font-size:12.5px}
+}
+
+/* ===== stories grid ===== */
+.stgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.stcard{display:flex;flex-direction:column;background:var(--card);border:1px solid #e9dfc8;border-radius:16px;overflow:hidden;box-shadow:0 4px 12px #0b3a2e0f;text-decoration:none;color:inherit;transition:box-shadow .18s,transform .18s,border-color .18s}
+.pst{position:relative;display:block;aspect-ratio:9/16;background:#0b1f1a;overflow:hidden}
+.pst img{width:100%;height:100%;object-fit:cover;display:block}
+.pst.fit img{object-fit:contain}
+.pst .ord{position:absolute;inset-block-start:7px;inset-inline-start:7px;background:#082d24d9;color:#f2c14e;font-size:9.5px;font-weight:800;border-radius:999px;padding:3px 8px;max-width:88%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pst .pl{position:absolute;inset-block-end:7px;inset-inline-end:7px;width:26px;height:26px;border-radius:50%;background:#f2c14ee6;color:#082d24;display:grid;place-items:center}
+.stx{display:block;padding:9px 10px 11px}
+.stx b{display:block;font-size:13px;font-weight:800;color:var(--g);line-height:1.4}
+.stx small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:10.5px;color:var(--muted);margin-top:3px;line-height:1.55}
+@media(min-width:760px){.stgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.stx b{font-size:14px}.stx small{font-size:11.5px}}
+@media(min-width:1180px){.stgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(hover:hover) and (min-width:760px){.stcard:hover{transform:translateY(-2px);box-shadow:0 12px 24px #0b3a2e1c;border-color:#d9cba6}}
 </style>
 </head>
 <body>
@@ -137,10 +200,33 @@ main{position:relative;max-width:620px;margin:-48px auto 0;padding:0 12px 26px}
 <header class="chead" style="background:linear-gradient(150deg,#7a4414,#552d0c)">
   <div class="row1"><span class="ic"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3.2l2.7 5.7 6.2.8-4.6 4.3 1.2 6.2L12 17.2 6.5 20.2l1.2-6.2L3.1 9.7l6.2-.8z"/></svg></span><h1>قصص وحكايات</h1></div>
   <p>حكايات مصورة للأطفال: الرحمة والأمانة والصدق</p>
-  <span class="cnt">١٩ حكاية مصورة</span>
+  <span class="cnt">٢١ حكاية مصورة</span>
 </header>
 <div class="wrap">
-  <div class="grp"><span class="dot"></span>ركن الحكايات</div><div class="list"><a class="row" href="../stories/index.html"><span class="tx"><b>كل الحكايات</b><small>١٩ حكاية مصورة للأطفال، بالصوت والصورة</small></span><span class="ch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span></a><a class="row" href="../stories/fil.html"><span class="tx"><b>قصة أصحاب الفيل</b><small>حكاية مصورة كاملة</small></span><span class="ch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span></a></div>
+  <div class="grp"><span class="dot"></span>ركن الحكايات — اضغط على أي حكاية تفتحها</div>
+  <div class="stgrid">
+    <a class="stcard" href="/site/stories/index.html#ep1"><span class="pst"><img src="../stories/media/ep1-poster.jpg" alt="القطة الرحيمة" loading="lazy"><span class="ord">الحكاية الأولى</span><span class="pl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M9 6.5l8 5.5-8 5.5z"/></svg></span></span><span class="stx"><b>القطة الرحيمة</b><small>حكاية صغيرة عن الرحمة، ومعاها حديث من النبي ﷺ. · ١:٣١</small></span></a>
+    <a class="stcard" href="/site/stories/index.html#ep2"><span class="pst"><img src="../stories/media/ep2-poster.jpg" alt="اللبن المغشوش" loading="lazy"><span class="ord">الحكاية الثانية</span><span class="pl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M9 6.5l8 5.5-8 5.5z"/></svg></span></span><span class="stx"><b>اللبن المغشوش</b><small>ولد صغير شاف بعينه الغش… وقال الحق قدام السوق كله. حكاية عن الأمانة. · ١:٣٢</small></span></a>
+    <a class="stcard" href="/site/stories/index.html#ep3"><span class="pst"><img src="../stories/media/ep3-poster.jpg" alt="سر الأربعين دينار" loading="lazy"><span class="ord">الحكاية الثالثة</span><span class="pl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M9 6.5l8 5.5-8 5.5z"/></svg></span></span><span class="stx"><b>سر الأربعين دينار</b><small>وعد أمه إنه ما يكذبش… حتى على الحرامية. حكاية عن الصدق. · ١:٣٧</small></span></a>
+    <a class="stcard" href="/site/stories/index.html#ep4"><span class="pst"><img src="../stories/media/ep4-poster.jpg" alt="الحصان الوفي" loading="lazy"><span class="ord">الحكاية الرابعة</span><span class="pl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M9 6.5l8 5.5-8 5.5z"/></svg></span></span><span class="stx"><b>الحصان الوفي</b><small>راجل طيب كان بيدلّل فرسه… والفرس ما نساهوش. حكاية عن الوفاء. · ١:٣٢</small></span></a>
+    <a class="stcard" href="/site/stories/index.html#ep5"><span class="pst"><img src="../stories/media/ep5-poster.jpg" alt="العوض من الله" loading="lazy"><span class="ord">الحكاية الخامسة</span><span class="pl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M9 6.5l8 5.5-8 5.5z"/></svg></span></span><span class="stx"><b>العوض من الله</b><small>صياد عنده لقمة واحدة… وإداها لواحدة محتاجة. حكاية عن الإيثار. · ١:٤١</small></span></a>
+    <a class="stcard" href="/site/stories/index.html#ep6"><span class="pst"><img src="../stories/media/ep6-poster.jpg" alt="جحا والحمار" loading="lazy"><span class="ord">الحكاية السادسة</span><span class="pl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M9 6.5l8 5.5-8 5.5z"/></svg></span></span><span class="stx"><b>جحا والحمار</b><small>مهما عملت… هتلاقي ناس مش عاجبها. حكاية عن إنك تعمل الصح. · ١:٢٥</small></span></a>
+    <a class="stcard" href="/site/stories/index.html#ep7"><span class="pst"><img src="../stories/media/ep7-poster.jpg" alt="فستان العيد" loading="lazy"><span class="ord">الحكاية السابعة</span><span class="pl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M9 6.5l8 5.5-8 5.5z"/></svg></span></span><span class="stx"><b>فستان العيد</b><small>ياسمين اختارت فستان العيد… وبعدين شافت بنت محتاجة. حكاية من ركن الحكايات عن العطاء. · ١:٥٨</small></span></a>
+    <a class="stcard" href="/site/stories/index.html#ep8"><span class="pst"><img src="../stories/media/ep8-poster.jpg" alt="المزارع ومنجم الألماس" loading="lazy"><span class="ord">الحكاية الثامنة</span><span class="pl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M9 6.5l8 5.5-8 5.5z"/></svg></span></span><span class="stx"><b>المزارع ومنجم الألماس</b><small>باع أرضه وسافر يدوّر على كنز… والكنز كان تحت رجليه. حكاية من ركن الحكايات عن القناعة. · ١:٢٠</small></span></a>
+    <a class="stcard" href="/site/stories/index.html#ep9"><span class="pst"><img src="../stories/media/ep9-poster.jpg" alt="فرس النهر والغزالة والزرافة" loading="lazy"><span class="ord">الحكاية التاسعة</span><span class="pl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M9 6.5l8 5.5-8 5.5z"/></svg></span></span><span class="stx"><b>فرس النهر والغزالة والزرافة</b><small>الخرتيت قال «مالي ومال الناس»… وفرس النهر عمل العكس. حكاية من ركن الحكايات عن التعاون. · ١:٣٠</small></span></a>
+    <a class="stcard" href="/site/stories/index.html#ep10"><span class="pst"><img src="../stories/media/ep10-poster.jpg" alt="الراعي الكذاب" loading="lazy"><span class="ord">الحكاية العاشرة</span><span class="pl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M9 6.5l8 5.5-8 5.5z"/></svg></span></span><span class="stx"><b>الراعي الكذاب</b><small>صرخ «أنا بغرق» وهو بيضحك... ولما غرق بجد محدش صدّقه. · ١:٢٨</small></span></a>
+    <a class="stcard" href="/site/stories/index.html#ep11"><span class="pst"><img src="../stories/media/ep11-poster.jpg" alt="لعله خير" loading="lazy"><span class="ord">الحكاية الحادية عشرة</span><span class="pl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M9 6.5l8 5.5-8 5.5z"/></svg></span></span><span class="stx"><b>لعله خير</b><small>الملك قطع صباعه... والوزير قال «لعله خير». وبعدها فهم ليه. · ١:٢٢</small></span></a>
+    <a class="stcard" href="/site/stories/index.html#ep12"><span class="pst"><img src="../stories/media/ep12-poster.jpg" alt="الذئب والحمار" loading="lazy"><span class="ord">الحكاية الثانية عشرة</span><span class="pl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M9 6.5l8 5.5-8 5.5z"/></svg></span></span><span class="stx"><b>الذئب والحمار</b><small>الذئب كان بيستعبده... لحد ما الحمار عرف قوته. · ١:٢٣</small></span></a>
+    <a class="stcard" href="/site/stories/index.html#ep13"><span class="pst"><img src="../stories/media/ep13-poster.jpg" alt="إيثار يفوق الخيال" loading="lazy"><span class="ord">الحكاية الثالثة عشرة</span><span class="pl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M9 6.5l8 5.5-8 5.5z"/></svg></span></span><span class="stx"><b>إيثار يفوق الخيال</b><small>طفّوا النور عشان محدش يتكسف... ولقوا العيش زي ما هو. · ١:١٤</small></span></a>
+    <a class="stcard" href="/site/stories/index.html#ep14"><span class="pst"><img src="../stories/media/ep14-poster.jpg" alt="الملك والكلب" loading="lazy"><span class="ord">الحكاية الرابعة عشرة</span><span class="pl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M9 6.5l8 5.5-8 5.5z"/></svg></span></span><span class="stx"><b>الملك والكلب</b><small>الكلب شرب اللبن المسموم عشان ينقذ صاحبه. · ١:٢١</small></span></a>
+    <a class="stcard" href="/site/stories/index.html#ep15"><span class="pst"><img src="../stories/media/ep15-poster.jpg" alt="لا تنسوا الفقراء" loading="lazy"><span class="ord">الحكاية الخامسة عشرة</span><span class="pl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M9 6.5l8 5.5-8 5.5z"/></svg></span></span><span class="stx"><b>لا تنسوا الفقراء</b><small>جحا اتحرم من الوليمة عشان لبسه... فوقف وقال كلمة خلّت الناس تفكر. · ١:١٩</small></span></a>
+    <a class="stcard" href="/site/stories/index.html#ep16"><span class="pst"><img src="../stories/media/ep16-poster.jpg" alt="أمانة الزوجة" loading="lazy"><span class="ord">الحكاية السادسة عشرة</span><span class="pl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M9 6.5l8 5.5-8 5.5z"/></svg></span></span><span class="stx"><b>أمانة الزوجة</b><small>راجل فقير لقي كيس فيه ألف دينار في الحرم، ومراته قالت له ردّه لأنه مش بتاعنا. الأمانة رجّعت له عشرة آلاف. · ١:٢٢</small></span></a>
+    <a class="stcard" href="/site/stories/index.html#ep17"><span class="pst"><img src="../stories/media/ep17-poster.jpg" alt="الأيام دول" loading="lazy"><span class="ord">الحكاية السابعة عشرة</span><span class="pl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M9 6.5l8 5.5-8 5.5z"/></svg></span></span><span class="stx"><b>الأيام دول</b><small>ست صالحة، جوزها كان غني وبخيل، طرد فقير من بابه وشتمه. دارت الأيام، وبقى هو اللي واقف على الباب يسأل أكل. · ١:٢٠</small></span></a>
+    <a class="stcard" href="/site/stories/index.html#ep18"><span class="pst"><img src="../stories/media/ep18-poster.jpg" alt="ولا يحيق المكر السيئ إلا بأهله" loading="lazy"><span class="ord">الحكاية الثامنة عشرة</span><span class="pl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M9 6.5l8 5.5-8 5.5z"/></svg></span></span><span class="stx"><b>ولا يحيق المكر السيئ إلا بأهله</b><small>حمار كان بيكره الشغل، فحاول يخفف حمله بالمكر ويرمي نفسه في الميّة. المرة الأخيرة حمّلوا له إسفنج، فشرب الميّة وبقى الحمل أتقل، واتعلم الدرس. · ١:٣٢</small></span></a>
+    <a class="stcard" href="/site/stories/index.html#ep51"><span class="pst"><img src="https://i.ytimg.com/vi/V_TTb9LRoQQ/hqdefault.jpg" alt="وأنا بتوضّى... أفضل أرغي من غير حاجة؟" loading="lazy"><span class="ord">الحكاية الحادية والخمسون</span><span class="pl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M9 6.5l8 5.5-8 5.5z"/></svg></span></span><span class="stx"><b>وأنا بتوضّى... أفضل أرغي من غير حاجة؟</b><small>سؤال بيتكرر: أتكلم مع اللي حواليا وأنا بتوضّى؟ الحكاية بتجاوب في دقيقة.</small></span></a>
+    <a class="stcard" href="/site/stories/index.html#ep52"><span class="pst"><img src="https://i.ytimg.com/vi/8HaAaFcc-_M/hqdefault.jpg" alt="المطر نازل وأنا في البيت... وقت مناسب للدعاء؟" loading="lazy"><span class="ord">الحكاية الثانية والخمسون</span><span class="pl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M9 6.5l8 5.5-8 5.5z"/></svg></span></span><span class="stx"><b>المطر نازل وأنا في البيت... وقت مناسب للدعاء؟</b><small>المطر نازل وإنت قاعد في البيت — تعمل إيه في الوقت ده؟ الحكاية بتجاوب في دقيقة.</small></span></a>
+    <a class="stcard" href="/site/stories/fil.html"><span class="pst"><img src="../preview/stories-fil/scene-1.jpg" alt="قصة أصحاب الفيل" loading="lazy"><span class="ord">حكاية مسموعة</span><span class="pl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M9 6.5l8 5.5-8 5.5z"/></svg></span></span><span class="stx"><b>قصة أصحاب الفيل</b><small>حكاية مصورة كاملة من سورة الفيل، بالكلام المصري وبصوت المنشاوي</small></span></a>
+  </div>
   <div class="navend">
     <button onclick="mgnBack()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg> رجوع</button>
     <a class="home" href="../index.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 10.5L12 3l8 7.5"/><path d="M6.5 9.5V20h11V9.5"/></svg> رجوع للموقع</a>
@@ -156,4 +242,5 @@ function mgnExit(){ try{window.close();}catch(e){} setTimeout(function(){var t=d
  if(t){t.textContent='اقفل التاب من فوق، أو اضغط «الموقع» ترجع للرئيسية';t.classList.add('on');setTimeout(function(){t.classList.remove('on')},4000);}},250); }
 </script>
 
+<script src="/site/nav.js" defer></script>
 </body></html>
