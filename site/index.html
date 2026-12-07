@@ -64,6 +64,13 @@ main{position:relative;max-width:620px;margin:-48px auto 0;padding:0 12px 26px}
 .vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .vcap{margin:11px 4px 8px;font-size:12.5px;color:var(--muted);text-align:center;line-height:1.85}
 .vbtn{display:block;text-align:center;background:var(--g);color:#fff;font-weight:700;font-size:13px;padding:11px;border-radius:14px;border:1px solid #0a3b2e}
+@media(min-width:640px){
+.vid{display:flex;align-items:center;gap:26px;padding:22px 26px}
+.vframe{flex:0 0 300px;margin:0}
+.vtxt{flex:1 1 auto;min-width:0;text-align:right}
+.vcap{margin:0 0 14px;text-align:right;font-size:14px;line-height:1.9}
+.vbtn{display:inline-block;padding:11px 26px}
+}
 /* ---------- 7 equal cards ---------- */
 .tiles{display:flex;flex-direction:column;gap:10px}
 .tile{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;min-height:112px;border-radius:21px;padding:14px 14px;
@@ -165,8 +172,9 @@ main{position:relative;max-width:620px;margin:-48px auto 0;padding:0 12px 26px}
   <div class="sec"><span class="dot"></span><h2>الموقع في دقيقة</h2><span class="n">فيديو تعريفي</span></div>
   <div class="vid">
     <div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/7WNh_EORdZQ?rel=0&amp;modestbranding=1" title="ماتيجي نعرف… كنز في إيدك" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-    <p class="vcap">الموقع كله في دقيقة: قرآن وعبادات، مذاكرة وألعاب، كتب وحكايات، وأدوات مجانية — من غير تسجيل ولا إعلانات.</p>
+    <div class="vtxt"><p class="vcap">الموقع كله في دقيقة: قرآن وعبادات، مذاكرة وألعاب، كتب وحكايات، وأدوات مجانية — من غير تسجيل ولا إعلانات.</p>
     <a class="vbtn" href="https://www.youtube.com/@mategenaaraf" target="_blank" rel="noopener">القناة على يوتيوب</a>
+    </div>
   </div>
   <div class="sec"><span class="dot"></span><h2>ابدأ من هنا</h2><span class="n">٧ أقسام</span></div>
   <div class="tiles"><a class="tile" href="cards/quran.html" style="background:linear-gradient(135deg,#0b4a37,#06301f)">
