@@ -182,7 +182,8 @@
       }
       var pct = Math.round(score / N * 100), st = rating(pct);
       countPill.textContent = 'النتيجة';
-      timerPill.textContent = byTime ? '⌛ خلص الوقت' : '⏱ ' + ar(Math.floor((total - Math.max(0, left)) / 60)) + ':' + ar((total - Math.max(0, left)) % 60);
+      var used = total - Math.max(0, left);
+      timerPill.textContent = byTime ? '⌛ خلص الوقت' : '⏱ ' + ar(Math.floor(used / 60)) + ':' + (used % 60 < 10 ? '٠' : '') + ar(used % 60);
       bar.style.width = '100%';
       var h = '<p class="mgnj-big">' + ar(score) + ' / ' + ar(N) + '</p>'
         + '<div class="mgnj-stars">' + stars(st, 3) + '</div>'
