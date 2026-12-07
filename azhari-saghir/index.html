@@ -124,6 +124,7 @@ body.flashbad{animation:flb .45s}@keyframes flb{30%{box-shadow:inset 0 0 90px 30
 .seccard b{display:block;font-size:19px;line-height:1.3}
 .seccard small{display:block;font-size:13px;opacity:.92;margin-top:3px}
 .seccard .meta{display:inline-block;margin-top:10px;background:rgba(255,255,255,.18);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800}
+.seccard .sn2{display:block;font-size:11px;opacity:.8;margin-top:5px;font-weight:600}
 .seccard .go{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:22px;opacity:.85}
 .back{background:#ffffff14;border:1px solid #ffffff33;color:#dff3e7;border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:700;margin-bottom:8px}
 .sj .units button{display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -454,7 +455,7 @@ function bankStats(sec){
   const xs=(window.MGN||[]).filter(m=>sec==="shar"?isShar(m.subject):!isShar(m.subject));
   const subs=new Set(xs.map(m=>m.subject)); let q=xs.reduce((a,m)=>a+(m.n||0),0);
   if(sec==="shar")NATGRADES.forEach(function(gk){
-    natUnits(gk[0]).forEach(function(x){if(x.sec!=="quran"){subs.add(x.sub);q+=x.n}});
+    natUnits(gk[0]).forEach(function(x){if(x.sub!=="القرآن"){subs.add(x.sub);q+=x.n}});
     if(nativeCounts(gk[0]))subs.add("نماذج الأزهر");
   });
   return {subs:subs.size,banks:xs.length,q:q};
@@ -464,8 +465,8 @@ function sections(){
   const a=bankStats("shar"), b=bankStats("gen");
   app.innerHTML=`<h1>📚 مواد المذاكرة</h1><div class="sub">اختار القسم الأول، وبعدها صفك، وبعدها مادتك.</div>
    <div class="seccards">
-     <button class="seccard shar" onclick="setBankSec('shar')"><span class="ic">📖</span><b>رحلة الأزهري الصغير</b><small>القرآن والمواد الشرعية</small><span class="meta">${a.subs} مادة · ${a.q} سؤال</span><span class="go">‹</span></button>
-     <button class="seccard gen" onclick="setBankSec('gen')"><span class="ic">🎯</span><b>مذاكرة بلعبة</b><small>المواد العامة: رياضيات، علوم، دراسات، عربي، إنجليزي</small><span class="meta">${b.subs} مادة · ${b.q} سؤال</span><span class="go">‹</span></button>
+     <button class="seccard shar" onclick="setBankSec('shar')"><span class="ic">📖</span><b>رحلة الأزهري الصغير</b><small>القرآن والمواد الشرعية</small><span class="meta">${a.subs} مادة · ${a.q} سؤال</span><span class="sn2">${a.banks} بنك أسئلة + التربية الدينية + النماذج</span><span class="go">‹</span></button>
+     <button class="seccard gen" onclick="setBankSec('gen')"><span class="ic">🎯</span><b>مذاكرة بلعبة</b><small>المواد العامة: رياضيات، علوم، دراسات، عربي، إنجليزي</small><span class="meta">${b.subs} مادة · ${b.q} سؤال</span><span class="sn2">${b.banks} بنك أسئلة</span><span class="go">‹</span></button>
    </div>
    <div class="warn">القسم بيحدد نوع المواد. المسار (أزهرى / وزارة) بيتحدد جوّه المادة نفسها.</div>
    <div class="warn">نسخة تجريبية — الأسئلة تحتاج مراجعة معلم أو شيخ قبل الاستخدام. راجع دائمًا كتابك.</div>
