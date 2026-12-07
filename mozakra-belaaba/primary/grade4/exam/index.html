@@ -136,7 +136,7 @@ app.innerHTML=header()+`<div class="card"><div class="mascot"><div class="fox">$
 <div class="row" style="margin-top:6px"><b>${TITLES[l]} (مستوى ${DIG(l+1)})</b><span>⭐ ${DIG(S.xp)} نقطة</span></div><div class="xp"><i style="width:${p}%"></i></div></div></div></div>
 ${prof()}<div class="map">${maps}<button class="lv boss ${bossOpen?(S.done.boss?'done':''):'lock'}" data-oc="${bossOpen?"boss()":"toast('أنهِ ٤ مستويات أولًا')"}"><div class="ic">🏆</div><b>التحدي الشهري: امتحان الترم الأول (${DIG(D.exam.length)} سؤال + ${DIG(D.cards.length)} بطاقات تفكير)</b><div class="st">${stars(S.done.boss?S.done.boss.stars:0)}</div></button></div>
 <div class="card badge ${badge?'':'off'}"><div class="big">🏅</div><b>شارة بطل الترم الأول</b><div>${badge?'حصلت عليها!':'أكمل كل المستويات + التحدي الشهري لتفتحها'}</div></div>
-${true?`<div class="card row"><div><b>📄 نسخة الطباعة</b><div style="font-size:.85rem">نفس الأسئلة في كُرّاسة وامتحان ورقي مع نموذج الإجابة. افتح واضغط «اطبع».</div></div><div class="pw"><a class="btn sec" href="booklet.html" target="_blank">الكُرّاسة</a><a class="btn sec" href="exam.html" target="_blank">الامتحان</a></div></div>`:''}`+foot();scrollTo(0,0)}
+''`+foot();scrollTo(0,0)}
 let G;
 function play(id,items){const v=id=='boss'?{id:'boss',title:'التحدي الشهري',q:items}:D.levels.find(x=>x.id==id);
 G={id,v,q:shuf(v.q),i:0,streak:0,maxStreak:0,pts:0,first:0,lens:2,wrong:[],tries:0,used:0};ask()}
