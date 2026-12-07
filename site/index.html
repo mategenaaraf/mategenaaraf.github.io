@@ -58,6 +58,12 @@ main{position:relative;max-width:620px;margin:-48px auto 0;padding:0 12px 26px}
 .sec .dot{width:9px;height:9px;background:var(--gold);transform:rotate(45deg);border-radius:2px;flex:none}
 .sec h2{margin:0;font-size:18px;color:var(--g);font-weight:800}
 .sec .n{margin-inline-start:auto;font-size:11.5px;color:#8a7a45;font-weight:700}
+/* ---------- intro video ---------- */
+.vid{background:var(--card);border:1px solid #efe6d2;border-radius:24px;box-shadow:0 12px 30px #082d2422;padding:12px}
+.vframe{position:relative;width:100%;max-width:300px;margin:0 auto;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#000}
+.vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vcap{margin:11px 4px 8px;font-size:12.5px;color:var(--muted);text-align:center;line-height:1.85}
+.vbtn{display:block;text-align:center;background:var(--g);color:#fff;font-weight:700;font-size:13px;padding:11px;border-radius:14px;border:1px solid #0a3b2e}
 /* ---------- 7 equal cards ---------- */
 .tiles{display:flex;flex-direction:column;gap:10px}
 .tile{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;min-height:112px;border-radius:21px;padding:14px 14px;
@@ -156,6 +162,12 @@ main{position:relative;max-width:620px;margin:-48px auto 0;padding:0 12px 26px}
   <div class="times"><div id="t-fajr"><small>الفجر</small><b>—</b></div><div id="t-sunrise"><small>الشروق</small><b>—</b></div><div id="t-dhuhr"><small>الظهر</small><b>—</b></div><div id="t-asr"><small>العصر</small><b>—</b></div><div id="t-maghrib"><small>المغرب</small><b>—</b></div><div id="t-isha"><small>العشاء</small><b>—</b></div></div>
   <div class="dates"><span class="hj" id="hdate">—</span><span id="gdate">—</span></div>
 </div>
+  <div class="sec"><span class="dot"></span><h2>الموقع في دقيقة</h2><span class="n">فيديو تعريفي</span></div>
+  <div class="vid">
+    <div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/7WNh_EORdZQ?rel=0&amp;modestbranding=1" title="ماتيجي نعرف… كنز في إيدك" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+    <p class="vcap">الموقع كله في دقيقة: قرآن وعبادات، مذاكرة وألعاب، كتب وحكايات، وأدوات مجانية — من غير تسجيل ولا إعلانات.</p>
+    <a class="vbtn" href="https://www.youtube.com/@mategenaaraf" target="_blank" rel="noopener">القناة على يوتيوب</a>
+  </div>
   <div class="sec"><span class="dot"></span><h2>ابدأ من هنا</h2><span class="n">٧ أقسام</span></div>
   <div class="tiles"><a class="tile" href="cards/quran.html" style="background:linear-gradient(135deg,#0b4a37,#06301f)">
       <span class="ic"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 6.5C10.5 5 8.5 4.6 4 4.6v13.2c4.5 0 6.5.4 8 1.9 1.5-1.5 3.5-1.9 8-1.9V4.6c-4.5 0-6.5.4-8 1.9z"/><path d="M12 6.5v13.2"/></svg></span>
