@@ -4,38 +4,39 @@
    لإضافة صفحة جديدة: سطر واحد في P تحت. لا شيء غير كده. */
 (function () {
   if (window.__mgn) return; window.__mgn = 1;
-  var G = [["quran","القرآن والعبادات"],["kids","للأطفال"],["study","المذاكرة"],["tools","الأدوات"],["episodes","الحلقات"]];
+  var SO = document.documentElement.getAttribute("data-mgn") === "search";
+  var G = [["quran","القرآن والعبادات"],["study","ذاكر وراجع"],["games","ألعاب"],["tools","أدوات مجانية"],["stories","قصص وحكايات"],["books","كتب ومسموعة"],["episodes","الحلقات"]];
   var P = [
 ["/site/adhkar.html","quran","أذكار الصباح والمساء من حصن المسلم","أذكار الصباح والمساء والأذكار اليومية من حصن المسلم بشكل سهل ومرتب، مع عداد لكل ذكر ومصدره"],
-["/site/asbab.html","quran","أسباب النزول","أسباب النزول للإمام النووي: النص كاملا مقسما على السور مع بحث."],
-["/site/daa.html","quran","الداء والدواء","الداء والدواء (الجواب الكافي لمن سأل عن الدواء الشافي) لابن القيم: النص كاملا على الفصول م"],
-["/site/feroo.html","quran","ففروا إلى الله","تعريف بكتاب ففروا إلى الله لأبي ذر القلموني، مع وصف مختصر ورابط التحميل المجاني على إسلام "],
+["/site/asbab.html","books","أسباب النزول","أسباب النزول للإمام النووي: النص كاملا مقسما على السور مع بحث."],
+["/site/daa.html","books","الداء والدواء","الداء والدواء (الجواب الكافي لمن سأل عن الدواء الشافي) لابن القيم: النص كاملا على الفصول م"],
+["/site/feroo.html","books","ففروا إلى الله","تعريف بكتاب ففروا إلى الله لأبي ذر القلموني، مع وصف مختصر ورابط التحميل المجاني على إسلام "],
 ["/site/hifz.html","quran","خطة الحفظ",""],
 ["/site/horuf.html","quran","الحروف مع الحركات — اسمع وكرر واختبر نفسك","الحروف العربية مع الفتحة والكسرة والضمة للأطفال: اسمع وكرر واختبر نفسك، مجانًا وبدون تسجيل"],
 ["/site/imsakiya.html","quran","إمساكية رجب وشعبان ورمضان 1448 (2026-2027) مجانًا","إمساكية رجب وشعبان ورمضان 1448 هـ مجانية: مواقيت الفجر والمغرب والعشاء لكل يوم بتوقيت القا"],
 ["/site/juz.html","quran","تحفيظ جزء عم للأطفال بالتكرار","تحفيظ جزء عم سورة سورة بالاستماع والتكرار بصوت الحصري المعلّم، مناسب للأطفال."],
-["/site/kalimat.html","quran","كلمات القرآن","تعريف بكتاب كلمات القرآن تفسير وبيان للشيخ حسنين مخلوف، مع مقتطف قصير من مقدمته ورابط النا"],
+["/site/kalimat.html","books","كلمات القرآن","تعريف بكتاب كلمات القرآن تفسير وبيان للشيخ حسنين مخلوف، مع مقتطف قصير من مقدمته ورابط النا"],
 ["/site/khatma.html","quran","ورد ختمة القرآن اليومي","اختر ختمة القرآن في كام يوم، ويحسب لك الورد اليومي ويفتحه في المصحف، مجانًا وبدون إعلانات."],
-["/site/listen.html","quran","اسمع كتابك — ماتيجي نعرف","كلاسيكيات الأدب العربي صوتًا… مجانًا. البخلاء للجاحظ وكليلة ودمنة، بثلاث أصوات والقراءة بت"],
-["/site/minhaj.html","quran","مختصر منهاج القاصدين","مختصر منهاج القاصدين لنجم الدين ابن قدامة المقدسي: النص كاملا على الفصول مع بحث."],
-["/site/nawawi.html","quran","الأربعون النووية","متن الأربعين النووية للإمام النووي: ٤٢ حديثا بالتشكيل مع تخريج المؤلف، وتتبع ما حفظته."],
+["/site/listen.html","books","اسمع كتابك — ماتيجي نعرف","كلاسيكيات الأدب العربي صوتًا… مجانًا. البخلاء للجاحظ وكليلة ودمنة، بثلاث أصوات والقراءة بت"],
+["/site/minhaj.html","books","مختصر منهاج القاصدين","مختصر منهاج القاصدين لنجم الدين ابن قدامة المقدسي: النص كاملا على الفصول مع بحث."],
+["/site/nawawi.html","books","الأربعون النووية","متن الأربعين النووية للإمام النووي: ٤٢ حديثا بالتشكيل مع تخريج المؤلف، وتتبع ما حفظته."],
 ["/site/prayer.html","quran","مواقيت الصلاة اليوم","مواقيت الصلاة لمدن مصر، والصلاة القادمة تظهر أول ما تفتح الموقع، مع مقارنة بجدول دار الإفت"],
 ["/site/quran.html","quran","القرآن الكريم","المصحف الشريف كاملًا 604 صفحات يعمل بدون إنترنت، واستمع لتلاوة المنشاوي المرتل والحصري الم"],
-["/site/raheeq.html","quran","الرحيق المختوم","تعريف بكتاب الرحيق المختوم في السيرة النبوية للمباركفوري، مع مقتطف قصير من مقدمته ورابط ال"],
-["/site/riyad.html","quran","رياض الصالحين","رياض الصالحين للإمام النووي: النص كاملا مقسما على الأبواب مع بحث وتتبع ما حفظته."],
-["/site/tafsir.html","quran","التفسير الميسر","اقرأ التفسير الميسر لكل آية من القرآن الكريم، من إصدار مجمع الملك فهد، بدون إعلانات."],
-["/site/tawahhum.html","quran","كتاب التوهم","كتاب التوهم للحارث المحاسبي: النص كاملا مقسما لأجزاء مع بحث."],
+["/site/raheeq.html","books","الرحيق المختوم","تعريف بكتاب الرحيق المختوم في السيرة النبوية للمباركفوري، مع مقتطف قصير من مقدمته ورابط ال"],
+["/site/riyad.html","books","رياض الصالحين","رياض الصالحين للإمام النووي: النص كاملا مقسما على الأبواب مع بحث وتتبع ما حفظته."],
+["/site/tafsir.html","books","التفسير الميسر","اقرأ التفسير الميسر لكل آية من القرآن الكريم، من إصدار مجمع الملك فهد، بدون إعلانات."],
+["/site/tawahhum.html","books","كتاب التوهم","كتاب التوهم للحارث المحاسبي: النص كاملا مقسما لأجزاء مع بحث."],
 ["/site/tuhfa.html","quran","تحفة الأطفال في التجويد — اسمع وكرر واختبر نفسك","متن تحفة الأطفال للجمزوري: اسمع وكرر واختبر نفسك، مجانًا وبدون تسجيل."],
-["/site/wabil.html","quran","الوابل الصيب من الكلم الطيب","الوابل الصيب من الكلم الطيب لابن القيم: النص كاملا على الفصول مع بحث."],
-["/site/walad.html","quran","رسالة أيها الولد","رسالة «أيها الولد» للإمام الغزالي: النص كاملا مقسما لفقرات مع بحث."],
+["/site/wabil.html","books","الوابل الصيب من الكلم الطيب","الوابل الصيب من الكلم الطيب لابن القيم: النص كاملا على الفصول مع بحث."],
+["/site/walad.html","books","رسالة أيها الولد","رسالة «أيها الولد» للإمام الغزالي: النص كاملا مقسما لفقرات مع بحث."],
 ["/site/worship.html","quran","سجل العبادات","تابع صلاتك وأذكارك وورد القرآن كل يوم في سجل واحد على جهازك."],
 ["/site/zakat.html","tools","حاسبة الزكاة — احسب زكاتك بسهولة","أدخل أموالك واعرف زكاتك المستحقة في ثوانٍ حسب فتاوى دار الإفتاء المصرية، مجانًا."],
-["/four-houses/","kids","البيوت الأربعة","أسئلة سهلة ومتوسطة وصعبة في أربعة بيوت: العبادات والأخلاق، السيرة والقصص، الحديث، القرآن. "],
-["/site/sila.html","kids","مذكّر صلة الرحم — مجانًا","مذكّر صلة الرحم: سجّل أحبابك، اختر قالب رسالة أو كارت تهنئة باسمهم، وخلّي تقويم موبايلك يف"],
-["/site/stories/","kids","ركن الحكايات — حكايات مصورة للأطفال","٢٠ حكاية مصورة للأطفال بالصوت والصورة: الرحمة، الأمانة، الصدق، الوفاء، الإيثار، العطاء، ال"],
-["/site/stories/fil.html","kids","حكاية الفيل","حكاية مصورة للأطفال عن الرحمة"],
+["/four-houses/","games","البيوت الأربعة","أسئلة سهلة ومتوسطة وصعبة في أربعة بيوت: العبادات والأخلاق، السيرة والقصص، الحديث، القرآن. "],
+["/site/sila.html","tools","مذكّر صلة الرحم — مجانًا","مذكّر صلة الرحم: سجّل أحبابك، اختر قالب رسالة أو كارت تهنئة باسمهم، وخلّي تقويم موبايلك يف"],
+["/site/stories/","stories","ركن الحكايات — حكايات مصورة للأطفال","٢٠ حكاية مصورة للأطفال بالصوت والصورة: الرحمة، الأمانة، الصدق، الوفاء، الإيثار، العطاء، ال"],
+["/site/stories/fil.html","stories","حكاية الفيل","حكاية مصورة للأطفال عن الرحمة"],
 ["/azhari-saghir/","study","رحلة الأزهري الصغير",""],
-["/knowledge-ladder/","study","رحلة المعرفة",""],
+["/knowledge-ladder/","games","رحلة المعرفة",""],
 ["/mozakra-belaaba/","study","مذاكرة بلعبة",""],
 ["/site/cv/","tools","السيرة الذاتية","اكتب سيرتك الذاتية عربي أو إنجليزي وحمّلها PDF"],
 ["/site/debt.html","tools","مدير الديون والأقساط والجمعيات — مجانًا","سجّل فلوسك عند الناس وعليك، وأقساطك المتبقية والجمعيات، في مكان واحد. بياناتك محفوظة على ج"],
@@ -44,14 +45,9 @@
 ["/site/episodes.html","episodes","حلقات ماتيجي نعرف — في عباداتنا ومعاملاتنا","حلقات قصيرة في العبادات والمعاملات بمصادر موثوقة، مع المسابقة الخاصة بكل حلقة."],
 ["/site/","home","ماتيجي نعرف","أسئلة من حياتنا اليومية في العبادات والمعاملات، وإجابات مبسّطة بمصدرها، مع أدوات وألعاب إس"],
 ["/site/privacy.html","home","سياسة الخصوصية","سياسة الخصوصية لخدمة التنبيهات التشغيلية الخاصة بمشروع Project Investigation For All."],
-["/site/sections/quran.html","quran","فهرس القرآن والعبادات","كل صفحات القسم في مكان واحد: المصحف والتفسير، والأذكار والصلوات، والمتون والكتب."],
-["/site/sections/kids.html","kids","فهرس للأطفال","حكايات مصورة وألعاب مراجعة وجزء عم والحروف وصلة الرحم."],
-["/site/sections/study.html","study","فهرس المذاكرة","مسارات مراجعة بالألعاب لكل صف ولكل مادة."],
-["/site/sections/tools.html","tools","فهرس الأدوات","ديون وأقساط وفواتير ومرتب وزكاة وسيرة ذاتية — أدوات مجانية."],
-["/site/sections/episodes.html","episodes","فهرس الحلقات","حلقات ماتيجي نعرف في العبادات والمعاملات، مع المسابقة الخاصة بكل حلقة."]
 ];
   var REL = {"/site/quran.html": ["/site/tafsir.html","/site/khatma.html","/site/kalimat.html"],"/site/tafsir.html": ["/site/quran.html","/site/asbab.html","/site/kalimat.html"],"/site/zakat.html": ["/site/debt.html","/site/salary.html","/site/invoice.html"],"/site/prayer.html": ["/site/adhkar.html","/site/worship.html","/site/imsakiya.html"],"/site/adhkar.html": ["/site/prayer.html","/site/worship.html","/site/nawawi.html"],"/site/juz.html": ["/site/horuf.html","/site/tuhfa.html","/site/stories/"],"/site/horuf.html": ["/site/juz.html","/site/tuhfa.html","/site/stories/"],"/site/tuhfa.html": ["/site/juz.html","/site/horuf.html","/site/nawawi.html"],"/site/hifz.html": ["/site/khatma.html","/site/juz.html","/mozakra-belaaba/"],"/site/listen.html": ["/site/quran.html","/site/tafsir.html","/site/episodes.html"],"/site/episodes.html": ["/site/listen.html","/site/","/site/quran.html"],"/site/salary.html": ["/site/invoice.html","/site/debt.html","/site/cv/"],"/site/invoice.html": ["/site/salary.html","/site/debt.html","/site/cv/"],"/site/debt.html": ["/site/zakat.html","/site/salary.html","/site/invoice.html"],"/site/stories/": ["/site/juz.html","/site/horuf.html","/four-houses/"],"/site/sila.html": ["/site/stories/","/four-houses/","/site/adhkar.html"],"/four-houses/": ["/site/stories/","/site/juz.html","/site/sila.html"],"/mozakra-belaaba/": ["/azhari-saghir/","/knowledge-ladder/","/site/hifz.html"],"/azhari-saghir/": ["/mozakra-belaaba/","/knowledge-ladder/","/site/stories/"],"/knowledge-ladder/": ["/mozakra-belaaba/","/azhari-saghir/","/site/hifz.html"]};
-  var GU = {quran: "/site/sections/quran.html", kids: "/site/sections/kids.html", study: "/site/sections/study.html", tools: "/site/sections/tools.html", episodes: "/site/sections/episodes.html"};
+  var GU = {quran: "/site/cards/quran.html", study: "/site/cards/study.html", games: "/site/cards/games.html", tools: "/site/cards/tools.html", stories: "/site/cards/stories.html", books: "/site/cards/books.html", episodes: "/site/cards/episodes.html"};
   var p = location.pathname.replace(/\/index\.html$/, "/");
   if (p === "/site") p = "/site/";
   var cur = null, i, u;
@@ -60,6 +56,7 @@
   var gate = cur ? cur[1] : "", glabel = "", gurl = "/site/";
   for (i = 0; i < G.length; i++) if (G[i][0] === gate) { glabel = G[i][1]; }
   function n(s) { return (s || "").replace(/[\u064B-\u0652\u0670\u0640]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه"); }
+  if (SO) { mgnSearchOnly(); return; }
   var css = ".mgn-bar{position:fixed;inset-block-start:0;inset-inline:0;z-index:99999;display:flex;flex-wrap:wrap;align-items:center;gap:2px;background:#0e5c3f;padding:7px 6px;font-family:Cairo,system-ui,sans-serif;box-shadow:0 1px 6px #0002}"
    + ".mgn-bar a,.mgn-bar button{text-decoration:none;border:0;background:none;font:inherit;cursor:pointer}"
    + ".mgn-b{order:1;color:#fff;font-weight:900;font-size:11px;white-space:nowrap;margin-inline-end:3px}"
@@ -87,11 +84,21 @@
    + "@media(max-width:420px){.mgn-b{font-size:10.5px}.mgn-g{font-size:9px;padding:4px 3.5px}}";
   css += ".mgn-bar .mgn-gs{gap:6px;padding:2px 0 1px;justify-content:flex-start;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}"
    + ".mgn-bar .mgn-g{flex:1 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:34px;padding:5px 11px;border-radius:10px;font-size:12.5px;font-weight:800;color:#fff;border:2px solid transparent;scroll-snap-align:center;box-sizing:border-box;background:var(--gc,#14806f)}"
-   + ".mgn-bar .mgn-g::before{content:var(--gi,\"\");font-size:14px;line-height:1}"
-   + ".mgn-bar .mgn-g[data-k=quran]{--gc:#14806f;--gi:\"📖\"}.mgn-g[data-k=kids]{--gc:#b4550f;--gi:\"🧸\"}.mgn-g[data-k=study]{--gc:#7a4fb8;--gi:\"🎓\"}.mgn-g[data-k=tools]{--gc:#2f6fb5;--gi:\"🧰\"}.mgn-g[data-k=episodes]{--gc:#1b6b4a;--gi:\"🎬\"}"
+   + ".mgn-bar .mgn-g[data-k=quran]{--gc:#14806f}.mgn-bar .mgn-g[data-k=study]{--gc:#2a5aa0}"
+   + ".mgn-bar .mgn-g[data-k=games]{--gc:#6a3f96}.mgn-bar .mgn-g[data-k=tools]{--gc:#15707a}"
+   + ".mgn-bar .mgn-g[data-k=stories]{--gc:#96551a}.mgn-bar .mgn-g[data-k=books]{--gc:#8a2e52}"
+   + ".mgn-bar .mgn-g[data-k=episodes]{--gc:#667428}"
    + ".mgn-bar .mgn-g.on{background:var(--gc);color:#fff;border-color:#f2c14e;box-shadow:0 0 0 2px #f2c14e55;font-weight:900}"
    + ".mgn-bar .mgn-g:not(.on){opacity:.88}"
    + "@media(max-width:420px){.mgn-bar .mgn-g{font-size:12px;padding:5px 10px}}";
+  css += ".mgn-end{max-width:1040px;margin:0 auto;padding:6px 14px 30px}"
+   + ".mgn-end .navend{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:18px}"
+   + ".mgn-end .navend a,.mgn-end .navend button{display:flex;align-items:center;justify-content:center;gap:5px;border-radius:14px;padding:11px 4px;font-size:12.5px;font-weight:800;font-family:inherit;border:1px solid #dfd3b4;background:#fffdf8;color:#0d4a3a;cursor:pointer;text-decoration:none}"
+   + ".mgn-end .navend .home{background:#0d4a3a;color:#f2c14e;border-color:#0d4a3a}"
+   + ".mgn-end .navend .exit{background:#fff5f4;border-color:#f0d4cf;color:#a53b28}"
+   + "@media(max-width:380px){.mgn-end .navend a,.mgn-end .navend button{font-size:11.5px;padding:10px 2px;gap:3px}}"
+   + ".mgn-toast{position:fixed;inset-inline:14px;bottom:16px;background:#082d24;color:#fff;border-radius:14px;padding:12px 14px;font-size:12.5px;text-align:center;box-shadow:0 10px 30px #0006;opacity:0;transform:translateY(12px);transition:.25s;pointer-events:none;z-index:100001;font-family:Cairo,system-ui,sans-serif}"
+   + ".mgn-toast.on{opacity:1;transform:none}";
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
   var backs = [].slice.call(document.querySelectorAll("a"));
   for (var z = 0; z < backs.length; z++) {
@@ -125,6 +132,7 @@
     var wslot = document.getElementById("mgn-why-slot");
     if (wslot) { wslot.appendChild(w); } else { document.body.insertBefore(w, document.body.firstChild); }
   }
+  try { var on = bar.querySelector(".mgn-g.on"); if (on) on.scrollIntoView({ block: "nearest", inline: "center" }); } catch (e) {}
   document.body.style.paddingTop = bar.offsetHeight + "px";
   var r = REL[cur ? cur[0] : ""];
   if (!r) { r = []; for (i = 0; i < P.length; i++) if (P[i][1] === gate && P[i][0] !== p && r.length < 3) r.push(P[i][0]); }
@@ -132,6 +140,24 @@
     var box = document.createElement("div"); box.className = "mgn-rel"; var hh = "<h3>ذات صلة</h3><div class=\"r\">";
     for (i = 0; i < r.length; i++) { var t = r[i]; for (var j = 0; j < P.length; j++) if (P[j][0] === t) { t = P[j][2]; break; } hh += '<a href="' + r[i] + '">' + t + "</a>"; }
     box.innerHTML = hh + "</div>"; document.body.appendChild(box);
+  }
+  window.mgnBack = window.mgnBack || function () { if (history.length > 1) { history.back(); } else { location.href = "/site/"; } };
+  window.mgnExit = window.mgnExit || function () {
+    try { window.close(); } catch (e) {}
+    setTimeout(function () {
+      var t = document.getElementById("mgn-toast");
+      if (t) { t.textContent = "اقفل التاب من فوق، أو اضغط «رجوع للموقع» ترجع للرئيسية"; t.classList.add("on"); setTimeout(function () { t.classList.remove("on"); }, 4000); }
+    }, 250);
+  };
+  if (!document.querySelector(".mgn-end .navend")) {
+    var tb = document.createElement("div"); tb.className = "mgn-toast"; tb.id = "mgn-toast"; document.body.appendChild(tb);
+    var endbox = document.createElement("div"); endbox.className = "mgn-end";
+    endbox.innerHTML = '<div class="navend">'
+      + '<button onclick="mgnBack()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg> رجوع</button>'
+      + '<a class="home" href="/site/"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 10.5L12 3l8 7.5"/><path d="M6.5 9.5V20h11V9.5"/></svg> رجوع للموقع</a>'
+      + '<button class="exit" onclick="mgnExit()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 5H6v14h8"/><path d="M11 12h10"/><path d="M18 9l3 3-3 3"/></svg> خروج</button>'
+      + '</div>';
+    document.body.appendChild(endbox);
   }
   var ov = document.createElement("div"); ov.className = "mgn-ov";
   ov.innerHTML = '<input type="search" placeholder="دوّر على صفحة أو أداة…" aria-label="بحث"><div class="res"></div>';
@@ -146,4 +172,44 @@
   inp.addEventListener("input", run);
   bar.querySelector(".mgn-s").addEventListener("click", function () { ov.classList.add("on"); inp.focus(); });
   ov.addEventListener("click", function (e) { if (e.target === ov) ov.classList.remove("on"); });
+
+  function mgnSearchOnly() {
+    var css2 = ".mgn-fab{position:fixed;inset-inline-end:14px;bottom:18px;z-index:99998;width:50px;height:50px;border-radius:50%;border:0;background:#f2c14e;display:grid;place-items:center;box-shadow:0 10px 24px #082d2459;cursor:pointer;padding:0}"
+      + ".mgn-fab:active{transform:scale(.96)}"
+      + ".mgn-sbtn{padding:6px 8px;flex:none}"
+      + ".mgn-sb2{position:absolute;top:0;left:44px;width:36px;height:36px;border-radius:50%;border:1px solid #ffffff33;background:#ffffff14;color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}"
+      + ".mgn-sb2:active{background:#f2c14e;color:#082d24}"
+      + ".mgn-ov{position:fixed;inset:0;z-index:100000;background:#082d24f7;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:none;padding:56px 16px 18px;font-family:Cairo,system-ui,sans-serif}"
+      + ".mgn-ov.on{display:block}.mgn-ov input{width:100%;padding:12px 14px;border-radius:12px;border:0;font:inherit;font-size:15px;box-sizing:border-box}"
+      + ".mgn-ov .res{margin-top:10px;max-height:70vh;overflow:auto}.mgn-ov .res a{display:block;background:#fffdf8;border-radius:12px;padding:11px 13px;margin-bottom:8px;text-decoration:none;color:#0d4a3a}"
+      + ".mgn-ov .res b{font-size:13.5px;font-weight:800}.mgn-ov .res i{display:block;font-size:11px;color:#6b7a72;font-style:normal;margin-top:2px;line-height:1.6}"
+      + ".mgn-ov .cls{position:absolute;inset-block-start:12px;inset-inline-start:12px;width:34px;height:34px;border-radius:50%;border:0;background:#ffffff26;color:#fff;font-size:19px;line-height:1;cursor:pointer}"
+      + "@media(min-width:760px){.mgn-ov .inr{max-width:640px;margin:0 auto}}";
+    var st2 = document.createElement("style"); st2.textContent = css2; document.head.appendChild(st2);
+    var ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4.2-4.2"></path></svg>';
+    var fab = document.createElement("button"); fab.setAttribute("aria-label", "بحث في الموقع");
+    var topbar = document.querySelector(".bar");
+    if (topbar) {
+      fab.className = "nb mgn-sbtn"; fab.innerHTML = ICON;
+      topbar.insertBefore(fab, topbar.children[1] || null);
+    } else {
+      fab.className = "mgn-sb2"; fab.innerHTML = ICON;
+      var brand = document.querySelector(".hero .brand");
+      if (brand) { brand.appendChild(fab); } else { fab.className = "mgn-fab"; document.body.appendChild(fab); }
+    }
+    var o2 = document.createElement("div"); o2.className = "mgn-ov";
+    o2.innerHTML = '<button class="cls" aria-label="إغلاق">×</button><div class="inr"><input type="search" placeholder="دوّر على صفحة أو أداة…" aria-label="بحث"><div class="res"></div></div>';
+    document.body.appendChild(o2);
+    var i2 = o2.querySelector("input"), r2 = o2.querySelector(".res");
+    function run2() {
+      var q = n(i2.value.trim()), out = "";
+      if (q.length < 2) { r2.innerHTML = ""; return; }
+      for (var k = 0, c2 = 0; k < P.length && c2 < 8; k++) if (n(P[k][2] + " " + P[k][3]).indexOf(q) > -1) { out += '<a href="' + P[k][0] + '"><b>' + P[k][2] + '</b><i>' + P[k][3] + "</i></a>"; c2++; }
+      r2.innerHTML = out || '<a><b>مفيش نتيجة</b><i>جرّب كلمة تانية</i></a>';
+    }
+    i2.addEventListener("input", run2);
+    fab.addEventListener("click", function () { o2.classList.add("on"); i2.focus(); });
+    o2.querySelector(".cls").addEventListener("click", function () { o2.classList.remove("on"); });
+    o2.addEventListener("click", function (e) { if (e.target === o2) o2.classList.remove("on"); });
+  }
 })();
