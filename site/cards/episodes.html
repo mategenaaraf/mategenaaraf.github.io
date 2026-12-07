@@ -307,8 +307,7 @@ q.addEventListener('input',function(){var v=norm(q.value.trim());rows.forEach(fu
 
 <script>
 function mgnBack(){ if(history.length>1){history.back();} else {location.href='../index.html';} }
-function mgnExit(){ try{window.close();}catch(e){} setTimeout(function(){var t=document.getElementById('toast');
- if(t){t.textContent='اقفل التاب من فوق، أو اضغط «الموقع» ترجع للرئيسية';t.classList.add('on');setTimeout(function(){t.classList.remove('on')},4000);}},250); }
+function mgnExit(){var back=(document.body&&document.body.getAttribute('data-exit'))||'/site/';var popup=false;try{popup=!!(window.opener&&!window.opener.closed);}catch(e){}if(popup){try{window.close();return;}catch(e){}}location.href=back;}
 </script>
 
 <script src="/site/nav.js" defer></script>

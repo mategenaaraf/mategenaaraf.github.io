@@ -146,11 +146,11 @@
   }
   window.mgnBack = window.mgnBack || function () { if (history.length > 1) { history.back(); } else { location.href = "/site/"; } };
   window.mgnExit = window.mgnExit || function () {
-    try { window.close(); } catch (e) {}
-    setTimeout(function () {
-      var t = document.getElementById("mgn-toast");
-      if (t) { t.textContent = "اقفل التاب من فوق، أو اضغط «رجوع للموقع» ترجع للرئيسية"; t.classList.add("on"); setTimeout(function () { t.classList.remove("on"); }, 4000); }
-    }, 250);
+    var back = (document.body && document.body.getAttribute('data-exit')) || '/site/';
+    var popup = false;
+    try { popup = !!(window.opener && !window.opener.closed); } catch (e) {}
+    if (popup) { try { window.close(); return; } catch (e) {} }
+    location.href = back;
   };
   if (!document.querySelector(".mgn-end .navend")) {
     var tb = document.createElement("div"); tb.className = "mgn-toast"; tb.id = "mgn-toast"; document.body.appendChild(tb);
