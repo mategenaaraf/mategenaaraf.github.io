@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>قرآن وعبادات | ماتيجي نعرف</title>
+<meta name="theme-color" content="#082d24">
+<meta name="description" content="المصحف والتلاوة، ورد الختمة، مواقيت الصلاة، الأذكار، وردك اليومي">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ماتيجي نعرف"><meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="قرآن وعبادات | ماتيجي نعرف"><meta property="og:description" content="المصحف والتلاوة، ورد الختمة، مواقيت الصلاة، الأذكار، وردك اليومي">
+<link rel="manifest" href="/site/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="/site/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/site/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0d4a3a;--g2:#082d24;--gold:#f2c14e;--gold2:#c9962e;--cream:#f7f0e4;--card:#fffdf8;--ink:#16302a;--muted:#5b6f68;--line:#e9dfc8}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Cairo","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;color:var(--ink);line-height:1.6;
+background:var(--cream) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90'><g fill='none' stroke='%230d4a3a' stroke-opacity='.05' stroke-width='1.1'><path d='M45 5l10 20 20-10-10 20 20 10-20 10 10 20-20-10-10 20-10-20-20 10 10-20-20-10 20-10-10-20 20 10z'/><circle cx='45' cy='45' r='10'/></g></svg>")}
+a{color:inherit;text-decoration:none}
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;padding:18px 18px 76px;color:#fff;
+background:radial-gradient(120% 90% at 50% -10%,#17805f 0,transparent 62%),linear-gradient(168deg,#0d4a3a 0%,#082d24 100%)}
+.hero .pat{position:absolute;inset:0;opacity:.5;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90'><g fill='none' stroke='%23f2c14e' stroke-opacity='.17' stroke-width='1.2'><path d='M45 5l10 20 20-10-10 20 20 10-20 10 10 20-20-10-10 20-10-20-20 10 10-20-20-10 20-10-10-20 20 10z'/><circle cx='45' cy='45' r='10'/></g></svg>");background-size:90px}
+.brand{position:relative;display:flex;align-items:center;gap:12px;padding-left:44px}
+.logo{width:54px;height:54px;flex:none;filter:drop-shadow(0 6px 14px #0007)}
+.wm{display:flex;flex-direction:column;min-width:0}
+.wm b{font-size:24px;font-weight:800;color:var(--gold);line-height:1.25}
+.wm span{font-size:12px;color:#cfe0d9}
+.slogan{position:relative;margin:13px 0 0;font-size:13px;line-height:1.75;color:#dbe8e2}
+.share{position:absolute;top:0;left:0;width:36px;height:36px;border-radius:50%;border:1px solid #ffffff33;background:#ffffff14;color:#fff;display:grid;place-items:center}
+/* ---------- prayer ---------- */
+main{position:relative;max-width:620px;margin:-48px auto 0;padding:0 12px 26px}
+.prayer{background:var(--card);border:1px solid #efe6d2;border-radius:24px;box-shadow:0 20px 44px #082d2438;padding:13px 13px 12px}
+.prow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.citywrap{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 10px 6px 8px;color:var(--g);font-weight:700;font-size:12.5px;max-width:58%}
+.citywrap svg{flex:none}
+.citywrap select{border:0;background:transparent;font:inherit;font-weight:700;color:var(--g);appearance:none;padding:0 2px;max-width:9em}
+.plink{font-size:12px;font-weight:700;color:#1a6b54}
+.next{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:10px}
+.next .lbl{font-size:11.5px;color:var(--muted);display:block}
+.next .nm{font-size:25px;font-weight:800;color:var(--g);line-height:1.25}
+.cd{font-size:31px;font-weight:800;color:#b27d00;font-variant-numeric:tabular-nums;direction:ltr;letter-spacing:.5px;line-height:1.1;display:block}
+.cdl{font-size:11px;color:var(--muted);text-align:left;display:block;margin-top:2px}
+.times{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:11px}
+.times div{background:#f4efe2;border-radius:12px;padding:6px 1px;text-align:center;min-width:0}
+.times small{display:block;font-size:10px;color:#6b7b75;line-height:1.5;white-space:nowrap}
+.times b{font-size:12px;color:var(--g);font-weight:700;direction:ltr;display:block;line-height:1.45;white-space:nowrap}
+.times .on{background:var(--g)}
+.times .on small{color:#f3e3bd}.times .on b{color:var(--gold)}
+.dates{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;align-items:center}
+.dates span{font-size:11px;padding:5px 10px;border-radius:999px;background:#f2ecdb;color:#7a6531;font-weight:700}
+.dates .hj{background:#0d4a3a10;color:var(--g)}
+/* ---------- section ---------- */
+.sec{display:flex;align-items:center;gap:9px;margin:22px 4px 11px}
+.sec .dot{width:9px;height:9px;background:var(--gold);transform:rotate(45deg);border-radius:2px;flex:none}
+.sec h2{margin:0;font-size:18px;color:var(--g);font-weight:800}
+.sec .n{margin-inline-start:auto;font-size:11.5px;color:#8a7a45;font-weight:700}
+/* ---------- 7 equal cards ---------- */
+.tiles{display:flex;flex-direction:column;gap:10px}
+.tile{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;min-height:112px;border-radius:21px;padding:14px 14px;
+ color:#fff;box-shadow:0 10px 24px #082d2426}
+.tile:before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90'><g fill='none' stroke='%23f2c14e' stroke-opacity='.16' stroke-width='1.2'><path d='M45 5l10 20 20-10-10 20 20 10-20 10 10 20-20-10-10 20-10-20-20 10 10-20-20-10 20-10-10-20 20 10z'/><circle cx='45' cy='45' r='10'/></g></svg>");background-size:90px;opacity:.75}
+.tile>*{position:relative}
+.tile .ic{width:50px;height:50px;flex:none;border-radius:15px;background:#ffffff1f;border:1px solid #ffffff2e;color:var(--gold);display:grid;place-items:center}
+.tile .tx{min-width:0;flex:1;text-align:right}
+.tile h3{margin:0;font-size:18.5px;font-weight:800;line-height:1.3;color:#fff}
+.tile p{margin:3px 0 0;font-size:11.5px;line-height:1.55;color:#ffffffc4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tile .go{flex:none;display:flex;align-items:center;gap:6px}
+.tile .chip{font-size:10.5px;font-weight:800;color:#082d24;background:var(--gold);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.tile .arw{width:24px;height:24px;border-radius:50%;background:#ffffff1f;border:1px solid #ffffff33;display:grid;place-items:center;color:#fff}
+/* ---------- footer ---------- */
+.foot{margin-top:22px;background:linear-gradient(170deg,#0b3f32,#082d24);color:#cfdad4;border-radius:22px;padding:18px 16px;font-size:12.5px}
+.foot .fb{display:flex;align-items:center;gap:9px;margin-bottom:11px}
+.foot .fb b{color:var(--gold);font-size:16.5px}
+.foot .soc{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.foot .soc a{border:1px solid #ffffff2b;background:#ffffff10;border-radius:999px;padding:6px 13px;font-size:12px;font-weight:700;color:#f3e3bd}
+.foot .ln{display:flex;gap:12px;flex-wrap:wrap;font-size:12px}
+.foot .ln a{color:#bcd2ca;text-decoration:underline;text-underline-offset:3px}
+.foot .cp{margin-top:11px;font-size:11px;color:#93a9a1;line-height:1.7}
+/* ---------- card page ---------- */
+.bar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:6px;padding:8px 10px;background:#082d24f2;backdrop-filter:blur(10px);color:#fff;border-bottom:1px solid #ffffff1f}
+.bar .ttl{flex:1;font-size:14px;font-weight:800;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.nb{display:inline-flex;align-items:center;gap:4px;border:1px solid #ffffff2e;background:#ffffff14;color:#fff;border-radius:999px;padding:6px 10px;font-size:11.5px;font-weight:700;font-family:inherit;cursor:pointer;white-space:nowrap}
+.nb:active{background:var(--gold);color:#082d24}
+.chead{position:relative;overflow:hidden;color:#fff;padding:18px 15px 20px}
+.chead:before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90'><g fill='none' stroke='%23f2c14e' stroke-opacity='.16' stroke-width='1.2'><path d='M45 5l10 20 20-10-10 20 20 10-20 10 10 20-20-10-10 20-10-20-20 10 10-20-20-10 20-10-10-20 20 10z'/><circle cx='45' cy='45' r='10'/></g></svg>");background-size:90px}
+.chead>*{position:relative}
+.chead .row1{display:flex;align-items:center;gap:12px}
+.chead .ic{width:50px;height:50px;border-radius:15px;background:#ffffff1f;border:1px solid #ffffff30;color:var(--gold);display:grid;place-items:center;flex:none}
+.chead h1{margin:0;font-size:22px;font-weight:800;color:#fff;line-height:1.3}
+.chead p{margin:7px 0 0;font-size:12px;color:#ffffffd0;line-height:1.7}
+.chead .cnt{margin-top:9px;display:inline-block;font-size:11px;font-weight:800;color:#082d24;background:var(--gold);border-radius:999px;padding:4px 11px}
+.wrap{max-width:620px;margin:0 auto;padding:13px 12px 30px}
+.grp{display:flex;align-items:center;gap:8px;margin:16px 4px 8px;font-size:13px;font-weight:800;color:#7a6531}
+.grp .dot{width:8px;height:8px;background:var(--gold);transform:rotate(45deg);border-radius:2px}
+.list{background:var(--card);border:1px solid #eee3cb;border-radius:17px;overflow:hidden;box-shadow:0 6px 16px #0b3a2e0f}
+.row{display:flex;align-items:center;gap:10px;padding:12px 13px;border-bottom:1px solid #f3ecdb}
+.row:last-child{border-bottom:0}
+.row .tx{min-width:0;flex:1}
+.row b{display:block;font-size:14.5px;color:var(--g);font-weight:800;line-height:1.45}
+.row small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.55}
+.row .ch{margin-inline-start:auto;color:var(--gold2);flex:none}
+.row .pill{margin-inline-start:auto;flex:none;font-size:10.5px;font-weight:700;color:#7a6531;background:#f2ecdb;border-radius:999px;padding:3px 9px}
+.apps{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.app{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;border-radius:19px;padding:14px;color:#fff;box-shadow:0 10px 24px #082d2426}
+.app:before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90'><g fill='none' stroke='%23f2c14e' stroke-opacity='.16' stroke-width='1.2'><path d='M45 5l10 20 20-10-10 20 20 10-20 10 10 20-20-10-10 20-10-20-20 10 10-20-20-10 20-10-10-20 20 10z'/><circle cx='45' cy='45' r='10'/></g></svg>");background-size:90px;opacity:.7}
+.app>*{position:relative}
+.app .ic{width:46px;height:46px;flex:none;border-radius:14px;background:#ffffff1f;border:1px solid #ffffff2e;color:var(--gold);display:grid;place-items:center}
+.app h3{margin:0;font-size:17px;font-weight:800;color:#fff}
+.app p{margin:3px 0 0;font-size:11px;color:#ffffffc9;line-height:1.6}
+.app .cta{margin-top:7px;display:inline-block;background:var(--gold);color:#082d24;border-radius:999px;padding:4px 11px;font-size:11px;font-weight:800}
+.navend{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:18px}
+.navend a,.navend button{display:flex;align-items:center;justify-content:center;gap:5px;border-radius:14px;padding:11px 4px;font-size:12.5px;font-weight:800;font-family:inherit;border:1px solid #dfd3b4;background:var(--card);color:var(--g);cursor:pointer}
+.navend .home{background:var(--g);color:var(--gold);border-color:var(--g)}
+.navend .exit{background:#fff5f4;border-color:#f0d4cf;color:#a53b28}
+.note{font-size:11px;color:#8a7a45;margin:11px 4px 0;line-height:1.7}
+.toast{position:fixed;inset-inline:14px;bottom:16px;background:#082d24;color:#fff;border-radius:14px;padding:12px 14px;font-size:12.5px;text-align:center;box-shadow:0 10px 30px #0006;opacity:0;transform:translateY(12px);transition:.25s;pointer-events:none;z-index:90}
+.toast.on{opacity:1;transform:none}
+.srch{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid #eee3cb;border-radius:14px;padding:10px 12px;margin:2px 0 6px}
+.srch input{border:0;background:transparent;font:inherit;font-size:13px;width:100%;outline:none;color:var(--ink)}
+.ep .src{font-size:10.5px;color:#8a7a45;display:block;margin-top:3px}
+.ep .src{font-size:10.5px;color:#8a7a45;display:block;margin-top:3px}
+@media(max-width:380px){.times b{font-size:11px}.times small{font-size:9.5px}.times div{padding:5px 0}}
+@media(min-width:600px){.tile{min-height:104px}.tile h3{font-size:19px}}
+</style>
+</head>
+<body>
+<div class="bar">
+  <button class="nb" onclick="mgnBack()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg> رجوع</button>
+  <span class="ttl">قرآن وعبادات</span>
+  <a class="nb" href="../index.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 10.5L12 3l8 7.5"/><path d="M6.5 9.5V20h11V9.5"/></svg> الموقع</a>
+  <button class="nb" onclick="mgnExit()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 5H6v14h8"/><path d="M11 12h10"/><path d="M18 9l3 3-3 3"/></svg> خروج</button>
+</div>
+<header class="chead" style="background:linear-gradient(150deg,#0b4a37,#06301f)">
+  <div class="row1"><span class="ic"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 6.5C10.5 5 8.5 4.6 4 4.6v13.2c4.5 0 6.5.4 8 1.9 1.5-1.5 3.5-1.9 8-1.9V4.6c-4.5 0-6.5.4-8 1.9z"/><path d="M12 6.5v13.2"/></svg></span><h1>قرآن وعبادات</h1></div>
+  <p>المصحف والتلاوة، ورد الختمة، مواقيت الصلاة، الأذكار، وردك اليومي</p>
+  <span class="cnt">١١ صفحة</span>
+</header>
+<div class="wrap">
+  <div class="grp"><span class="dot"></span>المصحف والتلاوة</div><div class="list"><a class="row" href="quran.html"><span class="tx"><b>المصحف</b><small>مصحف المدينة بالتلاوة ومعلّم التلاوة</small></span><span class="ch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span></a><a class="row" href="khatma.html"><span class="tx"><b>ورد الختمة</b><small>اختر ختمتك ويحسب الورد اليومي</small></span><span class="ch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span></a><a class="row" href="juz.html"><span class="tx"><b>حفظ جزء عمّ</b><small>بصوت الحصري المعلّم، آية بآية</small></span><span class="ch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span></a></div><div class="grp"><span class="dot"></span>العبادات اليومية</div><div class="list"><a class="row" href="prayer.html"><span class="tx"><b>مواقيت الصلاة</b><small>مدن مصر، مع عداد للصلاة الجاية</small></span><span class="ch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span></a><a class="row" href="adhkar.html"><span class="tx"><b>الأذكار</b><small>صباح ومساء ونوم، بمصادرها</small></span><span class="ch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span></a><a class="row" href="worship.html"><span class="tx"><b>سجل العبادات</b><small>تابع صلاتك وأذكارك كل يوم</small></span><span class="ch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span></a><a class="row" href="imsakiya.html"><span class="tx"><b>إمساكية رجب وشعبان ورمضان</b><small>١٤٤٨ هـ — الجدول كامل</small></span><span class="ch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span></a><a class="row" href="zakat.html"><span class="tx"><b>حاسبة الزكاة</b><small>حسب فتاوى دار الإفتاء</small></span><span class="ch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span></a></div><div class="grp"><span class="dot"></span>التجويد والحروف</div><div class="list"><a class="row" href="tuhfa.html"><span class="tx"><b>تحفة الأطفال</b><small>اسمع وكرر واختبر نفسك، مجانًا</small></span><span class="ch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span></a><a class="row" href="horuf.html"><span class="tx"><b>الحروف مع الحركات</b><small>اسمع وكرر واختبر نفسك، مجانًا</small></span><span class="ch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span></a><a class="row" href="hifz.html"><span class="tx"><b>خطة الحفظ</b><small>اختار من فين لفين وكم كل يوم</small></span><span class="ch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span></a></div>
+  <div class="navend">
+    <button onclick="mgnBack()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg> رجوع</button>
+    <a class="home" href="../index.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 10.5L12 3l8 7.5"/><path d="M6.5 9.5V20h11V9.5"/></svg> رجوع للموقع</a>
+    <button class="exit" onclick="mgnExit()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 5H6v14h8"/><path d="M11 12h10"/><path d="M18 9l3 3-3 3"/></svg> خروج</button>
+  </div>
+  <p class="note">كل صفحة هنا جزء من ماتيجي نعرف. لو حاجة مش شغالة، ارجع للرئيسية وجرب تاني.</p>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+function mgnBack(){ if(history.length>1){history.back();} else {location.href='../index.html';} }
+function mgnExit(){ try{window.close();}catch(e){} setTimeout(function(){var t=document.getElementById('toast');
+ if(t){t.textContent='اقفل التاب من فوق، أو اضغط «الموقع» ترجع للرئيسية';t.classList.add('on');setTimeout(function(){t.classList.remove('on')},4000);}},250); }
+</script>
+
+</body></html>
