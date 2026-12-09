@@ -52,7 +52,7 @@ if(t[1]==='pl')return '<div class="t pf"><b>'+n+'</b><span>على فيسبوك</
 if(t[1]==='a')return '<a class="t a" href="/site/preview/ep/'+(+t[0])+'.html"><b>'+n+'</b><span>في الأرشيف</span></a>';
 if(t[1]==='m')return '<div class="t m"><b>'+n+'</b><span>قيد الإعداد</span></div>';
 return '<div class="t s"><b>'+n+'</b><span>قريبا</span></div>'}).join('');
-document.getElementById('tiles').addEventListener('click',ev=>{const a=ev.target.closest('a.t');if(!a)return;ev.preventDefault();const q=document.getElementById('q');q.value='';q.dispatchEvent(new Event('input'));const el=document.getElementById('e-'+a.dataset.id);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.style.outline='4px solid #fbbf24';setTimeout(()=>el.style.outline='',2500)}});
+document.getElementById('tiles').addEventListener('click',ev=>{const a=ev.target.closest('a.t');if(!a)return;if(!a.dataset.id)return;ev.preventDefault();const q=document.getElementById('q');q.value='';q.dispatchEvent(new Event('input'));const el=document.getElementById('e-'+a.dataset.id);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.style.outline='4px solid #fbbf24';setTimeout(()=>el.style.outline='',2500)}});
 </script><script src="/site/pwa.js?v=4" defer></script>
 <script src="/site/nav.js" defer></script>
 <script>addEventListener('load',function(){try{var a=0,p=0;for(var i=0;i<T.length;i++){var s=T[i][1];if(s==='a')a++;else if(s==='p'||s==='pl')p++;}var e=document.getElementById('arcn');if(e)e.textContent=AR2(a);var q=document.getElementById('pubn');if(q)q.textContent=AR2(p);}catch(err){}});</script>
