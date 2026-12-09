@@ -1,0 +1,232 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="/site/manifest.webmanifest"><title>محضّر المقابلة — تدرّب على أسئلة حقيقية | ماتيجي نعرف</title><link rel="canonical" href="https://mategenaaraf.github.io/site/preview/interview-prep.html"><meta name="description" content="اختار وظيفتك أو الصق وصف الوظيفة، تدرّب على أسئلة المقابلة، وخد تقييم فوري وإجابة نموذجية لكل سؤال. مجانًا وبدون تسجيل."><meta property="og:type" content="website"><meta property="og:site_name" content="ماتيجي نعرف"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="محضّر المقابلة — تدرّب على أسئلة حقيقية | ماتيجي نعرف"><meta property="og:description" content="اختار وظيفتك أو الصق وصف الوظيفة، تدرّب على أسئلة المقابلة، وخد تقييم فوري وإجابة نموذجية لكل سؤال. مجانًا وبدون تسجيل."><meta property="og:url" content="https://mategenaaraf.github.io/site/interview-prep.html"><meta property="og:image" content="https://mategenaaraf.github.io/site/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0f1226">
+<style>
+:root{--bg:#0f1226;--card:#1a1f3d;--ac:#7c5cff;--ac2:#27d3a2;--tx:#f3f4ff;--mu:#9aa0c8}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif;background:var(--bg);color:var(--tx);min-height:100vh}
+.wrap{max-width:640px;margin:auto;padding:18px}
+h1{font-size:26px;margin:8px 0 2px}.sub{color:var(--mu);margin:0 0 16px;font-size:14px}
+.card{background:var(--card);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 6px 24px #0005}
+label{display:block;font-size:13px;color:var(--mu);margin:10px 0 6px}
+select,input,textarea{width:100%;background:#0f1226;color:var(--tx);border:1px solid #333a6b;border-radius:12px;padding:12px;font:inherit;font-size:16px}
+textarea{min-height:130px;resize:vertical}
+button{background:linear-gradient(135deg,var(--ac),#a58bff);color:#fff;border:0;border-radius:14px;padding:13px 18px;font:inherit;font-weight:700;font-size:16px;cursor:pointer;margin-top:12px}
+button.sec{background:#2a3060}button.full{width:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}
+.q{font-size:21px;line-height:1.6;font-weight:700}.en{color:var(--ac2);font-size:15px;direction:ltr;text-align:left;margin-top:8px}
+.tag{display:inline-block;background:#2a3060;color:#cfd3ff;border-radius:99px;padding:3px 12px;font-size:12px;margin-inline-end:6px}
+.bar{height:8px;background:#0f1226;border-radius:9px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),var(--ac2));width:0;transition:width .6s}
+.score{font-size:46px;font-weight:800;color:var(--ac2)}
+.fb li{margin:6px 0;line-height:1.6}.ok{color:var(--ac2)}.bad{color:#ffb454}
+.hide{display:none}.timer{font-variant-numeric:tabular-nums;color:var(--mu)}
+.note{font-size:12px;color:var(--mu);text-align:center;margin-top:20px}
+.model{background:#121733;border:1px solid #2d356b;border-radius:14px;padding:14px;margin-top:12px;line-height:1.9}
+.model h4{margin:0 0 8px;font-size:14px;color:var(--ac2);font-weight:800}
+.kw{display:inline-block;background:#232a55;border-radius:8px;padding:2px 9px;margin:3px 3px 0 0;font-size:13px}
+.resume{background:#142a24;border:1px solid #1f6b52;border-radius:14px;padding:12px 14px;margin-bottom:12px;font-size:14px;line-height:1.7}
+body{padding-bottom:92px}
+</style></head><body><div class="wrap">
+<h1><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;margin-left:6px"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v4"/></svg> محضّر المقابلة</h1><p class="sub">اختار وظيفتك أو الصق وصف الوظيفة، جاوب، وخد تقييم فوري وإجابة نموذجية لكل سؤال.</p>
+<div id="resume" class="resume hide"></div>
+<div id="setup" class="card">
+<label>الوظيفة</label>
+<select id="job"></select>
+<div id="custombox" class="hide">
+<label>اسم الوظيفة</label><input id="custom" placeholder="مثال: مهندس موقع">
+<label>الصق وصف الوظيفة من الإعلان (كل ما كان أطول، الأسئلة تبقى أدق)</label>
+<textarea id="desc" placeholder="الصق هنا وصف الوظيفة: المهام، المهارات المطلوبة، المسؤوليات..."></textarea>
+</div>
+<label>مستوى الخبرة</label>
+<select id="lvl"><option value="0">حديث تخرج</option><option value="1" selected>1-3 سنين</option><option value="2">أكتر من 3 سنين</option></select>
+<label>عدد الأسئلة</label><select id="num"><option>3</option><option selected>5</option><option>8</option></select>
+<button class="full" onclick="start()">ابدأ التدريب ▶</button>
+</div>
+<div id="prac" class="card hide">
+<div class="row" style="align-items:center"><span><span class="tag" id="cat"></span><span class="tag" id="cnt"></span></span><span class="timer" id="tm">00:00</span></div>
+<div class="bar"><i id="pb"></i></div>
+<div class="q" id="qa"></div><div class="en" id="qe"></div>
+<label>إجابتك (اكتبها أو اتكلم وانسخها هنا)</label>
+<textarea id="ans" placeholder="جاوب بنفس طريقة ما هتقولها في المقابلة..."></textarea>
+<div class="row"><button onclick="hint()" class="sec">تلميح</button><button onclick="grade()">قيّم إجابتي</button></div>
+<div id="hint" class="hide" style="margin-top:10px;color:var(--mu);line-height:1.7"></div>
+</div>
+<div id="res" class="card hide">
+<div class="row" style="align-items:center"><div><div class="sub" style="margin:0">تقييم الإجابة</div><div class="score" id="sc">0</div></div><div style="flex:2"><div class="bar"><i id="sb"></i></div></div></div>
+<ul class="fb" id="fb"></ul>
+<div class="model"><h4>الإجابة النموذجية (مش الحل الوحيد — استخدمها كإطار)</h4><div id="mdl"></div></div>
+<div class="row"><button class="sec" onclick="redo()">أعدّل إجابتي</button><button onclick="next()" id="nx">السؤال التالي ◀</button></div>
+</div>
+<div id="fin" class="card hide" style="text-align:center">
+<div class="sub">متوسط درجاتك</div><div class="score" id="avg"></div><p id="vd" style="line-height:1.8"></p>
+<div id="saved" style="font-size:13px;color:var(--mu);margin-top:6px"></div>
+<button class="full" onclick="restart()">تدريب جديد</button></div>
+<p class="note">الأسئلة والإجابات النموذجية مكتوبة عندنا يدويًا لكل وظيفة، والتقييم بكلمات مفتاحية متوقعة لكل سؤال (مش قواعد عامة). كله بيشتغل على جهازك بدون تسجيل، وآخر تدريب بيتحفظ عندك.</p>
+</div>
+<script>
+const Q={"عام": [["احكيلي عن نفسك.", "Tell me about yourself.", "h", "أنا محاسب عندي ٤ سنين خبرة في شركات تجارة. اشتغلت في شركة مواد غذائية وكنت مسؤول عن الحسابات اليومية والتسويات البنكية. أهم نتيجة إني قللت فرق الجرد الشهري من ٥٪ لـ ١٪ خلال ٦ شهور. بدور على وظيفة فيها تحدي أكبر في التقارير الإدارية.", ["خبرة", "سنين", "شركة", "مسؤول", "نتيجة", "بشتغل"]], ["ليه عايز تشتغل عندنا؟", "Why do you want to work here?", "h", "لأن الشركة بتشتغل في نفس مجالي وشفت إن منتجاتكم بتكبر بسرعة، وأنا خبرتي في تنظيم الحسابات والتقارير تقدر تساعد الفريق يكبر من غير فوضى. وكمان قريت عنكم إنكم بتدربوا الفريق، وده حاجة مهمة عندي.", ["مجال", "منتج", "خبرة", "فريق", "قيمة"]], ["إيه أكبر نقطة قوة عندك؟", "What is your biggest strength?", "h", "الدقة في الأرقام. مرة لقيت فرق ١٢ ألف جنيه في تسوية بنك، راجعته بند بند وطلع خطأ في تسجيل شيك، وصلحت الموضوع قبل ما يقفل الشهر. النتيجة إن الفرق الشهري بقى صفر لمدة ٦ شهور.", ["دقة", "موقف", "مرة", "نتيجة"]], ["إيه نقطة ضعفك وبتعمل إيه علشان تتحسن؟", "What is your weakness and how do you improve it?", "h", "كنت بتأخر في تسليم التقارير لأني بحب أراجع كل حاجة بنفسي. بدأت أعمل قايمة مراجعة ثابتة وأسلّم مسودة قبل الموعد بيوم، وبقيت أسلم في الموعد تقريباً كل شهر، ولسه بشتغل على تفويض جزء من الشغل.", ["ضعف", "بدأت", "تحسن", "خطوة"]], ["احكيلي عن موقف اتعارضت فيه مع زميل وإزاي حليته؟", "Tell me about a conflict with a coworker and how you solved it.", "b", "كنت في شركة سابقة، زميل في المبيعات كان بيبعت فواتير ناقصة بيانات. اتكلمت معاه مرة واتنين ونفس المشكلة. طلبت اجتماع صغير معاه ومع مديرنا، وعرضت إننا نعمل فورم بسيط للفاتورة، ووافق. النتيجة إن الفواتير الناقصة قلت من ٢٠٪ لـ ٣٪ في شهرين والعلاقة بقت أحسن.", ["موقف", "زميل", "اجتماع", "حليت", "نتيجة"]], ["فين شايف نفسك بعد 5 سنين؟", "Where do you see yourself in 5 years?", "h", "شايف نفسي في دور أوسع في التقارير الإدارية أو رئيس حسابات، وبدأت آخد كورسات في التحليل المالي عشان أجهز للدور ده. الأهم عندي إني أكون في شركة بتكبر وأنا جزء من النمو ده.", ["دور", "تطور", "كورس", "هدف"]], ["احكيلي عن مرة غلطت فيها في الشغل وعملت إيه.", "Tell me about a mistake you made at work.", "b", "مرة سجلت مصروف على مركز تكلفة غلط، وده أثر على تقرير شهر كامل. اكتشفتها في المراجعة، رجعت لكل القيود، صححت القيد، وبلغت مديري قبل ما التقرير يطلع. بعدها عملت شيك ليست للمراكز وبقيت أراجعها قبل الترحيل، ومحصلش الخطأ تاني.", ["غلط", "اكتشفت", "صححت", "تعلمت", "نتيجة"]], ["ليه نختارك انت؟", "Why should we hire you?", "h", "لأني جاهز من أول يوم: خبرتي في نفس نوع الشركة، وبعرف أشتغل على برامج المحاسبة وإكسيل المتقدم، وعندي أمثلة على تحسينات عملتها بأرقام. وكمان بتعلم بسرعة وبشتغل مع الفريق.", ["خبرة", "جاهز", "برنامج", "نتيجة"]], ["بتتعامل إزاي مع ضغط الشغل والمواعيد؟", "How do you handle pressure and deadlines?", "b", "برتب الأولويات حسب الموعد والأثر، وبتفق مع مديري لو فيه تعارض. في قفل الشهر الماضي كان عندي ٣ تقارير في نفس الأسبوع، عملت جدول بالساعات، سلمت اتنين في الموعد وبلغت المدير بالتالت قبلها بيوم، وخلص كله في نفس الأسبوع.", ["أولويات", "موعد", "جدول", "تنظيم"]], ["إيه آخر حاجة اتعلمتها بنفسك؟", "What did you learn recently on your own?", "h", "اتعلمت أساسيات Power Query في إكسيل من كورس مجاني على يوتيوب، وطبقتها على تنظيف بيانات المبيعات. النتيجة إن التقرير الشهري بقى بياخد نص الوقت اللي كان بياخده قبل كده.", ["اتعلمت", "كورس", "طبقت", "نتيجة"]]], "محاسب": [["إيه الفرق بين الأصول المتداولة والثابتة؟", "What is the difference between current and fixed assets?", "t", "المتداولة بتتحول لكاش خلال سنة زي المخزون والعملاء والنقد. الثابتة بتفضل في الشركة أكتر من سنة وبتستخدم في التشغيل زي المعدات والأثاث والعربيات، وبتتحمل إهلاك على سنوات.", ["سنة|سنين", "مخزون", "عملاء", "نقد", "معدات", "إهلاك"]], ["إزاي بتعمل تسوية بنكية؟", "How do you do a bank reconciliation?", "t", "بفتح كشف البنك ورصيد الدفاتر، وأطابق كل حركة. الفروق غالباً شيكات معلقة أو إيداعات في الطريق أو مصاريف بنكية مش مسجلة. بسجل قيود التسوية، وأوصل للرصيدين المتطابقين، وأحفظ كشف التسوية مع المستندات.", ["كشف", "رصيد", "مطابقة|مطابقه|أقارن|اقارن", "شيكات", "مصاريف بنكية", "قيود"]], ["احكيلي عن مرة لقيت فيها فرق في الحسابات.", "Tell me about finding a discrepancy in the books.", "b", "في جرد آخر السنة كان فيه فرق ٣٠ ألف في المخزون. راجعت حركات الصنف، لقيت مرتجع مش مسجل. سجلت المرتجع وعدلت الجرد، والفرق رجع صفر. عملت بعدها مراجعة أسبوعية للمرتجعات.", ["فرق", "جرد", "راجعت", "مرتجع", "نتيجة"]], ["بتستخدم أنهي برامج محاسبة وإكسيل؟", "Which accounting software and Excel functions do you use?", "t", "بشتغل على برامج محاسبة زي أودو وسمبل والمحاسبة السحابية، وفي إكسيل بستخدم VLOOKUP وPivot Table وSUMIF وPower Query، وبعمل موديلات بسيطة للميزانية والتوقعات.", ["برنامج", "إكسيل", "VLOOKUP", "Pivot", "SUMIF", "تقارير"]], ["إيه الفرق بين قائمة الدخل والميزانية والتدفقات النقدية؟", "Income statement vs balance sheet vs cash flow?", "t", "قائمة الدخل بتوريك الربح أو الخسارة في فترة. الميزانية بتوريك صورة الأصول والالتزامات وحقوق الملكية في لحظة معينة. التدفقات النقدية بتوريك الكاش الداخل والخارج من التشغيل والاستثمار والتمويل.", ["ربح|خسارة", "فترة", "أصول", "التزامات", "كاش", "تشغيل"]], ["إزاي بتتعامل مع ضريبة القيمة المضافة في تسجيلك؟", "How do you handle VAT in your books?", "t", "بفصل ضريبة المخرجات على المبيعات وضريبة المدخلات على المشتريات، وبرحّل الفرق للمصلحة في الموعد الشهري، وبحفظ الفواتير الضريبية لأنها الأساس في الخصم. أي فرق بظهر في الإقرار براجعه قبل التقديم.", ["مخرجات", "مدخلات", "إقرار|اقرار", "فواتير", "موعد"]], ["إزاي بتقفل الحسابات آخر الشهر؟", "How do you close the books at month end?", "t", "بقايمة إقفال: تسجيل كل القيود، تسوية البنك، جرد سريع، مراجعة المصروفات المقدمة والمستحقة، إهلاك الأصول، وبعدها أقفل الفترة وأطلع التقارير وأراجعها قبل ما تروح للإدارة.", ["قيود", "تسوية", "مستحقة", "إهلاك", "تقارير", "مراجعة"]], ["إزاي بتراقب مصروفات مش من حق أحد؟", "How do you control unauthorised expenses?", "t", "بالاعتماد المسبق: أي مصروف فوق حد معين لازم موافقة مكتوبة. براجع المصروف على المستند والاعتماد قبل الترحيل، وأي حاجة بدون مستند بترجع لصاحبها. وبرفع تقرير شهري بالانحرافات.", ["اعتماد|موافقة", "مستند", "مراجعة", "حد", "تقرير"]], ["احكيلي عن موقف ضغط عليك حد لتغيير رقم في القوائم.", "A time someone pressured you to change a number.", "b", "مدير مبيعات طلب مني أأجل تسجيل مرتجع عشان الشهر يبان أحسن. رفضت وشرحت إن ده مخالف للمعايير وهيبان في المراجعة، وعرضت أصدر تقريرين: واحد قبل المرتجع وواحد بعده. اقتنع، والمرتجع اتسجل في وقته.", ["رفضت", "مخالف", "معايير", "مراجعة", "نتيجة"]], ["إزاي بتتابع العملاء اللي عليهم متأخرات؟", "How do you follow up on receivables?", "t", "بعمل أعمار ديون (aging) كل أسبوع، وأصنف العملاء حسب المدة، وأبعت تنبيه قبل الميعاد وبعده، وأوقف البيع لو التأخير زاد، وأرفع قايمة للمدير بالحالات اللي محتاجة قرار.", ["أعمار", "ديون", "تنبيه", "ميعاد", "تصنيف"]]], "مبيعات": [["بيعلي القلم ده.", "Sell me this pen.", "t", "القلم ده بيوفر عليك وقت لأن حبره بيكتب ٣ أضعاف القلم العادي، وده معناه إنك مش هتقطع شغل كل شوية تجيب قلم. جربه على الورقة دي، لو عجبك خد اتنين بسعر واحد النهارده.", ["فايدة", "توفير", "جرب", "عرض", "سعر"]], ["إزاي بتتعامل مع عميل بيقول السعر غالي؟", "How do you handle the price is too high objection?", "t", "بسأله غالي بالنسبة لإيه، وبقارن السعر بالقيمة والنتيجة اللي هياخدها. لو المشكلة ميزانية بعرض بديل أو تقسيم دفع، ومش بنزل السعر على طول عشان ما أضعفش المنتج.", ["قيمة", "مقارنة", "ميزانية", "بديل", "نتيجة"]], ["احكيلي عن أكبر صفقة قفلتها.", "Tell me about the biggest deal you closed.", "b", "صفقة ٢٤٠ ألف مع شركة مقاولات. بدأت بزيارة، فهمت إن مشكلتهم التأخير في التوريد، عملت عرض بجدول توريد مضمون، وتابعت معهم ٣ أسابيع. النتيجة إن الصفقة اتقفلت وزادت مشترياتهم ٣٠٪ بعدها.", ["صفقة", "عميل", "عرض", "تابعت", "نتيجة"]], ["إزاي بتحقق التارجت الشهري؟", "How do you hit your monthly target?", "t", "بقسم التارجت على أسابيع وعدد زيارات، وبتتابع الـ pipeline كل يوم، وبحدد الصفقات اللي محتاجة دفعة. آخر الشهر بركز على اللي قريب يقفل مش على اللي لسه بدري عليه.", ["تارجت", "أسبوع", "pipeline", "متابعة", "قريب"]], ["إزاي بتلاقي عملاء جدد؟", "How do you find new customers?", "t", "بمزيج: توصيات من عملاء حاليين، لينكدإن وقوائم شركات في نفس القطاع، ومعارض أو جروبات مهنية. بجرب رسالة قصيرة وأقيس نسبة الرد، وأركز على القناة اللي بتجيب أفضل نتيجة.", ["توصيات", "لينكدإن", "قناة", "نسبة", "نتيجة"]], ["إزاي بتتعامل مع عميل رافض وبعدين يشتري؟", "A customer who refused then bought.", "b", "عميل رفض العرض في الأول وقال إن عندهم مورد. سألته إيه اللي ناقص في تجربتهم، وطلبت أكون المورد التاني بحصة صغيرة. بعد شهرين حصل تأخير عند المورد بتاعهم، وجهزتله طلب طارئ في يومين، وبقى ٦٠٪ من مشترياته عندنا.", ["رفض", "سألته", "فرصة", "جهزت", "نتيجة"]], ["إزاي بتتابع العملاء المحتملين؟", "How do you manage your pipeline?", "t", "بسجل كل عميل في جدول أو CRM بمرحلة وآخر تواصل وموعد الرد الجاي، وبحدد لكل مرحلة نسبة احتمال، وبراجع القايمة كل أسبوع عشان أعرف فين محتاج تدخل.", ["CRM", "مرحلة", "متابعة", "أسبوع", "احتمال"]], ["إيه أصعب شهر في المبيعات عندك وليه؟", "Your worst sales month and why?", "b", "شهر في أول السنة، السوق كان واقف والعميل بيأجل. اللي اتعلمته إني ماستنيتش: عملت قايمة بالعملاء اللي أجّلوا، واتفقت معاهم على مواعيد واضحة، وحولت تركيزي لعملاء صغيرين بيعهم أسرع. الشهر اللي بعده عوضت الفرق.", ["شهر", "سوق", "اتعلمت", "قايمة", "عوضت"]], ["إزاي بتشرح منتج معقد لعميل مش فاهم؟", "Explaining a complex product to a non-technical buyer.", "t", "ببلاش التفاصيل التقنية وبسأله عن مشكلته، وبعدها أشرح ٣ فوايد بس بالأرقام وبمثال من شركة شبه شركته، وأسيب التفاصيل في ورقة يقراها بعدين.", ["مشكلة", "فايدة", "مثال", "أرقام", "بسيط"]], ["إزاي بتتعامل مع عميل عايز خصم مش من حقك؟", "A customer asking for a discount outside your authority.", "t", "بشرح إن السعر مقابل خدمة محددة، ولو محتاج ميزانية أقل بعرض باقة أصغر. لو الخصم ضروري بطلب موافقة المدير بالشروط، وبكتب المبرر قبل ما أوعد العميل.", ["سياسة", "موافقة", "مدير", "بديل", "مقابل"]]], "مطور برمجيات": [["اشرح الفرق بين API وDatabase لحد مش تقني.", "Explain API vs database to a non-technical person.", "t", "الداتابيز زي المخزن اللي فيه كل المعلومات. الـ API زي الكاشير: انت مش بتدخل المخزن بنفسك، بتطلب من الكاشير حاجة معينة وهو يجيبهالك بالطريقة الصح وبصلاحية محددة.", ["مخزن|تخزين", "بيانات", "طلب", "صلاحية", "تشبيه|مثال"]], ["إزاي بتتعامل مع باج مش قادر تلاقي سببه؟", "How do you debug a bug you can not find?", "t", "بعيد إنتاج المشكلة بخطوات صغيرة، وأقفل النطاق: امتى بدأ، وإيه آخر تغيير. بشوف اللوجز، بضيف لوجز مؤقتة، وأجرب أقل حالة بتكرر المشكلة. لو وقفت بطلب مساعدة حد تاني يشوفها بعين جديدة.", ["تكرار|بكرر", "لوجز|سجلات", "نطاق", "تغيير", "عزل|أعزل"]], ["احكيلي عن مشروع فخور بيه.", "Tell me about a project you are proud of.", "b", "بنيت لوحة تقارير داخلية بتحول شغل كان بياخد يوم كامل لـ ١٠ دقايق. عملت الـ API والواجهة، واختبرتها مع الفريق، ووفرنا تقريباً ٢٠ ساعة شهرياً. اللي فخور بيه إني سلمتها بميعادها.", ["مشروع", "بنيت", "اختبرت", "وفرنا", "نتيجة"]], ["إيه هو Git وليه بنستخدمه؟", "What is Git and why do we use it?", "t", "Git نظام بيسجل تاريخ التغييرات في الكود. بنستخدمه عشان نرجع لأي نسخة، ونشتغل أكتر من واحد على نفس المشروع من غير ما نضيع شغل بعض، ونراجع التغييرات قبل ما تدمج.", ["نسخ|نسخة", "تاريخ", "تغييرات", "فرع", "دمج"]], ["إزاي بتكتب كود حد تاني يقدر يفهمه؟", "How do you write maintainable code?", "t", "أسماء واضحة، دوال صغيرة كل واحدة بتعمل حاجة واحدة، تعليقات بس للأسباب مش للأشياء الواضحة، واختبارات. وبعمل مراجعة كود مع زميل قبل الدمج.", ["أسماء|تسمية", "دوال", "تعليقات", "اختبارات", "مراجعة"]], ["إيه الفرق بين SQL وNoSQL؟", "SQL vs NoSQL?", "t", "SQL جداول بعلاقات وبنية ثابتة، ومناسب للبيانات المترابطة زي الحسابات. NoSQL مرن وبيتحمل توزيع أفقي، ومناسب لبيانات سريعة التغير أو غير منتظمة زي اللوجز والمحتوى.", ["جداول", "علاقات", "بنية|هيكل", "مرن", "توزيع"]], ["إزاي بتختبر الكود بتاعك قبل التسليم؟", "How do you test your code before delivery?", "t", "اختبارات وحدة للحالات المهمة، وتجربة يدوية للسيناريو الكامل، وحالات حدّية زي القيم الفاضية والمدخلات الغلط. وبشوف الأداء لو الفيتشر بيتعامل مع بيانات كبيرة.", ["اختبارات", "حالات", "يدوي", "حدّية", "أداء"]], ["احكيلي عن مرة اختلفت مع فريقك على تصميم تقني.", "A disagreement with your team on a technical design.", "b", "فريق تاني اقترح قاعدة بيانات واحدة لكل الخدمات، وأنا شفت إن ده هيبقى عنق زجاجة. عملت مقارنة سريعة بالاحتياجات والأرقام، وعرضت على الفريق التجربتين في اجتماع. الفريق وافق على فصل خدمة واحدة الأول، والنتيجة إننا تجنبنا مشكلة أداء بعد ٦ شهور.", ["اختلاف", "مقارنة", "اجتماع", "قرار", "نتيجة"]], ["إزاي بتتعامل مع الدين التقني؟", "How do you handle technical debt?", "t", "بسجل الدين التقني في نفس نظام المهام زي أي شغل، وبرتبه حسب الخطر على المستخدم، وبخصص جزء من كل سبرنت ليه، وبشرح للأعمال التكلفة لو اتأجل.", ["تسجيل", "أولوية", "سبرنت", "تكلفة", "خطر"]], ["إيه آخر تقنية اتعلمتها وطبقتها فين؟", "What did you learn recently and where did you apply it?", "t", "اتعلمت TypeScript وطبقته في مشروع صغير جوه الشركة الأول، ولما شفت إنه قلل الأخطاء نقلته لمشروع أكبر. النتيجة إن أخطاء الواجهة في الإنتاج قلت بشكل واضح.", ["اتعلمت", "جربت", "مشروع", "أخطاء", "نتيجة"]]], "تسويق": [["إزاي بتقيس نجاح حملة إعلانية؟", "How do you measure campaign success?", "t", "بحدد الهدف الأول: مبيعات ولا عملاء محتملين ولا وصول. بعدها بقيس بتكلفة النتيجة (CPA أو CPL) ونسبة التحويل والعائد على الإنفاق، وبقارنها بخط الأساس قبل الحملة.", ["هدف", "تكلفة", "تحويل", "عائد|ROI", "مقارنة|أقارن"]], ["احكيلي عن حملة نجحت وإيه السبب.", "Tell me about a successful campaign.", "b", "حملة لمحل ملابس: جربنا ٣ جماهير و٤ إعلانات، ولقينا إن فيديو قصير لجمهور قريب من المحل بيجيب أرخص تكلفة. ركزنا الميزانية عليه. النتيجة إن تكلفة العميل المحتمل قلت ٣٥٪ والمبيعات زادت ٢٠٪ في شهر.", ["حملة", "جمهور", "إعلان", "ميزانية", "نتيجة"]], ["إيه الفرق بين Reach وEngagement؟", "Reach vs engagement?", "t", "الوصول عدد الناس اللي شافت المحتوى. التفاعل عدد الأفعال: لايك وكومنت وشير وحفظ. الوصول بيهمك في الوعي بالبراند، والتفاعل بيهمك في جودة المحتوى وقربه من الجمهور.", ["وصول|reach", "تفاعل|engagement", "مشاهدة", "لايك", "جودة"]], ["إزاي بتختار الجمهور المستهدف؟", "How do you choose your target audience?", "t", "ببدأ من العميل الحالي: مين اشترى، ومنين، وليه. بعدها أبني الجمهور بالموقع والاهتمامات والسلوك، وأجرب مجموعات صغيرة وأشوف مين بيحول أكتر قبل ما أوسع.", ["عميل", "اهتمامات", "سلوك", "تجربة", "تحويل"]], ["إزاي بتحسب تكلفة العميل المحتمل؟", "How do you calculate cost per lead?", "t", "إجمالي الإنفاق مقسوم على عدد العملاء المحتملين المؤهلين، مش كل من ملأ الفورم. وبحسب كمان تكلفة العميل اللي اشترى فعلاً عشان أعرف الحملة مربحة ولا لأ.", ["إنفاق", "عدد", "مؤهل", "تكلفة", "مربح"]], ["إيه أول حاجة بتعملها قبل ما تطلق حملة؟", "What do you do before launching a campaign?", "t", "أثبت الهدف والجمهور والرسالة، وأجهز صفحة الهبوط والتتبع، وأحدد الميزانية والمدة ومعيار النجاح، وأجرب إعلانين على ميزانية صغيرة قبل التوسع.", ["هدف", "جمهور", "صفحة", "تتبع", "ميزانية"]], ["احكيلي عن حملة فشلت وإيه اللي اتعلمته.", "A campaign that failed and what you learned.", "b", "حملة استهدفت جمهور واسع جداً وبتكلفة عالية، والنتيجة صفر تحويلات تقريباً. لما راجعت لقيت إن الرسالة عامة والصفحة بطيئة. اتعلمت أبدأ بجمهور ضيق وأختبر الصفحة قبل الإعلان.", ["فشلت", "راجعت", "رسالة", "صفحة", "اتعلمت"]], ["إزاي بتوزع الميزانية بين القنوات؟", "How do you split budget across channels?", "t", "ببدأ بالتوزيع على أساس البيانات التاريخية، وأسيب جزء للتجربة. كل أسبوع بنقل الميزانية من القناة الأغلى نتيجة للأرخص، وبحافظ على قناة واحدة للوعي حتى لو مش أسرع في النتيجة.", ["بيانات", "تجربة", "نقل", "نتيجة", "وعي"]], ["إزاي بتكتب إعلان في ٣ سطور؟", "How do you write a 3-line ad?", "t", "سطر أول فيه المشكلة بكلام العميل، سطر تاني الفايدة والحل في جملة، سطر تالت دعوة واضحة للفعل. وبحط رقم أو ضمان لو موجود عشان أثبت الكلام.", ["مشكلة", "فايدة", "دعوة", "فعل", "إثبات"]], ["إزاي بتتابع نتايج الأسبوع وتظبط؟", "How do you review weekly results and adjust?", "t", "بفتح تقرير أسبوعي: الإنفاق، النتائج، التكلفة، وأفضل وأسوأ إعلان. بوقف اللي تكلفته عالية، وأزود ميزانية الأفضل بنسبة صغيرة، وأكتب ملاحظة بالسبب عشان المرة الجاية.", ["تقرير", "إنفاق", "تكلفة", "إيقاف", "ميزانية"]]], "خدمة عملاء": [["إزاي بتتعامل مع عميل غضبان؟", "How do you handle an angry customer?", "b", "بسمعه للآخر من غير ما أقاطعه، وبعتذر عن التجربة مش بالضرورة عن الشركة، وبأكد إن المشكلة وصلت. بعدها أقول الخطوة اللي هعملها والوقت المتوقع، وأتابع لحد ما تتقفل.", ["سمعت", "اعتذرت", "خطوة", "وقت", "تابعت"]], ["احكيلي عن موقف كسبت فيه عميل صعب.", "A hard customer you won over.", "b", "عميل زعلان لأن الطلب اتأخر مرتين وطلب إلغاء. راجعت الطلب، لقيت مشكلة في المخزون، واتفقت معاه على توصيل جزئي في نفس اليوم والباقي بعد يومين بخصم. النتيجة إنه كمّل معانا وطلب تاني.", ["زعلان", "تأخير", "حل", "توصيل", "نتيجة"]], ["لو معرفتش إجابة سؤال العميل هتعمل إيه؟", "What if you do not know the answer?", "t", "بقول للعميل بصراحة إني هتأكد وأرجعله، وبحدد وقت واضح للرد. بسأل الزميل أو المشرف أو أراجع التوثيق، وبعدها برد على العميل في الوقت اللي قلت عليه.", ["بصراحة", "أتأكد", "وقت", "مشرف", "رد"]], ["إزاي بتتعامل مع عميل بيطلب حاجة مخالفة للسياسة؟", "A request outside policy.", "t", "بشرح السياسة ببساطة وسببها، وبقدم أفضل بديل مسموح. لو الحالة إنسانية بطلب استثناء من المشرف وأقول للعميل إن ده محتاج موافقة.", ["سياسة", "بديل", "استثناء", "موافقة", "شرح"]], ["إزاي بتقيس رضا العميل؟", "How do you measure customer satisfaction?", "t", "بتقييم بعد الخدمة (CSAT) أو NPS، وبنسبة الشكاوى المتكررة وزمن الرد والحل. الأهم إني أقرا التعليقات نفسها مش الرقم بس.", ["تقييم", "CSAT", "NPS", "شكاوى", "زمن|وقت"]], ["إزاي بتتعامل مع أكتر من عميل في نفس الوقت؟", "Handling several customers at once.", "t", "برتب حسب الاستعجال والأثر، وبستخدم ردود سريعة للطمأنة، وبرد على الكل بوقت متوقع. ولو الضغط زاد بطلب دعم من الفريق قبل ما التأخير يحصل.", ["ترتيب", "استعجال", "رد", "وقت", "دعم"]], ["احكيلي عن أسوأ شكوى اتعاملت معاها.", "The worst complaint you handled.", "b", "شكوى من عميل استلم منتج مكسور في مناسبة. اعتذرت وطلبت صورة، وطلبت بديل فوري، وتابعت الشحنة بنفسي لحد ما وصل. بعدها كتبت ملاحظة للفريق عن التغليف، والمشكلة اتكررت أقل.", ["شكوى", "اعتذرت", "بديل", "تابعت", "نتيجة"]], ["إزاي بتسلم شيفت لفريق تاني؟", "How do you hand over a shift?", "t", "بتسليم مكتوب: الحالات المفتوحة، اللي مستني رد، والوعود اللي اتقالت للعملاء بمواعيدها. وبأكد إن الزميل فهم الحالة الحرجة قبل ما أمشي.", ["تسليم", "حالات", "وعود", "مواعيد", "حرجة"]], ["إيه اللي بيميز خدمة العملاء الحقيقية؟", "What makes real customer service?", "t", "إنك تحل المشكلة من أصلها مش تطفي الشكوى، وتقول الحقيقة في الوقت المتوقع. العميل بيفتكر إحساسه بالاهتمام أكتر من سرعة الرد.", ["حل", "أصل", "حقيقة", "وقت", "اهتمام"]], ["إزاي بتتعامل مع عميل بيكتب بالعربي والإنجليزي؟", "Mixed Arabic and English customers.", "t", "برد بنفس لغته الأساسية وأسلوبه، وأتأكد إن المصطلح الفني مفهوم، ولو فيه التباس أعيد صياغته بمثال بسيط.", ["لغة", "أسلوب", "مصطلح", "إعادة", "وضوح"]]], "موارد بشرية": [["إزاي بتختار الموظف المناسب من 100 سيرة؟", "How do you shortlist from 100 CVs?", "t", "بحدد معايير الوظيفة قبل ما أفتح السير: مهارات أساسية وخبرة وشرط واحد قاطع. أفلتر بالمعايير دي، وبعدها أعمل مقابلة هاتفية قصيرة للقايمة القصيرة عشان أتأكد من الدافع والتوافق.", ["معايير", "مهارات", "فلتر", "مقابلة", "قايمة"]], ["احكيلي عن موقف فصل أو إنذار صعب.", "A tough termination or warning you handled.", "b", "موظف أداؤه ضعيف رغم تدريب. عملت خطة تحسين مكتوبة بـ ٣ أهداف ومدة ٦ أسابيع ومتابعة أسبوعية، ووثقت كل اجتماع. الأهداف ماتحققتش، فاتخذنا قرار الفصل بشكل قانوني ومحترم، والفريق شاف إن الموضوع عادل.", ["أداء", "خطة", "متابعة", "توثيق", "قرار"]], ["إزاي بتقلل ترك الموظفين للشغل؟", "How do you reduce turnover?", "t", "بمقابلات خروج حقيقية، ومعرفة أسباب الترك الحقيقية، ومعالجة أول سببين: غالباً المدير المباشر أو مسار التطور. وبعمل مراجعة رواتب دورية ومقارنة بالسوق.", ["خروج", "أسباب", "مدير", "تطور", "رواتب"]], ["إزاي بتعمل مقابلة منظمة؟", "How do you run a structured interview?", "t", "بأسئلة ثابتة لكل المرشحين على نفس الكفاءات، ومقياس تقييم من ١ لـ ٥ لكل كفاءة، ولجنة تشوف نفس الإجابات. كده المقارنة عادلة والقرار مش مبني على انطباع.", ["أسئلة", "كفاءات", "مقياس", "لجنة", "مقارنة"]], ["إزاي بتقيس أداء الموظف؟", "How do you measure performance?", "t", "بأهداف واضحة قابلة للقياس لكل دور، ومراجعة ربع سنوية، وتقييم من المدير والزميل والعميل الداخلي. وبفصل بين النتيجة والسلوك.", ["أهداف", "قياس", "مراجعة", "تقييم", "سلوك"]], ["إزاي بتتعامل مع شكوى عن مدير؟", "A complaint about a manager.", "b", "سمعت الموظف في سرية كاملة، ووثقت الوقائع مش الآراء، وسمعت المدير برضه. لما اتأكد نمط سلوك مش مقبول، اشتغلت مع المدير على خطة سلوك ومتابعة، والموظف اتبلغ إن الموضوع اتحرك.", ["سرية", "توثيق", "سمعت", "خطة", "متابعة"]], ["إزاي بتكتب وصف وظيفي كويس؟", "How do you write a good job description?", "t", "بلخص الهدف من الوظيفة في سطرين، وبعدها ٥-٧ مسؤوليات حقيقية، والمهارات الأساسية والمفيدة بشكل منفصل، وأذكر نطاق الراتب لو ممكن عشان أجيب مرشحين جدّيين.", ["هدف", "مسؤوليات", "مهارات", "نطاق", "واقعي"]], ["إزاي بتتابع قانون العمل في الإجازات والعقود؟", "Keeping up with labour law on contracts and leave.", "t", "بعتمد على النص الرسمي للقانون والتعديلات المنشورة، وبعمل قايمة مراجعة للعقود والإجازات، وبستشير محامي الشركة في الحالات الحدّية، وبحدّث النماذج كل سنة.", ["قانون", "تعديلات", "عقود", "إجازات", "مراجعة"]], ["احكيلي عن مرة رفضت فيها مرشح قوي لسبب.", "A strong candidate you rejected and why.", "b", "مرشح خبرته ممتازة لكن قيم الشغل عنده فردية جداً وده كان هيصطدم بطريقة الفريق. وضحت السبب له بصراحة، ورشحتله شركة تانية تناسب أسلوبه. فضل على تواصل كويس معانا.", ["مرشح", "خبرة", "توافق", "فريق", "صراحة"]], ["إزاي بتخطط لتدريب فريق؟", "How do you plan team training?", "t", "بأحدد الفجوة من تقييم الأداء مش من رأي، وبختار شكل التدريب المناسب: ورشة أو مرافقة أو كورس، وبقيس الأثر بعد ٣٠ يوم بالنتيجة مش بالحضور.", ["فجوة", "تقييم", "ورشة", "أثر", "قياس"]]]};
+const HINT={h:"ابدأ بجملة قوية عن خبرتك، وبعدين مثال واحد بنتيجة رقمية، واختم بسبب اهتمامك بالوظيفة. من 60 لـ 120 كلمة.",b:"استخدم STAR: الموقف، المهمة، اللي عملته، والنتيجة (يفضل برقم).",t:"ابدأ بالتعريف في جملة، وبعدها خطواتك أو مثال عملي من شغلك، واختم بالنتيجة."};
+const STOP="من في على عن مع الى إلى أن ان إن او أو ثم بعد قبل كل بعض حتى حيث كما لكن بل لا ما هو هي هم انت أنت انا أنا نحن كان كانت يكون تكون هذا هذه ذلك التي الذي اللي عند عندي عندنا فيه فيها به بها له لها علي عليه عليها بين غير جدا أكثر اكثر أقل اقل خلال حسب نحو دون سوف قد لقد أي اي كذلك أيضا ايضا the and for with you your our that this are will have has from not but all can".split(/\s+/);
+const NRM=a=>a.map(x=>norm(x));
+const $=id=>document.getElementById(id);
+const jobSel=$('job');
+Object.keys(Q).filter(k=>k!="عام").forEach(k=>jobSel.add(new Option(k,k)));
+jobSel.add(new Option("وظيفة تانية (اكتب وصفها)","__custom"));
+jobSel.onchange=function(){$('custombox').classList.toggle('hide',jobSel.value!=='__custom')};
+let list=[],i=0,scores=[],answers=[],t0,tmr,meta={};
+function norm(s){return (s||"").replace(/[\u064B-\u0652]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/\s+/g," ").toLowerCase()}
+const EXTRA="مطلوب يشترط يجب القدرة قادر مؤهل بكالوريوس دبلوم خبره خبرة سنوات سنه سنة المسؤوليات مسؤوليات المهام مهام العمل وظيفة وظيفه الشركة شركه الشركات الفريق فريق المتطلبات متطلبات الوصف الاسم الموقع الراتب دوام كامل جزئي متابعة متابعه تقارير تقرير تنفيذ مسؤولية مسئولية اداره ادارة تواصل تطوير تنظيم استخدام معرفة اجادة مهارة مهارات سابقة مجال قطاع مشروع مشاريع يومي يومية اسبوعي شهري جيد ممتاز قوي اساسيات برامج برنامج ادوات اداة".split(/\s+/);
+let STOPN=[],EXTRAN=[];
+function okTerm(w){
+  const k=norm(w);
+  if(k.length<3)return false;
+  const k2=k.replace(/^ال/,"").replace(/^(ل|ب|ك)(?=[ء-ي]{3,})/,"");
+  if(STOPN.indexOf(k)>=0||EXTRAN.indexOf(k)>=0||EXTRAN.indexOf(k2)>=0)return false;
+  return true;
+}
+function terms(txt,skip){
+  if(!STOPN.length){STOPN=NRM(STOP);EXTRAN=NRM(EXTRA);}
+  const skipN=NRM((skip||"").replace(/[^\u0621-\u064Aa-z0-9\s]/g," ").split(/\s+/).filter(Boolean));
+  const segs=(txt||"").split(/[.,،؛:\n\r()\[\]\/\-–—]+/).filter(Boolean);
+  const ph={},sg={};let idx=0;
+  segs.forEach(seg=>{
+    const raw=seg.replace(/[^\u0621-\u064Aa-z0-9\s]/g," ").split(/\s+/).filter(Boolean)
+      .map(w=>w.replace(/^و(?=[\u0621-\u064A]{3,})/,""));
+    for(let i=0;i<raw.length-1;i++){
+      const a=raw[i],b=raw[i+1];
+      if(skipN.indexOf(norm(a))>=0||skipN.indexOf(norm(b))>=0)continue;
+      if(!okTerm(a)||!okTerm(b))continue;
+      const k=norm(a+" "+b);
+      ph[k]=ph[k]||{w:a+" "+b,n:0,i:idx++}; ph[k].n++;
+    }
+    raw.forEach(w=>{if(skipN.indexOf(norm(w))>=0)return;if(!okTerm(w))return;const k=norm(w);sg[k]=sg[k]||{w:w,n:0,i:idx++};sg[k].n++;});
+  });
+  const out=[],used=new Set();
+  Object.keys(ph).map(k=>({k:k,w:ph[k].w,s:ph[k].n*4+k.length,i:ph[k].i,n:ph[k].n}))
+    .sort((x,y)=>(y.n-x.n)||(x.i-y.i)||(y.s-x.s)).forEach(c=>{
+      if(out.length>=5)return;
+      const parts=c.w.split(" ").map(norm);
+      if(parts.some(p=>used.has(p)))return;
+      out.push(c.w);parts.forEach(p=>used.add(p));});
+  Object.keys(sg).map(k=>({k:k,w:sg[k].w,s:sg[k].n*2+k.length,i:sg[k].i}))
+    .sort((x,y)=>(y.s-x.s)||(x.i-y.i)).forEach(c=>{
+      if(out.length>=8)return;
+      if(used.has(c.k))return;
+      out.push(c.w);used.add(c.k);});
+  return out.slice(0,8);
+}
+function buildCustom(desc,title,n,lvl){
+  const ts=terms(desc,title),out=[];
+  const T=[["احكيلي عن تجربة حقيقية في % وإيه اللي عملته.","Tell me about a real experience with \u201c%\u201d and what you did.","b"],
+           ["إيه اللي بتعمله في % بالظبط؟","What exactly do you do in \u201c%\u201d?","t"],
+           ["إيه أهم حاجة لازم تعرفها في %؟","What is the most important thing to know about \u201c%\u201d?","t"],
+           ["إيه أصعب موقف واجهته في % وإزاي اتعاملت معاه؟","What was the hardest situation you faced in \u201c%\u201d and how did you handle it?","b"],
+           ["إزاي بتقيس إن شغلك في % ناجح؟","How do you measure success in \u201c%\u201d?","t"]];
+  const order = lvl>=2 ? [0,3,4,1,2] : (lvl===0 ? [1,2,4,0,3] : [0,1,3,4,2]);
+  if(!ts.length){const gen=[...Q["عام"]].sort(()=>Math.random()-.5);return gen.slice(0,n)}
+  let k=0;
+  while(out.length<n && k<20){
+    const t=ts[k%ts.length], p=T[order[k%T.length]];
+    const ar=p[0].replace("%",t), en=p[1].replace("%",t);
+    const model=(p[2]==="b")
+      ? "جاوب في ٤ خطوات عن "+t+" تحديدًا: (١) الموقف: مشروع أو شركة اشتغلت فيها على "+t+" وإيه اللي كان مطلوب منك. (٢) المشكلة أو الفرق اللي لقيته في "+t+". (٣) القرار والخطوات اللي عملتها بنفسك، ومعاك مين. (٤) النتيجة برقم: وقت اتوفر، أو تكلفة اتقلّت، أو نسبة تحسّنت."
+      : "جاوب عن "+t+" في ٣ حاجات: (١) تعريفه في جملة واحدة بلغتك. (٢) اللي بتعمله فيه خطوة بخطوة، والأدوات أو البرامج اللي بتستخدمها. (٣) مثال حقيقي: «في "+t+" ببدأ بـ… وبستخدم…، والنتيجة كانت…».";
+    const kws=[t].concat(ts.filter(x=>x!==t).slice(0,3));
+    if(!out.some(x=>x[0]===ar))out.push([ar,en,p[2],model,kws]);
+    k++;
+  }
+  const gen=[...Q["عام"]].sort(()=>Math.random()-.5);
+  while(out.length<n&&gen.length)out.push(gen.pop());
+  return out.slice(0,n);
+}
+function start(){
+  const n=+$('num').value, lvl=+$('lvl').value; let pool;
+  if(jobSel.value==='__custom'){
+    const d=$('desc').value.trim(),t=$('custom').value.trim()||"الوظيفة";
+    if(d.length<20){alert("الصق وصف الوظيفة الأول (على الأقل سطرين) عشان أقدر أطلع منه أسئلة");return}
+    pool=buildCustom(d,t,n,lvl);meta={job:t,custom:true,desc:d,lvl:lvl};
+  }else{
+    const j=jobSel.value;meta={job:j,custom:false,lvl:lvl};
+    const pref=arr=>{const b=arr.filter(q=>q[2]==="b"),o=arr.filter(q=>q[2]!=="b");
+      const mix=lvl>=2?b.concat(o):(lvl===0?o.concat(b):arr.slice().sort(()=>Math.random()-.5));
+      return mix};
+    const own=pref([...Q[j]]).slice(0,Math.min(n,Q[j].length));
+    const gen=pref([...Q["عام"]]);
+    pool=own.slice();gen.forEach(q=>{if(pool.length<n)pool.push(q)});
+    pool=pool.sort(()=>Math.random()-.5*0.4);
+  }
+  list=pool;i=0;scores=[];answers=[];$('setup').classList.add('hide');$('resume').classList.add('hide');show();
+}
+function show(){const q=list[i];$('prac').classList.remove('hide');$('res').classList.add('hide');$('hint').classList.add('hide');
+ $('qa').textContent=q[0];$('qe').textContent=q[1];$('cat').textContent={h:"عام",b:"سلوكي",t:"فني"}[q[2]];$('cnt').textContent=(i+1)+" / "+list.length;
+ $('ans').value=answers[i]||"";$('pb').style.width=(i/list.length*100)+"%";t0=Date.now();clearInterval(tmr);tmr=setInterval(tick,500)}
+function tick(){const s=Math.floor((Date.now()-t0)/1000);$('tm').textContent=String(Math.floor(s/60)).padStart(2,0)+":"+String(s%60).padStart(2,0)}
+function hint(){$('hint').textContent=HINT[list[i][2]];$('hint').classList.remove('hide')}
+function grade(){
+  const raw=$('ans').value.trim();
+  if(raw.length<5){alert("اكتب إجابتك الأول");return}
+  const a=norm(raw),words=raw.split(/\s+/).filter(Boolean),w=words.length,q=list[i],fb=[];let s=20;
+  const lvl=+(meta.lvl||0), lo=lvl===0?30:40;
+  if(w>=lo&&w<=140){s+=20;fb.push(['ok',"الطول مناسب ("+w+" كلمة)."])}
+  else if(w<lo){s+=Math.round(w/lo*12);fb.push(['bad',"الإجابة قصيرة ("+w+" كلمة). زوّد مثال محدد."])}
+  else{s+=10;fb.push(['bad',"الإجابة طويلة ("+w+" كلمة). اختصر لحد 120 كلمة تقريباً."])}
+  const numRe=/[0-9٠-٩]|٪|%|(واحد|اتنين|اثنين|تلات|ثلاث|اربعه|اربعة|خمسه|خمسة|سته|سبعه|ثمانيه|تسعه|عشره|عشرين|ثلاثين|مئه|مئة|الف|ألف|مليون|ساعتين|ساعه|يومين|اسبوعين|شهرين|نص|ضعف)/;
+  if(numRe.test(a)){s+=12;fb.push(['ok',"استخدمت أرقام أو مقدار واضح، وده بيقوّي إجابتك."])}
+  else fb.push(['bad',"ضيف رقم أو نتيجة واضحة (مثلاً: نسبة تحسّن، أو مدة، أو عدد مشاريع)."]);
+  const exp=q[4]||[];
+  const has=k=>k.split("|").some(x=>{const p=norm(x).split(" ");return a.indexOf(norm(x))>=0||(p.length>1&&a.indexOf(p[p.length-1])>=0)});
+  const name=k=>k.split("|")[0];
+  const hit=exp.filter(has),miss=exp.filter(k=>!has(k));
+  if(exp.length){const wOf=(k,i)=>(meta.custom&&i===0)?2:1;
+    const tot=exp.reduce((n,k,i)=>n+wOf(k,i),0), got=exp.reduce((n,k,i)=>n+(has(k)?wOf(k,i):0),0);
+    const cov=got/tot;s+=Math.round(cov*34);
+    if(hit.length)fb.push(['ok',"ذكرت نقاط مهمة للسؤال: "+hit.slice(0,5).map(name).join("، ")]);
+    if(miss.length)fb.push(['bad',"الإجابة مافيهاش: "+miss.slice(0,5).map(name).join("، ")])}
+  const act=/(عملت|بدأت|رتبت|كلمت|طلبت|جهزت|راجعت|اتفقت|شرحت|سألت|سجلت|تابعت|حليت|نفذت)/.test(a);
+  const res=/(النتيجة|وصلت|حققت|تحسن|زاد|قلل|قل|ارتفع|نجح|اتحل|وفرت|بقت)/.test(a);
+  const sit=/(مرة|موقف|لما|كنت|في شركة|في مشروع|وقتها|سنة)/.test(a);
+  if(q[2]==="b"){let m=0;if(sit)m++;if(act)m++;if(res)m++;s+=m*5;
+    fb.push(m>=3?['ok',"إجابتك فيها موقف وخطوات ونتيجة (STAR)."]:['bad',"سؤال سلوكي: اذكر الموقف ثم اللي عملته ثم النتيجة"+(sit?"":"، وابدأ بموقف محدد")+"."])}
+  else{let m=0;if(/(لأن|علشان|عشان|بسبب|يعني)/.test(a))m++;if(/(مثال|مثلا|مرة|جربت)/.test(a))m++;
+    const acts=(a.match(/عملت|بدأت|رتبت|كلمت|طلبت|جهزت|راجعت|اتفقت|شرحت|سألت|سجلت|تابعت|حليت|نفذت|بفتح|بسجل|بقارن|بطابق|بأكد|برتب|بعمل|بفصل|بحفظ|بحدد|بقيس/g)||[]).length;
+    if(acts>=3)m=Math.max(m,2);s+=m*5;
+    fb.push(m>=2?['ok',"شرحت الفكرة بمثال أو سبب واضح."]:['bad',"ضيف سبب أو مثال عملي بعد الفكرة الأساسية."])}
+  if(lvl>=2){const depth=/(فريق|مسؤول|مسئول|ميزانيه|ميزانية|قياده|قيادة|عدد|حجم|قرار|مشروع|عملاء|موظف)/.test(a);
+    if(depth){s+=10;fb.push(['ok',"وضحت حجم المسؤولية (فريق/مشروع/قرار)، وده مطلوب لمستوى خبرتك."])}
+    else fb.push(['bad',"مستوى «أكتر من 3 سنين» بيطلب مثال فيه حجم مسؤولية: فريق أو ميزانية أو قرار اتخذته."])}
+  if(/(اااا|ممم|يعني يعني|زي ما تقول|بصراحه كده|بصراحة كده)/.test(a)){s-=8;fb.push(['bad',"فيه حشو كلام، خليك مباشر."])}else{s+=6;fb.push(['ok',"أسلوب مباشر وبدون حشو."])}
+  s=Math.max(5,Math.min(100,s));scores[i]=s;answers[i]=raw;clearInterval(tmr);
+  $('sc').textContent=s+"/100";$('sb').style.width=s+"%";
+  $('fb').innerHTML=fb.map(f=>'<li class="'+f[0]+'">'+(f[0]=="ok"?"✔ ":"▲ ")+f[1]+'</li>').join('');
+  $('mdl').innerHTML=q[3]+(exp.length?'<div style="margin-top:10px">'+(exp.map(k=>'<span class="kw">'+k+'</span>').join(''))+'</div>':'');
+  $('nx').textContent=i==list.length-1?"النتيجة النهائية ◀":"السؤال التالي ◀";
+  $('res').classList.remove('hide');save();$('res').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function redo(){scores[i]=undefined;$('res').classList.add('hide');t0=Date.now();clearInterval(tmr);tmr=setInterval(tick,500)}
+function next(){
+  if(i<list.length-1){i++;show();return}
+  $('prac').classList.add('hide');$('res').classList.add('hide');
+  const done=scores.filter(x=>typeof x==="number");
+  const a=done.length?Math.round(done.reduce((x,y)=>x+y,0)/done.length):0;
+  $('avg').textContent=a+"/100";
+  $('vd').textContent=a>=80?"جاهز تماماً للمقابلة. كمّل تدريب على التفاصيل.":a>=60?"مستواك كويس. ركّز على الأرقام والأمثلة في كل إجابة.":"محتاج تدريب أكتر. جرب طريقة STAR وخلي إجاباتك أطول بمثال واضح.";
+  $('saved').textContent="آخر تدريب اتحفظ على جهازك.";$('fin').classList.remove('hide');save(true);
+}
+const KEY="mn_ip_v2";
+function save(done){
+  try{localStorage.setItem(KEY,JSON.stringify({meta:meta,list:list,answers:answers,scores:scores,i:i,ts:Date.now(),done:!!done}))}catch(e){}
+}
+function restart(){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}
+(function restore(){
+  let d=null;try{d=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}
+  if(!d||!d.list||!d.list.length)return;
+  const when=new Date(d.ts),done=d.scores.filter(x=>typeof x==="number");
+  let ds="";try{ds=when.toLocaleDateString("ar-EG",{day:"numeric",month:"long",year:"numeric"})}catch(e){ds=when.toLocaleDateString()}
+  const avg=done.length?Math.round(done.reduce((x,y)=>x+y,0)/done.length):0;
+  $('resume').innerHTML="عندك تدريب محفوظ: <b>"+(d.meta&&d.meta.job?d.meta.job:"")+"</b> — "+(d.done?"خلص":"وقف عند سؤال "+(d.i+1)+" من "+d.list.length)+(done.length?" — متوسط "+avg+"/100":"")+" — "+ds+
+   '<div class="row" style="margin-top:8px"><button onclick="resumeLast()">كمّل التدريب</button><button class="sec" onclick="restart()">ابدأ من جديد</button></div>';
+  $('resume').classList.remove('hide');
+  window.__last=d;
+})();
+function resumeLast(){const d=window.__last;if(!d)return;meta=d.meta;list=d.list;answers=d.answers||[];scores=d.scores||[];i=d.done?0:(d.i||0);
+  $('setup').classList.add('hide');$('fin').classList.add('hide');$('resume').classList.add('hide');show()}
+</script><script src="/site/install.js" defer data-app="محضّر المقابلة"></script>
+<script src="/site/nav.js" defer></script>
+</body></html>
