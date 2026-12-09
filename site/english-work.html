@@ -1,0 +1,51 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="/site/manifest.webmanifest"><title>مدرب الإنجليزي للشغل — إيميل إنجليزي رسمي من كلامك بالعربي | ماتيجي نعرف</title><link rel="canonical" href="https://mategenaaraf.github.io/site/english-work.html"><meta name="description" content="اكتب اللي عايز تقوله بالعربي، وطلع إيميل إنجليزي رسمي مع شرح قصير، مجانًا وعلى جهازك."><meta property="og:type" content="website"><meta property="og:site_name" content="ماتيجي نعرف"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="مدرب الإنجليزي للشغل — إيميل إنجليزي رسمي من كلامك بالعربي | ماتيجي نعرف"><meta property="og:description" content="اكتب اللي عايز تقوله بالعربي، وطلع إيميل إنجليزي رسمي مع شرح قصير، مجانًا وعلى جهازك."><meta property="og:url" content="https://mategenaaraf.github.io/site/english-work.html"><meta property="og:image" content="https://mategenaaraf.github.io/site/og.png">
+<style>
+:root{--bg:#1a1030;--card:#27194a;--ac:#ff7a59;--ac2:#ffd54f;--tx:#fff7f3;--mu:#c3b3e6}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif;background:var(--bg);color:var(--tx)}
+.wrap{max-width:640px;margin:auto;padding:18px}h1{font-size:26px;margin:8px 0 2px}.sub{color:var(--mu);font-size:14px;margin:0 0 14px}
+.card{background:var(--card);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 6px 24px #0006}
+label{display:block;font-size:13px;color:var(--mu);margin:10px 0 5px}
+input,select,textarea{width:100%;background:#1a1030;color:var(--tx);border:1px solid #4a3a7c;border-radius:12px;padding:11px;font:inherit;font-size:16px}
+textarea{min-height:90px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{background:#3a2a66;border-radius:99px;padding:8px 14px;cursor:pointer;font-size:14px;border:2px solid transparent}.chip.on{border-color:var(--ac);background:#4b2f6e}
+button{background:linear-gradient(135deg,var(--ac),#ff9f6b);color:#2a0f08;border:0;border-radius:14px;padding:13px 18px;font:inherit;font-weight:800;font-size:16px;cursor:pointer;margin-top:12px}
+button.full{width:100%}button.sec{background:#3a2a66;color:var(--tx)}
+.mail{direction:ltr;text-align:left;background:#fff;color:#1b1b2b;border-radius:14px;padding:16px;white-space:pre-wrap;line-height:1.7;font-size:15.5px;font-family:Segoe UI,Arial,sans-serif}
+.exp li{margin:8px 0;line-height:1.7}.exp b{color:var(--ac2);direction:ltr;unicode-bidi:embed}
+.row{display:flex;gap:8px}.row>*{flex:1}.hide{display:none}.note{font-size:12px;color:var(--mu);text-align:center;margin-top:18px;line-height:1.7}
+/* mn-spacer */
+body{padding-bottom:92px}
+</style></head><body><div class="wrap">
+<h1><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;margin-left:6px"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> مدرب الإنجليزي للشغل</h1><p class="sub">اكتب اللي عايز تقوله بالعربي، واحصل على إيميل إنجليزي رسمي مع شرح قصير.</p>
+<div class="card">
+<label>إيه الموقف؟</label><div class="chips" id="sc"></div>
+<label>أو اكتب بالعربي اللي عايز تقوله</label><textarea id="free" placeholder="مثال: عايز أطلب إجازة من 10 لـ 12 ديسمبر بسبب ظرف عائلي"></textarea>
+<div class="row"><div><label>اسمك</label><input id="me" placeholder="Ahmed"></div><div><label>اسم المستلم</label><input id="to" placeholder="Mr. Hassan"></div></div>
+<div class="row"><div><label>التاريخ / التفاصيل</label><input id="det" placeholder="10-12 December"></div><div><label>الأسلوب</label><select id="tone"><option value="f">رسمي</option><option value="s">رسمي ودود</option></select></div></div>
+<button class="full" onclick="gen()">حوّلها لإنجليزي</button></div>
+<div id="out" class="hide"><div class="card"><div class="sub" style="margin:0 0 8px">الإيميل جاهز للنسخ</div><div class="mail" id="mail"></div><div class="row"><button class="sec" onclick="cp()" id="cb">نسخ الإيميل</button><button class="sec" onclick="gen(1)">صياغة تانية</button></div></div>
+<div class="card"><div class="sub" style="margin:0 0 6px">شرح سريع</div><ul class="exp" id="exp"></ul></div></div>
+<p class="note">نسخة تجريبية: بتشتغل بقوالب جاهزة بدون إنترنت. النسخة الكاملة هتفهم أي جملة تكتبها بالعربي.</p></div>
+<script>
+const S={
+leave:{n:"طلب إجازة",k:["إجازة","اجازة"],sub:"Leave request: {d}",body:["I would like to request leave on {d} due to personal reasons.","I will make sure my current tasks are covered before I leave.","Please let me know if you need me to hand over any tasks."],ex:[["I would like to request","أطلب (أحسن من I want لأنها مهذبة)"],["due to personal reasons","بسبب ظروف شخصية، عبارة مألوفة ومحترمة"],["hand over any tasks","أسلّم أي مهام"]]},
+late:{n:"اعتذار عن تأخير",k:["تأخير","اتأخر","اعتذار","اتأخرت"],sub:"Apologies for the delay",body:["I apologise for the delay in getting back to you.","I was held up with another urgent task, and I will send everything by {d}.","Thank you for your patience."],ex:[["I apologise for the delay","اعتذار رسمي عن التأخير"],["I was held up","كنت مشغول ومعطّل، من غير ما تلوم حد"],["Thank you for your patience","شكراً على صبرك: ختام ممتاز"]]},
+follow:{n:"متابعة بعد مقابلة",k:["مقابلة","متابعة"],sub:"Thank you for the interview",body:["Thank you for taking the time to meet with me on {d}.","I enjoyed learning more about the role and the team, and I am very interested in the opportunity.","Please let me know if you need any additional information from me."],ex:[["Thank you for taking the time","شكراً إنك خصصت وقتك"],["I am very interested in the opportunity","بعبر عن اهتمامي بالفرصة"],["Please let me know if you need","قولّي لو محتاج"]]},
+raise:{n:"طلب زيادة",k:["زيادة","علاوة","ترقية"],sub:"Request to discuss my compensation",body:["I would like to schedule a short meeting to discuss my compensation.","Over the past year I have taken on additional responsibilities and delivered strong results.","I would appreciate the chance to discuss this at a time that suits you, around {d}."],ex:[["schedule a short meeting","أحجز اجتماع قصير بدل ما تطلب الزيادة في الإيميل مباشرة"],["additional responsibilities","مسؤوليات إضافية: حجتك الأساسية"],["at a time that suits you","في الوقت المناسب ليك: مهذبة"]]},
+client:{n:"رد على عميل",k:["عميل","العميل"],sub:"Re: your request",body:["Thank you for reaching out.","I have reviewed your request and will get back to you with a full answer by {d}.","If anything is urgent in the meantime, please call me directly."],ex:[["Thank you for reaching out","شكراً على تواصلك"],["get back to you","أرد عليك"],["in the meantime","في الوقت الحالي"]]},
+deadline:{n:"تأخير تسليم",k:["تسليم","ديدلاين","موعد"],sub:"Update on delivery date",body:["I am writing to update you on the delivery timeline.","Due to some unexpected issues, we need until {d} to deliver the work at the quality you expect.","I am sorry for any inconvenience this may cause."],ex:[["I am writing to update you","بكتبلك علشان أبلغك"],["unexpected issues","ظروف غير متوقعة"],["any inconvenience","أي إزعاج: اعتذار مهذب"]]}};
+let cur="leave",v=0;const $=id=>document.getElementById(id);
+const sc=$('sc');Object.keys(S).forEach(k=>{const c=document.createElement('span');c.className='chip'+(k==cur?' on':'');c.textContent=S[k].n;c.onclick=()=>{cur=k;[...sc.children].forEach(x=>x.classList.remove('on'));c.classList.add('on');$('free').value=""};sc.appendChild(c)});
+function detect(t){for(const k in S)if(S[k].k.some(w=>t.includes(w)))return k;return null}
+function gen(again){const f=$('free').value.trim();if(f){const k=detect(f);if(k){cur=k;[...sc.children].forEach((x,i)=>x.classList.toggle('on',Object.keys(S)[i]==k))}}
+ if(again)v++;else v=0;const s=S[cur],me=$('me').value.trim()||"Ahmed",to=$('to').value.trim(),d=$('det').value.trim()||"[date]";const fr=$('tone').value=="s";
+const sub=s.sub.replace("{d}",d);
+ const greet=to?("Dear "+to+","):"Dear Sir or Madam,";
+ let first=s.body[0];if(cur=="leave"&&v%2)first="I would like to request time off on {d} for a family matter.";
+ const mail="Subject: "+sub+"\n\n"+greet+"\n\n"+(fr?"I hope you are doing well.\n\n":"")+first.replace("{d}",d)+" "+s.body[1].replace("{d}",d)+"\n\n"+s.body[2].replace("{d}",d)+"\n\n"+(fr?"Kind regards,":"Best regards,")+"\n"+me;
+ $('mail').textContent=mail;$('exp').innerHTML=s.ex.map(e=>'<li><b>'+e[0]+'</b>: '+e[1]+'</li>').join('')+'<li>الأسلوب: '+(fr?"رسمي ودود، بيبدأ بجملة لطيفة ويختم Kind regards":"رسمي ومباشر، يختم Best regards")+'.</li>';
+ $('out').classList.remove('hide');$('out').scrollIntoView({behavior:'smooth'})}
+function cp(){navigator.clipboard&&navigator.clipboard.writeText($('mail').textContent).then(()=>{$('cb').textContent="اتنسخ ✔";setTimeout(()=>$('cb').textContent="نسخ الإيميل",1500)})}
+</script><script src="/site/install.js" defer data-app="مدرب الإنجليزي للشغل"></script>
+<script src="/site/nav.js" defer></script>
+</body></html>

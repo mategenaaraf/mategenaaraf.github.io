@@ -1,0 +1,42 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>حاسبة العروض — قارن عرضين شغل جنب بعض | ماتيجي نعرف</title><meta name="description" content="قارن عرضين شغل: الراتب والبدلات والإجازات والزيادات، وشوف أنهي عرض أحسن فعلاً. مجانًا وعلى جهازك."><link rel="canonical" href="https://mategenaaraf.github.io/site/offers-calc.html"><meta property="og:type" content="website"><meta property="og:title" content="حاسبة العروض — قارن عرضين شغل جنب بعض | ماتيجي نعرف"><meta property="og:description" content="قارن عرضين شغل: الراتب والبدلات والإجازات والزيادات، وشوف أنهي عرض أحسن فعلاً. مجانًا وعلى جهازك."><meta property="og:url" content="https://mategenaaraf.github.io/site/offers-calc.html"><meta property="og:image" content="https://mategenaaraf.github.io/site/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0d4a3a"><link rel="manifest" href="/site/manifest.webmanifest">
+<style>
+:root{--bg:#0b1f1c;--card:#12302b;--ac:#27d3a2;--ac2:#ffd54f;--tx:#f1fffb;--mu:#8fc2b6}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif;background:var(--bg);color:var(--tx)}
+.wrap{max-width:760px;margin:auto;padding:18px}h1{font-size:26px;margin:8px 0 2px}.sub{color:var(--mu);font-size:14px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border-radius:18px;padding:16px;box-shadow:0 6px 24px #0005}
+.card h2{margin:0 0 6px;font-size:18px;color:var(--ac2)}
+label{display:block;font-size:12px;color:var(--mu);margin:9px 0 4px}
+input,select{width:100%;background:#0b1f1c;color:var(--tx);border:1px solid #2a5a50;border-radius:10px;padding:10px;font:inherit;font-size:16px}
+button{width:100%;margin-top:14px;background:linear-gradient(135deg,#1fbf92,#27d3a2);color:#06231d;border:0;border-radius:14px;padding:14px;font:inherit;font-weight:800;font-size:17px;cursor:pointer}
+button.sec{background:#1d4a42;color:var(--tx);margin-top:8px}
+.res{margin-top:14px}.win{border:2px solid var(--ac);position:relative}.badge{position:absolute;top:-12px;left:14px;background:var(--ac);color:#06231d;border-radius:99px;padding:2px 12px;font-weight:800;font-size:13px}
+.big{font-size:34px;font-weight:800;color:var(--ac)}table{width:100%;border-collapse:collapse;font-size:14px}td{padding:7px 4px;border-bottom:1px solid #1d4a42}td:last-child{text-align:left;font-variant-numeric:tabular-nums}
+.verdict{font-size:18px;line-height:1.8;text-align:center}.note{font-size:12px;color:var(--mu);text-align:center;margin-top:18px;line-height:1.7}
+.hide{display:none}
+/* mn-spacer */
+body{padding-bottom:92px}
+</style></head><body><div class="wrap">
+<h1><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;margin-left:6px"><path d="M12 3v18M7 21h10M5 7h14"/><path d="M5 7 2 13a3 3 0 0 0 6 0z"/><path d="M19 7l-3 6a3 3 0 0 0 6 0z"/></svg> حاسبة العروض</h1><p class="sub">قارن بين عرضين شغل: صافي بعد الضرائب والتأمينات، المواصلات، والإجازات. الأحسن بالأرقام.</p>
+<div class="grid" id="forms"></div>
+<button onclick="calc()">قارن العرضين</button><button class="sec" onclick="demo()">جرّب بيانات تجريبية</button>
+<div id="out" class="res hide"></div>
+<p class="note">نسخة تجريبية. أرقام الضرائب والتأمينات تقريبية للتجربة فقط وليست استشارة مالية أو قانونية. راجع الأرقام الرسمية قبل أي قرار.</p>
+</div>
+<script>
+const F=[["gross","المرتب الإجمالي الشهري (جنيه)"],["bonus","عدد شهور البونص في السنة"],["fare","مصاريف المواصلات اليومية (جنيه)"],["days","أيام الحضور في الشهر"],["hours","ساعات اليوم شاملة المواصلات"],["leave","الإجازات السنوية (يوم)"],["health","قيمة التأمين الطبي الشهرية (جنيه)"]];
+const forms=document.getElementById('forms');
+["العرض أ","العرض ب"].forEach((n,k)=>{const c=document.createElement('div');c.className='card';c.innerHTML='<h2>'+n+'</h2><label>اسم الشركة (اختياري)</label><input id="n'+k+'" placeholder="'+n+'">'+F.map(f=>'<label>'+f[1]+'</label><input type="number" inputmode="decimal" id="'+f[0]+k+'">').join('')+'<label>تأمينات اجتماعية؟</label><select id="ins'+k+'"><option value="1">نعم</option><option value="0">لا</option></select>';forms.appendChild(c)});
+const $=id=>document.getElementById(id),v=id=>+$(id).value||0;
+function tax(annual){let t=annual-20000;if(t<=0)return 0;const b=[[40000,0],[15000,.10],[15000,.15],[130000,.20],[200000,.225],[1e12,.25]];let tot=0,r=t;for(const[l,p]of b){const x=Math.min(r,l);tot+=x*p;r-=x;if(r<=0)break}return tot}
+function net(g,ins,bonus){const cap=Math.min(g,14500),si=ins?cap*.11:0;const months=12+bonus;const annualGross=g*months;const annualSI=si*12;const t=tax(annualGross-annualSI);return{si:si,annualNet:annualGross-annualSI-t,tax:t,months:months}}
+function one(k){const g=v('gross'+k);const r=net(g,+$('ins'+k).value,v('bonus'+k));const fare=v('fare'+k)*v('days'+k)*12,health=v('health'+k)*12;const total=r.annualNet-fare+health;
+ const wd=Math.max(1,v('days'+k)*12-v('leave'+k));const hrs=wd*(v('hours'+k)||8);return{name:$('n'+k).value||(k?"العرض ب":"العرض أ"),g,r,fare,health,monthly:total/12,perHour:total/hrs,total,tax:r.tax,si:r.si*12,wd}}
+const f0=n=>Math.round(n).toLocaleString('en-US');
+function calc(){const a=one(0),b=one(1);if(!a.g||!b.g){alert("اكتب المرتب الإجمالي للعرضين");return}
+ const w=a.monthly>=b.monthly?a:b,l=w===a?b:a,diff=w.monthly-l.monthly,pct=Math.round(diff/l.monthly*100);
+ const box=x=>'<div class="card '+(x===w?'win':'')+'">'+(x===w?'<span class="badge">الأفضل</span>':'')+'<h2>'+x.name+'</h2><div class="sub" style="margin:0">الدخل الفعلي الشهري</div><div class="big">'+f0(x.monthly)+' ج</div><table>'
+ +'<tr><td>إجمالي سنوي (بالبونص)</td><td>'+f0(x.g*x.r.months)+'</td></tr><tr><td>تأمينات اجتماعية</td><td>-'+f0(x.si)+'</td></tr><tr><td>ضريبة دخل (تقريبي)</td><td>-'+f0(x.tax)+'</td></tr><tr><td>مواصلات سنوية</td><td>-'+f0(x.fare)+'</td></tr><tr><td>قيمة التأمين الطبي</td><td>+'+f0(x.health)+'</td></tr><tr><td>سعر ساعة العمل الفعلية</td><td>'+x.perHour.toFixed(1)+' ج</td></tr></table></div>';
+ const o=$('out');o.innerHTML='<div class="grid">'+box(a)+box(b)+'</div><div class="card" style="margin-top:12px"><p class="verdict">🏆 <b>'+w.name+'</b> أحسن بحوالي <b>'+f0(diff)+' ج</b> في الشهر (<b>'+pct+'%</b>) بعد كل الحسابات.'+(w.perHour<l.perHour?'<br>لكن سعر ساعتك الفعلية في '+l.name+' أعلى، فكّر في وقتك.':'')+'</p></div>';o.classList.remove('hide');o.scrollIntoView({behavior:'smooth'})}
+function demo(){const A={gross:18000,bonus:2,fare:80,days:22,hours:10,leave:21,health:0,ins:1,n:"شركة س"},B={gross:15000,bonus:1,fare:20,days:20,hours:8,leave:30,health:600,ins:1,n:"شركة ص"};[A,B].forEach((o,k)=>{for(const x in o){const e=$((x=="n"?"n":x)+k);if(e)e.value=o[x]}});calc()}
+</script><script src="/site/install.js" defer data-app="حاسبة العروض"></script><script src="/site/nav.js" defer></script></body></html>
