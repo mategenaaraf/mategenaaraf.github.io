@@ -13,9 +13,11 @@
 <div class="note">نسخة تجريبية: الأسئلة تحتاج مراجعة معلم قبل الاستخدام، وتقسيم الشهور اقتراحنا وليس رسميًا.</div>
 <a class="card hl" href="https://mategenaaraf.github.io/azhari-saghir/"><b>🕌 الدين والقرآن ← الأزهري الصغير</b><small>القرآن والتفسير والحديث والفقه والتوحيد والسيرة مكانها هناك. هنا باقي المواد: عربي، إنجليزي، رياضة، علوم، دراسات.</small></a><a class="card big" href="primary/index.html" onclick="mbSet('p','4')"><b>الابتدائي</b><small>الصفوف الرابع والخامس والسادس — مراجعات وبنوك أسئلة لكل مادة.</small></a>
 <a class="card big" href="azhar/index.html" onclick="mbSet('a','2')"><b>أزهر ثانوي</b><small>الصف الأول والثاني والثالث الثانوي الأزهري — النحو والبلاغة والصرف والعروض والأدب والمطالعة والإنجليزي. (الدين والقرآن في قسم «ثانوي أزهر» جوه الأزهري الصغير.)</small></a>
+<a class="card big" href="azhar-prep/index.html"><b>إعدادي أزهر</b><small>الصف الأول الإعدادي الأزهري — عربي (الترم الأول) — وباقي الصفوف والمواد تُضاف تباعًا.</small></a>
 <div class="foot">لا نجمع أي بيانات عن التلميذ.</div>
 </div><script>function mbSet(s,g){try{localStorage.setItem('mbStage',s);localStorage.setItem('mbGrade',g);}catch(e){}}
 (function(){try{var p=location.search.indexOf('pick=1')>=0;var s=localStorage.getItem('mbStage'),g=localStorage.getItem('mbGrade');
 if(p){localStorage.removeItem('mbGrade');return;}
 if(s==='p'&&/^[456]$/.test(g||''))location.replace('primary/grade'+g+'/index.html');
-if(s==='a'&&/^[123]$/.test(g||''))location.replace('azhar/sec'+g+'/index.html');}catch(e){}})();</script></body></html>
+if(s==='a'&&/^[123]$/.test(g||''))location.replace('azhar/sec'+g+'/index.html');
+if(s==='e'&&/^[1]$/.test(g||''))location.replace('azhar-prep/prep'+g+'/index.html');}catch(e){}})();</script></body></html>
