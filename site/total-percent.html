@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="/site/manifest.webmanifest">
+<title>حاسبة المجموع والنسبة المئوية للدرجات — مجانًا | ماتيجي نعرف</title><meta name="description" content="احسب مجموع درجاتك ونسبتك المئوية من أي نهاية عظمى، مع إضافة وحذف المواد. على جهازك بدون إنترنت.">
+<meta name="theme-color" content="#0d4a3a">
+<style>
+:root{--g:#0d4a3a;--g2:#f2c14e;--bg:#f7f0e4;--ink:#16302a;--mut:#64748b;--card:#fff;--bd:#e2e8f0;--red:#dc2626}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Sans Arabic","Noto Naskh Arabic",Arial,sans-serif;line-height:1.7}
+header{background:linear-gradient(135deg,#0d4a3a,#082d24);color:#fff;padding:28px 16px 70px;text-align:center}
+header h1{margin:0 0 6px;font-size:26px}
+header p{margin:0;opacity:.92}
+main{max-width:860px;margin:-48px auto 40px;padding:0 14px}
+.card{background:var(--card);border-radius:16px;padding:20px;box-shadow:0 6px 24px rgba(15,23,42,.08);margin-bottom:16px}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tabs button{flex:1;padding:10px;border:2px solid var(--bd);background:#fff;border-radius:12px;font:inherit;font-weight:700;cursor:pointer;color:var(--mut)}
+.tabs button.on{border-color:var(--g);color:var(--g);background:#fffdf8}
+label{display:block;font-weight:700;margin:12px 0 4px}
+input[type=number]{width:100%;padding:12px;font:inherit;font-size:20px;border:2px solid var(--bd);border-radius:12px;direction:ltr;text-align:right}
+input[type=number]:focus{outline:none;border-color:var(--g2)}
+.hint{color:var(--mut);font-size:13px}
+.opt{display:flex;align-items:center;gap:8px;margin-top:10px;font-weight:600}
+.opt input{width:18px;height:18px}
+.big{background:linear-gradient(135deg,#0d4a3a,#082d24);color:#fff;text-align:center;border-radius:16px;padding:22px}
+.big .n{font-size:42px;font-weight:800;letter-spacing:.5px}
+.big .n span,.l span{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.big .l{opacity:.9}
+.row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--bd)}
+.row:last-child{border:0}
+.row b{direction:ltr;unicode-bidi:isolate}
+.neg{color:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px;text-align:center;border-bottom:1px solid var(--bd)}
+th{background:#f8fafc;color:var(--mut)}
+.warn{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:10px}
+.foot{font-size:13px;color:var(--mut)}
+.bar{display:flex;height:16px;border-radius:8px;overflow:hidden;margin:12px 0 4px;background:#e2e8f0}
+.bar i{display:block}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut)}
+.leg span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:5px;background:var(--c)}
+@media print{header{background:#fff;color:#000;padding:8px}.tabs,button{display:none}}
+
+.tabs button,.btn{font:inherit}
+.btn{padding:10px 16px;border:2px solid var(--g);background:var(--g);color:#fff;border-radius:12px;font-weight:700;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--g)}
+.btn.sm{padding:6px 12px;font-size:14px}
+input[type=text],input[type=date],select,textarea{width:100%;padding:10px;font:inherit;border:2px solid var(--bd);border-radius:12px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--g2)}
+input.num{direction:ltr;text-align:right;font-size:18px}
+.grid{display:grid;gap:8px;align-items:center}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.x{background:none;border:0;color:var(--red);font-size:22px;cursor:pointer;padding:0 6px}
+.row{align-items:center;gap:8px}.row .btn{flex:none}input[type=date]{min-width:0;padding:10px 4px;font-size:14px}select{padding:10px 2px;font-size:14px}.err{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:10px}
+</style>
+<script defer src="/site/ga.js"></script></head>
+<body>
+<div style="max-width:860px;margin:0 auto;padding:10px 12px 0;text-align:left"><a href="https://mategenaaraf.github.io/site/" style="display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #0d4a3a;color:#0d4a3a;text-decoration:none;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700">→ الرجوع للموقع</a><div data-mn-install></div></div>
+<header>
+<h1>حاسبة المجموع والنسبة</h1>
+<p>أضف موادك ودرجاتك لتعرف مجموعك ونسبتك</p>
+</header>
+<main>
+<div class="card">
+<div class="tabs"><button id="m1" class="on" onclick="setMode('g')">أدخل الدرجة</button><button id="m2" onclick="setMode('p')">أدخل النسبة %</button></div>
+<div class="grid" style="grid-template-columns:minmax(0,2fr) minmax(0,1.2fr) minmax(0,1.2fr) 28px;font-weight:700;color:var(--mut);font-size:14px"><span>المادة</span><span id="h1">الدرجة</span><span>من</span><span></span></div>
+<div id="rows"></div>
+<div class="acts"><button class="btn ghost" onclick="addRow()">+ إضافة مادة</button><button class="btn ghost" onclick="resetAll()">مسح الكل</button></div>
+<div class="hint" style="margin-top:8px">تُقبل الأرقام العربية (٣٥) والفاصلة العشرية. تُتجاهل المادة التي لا تحتوي على درجة أو نهاية عظمى.</div>
+<div id="msg"></div>
+</div>
+<div class="big"><div class="l">المجموع</div><div class="n" id="tot">-</div><div class="l" id="totSub"></div></div>
+<div class="card" style="margin-top:16px">
+<div class="row"><span>المجموع من النهاية العظمى</span><b id="rTot" style="direction:rtl">-</b></div>
+<div class="row"><span>النسبة المئوية</span><b id="rPct">-</b></div>
+<div class="row"><span>عدد المواد المحسوبة</span><b id="rCnt">-</b></div>
+<div class="bar"><i id="pbar" style="width:0;background:#0d4a3a"></i></div>
+<div class="foot">النسبة = المجموع ÷ النهاية العظمى × ١٠٠، مقرّبة لرقمين عشريين. أما التقدير (ممتاز، جيد جدًا...) فيختلف باختلاف المرحلة والجهة، لذلك لا نحكم به هنا؛ راجع لائحة مدرستك أو كليتك.</div>
+</div>
+<div class="card foot">يجري الحساب على جهازك فقط، ولا تُرسَل أي بيانات إلى أي جهة.</div>
+</main>
+
+<script>
+var mode='g',rows=[{n:'',g:'',m:''},{n:'',g:'',m:''},{n:'',g:'',m:''}];
+function norm(s){return String(s).replace(/[\u0660-\u0669]/g,function(c){return c.charCodeAt(0)-1632}).replace(/[\u06F0-\u06F9]/g,function(c){return c.charCodeAt(0)-1776}).replace(/[\u066B\u066B\u060C,]/g,'.').replace(/\s/g,'')}
+function parse(s){s=norm(s);if(s===''||!/^\d*\.?\d+$|^\d+\.$/.test(s))return null;return parseFloat(s)}
+function fmt(n){return String(Number(n.toFixed(2)))}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
+function compute(rs,md){var tg=0,tm=0,c=0,warns=[];for(var i=0;i<rs.length;i++){var r=rs[i],g=parse(r.g),m=parse(r.m);if(g===null||m===null||m<=0)continue;var name=r.n||('مادة '+(i+1));
+ if(md==='p'){if(g>100){warns.push(name+': النسبة أكبر من ١٠٠%');continue}g=g*m/100}
+ else if(g>m){warns.push(name+': الدرجة أكبر من النهاية العظمى');continue}
+ tg=Math.round((tg+g)*1e6)/1e6;tm=Math.round((tm+m)*1e6)/1e6;c++}
+ return{total:tg,max:tm,count:c,pct:tm>0?Math.round(tg/tm*1e4)/100:null,warns:warns}}
+function draw(){var h='';rows.forEach(function(r,i){h+='<div class="grid" style="grid-template-columns:minmax(0,2fr) minmax(0,1.2fr) minmax(0,1.2fr) 28px;margin-bottom:8px"><input type="text" placeholder="المادة" value="'+esc(r.n)+'" oninput="rows['+i+'].n=this.value;calc()"><input class="num" type="text" inputmode="decimal" placeholder="'+(mode==='p'?'%':'0')+'" value="'+esc(r.g)+'" oninput="rows['+i+'].g=this.value;calc()"><input class="num" type="text" inputmode="decimal" placeholder="100" value="'+esc(r.m)+'" oninput="rows['+i+'].m=this.value;calc()"><button class="x" title="حذف" onclick="delRow('+i+')">×</button></div>'});document.getElementById('rows').innerHTML=h;calc()}
+function calc(){var r=compute(rows,mode),$=function(i){return document.getElementById(i)};
+ $('msg').innerHTML=r.warns.map(function(w){return '<div class="warn">'+esc(w)+' (تم تجاهلها)</div>'}).join('');
+ if(r.count===0){$('tot').textContent='-';$('totSub').textContent='أدخل درجة ونهاية عظمى لمادة واحدة على الأقل';$('rTot').textContent='-';$('rPct').textContent='-';$('rCnt').textContent='0';$('pbar').style.width='0';return}
+ $('tot').innerHTML='<span>'+fmt(r.total)+' / '+fmt(r.max)+'</span>';$('totSub').textContent='مجموعك '+fmt(r.total)+' من '+fmt(r.max);
+ $('rTot').textContent=fmt(r.total)+' من '+fmt(r.max);$('rPct').textContent=fmt(r.pct)+'%';$('rCnt').textContent=r.count;$('pbar').style.width=Math.min(100,r.pct)+'%'}
+function addRow(){rows.push({n:'',g:'',m:''});draw()}
+function delRow(i){rows.splice(i,1);if(!rows.length)rows.push({n:'',g:'',m:''});draw()}
+function resetAll(){rows=[{n:'',g:'',m:''},{n:'',g:'',m:''},{n:'',g:'',m:''}];draw()}
+function setMode(m){mode=m;document.getElementById('m1').className=m==='g'?'on':'';document.getElementById('m2').className=m==='p'?'on':'';document.getElementById('h1').textContent=m==='g'?'الدرجة':'النسبة %';draw()}
+if(typeof document!=='undefined'&&document.getElementById('rows'))draw();
+</script>
+</body>
+</html>

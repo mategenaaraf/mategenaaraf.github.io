@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="/site/manifest.webmanifest">
+<title>فاحص الإملاء العربي (همزات، تاء مربوطة، ألف مقصورة) — مجانًا | ماتيجي نعرف</title><meta name="description" content="الصق نصك العربي لتعرف الأخطاء الإملائية الشائعة مع التصحيح المقترح. بالقواعد فقط وعلى جهازك.">
+<meta name="theme-color" content="#0d4a3a">
+<style>
+:root{--g:#0d4a3a;--g2:#f2c14e;--bg:#f7f0e4;--ink:#16302a;--mut:#64748b;--card:#fff;--bd:#e2e8f0;--red:#dc2626}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Sans Arabic","Noto Naskh Arabic",Arial,sans-serif;line-height:1.7}
+header{background:linear-gradient(135deg,#0d4a3a,#082d24);color:#fff;padding:28px 16px 70px;text-align:center}
+header h1{margin:0 0 6px;font-size:26px}
+header p{margin:0;opacity:.92}
+main{max-width:860px;margin:-48px auto 40px;padding:0 14px}
+.card{background:var(--card);border-radius:16px;padding:20px;box-shadow:0 6px 24px rgba(15,23,42,.08);margin-bottom:16px}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tabs button{flex:1;padding:10px;border:2px solid var(--bd);background:#fff;border-radius:12px;font:inherit;font-weight:700;cursor:pointer;color:var(--mut)}
+.tabs button.on{border-color:var(--g);color:var(--g);background:#fffdf8}
+label{display:block;font-weight:700;margin:12px 0 4px}
+input[type=number]{width:100%;padding:12px;font:inherit;font-size:20px;border:2px solid var(--bd);border-radius:12px;direction:ltr;text-align:right}
+input[type=number]:focus{outline:none;border-color:var(--g2)}
+.hint{color:var(--mut);font-size:13px}
+.opt{display:flex;align-items:center;gap:8px;margin-top:10px;font-weight:600}
+.opt input{width:18px;height:18px}
+.big{background:linear-gradient(135deg,#0d4a3a,#082d24);color:#fff;text-align:center;border-radius:16px;padding:22px}
+.big .n{font-size:42px;font-weight:800;letter-spacing:.5px}
+.big .n span,.l span{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.big .l{opacity:.9}
+.row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--bd)}
+.row:last-child{border:0}
+.row b{direction:ltr;unicode-bidi:isolate}
+.neg{color:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px;text-align:center;border-bottom:1px solid var(--bd)}
+th{background:#f8fafc;color:var(--mut)}
+.warn{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:10px}
+.foot{font-size:13px;color:var(--mut)}
+.bar{display:flex;height:16px;border-radius:8px;overflow:hidden;margin:12px 0 4px;background:#e2e8f0}
+.bar i{display:block}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut)}
+.leg span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:5px;background:var(--c)}
+@media print{header{background:#fff;color:#000;padding:8px}.tabs,button{display:none}}
+
+.tabs button,.btn{font:inherit}
+.btn{padding:10px 16px;border:2px solid var(--g);background:var(--g);color:#fff;border-radius:12px;font-weight:700;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--g)}
+.btn.sm{padding:6px 12px;font-size:14px}
+input[type=text],input[type=date],select,textarea{width:100%;padding:10px;font:inherit;border:2px solid var(--bd);border-radius:12px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--g2)}
+input.num{direction:ltr;text-align:right;font-size:18px}
+.grid{display:grid;gap:8px;align-items:center}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.x{background:none;border:0;color:var(--red);font-size:22px;cursor:pointer;padding:0 6px}
+.row{align-items:center;gap:8px}.row .btn{flex:none}input[type=date]{min-width:0;padding:10px 4px;font-size:14px}select{padding:10px 2px;font-size:14px}.err{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:10px}
+</style>
+<script defer src="/site/ga.js"></script></head>
+<body>
+<div style="max-width:860px;margin:0 auto;padding:10px 12px 0;text-align:left"><a href="https://mategenaaraf.github.io/site/" style="display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #0d4a3a;color:#0d4a3a;text-decoration:none;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700">→ الرجوع للموقع</a><div data-mn-install></div></div>
+<header>
+<h1>فاحص الإملاء العربي</h1>
+<p>همزات وتاء مربوطة وألف مقصورة، بالقواعد وعلى جهازك</p>
+</header>
+<main>
+<div class="card">
+<label for="txt">الصق النص العربي هنا</label>
+<textarea id="txt" rows="8" style="font-size:18px;line-height:1.9" placeholder="مثال: ذهبت الي المدرسه انا واخي ..."></textarea>
+<div class="acts"><button class="btn" onclick="run()">افحص</button><button class="btn ghost" onclick="fixCertain()">طبّق التصحيحات المؤكَّدة</button><button class="btn ghost" onclick="document.getElementById('txt').value='';run()">مسح</button></div>
+<div id="sum" class="hint" style="margin-top:8px"></div>
+</div>
+<div class="card" id="resCard" style="display:none"><b>النص مع التظليل</b><div id="view" style="font-size:18px;line-height:2.1;white-space:pre-wrap;margin-top:8px"></div></div>
+<div class="card" id="listCard" style="display:none"><b>الملاحظات</b><div id="list"></div></div>
+<div class="card">
+<b>ما الذي يفحصه هذا الفاحص وما الذي لا يفحصه (اقرأ هذا قبل الاعتماد على النتيجة)</b>
+<p>هذا فاحص <b>قائم على قواعد وقائمة كلمات شائعة</b>، وليس مدققًا لغويًا كاملًا ولا ذكاءً اصطناعيًا. يقارن كلماتك بقائمة محدودة من الأخطاء الإملائية الشائعة المعروفة.</p>
+<p><b>ما يكتشفه:</b></p>
+<ul>
+<li>الهمزة في كلمات شائعة محددة (مثل: انا ← أنا، اسلام ← إسلام، الى ← إلى، اكثر ← أكثر).</li>
+<li>التاء المربوطة المكتوبة هاءً في كلمات شائعة محددة (مثل: مدرسه ← مدرسة). تُوسَم النتيجة بـ«محتمل» لأن الهاء قد تكون ضميرًا صحيحًا (كتابه، كلمته).</li>
+<li>الألف المقصورة المكتوبة ياءً في كلمات محددة (مثل: متي ← متى، حتي ← حتى، مستشفي ← مستشفى).</li>
+<li>الألف الزائدة في كلمات محددة (لاكن ← لكن، هاذا ← هذا، ذالك ← ذلك)، وبعد التنوين (مساءاً ← مساءً، مدرسةاً ← مدرسةً).</li>
+<li>عبارة «انشاء الله» ← «إن شاء الله».</li>
+</ul>
+<p><b>ما لا يكتشفه:</b> أي كلمة ليست في قائمته (وهي قائمة صغيرة)، والنحو والإعراب، والتفريق بين «إن» و«أن»، وبين «إلا» و«ألا»، والفرق بين الضاد والظاء والذال والزاي، وعلامات الترقيم، وأسماء الأعلام، والعامية. <b>غياب التظليل لا يعني أن النص سليم.</b> وقد تُركت كلمات مثل «الي» و«علي» و«لدي» عمدًا لأنها قد تكون صحيحة (اسم علم، أو «عليَّ»، أو «لديَّ»).</p>
+<p>راجع كل اقتراح بنفسك قبل تطبيقه. يُفحص النص على جهازك فقط ولا يُرسَل إلى أي جهة.</p>
+</div>
+</main>
+<script id="engine">
+var HAMZA={
+'انا':'أنا','انت':'أنت','انتم':'أنتم','انتي':'أنتِ','اسلام':'إسلام','الى':'إلى','اذا':'إذا','اكثر':'أكثر','اقل':'أقل','اكبر':'أكبر','اصغر':'أصغر','افضل':'أفضل','اجمل':'أجمل',
+'ايضا':'أيضًا','ايضاً':'أيضاً','اهل':'أهل','اهلا':'أهلاً','اول':'أول','اولا':'أولاً','اولاً':'أولاً','اولاد':'أولاد','امس':'أمس','امر':'أمر','ارض':'أرض','ارجو':'أرجو','اريد':'أريد','اعرف':'أعرف',
+'اشكرك':'أشكرك','اكيد':'أكيد','ابدا':'أبدًا','ابو':'أبو','اسف':'أسف','استاذ':'أستاذ','استاذة':'أستاذة','اسئلة':'أسئلة','اسرة':'أسرة','اصدقاء':'أصدقاء','احمد':'أحمد','ابراهيم':'إبراهيم',
+'اجابة':'إجابة','اجازة':'إجازة','ادارة':'إدارة','احساس':'إحساس','انسان':'إنسان','اعلان':'إعلان','اللة':'الله','انشاءالله':'إن شاء الله','اولي':'أولى','اخري':'أخرى','اولى':'أولى','اخرى':'أخرى','ذكري':'ذكرى','كبري':'كبرى','صغري':'صغرى','اللهم':'اللهم',
+'متي':'متى','حتي':'حتى','مستشفي':'مستشفى','مصطفي':'مصطفى','موسي':'موسى','عيسي':'عيسى',
+'لاكن':'لكن','هاذا':'هذا','هاذه':'هذه','هاذان':'هذان','ذالك':'ذلك','كذالك':'كذلك','اولائك':'أولئك','هذة':'هذه','مساله':'مسألة','مسأله':'مسألة','مسالة':'مسألة','سؤال':'سؤال'};
+var NOPREFIX={'انا':1,'انت':1,'انتم':1,'انتي':1,'احمد':1,'ابراهيم':1,'مصطفي':1,'موسي':1,'عيسي':1,'ابو':1,'اسلام':1,'لاكن':1,'هاذا':1,'هاذه':1,'هاذان':1,'ذالك':1,'كذالك':1,'اللة':1,'اللهم':1,'متي':1,'حتي':1,'الى':1,'سؤال':1};
+var TAA=('مدرسة جامعة مكتبة سيارة شركة حكومة دولة مشكلة حياة صلاة زكاة مساعدة فكرة قصة رسالة مسألة كلمة سنة ساعة مرة طريقة صورة مدينة قرية عائلة مؤسسة منطقة نتيجة قاعدة إدارة جملة لغة صفحة مجموعة معلومة خطة وظيفة ورقة طالبة معلمة جميلة كبيرة صغيرة كثيرة قليلة جديدة قديمة سهلة صعبة إجابة الثانية الأولى مقالة مشاركة حديقة شجرة غرفة نافذة طاولة حقيبة مهمة عملية تجربة قضية حركة نظرية طبيعة شخصية دراسة بداية نهاية فرصة قيمة مسؤولية').split(' ');
+var TAAMAP={};TAA.forEach(function(w){var k=w.replace(/[أإآ]/g,'ا').replace(/ة$/,'ه');TAAMAP[k]=w});
+var PREFIXES=['','و','ف','ب','ل','ال','وال','فال','بال','وبال','فبال','وب','فب','لل','ولل'];
+function strip(s){return s.replace(/[\u064B-\u0652\u0640]/g,'')}
+function lookup(core,raw){ // returns {right,type,certain} or null
+ var k=strip(core);
+ if(HAMZA.hasOwnProperty(k)&&core!==HAMZA[k]&&HAMZA[k]!==k){
+   var t=k==='الى'?'همزة / ألف مقصورة':/[ىي]$/.test(k)&&HAMZA[k].slice(-1)==='ى'?'ألف مقصورة':(/^(لاكن|هاذا|هاذه|هاذان|ذالك|كذالك|اولائك)$/.test(k)?'ألف زائدة':(k==='هذة'?'تاء/هاء':'همزة / إملاء'));
+   return{right:HAMZA[k],type:t,certain:true,key:k}}
+ if(TAAMAP.hasOwnProperty(k)&&k!==strip(TAAMAP[k])||TAAMAP.hasOwnProperty(k)&&core!==TAAMAP[k]&&k!==TAAMAP[k]){
+   if(strip(TAAMAP[k])!==k||true)return{right:TAAMAP[k],type:'تاء مربوطة (محتمل)',certain:false,key:k}}
+ return null}
+function checkWord(w){
+ var raw=w,n=strip(w);
+ // tanwin rules on raw
+ var m;
+ if(/ة(?:ا\u064B|\u064Bا)$/.test(raw))return{right:raw.replace(/ة(?:ا\u064B|\u064Bا)$/,'ة\u064B'),type:'تنوين / ألف زائدة',certain:true};
+ if(/اء(?:ا\u064B|\u064Bا)$/.test(raw))return{right:raw.replace(/اء(?:ا\u064B|\u064Bا)$/,'اء\u064B'),type:'تنوين / ألف زائدة',certain:true};
+ for(var i=0;i<PREFIXES.length;i++){var p=PREFIXES[i];if(n.indexOf(p)!==0||n.length-p.length<2)continue;
+  var core=n.slice(p.length);
+  if(p&&p!=='و'&&p!=='ف'&&NOPREFIX[core])continue;
+  var r=lookup(core,core);
+  if(r){
+   if(!p||p.length>0){ if(r.type==='همزة / إملاء'&&/^[لك]/.test(p)&&false)continue;}
+   // when the word has diacritics, only suggest on the stripped form
+   return{right:p+r.right,type:r.type,certain:r.certain}}}
+ return null}
+function check(text){
+ var out=[],re=/[\u0621-\u064A\u064B-\u0652\u0640]+/g,m;
+ var ph=/ان\s*شاء\s*الله|انشاء\s*الله|ان\s*شاءالله/g,pm;
+ var phr=[];while((pm=ph.exec(text))){phr.push([pm.index,pm.index+pm[0].length]);out.push({start:pm.index,end:pm.index+pm[0].length,wrong:pm[0],right:'إن شاء الله',type:'همزة',certain:true})}
+ while((m=re.exec(text))){var s=m.index,e=s+m[0].length;if(phr.some(function(r){return s>=r[0]&&e<=r[1]}))continue;
+  var r=checkWord(m[0]);if(r&&r.right!==m[0])out.push({start:s,end:e,wrong:m[0],right:r.right,type:r.type,certain:r.certain})}
+ out.sort(function(a,b){return a.start-b.start});return out}
+if(typeof module!=='undefined')module.exports={check:check};
+</script>
+<script>
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+var found=[];
+function run(){var t=document.getElementById('txt').value;found=check(t);
+ var v='',p=0;found.forEach(function(f,i){v+=esc(t.slice(p,f.start))+'<mark data-i="'+i+'" style="background:'+(f.certain?'#fde68a':'#e0f2fe')+';border-radius:4px;padding:0 2px">'+esc(t.slice(f.start,f.end))+'</mark>';p=f.end});v+=esc(t.slice(p));
+ document.getElementById('view').innerHTML=v;
+ var h='';found.forEach(function(f,i){h+='<div class="row"><span>«'+esc(f.wrong)+'» ← <b style="direction:rtl;unicode-bidi:isolate">'+esc(f.right)+'</b><br><span class="hint">'+f.type+(f.certain?'':' — راجِع بنفسك، فقد تكون الكلمة صحيحة')+'</span></span><button class="btn sm ghost" onclick="applyOne('+i+')">طبّق</button></div>'});
+ document.getElementById('list').innerHTML=h;
+ var has=t.trim().length>0;document.getElementById('resCard').style.display=has?'block':'none';document.getElementById('listCard').style.display=found.length?'block':'none';
+ document.getElementById('sum').textContent=!has?'':(found.length?'وُجدت '+found.length+' ملاحظة. هذا ضمن القائمة المعروفة فقط، وغياب الملاحظات لا يعني أن النص سليم.':'لا توجد ملاحظات ضمن ما يفحصه الفاحص. هذا لا يعني أن النص سليم (راجع الحدود أدناه).')}
+function applyOne(i){var ta=document.getElementById('txt'),f=found[i],t=ta.value;ta.value=t.slice(0,f.start)+f.right+t.slice(f.end);run()}
+function fixCertain(){var ta=document.getElementById('txt'),t=ta.value,f=check(t).filter(function(x){return x.certain}),o='',p=0;f.forEach(function(x){o+=t.slice(p,x.start)+x.right;p=x.end});ta.value=o+t.slice(p);run()}
+</script>
+</body>
+</html>

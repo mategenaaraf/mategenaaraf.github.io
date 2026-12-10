@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="/site/manifest.webmanifest">
+<title>منظم المذاكرة بمواعيد الامتحانات — جدول مذاكرة يومي مجانًا | ماتيجي نعرف</title><meta name="description" content="اكتب مواد الامتحانات وتواريخها وساعات مذاكرتك لتحصل على جدول يومي قابل للطباعة. بياناتك تبقى على جهازك.">
+<meta name="theme-color" content="#0d4a3a">
+<style>
+:root{--g:#0d4a3a;--g2:#f2c14e;--bg:#f7f0e4;--ink:#16302a;--mut:#64748b;--card:#fff;--bd:#e2e8f0;--red:#dc2626}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Sans Arabic","Noto Naskh Arabic",Arial,sans-serif;line-height:1.7}
+header{background:linear-gradient(135deg,#0d4a3a,#082d24);color:#fff;padding:28px 16px 70px;text-align:center}
+header h1{margin:0 0 6px;font-size:26px}
+header p{margin:0;opacity:.92}
+main{max-width:860px;margin:-48px auto 40px;padding:0 14px}
+.card{background:var(--card);border-radius:16px;padding:20px;box-shadow:0 6px 24px rgba(15,23,42,.08);margin-bottom:16px}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tabs button{flex:1;padding:10px;border:2px solid var(--bd);background:#fff;border-radius:12px;font:inherit;font-weight:700;cursor:pointer;color:var(--mut)}
+.tabs button.on{border-color:var(--g);color:var(--g);background:#fffdf8}
+label{display:block;font-weight:700;margin:12px 0 4px}
+input[type=number]{width:100%;padding:12px;font:inherit;font-size:20px;border:2px solid var(--bd);border-radius:12px;direction:ltr;text-align:right}
+input[type=number]:focus{outline:none;border-color:var(--g2)}
+.hint{color:var(--mut);font-size:13px}
+.opt{display:flex;align-items:center;gap:8px;margin-top:10px;font-weight:600}
+.opt input{width:18px;height:18px}
+.big{background:linear-gradient(135deg,#0d4a3a,#082d24);color:#fff;text-align:center;border-radius:16px;padding:22px}
+.big .n{font-size:42px;font-weight:800;letter-spacing:.5px}
+.big .n span,.l span{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.big .l{opacity:.9}
+.row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--bd)}
+.row:last-child{border:0}
+.row b{direction:ltr;unicode-bidi:isolate}
+.neg{color:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px;text-align:center;border-bottom:1px solid var(--bd)}
+th{background:#f8fafc;color:var(--mut)}
+.warn{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:10px}
+.foot{font-size:13px;color:var(--mut)}
+.bar{display:flex;height:16px;border-radius:8px;overflow:hidden;margin:12px 0 4px;background:#e2e8f0}
+.bar i{display:block}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut)}
+.leg span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:5px;background:var(--c)}
+@media print{header{background:#fff;color:#000;padding:8px}.tabs,button{display:none}}
+
+.tabs button,.btn{font:inherit}
+.btn{padding:10px 16px;border:2px solid var(--g);background:var(--g);color:#fff;border-radius:12px;font-weight:700;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--g)}
+.btn.sm{padding:6px 12px;font-size:14px}
+input[type=text],input[type=date],select,textarea{width:100%;padding:10px;font:inherit;border:2px solid var(--bd);border-radius:12px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--g2)}
+input.num{direction:ltr;text-align:right;font-size:18px}
+.grid{display:grid;gap:8px;align-items:center}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.x{background:none;border:0;color:var(--red);font-size:22px;cursor:pointer;padding:0 6px}
+.row{align-items:center;gap:8px}.row .btn{flex:none}input[type=date]{min-width:0;padding:10px 4px;font-size:14px}select{padding:10px 2px;font-size:14px}.err{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:10px}
+@media print{main>.card:first-child,.foot{display:none}main{margin:0}body{background:#fff}}</style>
+<script defer src="/site/ga.js"></script></head>
+<body>
+<div style="max-width:860px;margin:0 auto;padding:10px 12px 0;text-align:left"><a href="https://mategenaaraf.github.io/site/" style="display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #0d4a3a;color:#0d4a3a;text-decoration:none;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700">→ الرجوع للموقع</a><div data-mn-install></div></div>
+<header>
+<h1>منظم المذاكرة</h1>
+<p>اكتب امتحاناتك وساعاتك لتحصل على جدول يومي للطباعة</p>
+</header>
+<main>
+<div class="card">
+<div class="grid" style="grid-template-columns:minmax(0,1.1fr) minmax(0,2fr) minmax(0,1.2fr) 24px;font-weight:700;color:var(--mut);font-size:14px"><span>المادة</span><span>تاريخ الامتحان (يوم/شهر/سنة)</span><span>الصعوبة</span><span></span></div>
+<div id="exams"></div>
+<div class="hint">اكتب التاريخ بصيغة يوم/شهر/سنة، مثال ٢٠/١٢/٢٠٢٦. ويظهر اسم اليوم في الجدول للتأكد من التاريخ.</div><div class="acts"><button class="btn ghost" onclick="addExam()">+ إضافة امتحان</button></div>
+<div class="grid" style="grid-template-columns:1fr 1fr;margin-top:14px">
+<div><label for="hrs">ساعات المذاكرة في اليوم</label><input class="num" type="text" id="hrs" inputmode="decimal" value="4" oninput="save();"></div>
+<div><label for="start">ابدأ من تاريخ</label><input type="text" inputmode="numeric" id="start" placeholder="يوم/شهر/سنة" oninput="save()"></div></div>
+<div class="acts"><button class="btn" onclick="make()">أنشئ الجدول</button><button class="btn ghost" onclick="window.print()">طباعة</button><button class="btn ghost" onclick="clearAll()">مسح البيانات</button></div>
+<div class="hint" style="margin-top:8px">تُحفَظ بياناتك في متصفحك على جهازك فلا تضيع عند تحديث الصفحة، ولا تُرسَل إلى أي جهة.</div>
+<div id="err"></div>
+</div>
+<div id="out"></div>
+<div class="card foot">الجدول مقترح تقريبي: تحصل المادة الأقرب امتحانًا والأصعب على وقت أطول. عدّله بحسب مستواك. في يوم الامتحان تُدرج المواد التي لم يحن موعد امتحانها بعدُ فقط.</div>
+</main>
+<script id="engine">
+function dn(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s);if(!m)return null;var t=Date.UTC(+m[1],+m[2]-1,+m[3]);var d=new Date(t);if(d.getUTCMonth()!==+m[2]-1)return null;return Math.round(t/86400000)}
+function ar2en(v){return String(v).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d))}
+function toIso(v){v=ar2en(v||'').trim().replace(/[.\-]/g,'/');var m=/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/.exec(v);if(m)return m[1]+'-'+('0'+m[2]).slice(-2)+'-'+('0'+m[3]).slice(-2);m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(v);if(m)return m[3]+'-'+('0'+m[2]).slice(-2)+'-'+('0'+m[1]).slice(-2);return null}
+function fmtIso(iso){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(iso||'');return m?m[3]+'/'+m[2]+'/'+m[1]:''}
+function dstr(n){var d=new Date(n*86400000);return d.getUTCFullYear()+'-'+('0'+(d.getUTCMonth()+1)).slice(-2)+'-'+('0'+d.getUTCDate()).slice(-2)}
+function wday(n){return ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'][new Date(n*86400000).getUTCDay()]}
+function alloc(h,items){ /* items:[{k,w}] -> hours in 0.5 steps summing to h */
+ var units=Math.round(h*2),W=items.reduce(function(a,b){return a+b.w},0),out=items.map(function(it){var q=units*it.w/W;return{k:it.k,u:Math.floor(q),f:q-Math.floor(q)}});
+ var left=units-out.reduce(function(a,b){return a+b.u},0);out.slice().sort(function(a,b){return b.f-a.f}).slice(0,left).forEach(function(o){o.u++});
+ return out.map(function(o){return{k:o.k,h:o.u/2}})}
+function plan(exams,hours,startDn){
+ var ex=exams.filter(function(e){return e.name&&e.dn!==null&&e.dn>=startDn});
+ if(!ex.length)return{error:'أدخل امتحانًا واحدًا على الأقل بتاريخ لا يسبق تاريخ البداية'};
+ if(!(hours>=0.5&&hours<=16))return{error:'يجب أن تكون ساعات المذاكرة بين ٠٫٥ و١٦ ساعة في اليوم'};
+ var last=Math.max.apply(null,ex.map(function(e){return e.dn}));if(last-startDn>366)return{error:'المدة أطول من سنة، قلّل المدة'};
+ var days=[],tot={};ex.forEach(function(e){tot[e.name+'|'+e.dn]=0});
+ for(var d=startDn;d<=last;d++){var act=ex.filter(function(e){return e.dn>d}),ex_today=ex.filter(function(e){return e.dn===d}),st=[];
+  if(act.length){st=alloc(hours,act.map(function(e){return{k:e,w:e.diff/((e.dn-d)+3)}})).filter(function(a){return a.h>0}).map(function(a){tot[a.k.name+'|'+a.k.dn]+=a.h;return{name:a.k.name,h:a.h}})}
+  days.push({dn:d,exams:ex_today.map(function(e){return e.name}),study:st})}
+ var totals=ex.map(function(e){return{name:e.name,dn:e.dn,h:tot[e.name+'|'+e.dn]}});
+ return{days:days,totals:totals}}
+if(typeof module!=='undefined')module.exports={plan:plan,alloc:alloc,dn:dn};
+</script>
+<script>
+var KEY='mn_planner_v1',exams=[{n:'',d:'',df:'1.5'},{n:'',d:'',df:'1.5'}];
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
+function $(i){return document.getElementById(i)}
+function num(s){s=String(s).replace(/[\u0660-\u0669]/g,function(c){return c.charCodeAt(0)-1632}).replace(/[\u066B\u060C,]/g,'.');return parseFloat(s)}
+function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({exams:exams,hrs:$('hrs').value}))}catch(e){}}
+function load(){try{var s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.exams&&s.exams.length){exams=s.exams;$('hrs').value=s.hrs||'4'}}catch(e){}}
+function draw(){var h='';exams.forEach(function(e,i){h+='<div class="grid" style="grid-template-columns:minmax(0,1.1fr) minmax(0,2fr) minmax(0,1.2fr) 24px;margin-bottom:8px"><input type="text" placeholder="المادة" value="'+esc(e.n)+'" oninput="exams['+i+'].n=this.value;save()"><input type="text" inputmode="numeric" placeholder="يوم/شهر/سنة" value="'+esc(fmtIso(e.d)) +'" oninput="exams['+i+'].d=this.value;save()"><select onchange="exams['+i+'].df=this.value;save()"><option value="1"'+(e.df=='1'?' selected':'')+'>سهلة</option><option value="1.5"'+(e.df=='1.5'?' selected':'')+'>عادية</option><option value="2"'+(e.df=='2'?' selected':'')+'>صعبة</option></select><button class="x" title="حذف" onclick="delExam('+i+')">×</button></div>'});$('exams').innerHTML=h}
+function addExam(){exams.push({n:'',d:'',df:'1.5'});draw();save()}
+function delExam(i){exams.splice(i,1);if(!exams.length)exams.push({n:'',d:'',df:'1.5'});draw();save()}
+function clearAll(){if(!confirm('هل تريد مسح كل البيانات المحفوظة؟'))return;exams=[{n:'',d:'',df:'1.5'},{n:'',d:'',df:'1.5'}];try{localStorage.removeItem(KEY)}catch(e){}draw();$('out').innerHTML='';$('err').innerHTML=''}
+function make(){$('err').innerHTML='';var s=dn(toIso($('start').value)||$('start').value);if(s===null){$('err').innerHTML='<div class="err">اكتب تاريخ البداية بصيغة يوم/شهر/سنة، مثال ٢٠/١٢/٢٠٢٦</div>';return}
+ var r=plan(exams.map(function(e){return{name:e.n.trim(),dn:dn(toIso(e.d)||e.d),diff:parseFloat(e.df)}}),num($('hrs').value),s);
+ if(r.error){$('err').innerHTML='<div class="err">'+esc(r.error)+'</div>';$('out').innerHTML='';return}
+ var h='<div class="card"><b>ملخص الساعات لكل مادة</b><table><tr><th>المادة</th><th>الامتحان</th><th>ساعات المذاكرة</th></tr>';
+ r.totals.forEach(function(t){h+='<tr><td>'+esc(t.name)+'</td><td>'+wday(t.dn)+' '+fmtIso(dstr(t.dn))+'</td><td>'+t.h+'</td></tr>'});
+ h+='</table></div><div class="card"><b>الجدول اليومي</b><table><tr><th>اليوم</th><th>المذاكرة (بالساعة)</th><th>الامتحان</th></tr>';
+ r.days.forEach(function(d){h+='<tr><td>'+wday(d.dn)+'<br><span class="hint">'+fmtIso(dstr(d.dn))+'</span></td><td style="text-align:right">'+(d.study.map(function(x){return esc(x.name)+' — '+x.h}).join('<br>')||'-')+'</td><td>'+(d.exams.map(esc).join('، ')||'')+'</td></tr>'});
+ $('out').innerHTML=h+'</table></div>'}
+if(typeof document!=='undefined'&&document.getElementById('exams')){$('start').value=fmtIso(today());load();draw()}
+</script>
+</body>
+</html>
