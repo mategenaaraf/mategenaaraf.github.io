@@ -53,7 +53,9 @@ input.num{direction:ltr;text-align:right;font-size:18px}
 .grid{display:grid;gap:8px;align-items:center}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .x{background:none;border:0;color:var(--red);font-size:22px;cursor:pointer;padding:0 6px}
-.row{align-items:center;gap:8px}.row .btn{flex:none}input[type=date]{min-width:0;padding:10px 4px;font-size:14px}select{padding:10px 2px;font-size:14px}.err{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:10px}
+.row{align-items:center;gap:8px}.row .btn{flex:none}input[type=date]{min-width:0;padding:10px 4px;font-size:14px}select{padding:10px 2px;font-size:14px}.rule{display:inline-block;max-width:100%;background:#f8fafc;border-inline-start:4px solid #0d4a3a;border-radius:8px;padding:6px 9px;font-size:13px;line-height:1.65;margin-top:6px;color:#16302a}
+.rule b{color:#0d4a3a}
+.err{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:10px}
 </style>
 <script defer src="/site/ga.js"></script></head>
 <body>
@@ -70,7 +72,7 @@ input.num{direction:ltr;text-align:right;font-size:18px}
 <div id="sum" class="hint" style="margin-top:8px"></div>
 </div>
 <div class="card" id="resCard" style="display:none"><b>النص مع التظليل</b><div id="view" style="font-size:18px;line-height:2.1;white-space:pre-wrap;margin-top:8px"></div></div>
-<div class="card" id="listCard" style="display:none"><b>الملاحظات</b><div id="list"></div></div>
+<div class="card" id="listCard" style="display:none"><b>الملاحظات: ومعاها سبب كل غلطة</b><div id="list"></div></div>
 <div class="card">
 <b>ما الذي يفحصه هذا الفاحص وما الذي لا يفحصه (اقرأ هذا قبل الاعتماد على النتيجة)</b>
 <p>هذا فاحص <b>قائم على قواعد وقائمة كلمات شائعة</b>، وليس مدققًا لغويًا كاملًا ولا ذكاءً اصطناعيًا. يقارن كلماتك بقائمة محدودة من الأخطاء الإملائية الشائعة المعروفة.</p>
@@ -83,6 +85,7 @@ input.num{direction:ltr;text-align:right;font-size:18px}
 <li>عبارة «انشاء الله» ← «إن شاء الله».</li>
 </ul>
 <p><b>ما لا يكتشفه:</b> أي كلمة ليست في قائمته (وهي قائمة صغيرة)، والنحو والإعراب، والتفريق بين «إن» و«أن»، وبين «إلا» و«ألا»، والفرق بين الضاد والظاء والذال والزاي، وعلامات الترقيم، وأسماء الأعلام، والعامية. <b>غياب التظليل لا يعني أن النص سليم.</b> وقد تُركت كلمات مثل «الي» و«علي» و«لدي» عمدًا لأنها قد تكون صحيحة (اسم علم، أو «عليَّ»، أو «لديَّ»).</p>
+<p class="foot">شرح «ليه؟» تحت كل ملاحظة مبني على قواعد الإملاء المتعارف عليها (همزة القطع والوصل، التاء المربوطة والهاء، الألف المقصورة، التنوين، الهمزة المتوسطة)، ومتوافق مع «قواعد الإملاء وعلامات الترقيم» لعبد السلام محمد هارون.</p>
 <p>راجع كل اقتراح بنفسك قبل تطبيقه. يُفحص النص على جهازك فقط ولا يُرسَل إلى أي جهة.</p>
 </div>
 </main>
@@ -102,7 +105,14 @@ function strip(s){return s.replace(/[\u064B-\u0652\u0640]/g,'')}
 function lookup(core,raw){ // returns {right,type,certain} or null
  var k=strip(core);
  if(HAMZA.hasOwnProperty(k)&&core!==HAMZA[k]&&HAMZA[k]!==k){
-   var t=k==='الى'?'همزة / ألف مقصورة':/[ىي]$/.test(k)&&HAMZA[k].slice(-1)==='ى'?'ألف مقصورة':(/^(لاكن|هاذا|هاذه|هاذان|ذالك|كذالك|اولائك)$/.test(k)?'ألف زائدة':(k==='هذة'?'تاء/هاء':'همزة / إملاء'));
+   var t;
+   if(k==='الى')t='همزة / ألف مقصورة';
+   else if(/[ىي]$/.test(k)&&HAMZA[k].slice(-1)==='ى')t='ألف مقصورة';
+   else if(/^(لاكن|هاذا|هاذه|هاذان|ذالك|كذالك|اولائك)$/.test(k))t='ألف زائدة';
+   else if(k==='هذة')t='تاء/هاء';
+   else if(k==='اللة'||k==='اللهم')t='إملاء الكلمة';
+   else if(/^ا/.test(k))t='همزة القطع';
+   else t='همزة متوسطة';
    return{right:HAMZA[k],type:t,certain:true,key:k}}
  if(TAAMAP.hasOwnProperty(k)&&k!==strip(TAAMAP[k])||TAAMAP.hasOwnProperty(k)&&core!==TAAMAP[k]&&k!==TAAMAP[k]){
    if(strip(TAAMAP[k])!==k||true)return{right:TAAMAP[k],type:'تاء مربوطة (محتمل)',certain:false,key:k}}
@@ -122,12 +132,60 @@ function checkWord(w){
    // when the word has diacritics, only suggest on the stripped form
    return{right:p+r.right,type:r.type,certain:r.certain}}}
  return null}
+
+var WORD_RULES={
+'اللة':'لفظ الجلالة «الله» بلامين ومفيش تاء في آخره.',
+'اللهم':'«اللهم» بلامين وبدون تاء في آخرها.',
+'هذة':'«هذه» آخرها هاء، مش تاء مربوطة.',
+'لاكن':'«لكن» بألف واحدة من غير ألف بعد اللام.',
+'هاذا':'أسماء الإشارة تُكتب بألف واحدة: هذا، هذه، هذان.',
+'هاذه':'أسماء الإشارة تُكتب بألف واحدة: هذا، هذه، هذان.',
+'هاذان':'أسماء الإشارة تُكتب بألف واحدة: هذا، هذه، هذان.',
+'ذالك':'«ذلك» بدون ألف بعد الذال.',
+'كذالك':'«كذلك» بدون ألف بعد الذال.',
+'اولائك':'«أولئك» بهمزة قطع في أولها، والهمزة قبل الكاف على نبرة.',
+'مساله':'الهمزة المتوسطة في «مسألة» تُكتب على السطر (أ) لأن اللي قبلها ساكن.',
+'مسالة':'الهمزة المتوسطة في «مسألة» تُكتب على السطر (أ) لأن اللي قبلها ساكن.',
+'الى':'همزة قطع في أولها (إ)، وألف مقصورة في آخرها (ى).',
+'متي':'آخر الكلمة ألف مقصورة (ى) مش ياء: متى.',
+'حتي':'آخر الكلمة ألف مقصورة (ى) مش ياء: حتى.',
+'مستشفي':'آخر الكلمة ألف مقصورة (ى) مش ياء: مستشفى.',
+'مصطفي':'آخر الكلمة ألف مقصورة (ى) مش ياء: مصطفى.',
+'موسي':'آخر الكلمة ألف مقصورة (ى) مش ياء: موسى.',
+'عيسي':'آخر الكلمة ألف مقصورة (ى) مش ياء: عيسى.',
+'انشاءالله':'تُكتب «إن شاء الله» ثلاث كلمات: إن + شاء + الله.'
+};
+var TYPE_RULES={
+'همزة':'<b>همزة القطع:</b> لو بتنطق الهمزة بوضوح في أول الكلمة تكتبها (أ) أو (إ) — زي أنا، إسلام، إلى. أما همزة الوصل فتُكتب (ا) من غير همزة لأنها بتسقط في النطق: استمع، انتظر.',
+'ألف مقصورة':'<b>الألف المقصورة:</b> آخر الكلمة تُكتب (ى) من غير نقطتين: متى، حتى، مستشفى. وتفرق عن الياء في كلمات زي «القاضي».',
+'همزة / ألف مقصورة':'<b>همزة قطع + ألف مقصورة:</b> أول الكلمة بهمزة قطع (إ)، وآخرها ألف مقصورة (ى).',
+'ألف زائدة':'<b>ألف زائدة:</b> الكلمة تُكتب بألف واحدة: لكن، هذا، ذلك. زيادة الألف من أشهر أخطاء الشكل.',
+'تنوين / ألف زائدة':'<b>التنوين:</b> بعد التنوين مش بنكتب ألف: (مساءً) مش (مساءاً)، و(مدرسةً) مش (مدرسةاً).',
+'تاء مربوطة (محتمل)':'<b>التاء المربوطة (ة):</b> بتتنطق هاءً لو وقفت عليها، وبتنطق تاءً لو وصلتها (مدرسةٌ). ولو آخر الكلمة هاء أصلية أو ضمير ملكية (كتابه، بيته) تسيبها هاء.',
+'تاء/هاء':'<b>الهاء في آخر الكلمة:</b> الهاء غير التاء المربوطة؛ التاء المربوطة رسمها (ة) حتى لو نطقتها هاءً.',
+'همزة القطع':'<b>همزة القطع:</b> أول الكلمة همزة تُنطق، فتُكتب (أ) أو (إ): أنا، إسلام، إلى. أما همزة الوصل فتُكتب (ا) من غير همزة لأنها بتسقط في النطق: استمع، انتظر.',
+'همزة متوسطة':'<b>الهمزة المتوسطة:</b> تُكتب على حرف يناسب أقوى الحركتين؛ وهنا مكانها على السطر (أ) لأن اللي قبلها ساكن.',
+'إملاء الكلمة':'<b>رسم الكلمة:</b> دي كلمة ثابتة الرسم، بنكتبها زي ما هي في المعجم، ومفيش قاعدة تتغير.',
+'همزة / إملاء':'<b>الهمزة المتوسطة:</b> تُكتب على حرف يناسب أقوى الحركتين، وهنا مكانها على السطر (أ).'
+};
+function ruleCore(w){return strip(String(w)).replace(/^(وال|فال|بال|وبال|فبال|ولل|ال|و|ف|ب|ل|لل)/,'')}
+function ruleFor(type,wrong,right){
+ var raw=strip(String(wrong)),k=ruleCore(wrong),kr=ruleCore(right);
+ if(WORD_RULES[raw])return WORD_RULES[raw];
+ if(WORD_RULES[k])return WORD_RULES[k];
+ // همزة في أول الكلمة: الألف تُكتب بهمزة قطع (أ / إ) لا ألفًا مجردة
+ if(/^[اأإآ]/.test(k)&&/^[أإآ]/.test(kr)&&k.charAt(0)==='ا'&&kr.charAt(0)!=='ا')
+   return '<b>همزة القطع:</b> أول الكلمة همزة تُنطق، فتُكتب (أ) أو (إ): أنا، إسلام، إلى. أما همزة الوصل فتُكتب (ا) من غير همزة لأنها بتسقط في النطق: استمع، انتظر.';
+ if(type==='همزة'||type==='همزة / إملاء'||type==='همزة متوسطة')
+   return '<b>الهمزة المتوسطة:</b> تُكتب على حرف يناسب أقوى الحركتين، وهنا مكانها على السطر (أ).';
+ return TYPE_RULES[type]||TYPE_RULES['همزة'];
+}
 function check(text){
  var out=[],re=/[\u0621-\u064A\u064B-\u0652\u0640]+/g,m;
  var ph=/ان\s*شاء\s*الله|انشاء\s*الله|ان\s*شاءالله/g,pm;
- var phr=[];while((pm=ph.exec(text))){phr.push([pm.index,pm.index+pm[0].length]);out.push({start:pm.index,end:pm.index+pm[0].length,wrong:pm[0],right:'إن شاء الله',type:'همزة',certain:true})}
+ var phr=[];while((pm=ph.exec(text))){phr.push([pm.index,pm.index+pm[0].length]);out.push({start:pm.index,end:pm.index+pm[0].length,wrong:pm[0],right:'إن شاء الله',type:'همزة',certain:true,rule:'تُكتب «إن شاء الله» ثلاث كلمات: إن بهمزة قطع، وشاء بالألف الممدودة، ثم الله.'})}
  while((m=re.exec(text))){var s=m.index,e=s+m[0].length;if(phr.some(function(r){return s>=r[0]&&e<=r[1]}))continue;
-  var r=checkWord(m[0]);if(r&&r.right!==m[0])out.push({start:s,end:e,wrong:m[0],right:r.right,type:r.type,certain:r.certain})}
+  var r=checkWord(m[0]);if(r&&r.right!==m[0])out.push({start:s,end:e,wrong:m[0],right:r.right,type:r.type,certain:r.certain,rule:ruleFor(r.type,m[0],r.right)})}
  out.sort(function(a,b){return a.start-b.start});return out}
 if(typeof module!=='undefined')module.exports={check:check};
 </script>
@@ -137,10 +195,10 @@ var found=[];
 function run(){var t=document.getElementById('txt').value;found=check(t);
  var v='',p=0;found.forEach(function(f,i){v+=esc(t.slice(p,f.start))+'<mark data-i="'+i+'" style="background:'+(f.certain?'#fde68a':'#e0f2fe')+';border-radius:4px;padding:0 2px">'+esc(t.slice(f.start,f.end))+'</mark>';p=f.end});v+=esc(t.slice(p));
  document.getElementById('view').innerHTML=v;
- var h='';found.forEach(function(f,i){h+='<div class="row"><span>«'+esc(f.wrong)+'» ← <b style="direction:rtl;unicode-bidi:isolate">'+esc(f.right)+'</b><br><span class="hint">'+f.type+(f.certain?'':' — راجِع بنفسك، فقد تكون الكلمة صحيحة')+'</span></span><button class="btn sm ghost" onclick="applyOne('+i+')">طبّق</button></div>'});
+ var h='';found.forEach(function(f,i){h+='<div class="row" style="align-items:flex-start"><span style="flex:1">«'+esc(f.wrong)+'» ← <b style="direction:rtl;unicode-bidi:isolate">'+esc(f.right)+'</b><br><span class="hint">'+f.type+(f.certain?'':' — راجِع بنفسك، فقد تكون الكلمة صحيحة')+'</span><div class="rule">ليه؟ '+f.rule+'</div></span><button class="btn sm ghost" onclick="applyOne('+i+')">طبّق</button></div>'});
  document.getElementById('list').innerHTML=h;
  var has=t.trim().length>0;document.getElementById('resCard').style.display=has?'block':'none';document.getElementById('listCard').style.display=found.length?'block':'none';
- document.getElementById('sum').textContent=!has?'':(found.length?'وُجدت '+found.length+' ملاحظة. هذا ضمن القائمة المعروفة فقط، وغياب الملاحظات لا يعني أن النص سليم.':'لا توجد ملاحظات ضمن ما يفحصه الفاحص. هذا لا يعني أن النص سليم (راجع الحدود أدناه).')}
+ document.getElementById('sum').textContent=!has?'':(found.length?'وُجدت '+found.length+' ملاحظة، وتحت كل واحدة سببها (ليه؟). هذا ضمن القائمة المعروفة فقط، وغياب الملاحظات لا يعني أن النص سليم.':'لا توجد ملاحظات ضمن ما يفحصه الفاحص. هذا لا يعني أن النص سليم (راجع الحدود أدناه).')}
 function applyOne(i){var ta=document.getElementById('txt'),f=found[i],t=ta.value;ta.value=t.slice(0,f.start)+f.right+t.slice(f.end);run()}
 function fixCertain(){var ta=document.getElementById('txt'),t=ta.value,f=check(t).filter(function(x){return x.certain}),o='',p=0;f.forEach(function(x){o+=t.slice(p,x.start)+x.right;p=x.end});ta.value=o+t.slice(p);run()}
 </script>
