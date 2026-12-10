@@ -53,7 +53,9 @@ input.num{direction:ltr;text-align:right;font-size:18px}
 .grid{display:grid;gap:8px;align-items:center}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .x{background:none;border:0;color:var(--red);font-size:22px;cursor:pointer;padding:0 6px}
-.row{align-items:center;gap:8px}.row .btn{flex:none}input[type=date]{min-width:0;padding:10px 4px;font-size:14px}select{padding:10px 2px;font-size:14px}.err{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:10px}
+.row{align-items:center;gap:8px}.row .btn{flex:none}input[type=date]{min-width:0;padding:10px 4px;font-size:14px}select{padding:10px 2px;font-size:14px}.ok{background:#f0fdf4;border:1px solid #bbf7d0;color:#14532d;border-radius:10px;padding:10px 12px;font-size:14px}
+.ok .hint{color:#166534}
+.err{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:10px}
 </style>
 <script defer src="/site/ga.js"></script></head>
 <body>
@@ -72,6 +74,12 @@ input.num{direction:ltr;text-align:right;font-size:18px}
 <div id="msg"></div>
 </div>
 <div class="big"><div class="l">المجموع</div><div class="n" id="tot">-</div><div class="l" id="totSub"></div></div>
+<div class="card" style="margin-top:16px" id="goalCard">
+<label for="target" style="margin-top:0">النسبة اللي عايز توصلها (%)</label>
+<input class="num" id="target" type="text" inputmode="decimal" value="50" oninput="calc()">
+<div class="hint">افتراضي ٥٠٪ (النجاح). في المواد اللي لسه ما خدتش درجتها سيب خانة الدرجة فاضية واكتب نهايتها العظمى بس — والحاسبة تقولك محتاج كام فيها.</div>
+<div id="goal" style="margin-top:12px"></div>
+</div>
 <div class="card" style="margin-top:16px">
 <div class="row"><span>المجموع من النهاية العظمى</span><b id="rTot" style="direction:rtl">-</b></div>
 <div class="row"><span>النسبة المئوية</span><b id="rPct">-</b></div>
@@ -94,7 +102,21 @@ function compute(rs,md){var tg=0,tm=0,c=0,warns=[];for(var i=0;i<rs.length;i++){
  tg=Math.round((tg+g)*1e6)/1e6;tm=Math.round((tm+m)*1e6)/1e6;c++}
  return{total:tg,max:tm,count:c,pct:tm>0?Math.round(tg/tm*1e4)/100:null,warns:warns}}
 function draw(){var h='';rows.forEach(function(r,i){h+='<div class="grid" style="grid-template-columns:minmax(0,2fr) minmax(0,1.2fr) minmax(0,1.2fr) 28px;margin-bottom:8px"><input type="text" placeholder="المادة" value="'+esc(r.n)+'" oninput="rows['+i+'].n=this.value;calc()"><input class="num" type="text" inputmode="decimal" placeholder="'+(mode==='p'?'%':'0')+'" value="'+esc(r.g)+'" oninput="rows['+i+'].g=this.value;calc()"><input class="num" type="text" inputmode="decimal" placeholder="100" value="'+esc(r.m)+'" oninput="rows['+i+'].m=this.value;calc()"><button class="x" title="حذف" onclick="delRow('+i+')">×</button></div>'});document.getElementById('rows').innerHTML=h;calc()}
+function remaining(rs){var R=0,c=0;for(var i=0;i<rs.length;i++){var x=rs[i],g=parse(x.g),m=parse(x.m);if(m===null||m<=0)continue;if(g!==null)continue;R+=m;c++}return{max:R,count:c}}
+function num(v){return '<bdi>'+v+'</bdi>'}
+function goalLine(r){var el=document.getElementById('goal');if(!el)return;var t=parse(document.getElementById('target').value);
+ if(t===null||t<=0||t>100){el.innerHTML='<div class="warn">اكتب نسبة من ١ إلى ١٠٠، مثال ٧٥.</div>';return}
+ var rem=remaining(rows),R=rem.max,all=r.max+R;
+ if(all<=0){el.innerHTML='<div class="hint">ابدأ بإدخال درجة ونهاية عظمى لمادة واحدة على الأقل.</div>';return}
+ if(R<=0){if(r.pct===null){el.innerHTML='';return}
+  el.innerHTML=r.pct>=t?'<div class="ok"><b>إنت خلاص وصلت</b>: نسبتك '+num(fmt(r.pct))+'٪ والهدف '+num(fmt(t))+'٪.</div>':'<div class="warn">مفيش مواد متبقية، ونسبتك الحالية '+num(fmt(r.pct))+'٪ أقل من الهدف '+num(fmt(t))+'٪.</div>';return}
+ var need=t/100*all-r.total;
+ if(need<=1e-9){el.innerHTML='<div class="ok"><b>إنت خلاص وصلت</b>: نسبتك في المواد اللي خلصت '+num(fmt(r.pct))+'٪، وأي درجة في الباقي بتزيدك فوق الهدف '+num(fmt(t))+'٪.</div>';return}
+ if(need>R+1e-9){el.innerHTML='<div class="warn"><b>الهدف مستحيل</b>: لو جبت الدرجة الكاملة في المواد اللي لسه ('+num(fmt(R))+' درجة)، أقصى حاجة توصلها '+num(fmt(Math.round((r.total+R)/all*1e4)/100))+'٪.</div>';return}
+ var x=Math.ceil(need-1e-9),pr=Math.ceil(need/R*100-1e-9);
+ el.innerHTML='<div class="ok"><b>محتاج '+num(x)+' من '+num(fmt(R))+' في الباقي عشان توصل '+num(fmt(t))+'٪</b><div class="hint">يعني لازم تجيب '+num(pr)+'٪ في المواد اللي لسه. مجموعك الكلي بعد كده '+num(fmt(all))+' درجة.</div></div>'}
 function calc(){var r=compute(rows,mode),$=function(i){return document.getElementById(i)};
+ goalLine(r);
  $('msg').innerHTML=r.warns.map(function(w){return '<div class="warn">'+esc(w)+' (تم تجاهلها)</div>'}).join('');
  if(r.count===0){$('tot').textContent='-';$('totSub').textContent='أدخل درجة ونهاية عظمى لمادة واحدة على الأقل';$('rTot').textContent='-';$('rPct').textContent='-';$('rCnt').textContent='0';$('pbar').style.width='0';return}
  $('tot').innerHTML='<span>'+fmt(r.total)+' / '+fmt(r.max)+'</span>';$('totSub').textContent='مجموعك '+fmt(r.total)+' من '+fmt(r.max);
