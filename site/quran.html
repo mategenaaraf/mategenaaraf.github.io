@@ -95,6 +95,7 @@ quran-madina-html .quran-madina-html-sura-name{ color:#0b3d2e; font-size:.92em; 
 .player-bar{ position:sticky; bottom:0; background:var(--green-1); color:var(--cream); border-radius:14px 14px 0 0; padding:.6rem 1rem; display:none; align-items:center; gap:.8rem; box-shadow:0 -4px 18px rgba(0,0,0,.3); }
 .player-bar audio{ width:100%; height:36px; } .player-bar.show{ display:flex; }
 .player-bar .ptitle{ font-weight:700; white-space:nowrap; font-size:.95rem; }
+.player-bar:has(#abdulbasitCredit:not([hidden])){flex-wrap:wrap}.player-bar:has(#abdulbasitCredit:not([hidden])) .ptitle{min-width:0;max-width:100%;overflow-wrap:anywhere}.player-bar:has(#abdulbasitCredit:not([hidden])) audio{min-width:0;flex:1 1 100%}
 .srcnote{ font-size:.85rem; color:#6d6549; margin:.4rem 0 1rem; line-height:1.8; }
 .srcnote a{ color:var(--green-2); }
 footer{ text-align:center; color:rgba(255,255,255,.75); font-size:.8rem; padding:0 1rem 2rem; line-height:1.9; }
@@ -124,6 +125,7 @@ footer a{ color:var(--gold); }
   <button data-tab="mushaf" class="active">المصحف المقروء</button>
   <button data-tab="murattal">التلاوة المرتلة — المنشاوي</button>
   <button data-tab="muallim">المصحف المعلم — الحصري</button>
+  <button data-tab="abdulbasit">التلاوة المرتلة — عبد الباسط</button>
 </div>
 <main>
   <section id="panel-mushaf" class="panel active">
@@ -177,9 +179,17 @@ footer a{ color:var(--gold); }
       <div id="muallimList"></div>
     </div>
   </section>
+  <section id="panel-abdulbasit" class="panel">
+    <div class="card">
+      <p class="srcnote">التلاوة المرتلة برواية حفص عن عاصم بصوت الشيخ عبد الباسط عبد الصمد، من <a href="https://way2quran.com/ar/reciters/abdul-basit-abdul-samad" target="_blank" rel="noopener">صفحة القارئ على Way2Quran</a>. بث مباشر دون تحميل أو تخزين. <a href="https://way2quran.com/en/api-terms" target="_blank" rel="noopener">شروط البث</a></p>
+      <input class="search" id="abdulbasitSearch" placeholder="ابحث عن سورة..." aria-label="ابحث في سور عبد الباسط">
+      <div id="abdulbasitList"></div>
+    </div>
+  </section>
 </main>
 <div class="player-bar" id="playerBar">
   <span class="ptitle" id="playerTitle"></span>
+  <a id="abdulbasitCredit" href="https://way2quran.com/ar/reciters/abdul-basit-abdul-samad" target="_blank" rel="noopener" hidden style="color:#fde68a;font-size:.8rem;white-space:nowrap">Way2Quran · صفحة القارئ</a>
   <audio id="audioEl" controls preload="none"></audio>
 </div>
 <footer>
@@ -730,7 +740,7 @@ async function runSearch(q){
 
 const audioEl=document.getElementById('audioEl'), playerBar=document.getElementById('playerBar'), playerTitle=document.getElementById('playerTitle');
 let currentBtn=null,currentRow=null;
-function renderAudioList(elId,urlFn,label){
+function renderAudioList(elId,urlFn,label,allowDownload=true){
   const list=document.getElementById(elId); list.innerHTML='';
   SURAHS.forEach(s=>{
     const row=document.createElement('div'); row.className='audio-row'; row.dataset.name=s.name;
@@ -743,10 +753,10 @@ function renderAudioList(elId,urlFn,label){
       currentBtn=btn; currentRow=row;
       btn.textContent='إيقاف مؤقت'; btn.classList.add('playing'); row.classList.add('playing-row');
       playerTitle.textContent=label+' — سورة '+s.name;
-      audioEl.src=urlFn(s.n); audioEl.play(); playerBar.classList.add('show');
+      audioEl.src=urlFn(s.n); if(audioEl.controlsList) audioEl.controlsList.toggle('nodownload',!allowDownload); document.getElementById('abdulbasitCredit').hidden=allowDownload; audioEl.play(); playerBar.classList.add('show');
     });
     const dl=document.createElement('a'); dl.className='dl'; dl.href=urlFn(s.n); dl.target='_blank'; dl.rel='noopener'; dl.textContent='تحميل';
-    row.appendChild(btn); row.appendChild(dl); list.appendChild(row);
+    row.appendChild(btn); if(allowDownload) row.appendChild(dl); list.appendChild(row);
   });
 }
 audioEl.addEventListener('pause',()=>{ if(currentBtn){ currentBtn.textContent='استماع'; currentBtn.classList.remove('playing'); } if(currentRow){ currentRow.classList.remove('playing-row'); } });
@@ -762,6 +772,9 @@ renderIndex();
 ensureIndex().catch(()=>{});
 renderAudioList('murattalList',murattalURL,'المنشاوي المرتل');
 renderAudioList('muallimList',muallimURL,'الحصري المعلم');
+const abdulbasitURL=n=>`https://media.way2quran.com/abdul-basit-abdul-samad/hafs-an-asim/${pad3(n)}.mp3`;
+renderAudioList('abdulbasitList',abdulbasitURL,'عبد الباسط عبد الصمد (Way2Quran)',false);
+bindSearch('abdulbasitSearch','abdulbasitList');
 bindSearch('murattalSearch','murattalList');
 bindSearch('muallimSearch','muallimList');
 
@@ -777,7 +790,7 @@ bindSearch('muallimSearch','muallimList');
     const q=new URLSearchParams(location.search).get('q');
     if(q){ const inp=document.getElementById('textSearch'); inp.value=q; runSearch(q); }
     return; }
-  if(['murattal','muallim','mushaf'].includes(h)) showTab(h);
+  if(['murattal','muallim','mushaf','abdulbasit'].includes(h)) showTab(h);
   renderPage(1);
 })();
 </script>
