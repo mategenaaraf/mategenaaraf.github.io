@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="/site/manifest.webmanifest">
+<title>حاسبة الميراث — أصل المسألة والعول والرد وسهم كل وارث | ماتيجي نعرف</title>
+<link rel="canonical" href="https://mategenaaraf.github.io/site/mirath.html">
+<meta name="description" content="حاسبة ميراث عربية: أصل المسألة والعول والرد والتصحيح وسهم كل وارث، على منهج «الوجيز في الميراث» الأزهري، مع بيان ما يخالفه فيه قانون المواريث المصري ٧٧ لسنة ١٩٤٣. تعمل على جهازك مجانًا.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ماتيجي نعرف"><meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="حاسبة الميراث — على منهج الوجيز الأزهري | ماتيجي نعرف">
+<meta property="og:description" content="أصل المسألة والعول والرد والتصحيح وسهم كل وارث، مع سبب كل نصيب وما يخالفه فيه قانون المواريث المصري.">
+<meta property="og:url" content="https://mategenaaraf.github.io/site/mirath.html">
+<meta property="og:image" content="https://mategenaaraf.github.io/site/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://mategenaaraf.github.io/site/og.png">
+<meta name="theme-color" content="#0d4a3a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0d4a3a;--g2:#f2c14e;--bg:#f7f0e4;--ink:#16302a;--mut:#64748b;--card:#fff;--bd:#e2e8f0;--red:#b91c1c;--soft:#fbf7ee}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cairo","Noto Kufi Arabic","Segoe UI",Tahoma,Arial,sans-serif;line-height:1.8;font-size:15px}
+a{color:var(--g)}
+header{background:linear-gradient(135deg,#0d4a3a,#082d24);color:#fff;padding:26px 16px 64px;text-align:center}
+header h1{margin:0 0 8px;font-size:25px;font-weight:800}
+header p{margin:0 auto;max-width:640px;opacity:.94;font-size:14px}
+header .tag{display:inline-block;margin-top:10px;background:#f2c14e22;border:1px solid #f2c14e88;color:#ffe9b0;border-radius:999px;padding:4px 12px;font-size:12.5px}
+main{max-width:900px;margin:-44px auto 40px;padding:0 12px}
+.card{background:var(--card);border-radius:16px;padding:16px;box-shadow:0 6px 24px rgba(15,23,42,.08);margin-bottom:14px}
+.card h2{margin:0 0 4px;font-size:17px;color:var(--g);font-weight:800}
+.card h2 .n{display:inline-flex;width:24px;height:24px;border-radius:8px;background:var(--g);color:#fff;font-size:13px;align-items:center;justify-content:center;margin-inline-end:6px;vertical-align:middle}
+.sub{color:var(--mut);font-size:12.5px;margin:0 0 10px}
+.grp{margin:14px 0 6px;font-weight:800;color:var(--g);font-size:13.5px;border-bottom:2px solid var(--soft);padding-bottom:4px}
+.pick{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.chip{display:flex;align-items:stretch;border:2px solid var(--bd);border-radius:12px;background:#fff;overflow:hidden}
+.chip .hit{flex:1;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:9px 10px;background:none;border:0;font:inherit;font-size:13.5px;font-weight:700;color:var(--ink);cursor:pointer;text-align:right}
+.chip .n{font-variant-numeric:tabular-nums;background:#0d4a3a14;color:var(--g);border-radius:999px;padding:0 8px;font-size:12.5px;font-weight:800;min-width:26px;text-align:center}
+.chip .mini{display:none;width:34px;border:0;border-inline-start:1px solid var(--bd);background:#f8fafc;color:var(--g);font-size:17px;font-weight:800;cursor:pointer;font-family:inherit}
+.chip.on{border-color:var(--g);background:#f4fbf7}
+.chip.on .n{background:var(--g);color:#fff}
+.chip.on .mini{display:block}
+.sum{margin-top:12px;background:var(--soft);border:1px solid var(--bd);border-radius:12px;padding:9px 11px;font-size:13px;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.sum b{color:var(--g)}
+.sum .clr{border:1px solid var(--bd);background:#fff;color:#8a1414;border-radius:999px;padding:4px 11px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.sum .clr[disabled]{opacity:.4;cursor:default}
+.opts{margin-top:14px;border-top:1px dashed var(--bd);padding-top:6px}
+label.lbl{display:block;font-weight:700;margin:12px 0 4px;font-size:13.5px}
+input[type=number]{width:100%;padding:11px;font:inherit;font-size:16px;border:2px solid var(--bd);border-radius:12px;direction:ltr;text-align:right;background:#fff}
+input:focus{outline:none;border-color:var(--g2)}
+.opt{display:flex;align-items:flex-start;gap:8px;margin-top:10px;font-weight:600;font-size:13.5px;background:var(--soft);border-radius:12px;padding:10px}
+.opt input{width:18px;height:18px;margin-top:4px}
+.hint{color:var(--mut);font-size:12px;line-height:1.7}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.btns button{flex:1 1 auto;min-width:120px;padding:9px 10px;border:2px solid var(--bd);background:#fff;border-radius:12px;font:inherit;font-size:12.5px;font-weight:700;color:var(--g);cursor:pointer}
+.btns button:active{background:var(--soft)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
+.stat{background:linear-gradient(135deg,#0d4a3a,#082d24);color:#fff;border-radius:14px;padding:10px 12px;text-align:center}
+.stat .k{font-size:11.5px;opacity:.85}
+.stat .v{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.4}
+.stat.gold{background:linear-gradient(135deg,#b8860b,#8a6508)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:8px 6px;text-align:center;border-bottom:1px solid var(--bd);vertical-align:middle}
+th{background:var(--soft);color:var(--g);font-size:12.5px;font-weight:800}
+td.n{font-variant-numeric:tabular-nums}
+td.n small{display:block;font-weight:500;font-size:10.5px;color:#94a3b8;direction:rtl}
+td.who{font-weight:700;text-align:right}
+td.who small{display:block;font-weight:500;color:var(--mut);font-size:11px}
+tr.tot td{font-weight:800;background:#fafaf7;border-top:2px solid var(--g)}
+ol.steps{margin:8px 0 0;padding-inline-start:20px;font-size:13.5px}
+ol.steps li{margin-bottom:6px}
+ol.steps b{color:var(--g)}
+ul.plain{margin:6px 0 0;padding-inline-start:18px;font-size:13px}
+ul.plain li{margin-bottom:5px}
+.warn{background:#fffbeb;border:1px solid #fde68a;color:#7c4a03;border-radius:10px;padding:9px 11px;font-size:13px;margin-top:10px}
+.stop{background:#fef2f2;border:1px solid #fecaca;color:#8a1414;border-radius:10px;padding:10px 12px;font-size:13.5px;margin-top:10px;font-weight:600}
+.ok{background:#f0fdf4;border:1px solid #bbf7d0;color:#14532d;border-radius:10px;padding:9px 11px;font-size:13px;margin-top:10px}
+.note{background:#eef6f2;border-inline-start:4px solid var(--g);border-radius:10px;padding:9px 11px;font-size:13px;margin-top:8px}
+.diff{font-size:13px;margin-top:6px}
+.diff div{padding:7px 0;border-bottom:1px dashed var(--bd)}
+.diff div:last-child{border:0}
+.diff b{color:var(--g)}
+.foot{font-size:12.5px;color:#5b6b62;line-height:1.9}
+.foot b{color:var(--g)}
+.badge{display:inline-block;background:var(--soft);border:1px solid var(--bd);border-radius:999px;padding:2px 9px;font-size:11.5px;color:var(--g);font-weight:700;margin:0 0 0 4px}
+details{margin-top:8px}
+summary{cursor:pointer;font-weight:700;color:var(--g);font-size:13.5px}
+.reshead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.pbtn{border:2px solid var(--g);background:var(--g);color:#fff;border-radius:12px;padding:8px 14px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.phead{display:none}
+@media(min-width:560px){.pick{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:640px){.stats{grid-template-columns:repeat(4,1fr)}header h1{font-size:29px}}
+@media print{
+  @page{margin:12mm}
+  body{background:#fff;font-size:10.6px;line-height:1.45}
+  .topbar,header,.noprint,.pbtn,.mini,.btns,.sum .clr{display:none!important}
+  main{max-width:none;margin:0;padding:0}
+  .card{box-shadow:none;border:1px solid #ccc;margin:0 0 6px;padding:6px 8px;page-break-inside:avoid}
+  .phead{display:block;font-size:11px;color:#444;border-bottom:1px solid #ccc;padding-bottom:4px;margin-bottom:8px}
+  .stats{grid-template-columns:repeat(4,1fr)}
+  .stat{background:#fff;color:#000;border:1px solid #999;padding:5px}
+  .stat .v{font-size:14px}
+  .stat .k{font-size:9.5px}
+  .card h2{font-size:13px}
+  .note,.warn,.ok,.stop{font-size:10.5px;padding:5px 7px;margin-top:5px}
+  .badge{font-size:9.5px}
+  .note,.warn,.ok,.stop{background:#fff;border:1px solid #bbb;color:#000}
+  details{margin-top:5px}
+  ol.steps li,ul.plain li{margin-bottom:2px}
+  table{font-size:10.6px}
+  th,td{padding:3px 2px}
+  summary{font-size:11px}
+  ol.steps,ul.plain{font-size:10.5px;margin-top:3px}
+}
+</style>
+<script defer src="/site/ga.js"></script>
+</head>
+<body>
+<div class="topbar" style="max-width:900px;margin:0 auto;padding:10px 12px 0;text-align:left">
+  <a href="https://mategenaaraf.github.io/site/" style="display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #0d4a3a;color:#0d4a3a;text-decoration:none;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700">→ الرجوع للموقع</a>
+  <div data-mn-install></div>
+</div>
+<header>
+  <h1>حاسبة الميراث</h1>
+  <p>أصل المسألة والعول والرد والتصحيح، وسهم كل وارث — على منهج «الوجيز في الميراث على المذاهب الأربعة» المقرر على الشهادة الثانوية الأزهرية، مع بيان ما يخالفه فيه قانون المواريث المصري.</p>
+  <div class="tag">للتعلم والمراجعة · ليست فتوى ولا تُغني عن عالِم</div>
+</header>
+<main>
+
+<div class="card noprint">
+  <h2><span class="n">١</span>اختار الورثة</h2>
+  <p class="sub">اضغط على اسم الوارث كل مرة يكون فيها موجود. تظهر النتيجة وحدها تحت، والحساب كله على جهازك.</p>
+
+  <div class="grp">الزوجية</div>
+  <div class="pick" id="g-spouse"></div>
+  <div class="grp">الأولاد وأولاد الابن</div>
+  <div class="pick" id="g-child"></div>
+  <div class="grp">الأب والأم والجدات</div>
+  <div class="pick" id="g-root"></div>
+  <div class="grp">الإخوة والأخوات</div>
+  <div class="pick" id="g-sib"></div>
+
+  <div class="sum"><span id="sumtxt">لسه مختارتيش وارث.</span><button type="button" class="clr" id="clr" disabled>امسح الكل</button></div>
+
+  <div class="opts">
+    <label class="lbl" for="estate">قيمة التركة (اختياري)</label>
+    <input type="number" id="estate" inputmode="decimal" min="0" step="any" placeholder="مثال: 120000" oninput="calc()">
+    <div class="hint">لو كتبت المبلغ يظهر سهم كل وارث بالجنيه (أو بأي عملة تكتبها).</div>
+    <label class="opt"><input type="checkbox" id="law" onchange="calc()">
+      <span>طبّق أحكام قانون المواريث المصري ٧٧ لسنة ١٩٤٣ في مواضع الخلاف<br><span class="hint">يؤثر في مسألتين بس: المشتركة (م١٠)، والرد على أحد الزوجين عند عدم غيره (م٣٠).</span></span>
+    </label>
+  </div>
+
+  <div class="hint" style="margin-top:14px;font-weight:800;color:#0d4a3a">أو جرّب مسألة جاهزة من المنهج:</div>
+  <div class="btns" id="examples"></div>
+</div>
+
+<div id="out"></div>
+
+<div class="card noprint">
+  <h2><span class="n">٣</span>المنهج والقانون: أين يفترقان؟</h2>
+  <p class="sub">القواعد هنا من «الوجيز» (المقرر الأزهري)، والقانون المصري مذكور معها لا بدلًا منها. المسائل التي يختلفان فيها مبيَّنة في نتيجة الحساب نفسها.</p>
+  <div class="diff">
+    <div><b>الجد مع الإخوة:</b> المنهج (ص13، 58–59) والقانون (م22): الجد يقاسم الإخوة ولا يحجبهم، ولا ينقص عن السدس. ومذهب الإمام أبي حنيفة: الجد يحجب الإخوة كالأب.</div>
+    <div><b>المسألة المشتركة (الحجرية):</b> ظاهر المنهج (ص22): الباقي للأشقاء ولا شيء لهم إن استُغرقت الفروض. والقانون (م10): التشريك، فيقسم الثلث بين الإخوة لأم والأشقاء بالسوية — وهو المعمول به في المحاكم.</div>
+    <div><b>الرد:</b> المنهج (ص54–56) والقانون (م30): الرد على ذوي الفروض النسبية بنسبة فروضهم. والقانون يزيد: إن لم يوجد غيرهم رُدّ الباقي على أحد الزوجين.</div>
+    <div><b>ذوو الأرحام:</b> المنهج (ص7): لهم عند عدم العصبة وذوي الفروض. والقانون (م31–38) يرتبهم على أربعة أصناف. الحاسبة تذكر ذلك ولا تقسم بينهم.</div>
+    <div><b>الوصية الواجبة:</b> في المنهج (ص67–72) وفي قانون 71 لسنة 1946، وليست في قانون 77 لسنة 1943. الحاسبة لا تحسبها.</div>
+  </div>
+</div>
+
+<div class="card noprint">
+  <h2><span class="n">٤</span>ما لا تحسبه هذه الحاسبة</h2>
+  <p class="sub">ما خرج عن مواد المنهج المذكورة يُصرَّح به هنا بدل أن يُخمَّن له جواب.</p>
+  <ul class="plain">
+    <li><b>أولاد الابن الأعمق</b> (ابن ابن الابن وأبعد): الحاسبة تغطي درجة واحدة فقط (ابن الابن وبنت الابن).</li>
+    <li><b>أبناء الإخوة والأعمام وأبناؤهم</b>: لا تُدخل في الحساب (وإن كانت من العصبة في المنهج).</li>
+    <li><b>ذوو الأرحام</b>: تُذكر أحكامهم إجمالًا ولا تُقسم بينهم.</li>
+    <li><b>الحمل، والمفقود، والخنثى، والمناسخات، والتخارج، والوصية الواجبة</b>: مسائل مستقلة، تُسأل لعالِم.</li>
+    <li><b>الموانع</b> (القتل، واختلاف الدين، والرق) والغرماء والوصايا: لا تدخلها الحاسبة، وتُقدَّم على قسمة التركة كما في ص5.</li>
+  </ul>
+</div>
+
+<div class="card foot noprint">
+  <b>من أين القواعد؟</b> الأحكام والفروض والحجب والعول والرد والمقاسمة: «الوجيز في الميراث على المذاهب الأربعة» — منشاوي عثمان عبود، المقرر على الصف الثالث الثانوي بالمعاهد الأزهرية (قطاع المعاهد الأزهرية: <span dir="ltr">mtrl.azhar.gov.eg/education/books-2025/sec/sec3/</span>)، بأرقام صفحات المطبوع المذكورة مع كل قاعدة. والمقارنة: قانون المواريث المصري ٧٧ لسنة ١٩٤٣ المعدل بالقانون 219 لسنة 2017، بأرقام مواده.
+  <br><br>
+  <b>كيف تقرأ النتيجة:</b> «أصل المسألة» = المضاعف البسيط لمقامات الفروض (ص46). و«العول» = زيادة السهام على أصل المسألة فتُقسم التركة على مجموع السهام (ص47). و«الرد» = صرف الباقي إلى ذوي الفروض النسبية بنسبة فروضهم (ص54). و«التصحيح» = أقل عدد تصح منه سهام كل وارث بعد القسمة على الرؤوس. و«أساس القسمة» = مجموع السهام التي تُقسم عليها التركة، وقيمة السهم = التركة ÷ أساس القسمة (ص50).
+  <br><br>
+  <b>تنبيه:</b> هذه الصفحة للتعلم والمراجعة وضبط المسائل على المنهج، وليست فتوى ولا بديلًا عن عالِم. المسائل الواقعية — وفيها الأنساب والدعاوى والحمل والمفقود — تُعرض على لجنة أو شيخ متخصص. كل الحساب يتم على جهازك، ولا تُرسل أي بيانات من هذه الصفحة.
+</div>
+
+<div style="text-align:center;font-size:12.5px;color:#7a6a45;margin:18px 0 6px">مجانًا · من أدوات ماتيجي نعرف — بياناتك محفوظة على جهازك فقط</div>
+</main>
+
+<script>
+/* ============================================================
+   محرك حساب الميراث
+   الأساس: «الوجيز في الميراث على المذاهب الأربعة» — المقرر على
+   الشهادة الثانوية الأزهرية (منشاوي عثمان عبود)، بأرقام صفحاته.
+   والمقارنة: قانون المواريث المصري ٧٧ لسنة ١٩٤٣ بأرقام مواده.
+   لا يُخرج المحرك نصيبًا لا تسنده قاعدة مذكورة، وما خرج عن مواده
+   يصرّح بأنه غير مغطى بدل أن يخمّن.
+   ============================================================ */
+(function (global) {
+  'use strict';
+
+  /* ---------- كسور صحيحة ---------- */
+  function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a || 1; }
+  function lcm(a, b) { return a / gcd(a, b) * b; }
+  function F(n, d) { if (d < 0) { n = -n; d = -d; } var g = gcd(n, d); return { n: n / g, d: d / g }; }
+  function add(a, b) { return F(a.n * b.d + b.n * a.d, a.d * b.d); }
+  function sub(a, b) { return F(a.n * b.d - b.n * a.d, a.d * b.d); }
+  function mul(a, b) { return F(a.n * b.n, a.d * b.d); }
+  function dv(a, b) { return F(a.n * b.d, a.d * b.n); }
+  function cmp(a, b) { var v = a.n * b.d - b.n * a.d; return v < 0 ? -1 : v > 0 ? 1 : 0; }
+  var Z = F(0, 1), ONE = F(1, 1);
+  function nz(f) { return f.n !== 0; }
+  function ar(x) { return String(x).replace(/[0-9]/g, function (c) { return '٠١٢٣٤٥٦٧٨٩'[c]; }); }
+  function fTxt(f) { return ar(f.n) + '/' + ar(f.d); }
+
+  var LBL = {
+    husband: 'الزوج', wife: 'الزوجة', father: 'الأب', mother: 'الأم',
+    son: 'الابن', daughter: 'البنت', grandson: 'ابن الابن', granddaughter: 'بنت الابن',
+    grandfather: 'الجد (أبو الأب)', gmMom: 'الجدة (أم الأم)', gmDad: 'الجدة (أم الأب)',
+    fullBrother: 'الأخ الشقيق', fullSister: 'الأخت الشقيقة',
+    patBrother: 'الأخ لأب', patSister: 'الأخت لأب', matSib: 'الإخوة لأم'
+  };
+  var ORDER = ['husband', 'wife', 'father', 'mother', 'grandfather', 'gmMom', 'gmDad',
+    'son', 'daughter', 'grandson', 'granddaughter',
+    'fullBrother', 'fullSister', 'patBrother', 'patSister', 'matSib'];
+
+  var HALF = F(1, 2), QTR = F(1, 4), EIGHTH = F(1, 8), THIRD = F(1, 3), TWO3 = F(2, 3), SIXTH = F(1, 6);
+
+  function norm(inp) {
+    var H = {}, k;
+    ORDER.forEach(function (k2) { H[k2] = 0; });
+    for (k in inp) { if (Object.prototype.hasOwnProperty.call(inp, k)) H[k] = Math.max(0, Math.floor(Number(inp[k]) || 0)); }
+    H.wife = Math.min(4, H.wife || 0);
+    ['husband', 'father', 'mother', 'grandfather', 'gmMom', 'gmDad'].forEach(function (x) { H[x] = H[x] ? 1 : 0; });
+    return H;
+  }
+
+  /* ============================================================ */
+  function solve(inp, opts) {
+    opts = opts || {};
+    var LAW = !!opts.law;
+    var H = norm(inp);
+    var notes = [], blocked = [], warn = [];
+
+    if (H.husband && H.wife) return { ok: false, msg: 'لا يصح اجتماع زوج وزوجة في مسألة واحدة؛ الميت واحد.' };
+    if (!ORDER.some(function (k) { return H[k] > 0; })) return { ok: false, msg: 'أدخل وارثًا واحدًا على الأقل.' };
+    if (H.wife > 1) warn.push('أكثر من زوجة: يشتركن في فرض الزوجة ويُقسم بينهن بالسوية (ص١١).');
+
+    var son = H.son, dau = H.daughter, gs = H.grandson, gd = H.granddaughter;
+    var farW = (son + dau + gs + gd) > 0;              // فرع وارث مطلقًا
+    var farM = (son + gs) > 0;                         // فرع وارث مذكر
+    var farF = !farM && (dau + gd) > 0;                // فرع وارث مؤنث فقط
+    var father = H.father;
+    var gfa = H.grandfather && !father;                // الجد محجوب بالأب (ص١٣)
+    var sibCount = H.fullBrother + H.fullSister + H.patBrother + H.patSister + H.matSib;
+    var spouseKey = H.husband ? 'husband' : (H.wife ? 'wife' : null);
+
+    /* ---------- الحجب ---------- */
+    var B = { grandson: false, granddaughter: false, full: false, pat: false, mat: false, gmMom: false, gmDad: false };
+    if (father && H.grandfather) blocked.push({ k: 'grandfather', why: 'الجد محجوب بالأب؛ لأن الأب أقرب درجة، والأب لا يُحجب أبدًا (ص١٣، ص٤٣).' });
+    if (son) {
+      B.grandson = true; B.granddaughter = true;
+      blocked.push({ k: 'grandson', why: 'ابن الابن محجوب بالابن؛ لأن الابن أقرب درجة (ص١٩).' });
+      if (gd) blocked.push({ k: 'granddaughter', why: 'بنت الابن محجوبة بالابن (ص١٩).' });
+    } else if (dau >= 2 && !gs) {
+      B.granddaughter = true;
+      blocked.push({ k: 'granddaughter', why: 'بنت الابن محجوبة بالبنتين الصلبيتين؛ لأنهما استغرقتا الثلثين ولا معصِّب لها (ص١٩–٢٠).' });
+    }
+    if (H.mother) {
+      B.gmMom = true; B.gmDad = true;
+      if (H.gmMom) blocked.push({ k: 'gmMom', why: 'الجدة أم الأم محجوبة بالأم (ص٢٥).' });
+      if (H.gmDad) blocked.push({ k: 'gmDad', why: 'الجدة أم الأب محجوبة بالأم (ص٢٥).' });
+    } else if (father && H.gmDad) {
+      B.gmDad = true;
+      blocked.push({ k: 'gmDad', why: 'الجدة أم الأب محجوبة بالأب (ص٢٥: مذهب الحنفية والصحيح من مذهب الشافعية، وعليه عمل المحاكم).' });
+    }
+    if (father || farM) {
+      B.full = B.pat = true;
+      if (H.fullBrother + H.fullSister + H.patBrother + H.patSister > 0) {
+        blocked.push({ k: 'siblings', why: 'الإخوة والأخوات محجوبون بـ' + (father ? 'الأب اتفاقًا' : 'الفرع الوارث المذكر') + ' (ص١٣، ص٢١).' });
+      }
+    } else if (H.fullBrother > 0) {
+      B.pat = true;
+      if (H.patBrother + H.patSister > 0) blocked.push({ k: 'patSiblings', why: 'الإخوة لأب محجوبون بالأخ الشقيق؛ لأنه أقوى قرابة (ص٣٥، ص٤٤).' });
+    } else if (H.fullSister >= 2) {
+      B.pat = true;
+      if (H.patBrother + H.patSister > 0) blocked.push({ k: 'patSiblings', why: 'الإخوة لأب محجوبون بالأختين الشقيقتين؛ لأنهما استغرقتا الثلثين (ص٢١).' });
+    } else if (H.fullSister === 1 && farF) {
+      B.pat = true;
+      if (H.patBrother + H.patSister > 0) blocked.push({ k: 'patSiblings', why: 'الإخوة لأب محجوبون بالأخت الشقيقة حين صارت عصبة مع البنت أو بنت الابن (ص٢١).' });
+    }
+    if (father || gfa || farW) {
+      B.mat = true;
+      if (H.matSib > 0) blocked.push({ k: 'matSib', why: 'الإخوة لأم محجوبون بـ' + (father ? 'الأب' : gfa ? 'الجد الصحيح' : 'الفرع الوارث') + '، ولا يرثون معه شيئًا (ص١٤).' });
+    }
+
+    /* ---------- الفروض ---------- */
+    var fixed = [];
+    function put(k, count, fr, frzText, why, baseFr) {
+      if (count > 0 && nz(fr)) fixed.push({ k: k, count: count, fr: fr, frzText: frzText, why: why, baseFr: baseFr || fr });
+    }
+    function sumFixed() { var s = Z; fixed.forEach(function (r) { s = add(s, r.fr); }); return s; }
+
+    /* الزوج والزوجة (ص١٠–١١، ١٤، ١٨) */
+    if (H.husband) put('husband', 1, farW ? QTR : HALF, farW ? 'الربع' : 'النصف',
+      farW ? 'لوجود الفرع الوارث للزوجة مطلقًا (ص١٤).' : 'لعدم وجود الفرع الوارث للزوجة مطلقًا (ص١٤).');
+    if (H.wife) put('wife', H.wife, farW ? EIGHTH : QTR, farW ? 'الثمن' : 'الربع',
+      farW ? 'لوجود الفرع الوارث للزوج؛ تستقل به الواحدة ويشترك فيه الأكثر (ص١١، ١٨).' : 'لعدم وجود الفرع الوارث للزوج (ص١٨).');
+
+    /* الجدات (ص١٢، ٢٤–٢٥) */
+    var gms = [];
+    if (H.gmMom && !B.gmMom) gms.push('gmMom');
+    if (H.gmDad && !B.gmDad) gms.push('gmDad');
+    if (gms.length === 1) put(gms[0], 1, SIXTH, 'السدس', 'جدة صحيحة، تستقل بالسدس (ص١٢، ٢٤).');
+    if (gms.length === 2) gms.forEach(function (k) {
+      put(k, 1, dv(SIXTH, F(2, 1)), 'السدس', 'جدة صحيحة، والسدس بين الجدتين بالسوية لتساوي الدرجة (ص١٢، ٢٤).', SIXTH);
+    });
+
+    /* الأب (ص١٣) */
+    var fatherAsaba = false;
+    if (father) {
+      if (farM) put('father', 1, SIXTH, 'السدس', 'لوجود الفرع الوارث المذكر (ص١٣).');
+      else if (farF) { put('father', 1, SIXTH, 'السدس + الباقي', 'السدس فرضًا لوجود الفرع الوارث المؤنث، والباقي تعصيبًا (ص١٣، ٢١).'); fatherAsaba = true; }
+      else fatherAsaba = true;
+    }
+
+    /* الجد (ص١٢، ١٣، ٥٨–٥٩) */
+    var gfaAsaba = false, gfaSib = false;
+    if (gfa) {
+      var sibsForGfa = (H.fullBrother + H.fullSister + H.patBrother + H.patSister) > 0 && !B.full;
+      if (farM) put('grandfather', 1, SIXTH, 'السدس', 'لوجود الفرع الوارث المذكر (ص١٢).');
+      else if (sibsForGfa) gfaSib = true;
+      else if (farF) { put('grandfather', 1, SIXTH, 'السدس + الباقي', 'السدس فرضًا لوجود الفرع الوارث المؤنث، والباقي تعصيبًا؛ والجد كالأب عند فقده (ص١٣).'); gfaAsaba = true; }
+      else gfaAsaba = true;
+    }
+
+    /* الأم (ص١١، ١٢، ٢٤) */
+    var omariyyah = !!(H.mother && father && spouseKey && !farW && sibCount === 0);
+    if (H.mother) {
+      if (omariyyah) {
+        var rest = sub(ONE, H.husband ? HALF : QTR);
+        put('mother', 1, dv(rest, F(3, 1)), 'ثلث الباقي',
+          'المسألة العمرية (الغراء): زوج أو زوجة وأم وأب فقط، فللأم ثلث الباقي بعد فرض أحد الزوجين (ص١١، ٢٤).');
+      } else if (farW || sibCount >= 2) {
+        put('mother', 1, SIXTH, 'السدس', farW
+          ? 'لوجود الفرع الوارث مطلقًا (ص١٢، ٢٤).'
+          : 'لاثنين فأكثر من الإخوة والأخوات ولو كانوا محجوبين؛ لأن المحجوب يحجب غيره (ص١٢، ص٣٩، ص٤٣).');
+      } else {
+        put('mother', 1, THIRD, 'الثلث', 'لا فرع وارث ولا عدد من الإخوة والأخوات (ص١١، ٢٤).');
+      }
+    }
+
+    /* الأولاد (ص١٠، ١١، ١٨) */
+    var asabaQueue = [];
+    if (son > 0) {
+      asabaQueue.push({ keys: ['son', 'daughter'], w: son * 2 + dau, why: 'لأنه أقرب عاصب: فرع الميت (ص٣٤).' });
+    } else if (dau > 0) {
+      put('daughter', dau, dau === 1 ? HALF : TWO3, dau === 1 ? 'النصف' : 'الثلثان',
+        dau === 1 ? 'بنت صلبية واحدة منفردة ولا معصِّب لها (ص١٨).' : 'بنتان فأكثر عند عدم الابن (ص١٨).');
+    }
+
+    /* أولاد الابن — درجة واحدة (ص١٩–٢٠) */
+    if (!son && gs > 0) {
+      asabaQueue.push({ keys: ['grandson', 'granddaughter'], w: gs * 2 + (B.granddaughter ? 0 : gd), why: 'لأنه أقرب عاصب بعد الابن (ص١٩–٢٠).' });
+    } else if (!son && gd > 0 && !B.granddaughter) {
+      if (dau === 1) put('granddaughter', gd, SIXTH, 'السدس', 'تكملة للثلثين مع البنت الصلبية المنفردة (ص١٢، ١٩).');
+      else put('granddaughter', gd, gd === 1 ? HALF : TWO3, gd === 1 ? 'النصف' : 'الثلثان',
+        gd === 1 ? 'بنت ابن واحدة منفردة، لا معصِّب لها ولا فرع أقرب (ص١٩).' : 'بنتا ابن فأكثر عند عدم الفرع الأقرب (ص١٩).');
+    }
+
+    /* الإخوة الأشقاء (ص٢٠–٢١) */
+    var sibGroup = null;
+    if (!B.full && H.fullBrother + H.fullSister > 0) {
+      if (farF) {
+        asabaQueue.push({ keys: ['fullBrother', 'fullSister'], w: H.fullBrother * 2 + H.fullSister, why: 'العصبة مع الغير: «اجعلوا الأخوات مع البنات عصبة»، فيأخذون الباقي بعد فروض البنات (ص٢١).' });
+        sibGroup = 'full';
+      } else if (H.fullBrother > 0) {
+        asabaQueue.push({ keys: ['fullBrother', 'fullSister'], w: H.fullBrother * 2 + H.fullSister, why: 'عصبة بالنفس وبالغير، للذكر مثل حظ الأنثيين (ص٢٠).' });
+        sibGroup = 'full';
+      } else {
+        put('fullSister', H.fullSister, H.fullSister === 1 ? HALF : TWO3, H.fullSister === 1 ? 'النصف' : 'الثلثان',
+          H.fullSister === 1 ? 'أخت شقيقة واحدة، لا فرع ولا أصل مذكر ولا عاصب (ص٢٠).' : 'أختان شقيقتان فأكثر عند عدم من ذكر (ص٢٠).');
+      }
+    }
+
+    /* الإخوة لأب (ص٢١) */
+    if (!B.pat && !sibGroup && H.patBrother + H.patSister > 0) {
+      if (farF) {
+        asabaQueue.push({ keys: ['patBrother', 'patSister'], w: H.patBrother * 2 + H.patSister, why: 'العصبة مع الغير: الأخوات لأب مع البنات عصبة عند عدم الشقيقة (ص٢١).' });
+        sibGroup = 'pat';
+      } else if (H.patBrother > 0) {
+        asabaQueue.push({ keys: ['patBrother', 'patSister'], w: H.patBrother * 2 + H.patSister, why: 'عصبة، للذكر مثل حظ الأنثيين (ص٢١).' });
+        sibGroup = 'pat';
+      } else if (H.fullSister === 1) {
+        put('patSister', H.patSister, SIXTH, 'السدس', 'تكملة للثلثين مع الأخت الشقيقة المنفردة (ص١٢، ٢١).');
+      } else {
+        put('patSister', H.patSister, H.patSister === 1 ? HALF : TWO3, H.patSister === 1 ? 'النصف' : 'الثلثان',
+          H.patSister === 1 ? 'أخت لأب واحدة عند عدم الشقيقة (ص٢١).' : 'أختان لأب فأكثر عند عدم الشقيقة والعاصب (ص٢١).');
+      }
+    }
+
+    /* الإخوة لأم (ص١٤) */
+    if (!B.mat && H.matSib > 0) {
+      put('matSib', H.matSib, H.matSib === 1 ? SIXTH : THIRD, H.matSib === 1 ? 'السدس' : 'الثلث',
+        H.matSib === 1 ? 'واحد منفرد، لا فرع وارث ولا أصل مذكر (ص١٤).' : 'اثنان فأكثر يستوي فيه الذكور والإناث (ص١٤).');
+    }
+
+    /* ---------- مقاسمة الجد للإخوة (ص٥٨–٥٩، م٢٢) ---------- */
+    var akdariyyah = false, gfaVia = null;
+    if (gfaSib) {
+      var useFull = !B.full && (H.fullBrother + H.fullSister) > 0;
+      var grp = useFull ? { m: H.fullBrother, f: H.fullSister, keys: ['fullBrother', 'fullSister'] }
+        : { m: H.patBrother, f: H.patSister, keys: ['patBrother', 'patSister'] };
+      if (grp.m + grp.f === 0) {
+        gfaAsaba = true; gfaSib = false;
+      } else {
+        var R = sub(ONE, sumFixed());
+        var sistersAlone = grp.m === 0 && grp.f > 0 && !farF;
+        var shares, via;
+        if (sistersAlone) { shares = R; via = 'تعصيب'; }
+        else {
+          var W = (grp.m + 1) * 2 + grp.f;
+          var opts2 = [{ v: mul(R, F(2, W)), via: 'مقاسمة' }, { v: dv(R, F(3, 1)), via: 'ثلث الباقي' }, { v: SIXTH, via: 'سدس جميع المال' }];
+          var best = opts2[0];
+          opts2.forEach(function (o) { if (cmp(o.v, best.v) > 0) best = o; });
+          shares = best.v; via = best.via;
+        }
+        if (cmp(shares, SIXTH) < 0) { shares = SIXTH; via = 'سدس جميع المال'; }
+        gfaVia = via;
+        put('grandfather', 1, shares, via === 'مقاسمة' ? 'المقاسمة' : via,
+          'الجد مع الإخوة: له أفضل الأمرين (ثلث المال أو المقاسمة) وأفضل الأمور الثلاثة عند وجود ذي سهم (السدس أو ثلث الباقي أو المقاسمة)، ولا ينقص عن السدس (ص٥٨–٥٩، م٢٢).');
+        if (H.husband && H.mother && grp.m === 0 && grp.f === 1 && !farW && sibCount === 1 && !H.gmMom && !H.gmDad) akdariyyah = true;
+        var rest2 = sub(ONE, sumFixed());
+        if (rest2.n > 0) {
+          asabaQueue.unshift({ keys: grp.keys, w: grp.m * 2 + grp.f, why: 'الباقي بعد الجد للإخوة تعصيبًا، للذكر مثل حظ الأنثيين (ص٥٨–٥٩).' });
+        }
+      }
+    }
+
+    /* ---------- العصبة ---------- */
+    if (fatherAsaba) asabaQueue.unshift({ keys: ['father'], w: 2, why: 'التعصيب المحض عند عدم الفرع الوارث (ص١٣).' });
+    if (gfaAsaba) asabaQueue.unshift({ keys: ['grandfather'], w: 2, why: 'الجد كالأب عند فقده، فيأخذ الباقي تعصيبًا (ص١٣).' });
+    var PRI = { son: 1, grandson: 1, father: 2, grandfather: 2, fullBrother: 3, fullSister: 3, patBrother: 3, patSister: 3 };
+    asabaQueue.sort(function (a, b) { return PRI[a.keys[0]] - PRI[b.keys[0]]; });
+
+    var rem = sub(ONE, sumFixed());
+    var asaba = (asabaQueue.length && rem.n > 0) ? asabaQueue[0] : null;
+    var perW = asaba ? dv(rem, F(asaba.w, 1)) : null;
+
+    /* ---------- الجدول ---------- */
+    var rows = [];
+    fixed.forEach(function (r) {
+      rows.push({ k: r.k, label: LBL[r.k], count: r.count, groupFr: r.fr, baseFr: r.fr, fr: dv(r.fr, F(r.count, 1)), frzText: r.frzText, why: r.why });
+    });
+
+    if (asaba) {
+      asaba.keys.forEach(function (k) {
+        var n = H[k] || 0;
+        if (k === 'daughter') n = dau;
+        if (k === 'granddaughter') n = B.granddaughter ? 0 : gd;
+        if (n <= 0) return;
+        var male = (k === 'son' || k === 'grandson' || k === 'father' || k === 'grandfather' || k === 'fullBrother' || k === 'patBrother');
+        var per = mul(perW, F(male ? 2 : 1, 1));
+        var ex = null;
+        rows.forEach(function (r) { if (r.k === k && r.count === n) ex = r; });
+        if (ex) { ex.fr = add(ex.fr, per); ex.groupFr = add(ex.groupFr, mul(per, F(n, 1))); ex.frzText = ex.frzText + ' + الباقي'; ex.why = ex.why + ' ' + asaba.why; ex.merged = true; }
+        else rows.push({ k: k, label: LBL[k], count: n, fr: per, groupFr: mul(per, F(n, 1)), frzText: 'الباقي تعصيبًا', why: asaba.why });
+      });
+    }
+
+    /* الأكدرية: تُبنى يدويًا كما في ص٥٩–٦٠ */
+    if (akdariyyah) {
+      var sisKey = (H.patSister === 1) ? 'patSister' : 'fullSister';
+      rows = [
+        { k: 'husband', label: LBL.husband, count: 1, fr: F(9, 27), groupFr: F(9, 27), frzText: 'النصف', why: 'للزوج النصف لعدم الفرع الوارث (ص٦٠).' },
+        { k: 'mother', label: LBL.mother, count: 1, fr: F(6, 27), groupFr: F(6, 27), frzText: 'الثلث', why: 'للأم الثلث لعدم الفرع وعدم العدد (ص٦٠).' },
+        { k: 'grandfather', label: LBL.grandfather, count: 1, fr: F(8, 27), groupFr: F(8, 27), frzText: 'المقاسمة', why: 'ضُم نصيب الجد إلى نصيب الأخت فقُسم للذكر مثل حظ الأنثيين (ص٦٠).' },
+        { k: sisKey, label: LBL[sisKey], count: 1, fr: F(4, 27), groupFr: F(4, 27), frzText: 'النصف ثم عُصِّبت بالجد', why: 'أخذت فرضها أولًا لئلا تحرم، ثم عُصِّبت بالجد لئلا تزيد على نصيبه (ص٦٠).' }
+      ];
+    }
+
+    /* المشتركة بأحكام القانون: تشريك الإخوة لأم مع الأشقاء في الثلث (م١٠) */
+    var mushtarika = false;
+    if (!father && !gfa && !farW && H.husband && H.matSib >= 2 && H.fullBrother > 0 && H.patBrother + H.patSister === 0) {
+      mushtarika = true;
+      if (LAW) {
+        var heads = H.matSib + H.fullBrother;
+        var each = dv(THIRD, F(heads, 1));
+        rows = rows.filter(function (r) { return r.k !== 'matSib' && r.k !== 'fullBrother'; });
+        rows.push({ k: 'matSib', label: LBL.matSib, count: H.matSib, fr: each, groupFr: mul(each, F(H.matSib, 1)), frzText: 'حصة من الثلث', why: 'المشتركة: القانون ٧٧/١٩٤٣ م١٠ يأخذ بالتشريك، فيقسم الثلث بين الإخوة لأم والأشقاء بالسوية.' });
+        rows.push({ k: 'fullBrother', label: LBL.fullBrother, count: H.fullBrother, fr: each, groupFr: mul(each, F(H.fullBrother, 1)), frzText: 'حصة من الثلث', why: 'المشتركة: القانون ٧٧/١٩٤٣ م١٠ يأخذ بالتشريك، فيقسم الثلث بين الإخوة لأم والأشقاء بالسوية.' });
+      }
+    }
+
+    rows.sort(function (a, b) { return ORDER.indexOf(a.k) - ORDER.indexOf(b.k); });
+
+    /* ---------- أصل المسألة، عول، رد ---------- */
+    var totalG = Z; rows.forEach(function (r) { totalG = add(totalG, r.groupFr); });
+    // أصل المسألة = المضاعف البسيط لمقامات الفروض (ص٤٦)
+    var base = 1;
+    fixed.forEach(function (r) { base = lcm(base, r.baseFr.d); });   // مخرج الفرض قبل قسمته على الرؤوس
+    if (asaba) base = lcm(base, rem.d);
+    var pureAsaba = !!(asaba && fixed.length === 0);   // تعصيب محض: المسألة من عدد الرؤوس
+    if (mushtarika && LAW) base = 6;
+    var awl = null, radd = null;
+    if (akdariyyah) { base = 6; awl = 9; }
+
+    if (cmp(totalG, ONE) > 0) {
+      var sumRaw = 0; rows.forEach(function (r) { sumRaw += r.groupFr.n * (base / r.groupFr.d); });
+      if (!akdariyyah) awl = sumRaw;
+      rows.forEach(function (r) { r.fr = dv(r.fr, totalG); r.groupFr = dv(r.groupFr, totalG); });
+    } else if (cmp(totalG, ONE) < 0) {
+      var eligible = rows.filter(function (r) { return r.k !== 'husband' && r.k !== 'wife'; });
+      if (eligible.length === 0) {
+        if (LAW) {
+          rows.forEach(function (r) { r.fr = dv(ONE, F(r.count, 1)); r.groupFr = ONE; });
+          radd = { kind: 'spouse' };
+          notes.push('قانون ٧٧/١٩٤٣ م٣٠: إذا لم يوجد عصبة ولا صاحب فرض نسبي ولا ذو رحم رُدّ الباقي على أحد الزوجين. والمنهج (الوجيز ص٥٤) لا يرد على الزوجين.');
+        } else {
+          radd = { kind: 'dhawu' };
+          notes.push('لم يبقَ إلا ' + rows[0].label + ': لا يُرد عليه على ظاهر المنهج (ص٥٤)، والباقي لذوي الأرحام على ترتيب قانون ٧٧/١٩٤٣ م٣١–٣٨، والحاسبة لا تقسم بينهم.');
+        }
+      } else {
+        var eligSum = Z; eligible.forEach(function (r) { eligSum = add(eligSum, r.groupFr); });
+        var pool = ONE; rows.forEach(function (r) { if (r.k === 'husband' || r.k === 'wife') pool = sub(pool, r.groupFr); });
+        eligible.forEach(function (r) {
+          var g = mul(dv(r.groupFr, eligSum), pool);
+          r.fr = dv(g, F(r.count, 1)); r.groupFr = g; r.radd = true;
+        });
+        radd = { from: base };
+        notes.push('الرد (ص٥٤–٥٦): الباقي يُصرف إلى ذوي الفروض النسبية بنسبة فروضهم عند عدم العاصب، ولا يُرد على الزوجين.');
+      }
+    }
+
+    /* ---------- التصحيح وأساس القسمة ---------- */
+    var D = 1;
+    rows.forEach(function (r) { D = lcm(D, r.fr.d); });
+    rows.forEach(function (r) { r.sahm = r.fr.n * (D / r.fr.d); r.fracEach = fTxt(r.fr); });
+    var totalShares = rows.reduce(function (a, r) { return a + r.sahm * r.count; }, 0);
+    if (pureAsaba) base = D;
+
+    var estate = Number(opts.estate);
+    var hasEstate = isFinite(estate) && estate > 0;
+    var shareValue = hasEstate ? estate / totalShares : null;
+    rows.forEach(function (r) {
+      r.amount = hasEstate ? shareValue * r.sahm : null;
+      r.totalAmount = hasEstate ? shareValue * r.sahm * r.count : null;
+      r.pct = r.fr.n / r.fr.d * 100;
+    });
+
+    if (mushtarika && !LAW) {
+      notes.push('المسألة المشتركة (الحجرية، ص٢٢): فروض الزوج والأم والإخوة لأم تستغرق التركة، فلا يبقى للأشقاء شيء على ظاهر المنهج. وقانون ٧٧/١٩٤٣ م١٠ يأخذ بالتشريك. فعّل «أحكام القانون» لرؤية النتيجة القانونية.');
+    }
+
+    return {
+      ok: true, base: base, awl: awl, radd: radd, correction: D, totalShares: totalShares,
+      shareValue: shareValue, estate: hasEstate ? estate : null,
+      rows: rows, blocked: blocked, notes: notes, warn: warn,
+      mushtarika: mushtarika, akdariyyah: akdariyyah, law: LAW, gfaVia: gfaVia, omariyyah: omariyyah
+    };
+  }
+
+  var api = { solve: solve, F: F, add: add, sub: sub, mul: mul, dv: dv, cmp: cmp, ar: ar, fTxt: fTxt, LBL: LBL };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  global.MirathEngine = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+
+<script>
+var HEIRS = [
+  { id: 'husband', g: 'g-spouse', name: 'الزوج', max: 1 },
+  { id: 'wife', g: 'g-spouse', name: 'الزوجة', max: 4 },
+  { id: 'son', g: 'g-child', name: 'الابن', max: 10 },
+  { id: 'daughter', g: 'g-child', name: 'البنت', max: 10 },
+  { id: 'grandson', g: 'g-child', name: 'ابن الابن', max: 10 },
+  { id: 'granddaughter', g: 'g-child', name: 'بنت الابن', max: 10 },
+  { id: 'father', g: 'g-root', name: 'الأب', max: 1 },
+  { id: 'mother', g: 'g-root', name: 'الأم', max: 1 },
+  { id: 'grandfather', g: 'g-root', name: 'الجد (أبو الأب)', max: 1 },
+  { id: 'gmMom', g: 'g-root', name: 'الجدة (أم الأم)', max: 1 },
+  { id: 'gmDad', g: 'g-root', name: 'الجدة (أم الأب)', max: 1 },
+  { id: 'fullBrother', g: 'g-sib', name: 'الأخ الشقيق', max: 10 },
+  { id: 'fullSister', g: 'g-sib', name: 'الأخت الشقيقة', max: 10 },
+  { id: 'patBrother', g: 'g-sib', name: 'الأخ لأب', max: 10 },
+  { id: 'patSister', g: 'g-sib', name: 'الأخت لأب', max: 10 },
+  { id: 'matSib', g: 'g-sib', name: 'الإخوة لأم', max: 10 }
+];
+var VAL = {};
+HEIRS.forEach(function (h) { VAL[h.id] = 0; });
+
+var AR = function (x) { return String(x).replace(/[0-9]/g, function (c) { return '٠١٢٣٤٥٦٧٨٩'[c]; }); };
+function money(x) {
+  if (x == null) return '';
+  return (Math.round(x * 100) / 100).toLocaleString('en-US', { maximumFractionDigits: 2 });
+}
+function pct(x) { return (Math.round(x * 100) / 100).toLocaleString('en-US', { maximumFractionDigits: 2 }) + '%'; }
+function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a || 1; }
+
+/* بناء شرائح الورثة */
+HEIRS.forEach(function (h) {
+  var box = document.createElement('div');
+  box.className = 'chip';
+  box.id = 'chip-' + h.id;
+  box.innerHTML = '<button type="button" class="hit" data-k="' + h.id + '" data-d="1">' +
+      '<span>' + h.name + '</span><span class="n" id="c-' + h.id + '">٠</span></button>' +
+      '<button type="button" class="mini" data-k="' + h.id + '" data-d="-1" aria-label="إنقاص ' + h.name + '">−</button>';
+  document.getElementById(h.g).appendChild(box);
+});
+
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('button[data-k]');
+  if (!b) return;
+  var k = b.getAttribute('data-k'), d = Number(b.getAttribute('data-d'));
+  var h = HEIRS.filter(function (x) { return x.id === k; })[0];
+  VAL[k] = Math.min(h.max, Math.max(0, VAL[k] + d));
+  if (k === 'husband' && VAL[k]) VAL.wife = 0;
+  if (k === 'wife' && VAL[k]) VAL.husband = 0;
+  sync(); calc();
+});
+
+function sync() {
+  var picked = [];
+  HEIRS.forEach(function (h) {
+    var el = document.getElementById('c-' + h.id);
+    el.textContent = AR(VAL[h.id]);
+    document.getElementById('chip-' + h.id).className = 'chip' + (VAL[h.id] ? ' on' : '');
+    if (VAL[h.id]) picked.push(h.name + (VAL[h.id] > 1 ? ' ×' + AR(VAL[h.id]) : ''));
+  });
+  var st = document.getElementById('sumtxt');
+  st.innerHTML = picked.length
+    ? 'الورثة المختارون (' + AR(picked.length) + '): <b>' + picked.join(' · ') + '</b>'
+    : 'لسه مختارتيش وارث. اضغط على الاسم من فوق.';
+  document.getElementById('clr').disabled = picked.length === 0;
+}
+document.getElementById('clr').addEventListener('click', function () {
+  HEIRS.forEach(function (h) { VAL[h.id] = 0; });
+  document.getElementById('estate').value = '';
+  sync(); calc();
+});
+
+var EXAMPLES = [
+  { t: 'مسألة عادية', v: { father: 1, grandson: 1, husband: 1 } },
+  { t: 'عول ٦→٧', v: { husband: 1, fullSister: 2 } },
+  { t: 'عول ١٢→١٣', v: { wife: 1, fullSister: 2, matSib: 1 } },
+  { t: 'المنبرية ٢٤→٢٧', v: { wife: 1, daughter: 2, father: 1, mother: 1 } },
+  { t: 'الرد (خمس بنات)', v: { daughter: 5 } },
+  { t: 'الغراوان', v: { husband: 1, mother: 1, father: 1 } },
+  { t: 'الأكدرية', v: { husband: 1, mother: 1, grandfather: 1, patSister: 1 } },
+  { t: 'الجد مع الإخوة', v: { grandfather: 1, fullBrother: 2, fullSister: 1 } },
+  { t: 'المشتركة', v: { husband: 1, mother: 1, matSib: 2, fullBrother: 1 } }
+];
+EXAMPLES.forEach(function (ex) {
+  var b = document.createElement('button');
+  b.type = 'button';
+  b.textContent = ex.t;
+  b.onclick = function () {
+    HEIRS.forEach(function (h) { VAL[h.id] = 0; });
+    for (var k in ex.v) VAL[k] = ex.v[k];
+    sync(); calc();
+  };
+  document.getElementById('examples').appendChild(b);
+});
+
+var solvedOnce = false;
+
+function calc() {
+  var inp = {};
+  HEIRS.forEach(function (h) { inp[h.id] = VAL[h.id]; });
+  var estate = parseFloat(document.getElementById('estate').value) || 0;
+  var law = document.getElementById('law').checked;
+  var out = document.getElementById('out');
+  var anyHeir = HEIRS.some(function (h) { return VAL[h.id] > 0; });
+  if (!anyHeir) {
+    out.innerHTML = '<div class="card"><h2><span class="n">٢</span>النتيجة</h2>' +
+      '<div class="ok"><b>١)</b> اختار الورثة من الكارت اللي فوق. <b>٢)</b> أول ما تختار وارثين أو أكتر، يظهر هنا أصل المسألة والعول والرد وسهم كل وارث، ومعاهم سبب كل نصيب.</div></div>';
+    return;
+  }
+  var r = MirathEngine.solve(inp, { law: law, estate: estate });
+  render(r);
+}
+
+function render(r) {
+  var out = document.getElementById('out');
+  if (!r.ok) {
+    out.innerHTML = '<div class="card"><h2><span class="n">٢</span>النتيجة</h2>' +
+      '<div class="stop">' + r.msg + '</div>' +
+      '<div class="hint" style="margin-top:8px">لو المسألة مش واضحة، شيل وارث أو غيّره من الكارت اللي فوق.</div></div>';
+    return;
+  }
+
+  var h = '';
+  h += '<div class="card"><div class="reshead"><h2><span class="n">٢</span>النتيجة <span class="badge">' + (r.law ? 'بأحكام القانون ٧٧/١٩٤٣' : 'على منهج الوجيز') + '</span></h2>' +
+    '<button type="button" class="pbtn" onclick="window.print()">طباعة / حفظ PDF</button></div>';
+  h += '<div class="phead">حاسبة الميراث — ماتيجي نعرف · mategenaaraf.github.io/site/mirath.html</div>';
+
+  h += '<div class="stats">';
+  h += '<div class="stat"><div class="k">أصل المسألة</div><div class="v">' + AR(r.base) + '</div></div>';
+  if (r.awl) h += '<div class="stat gold"><div class="k">عالت إلى</div><div class="v">' + AR(r.awl) + '</div></div>';
+  else if (r.radd && r.radd.from) h += '<div class="stat gold"><div class="k">ردّت من</div><div class="v">' + AR(r.radd.from) + '</div></div>';
+  else h += '<div class="stat"><div class="k">العول</div><div class="v" style="font-size:15px">لا عول</div></div>';
+  h += '<div class="stat"><div class="k">تصح من</div><div class="v">' + AR(r.correction) + '</div></div>';
+  h += '<div class="stat"><div class="k">أساس القسمة</div><div class="v">' + AR(r.totalShares) + '</div></div>';
+  h += '</div>';
+
+  if (r.estate) {
+    h += '<div class="note">قيمة السهم الواحد = التركة ' + money(r.estate) + ' ÷ أساس القسمة ' + AR(r.totalShares) + ' = <b>' + money(r.shareValue) + '</b></div>';
+  }
+
+  h += '<table style="margin-top:10px"><thead><tr><th>الوارث</th><th>الفرض</th><th>السهام</th><th>النصيب</th>' + (r.estate ? '<th>بالمبلغ</th>' : '') + '</tr></thead><tbody>';
+  var sumS = 0;
+  r.rows.forEach(function (x) {
+    var who = x.label + (x.count > 1 ? '<small>' + AR(x.count) + ' أفراد، لكل واحد ما يلي</small>' : '');
+    var g = gcd(x.sahm, r.correction);
+    var mainF = '<span dir="ltr">' + AR(x.sahm) + '/' + AR(r.correction) + '</span>';
+    var simp = (g > 1 && x.sahm) ? '<small>= <span dir="ltr">' + AR(x.sahm / g) + '/' + AR(r.correction / g) + '</span></small>' : '';
+    var group = x.count > 1 ? '<small>للجماعة <span dir="ltr">' + AR(x.sahm * x.count) + '/' + AR(r.correction) + '</span></small>' : '';
+    h += '<tr><td class="who">' + who + '</td><td>' + x.frzText + '</td><td class="n">' + AR(x.sahm) + '</td>' +
+      '<td class="n">' + mainF + simp + group + '</td>' +
+      (r.estate ? '<td class="n">' + money(x.amount) + '</td>' : '') + '</tr>';
+    sumS += x.sahm * x.count;
+  });
+  h += '<tr class="tot"><td class="who">المجموع</td><td></td><td class="n">' + AR(sumS) + '</td><td class="n">' + (sumS === r.correction ? AR(1) : '') + '</td>' + (r.estate ? '<td class="n">' + money(r.estate) + '</td>' : '') + '</tr>';
+  h += '</tbody></table>';
+
+  var openAttr = solvedOnce ? '' : ' open';
+  h += '<details' + openAttr + '><summary>كيف وصلنا إلى ذلك؟ (الخطوات بالترتيب)</summary><ol class="steps">';
+  h += '<li><b>أصل المسألة من ' + AR(r.base) + '</b> = المضاعف البسيط لمقامات الفروض الموجودة (ص٤٦).</li>';
+  if (r.awl) h += '<li><b>عالت إلى ' + AR(r.awl) + '</b>: مجموع السهام ' + AR(r.awl) + ' أكبر من أصل المسألة ' + AR(r.base) + '، فتُقسم التركة على ' + AR(r.awl) + ' سهمًا لا على ' + AR(r.base) + ' (ص٤٧).</li>';
+  if (r.radd && r.radd.from) h += '<li><b>الرد</b>: أصل المسألة ' + AR(r.radd.from) + ' وبقي جزء بلا عاصب، فرُدّ على ذوي الفروض النسبية بنسبة فروضهم (ص٥٤–٥٦)، فصارت ' + AR(r.correction) + '.</li>';
+  if (r.radd && r.radd.kind === 'dhawu') h += '<li><b>الباقي لذوي الأرحام</b>: لا عاصب ولا صاحب فرض نسبي غير الزوجية، والمنهج لا يرد على الزوجين (ص٥٤).</li>';
+  if (r.radd && r.radd.kind === 'spouse') h += '<li><b>الرد على أحد الزوجين</b>: قانون ٧٧ لسنة ١٩٤٣ م٣٠.</li>';
+  h += '<li><b>تصح من ' + AR(r.correction) + '</b>: أقل عدد تصح منه سهام كل وارث بعد قسمة نصيب كل جماعة على عدد رؤوسها.</li>';
+  h += '<li><b>أساس القسمة ' + AR(r.totalShares) + '</b>: مجموع السهام التي تُقسم عليها التركة' + (r.estate ? '، وقيمة السهم = ' + money(r.shareValue) : '') + ' (ص٥٠).</li>';
+  h += '</ol></details>';
+
+  h += '<details><summary>سبب كل نصيب (كما في الكتاب: الوارث | النصيب | السبب)</summary><ul class="plain">';
+  r.rows.forEach(function (x) {
+    h += '<li><b>' + x.label + (x.count > 1 ? ' (' + AR(x.count) + ')' : '') + ':</b> ' + x.frzText + ' — ' + x.why + '</li>';
+  });
+  h += '</ul></details>';
+
+  var blk = r.blocked.filter(function (b) {
+    if (b.k === 'siblings') return (VAL.fullBrother + VAL.fullSister + VAL.patBrother + VAL.patSister) > 0;
+    if (b.k === 'patSiblings') return (VAL.patBrother + VAL.patSister) > 0;
+    return (VAL[b.k] || 0) > 0;
+  });
+  if (blk.length) {
+    h += '<details><summary>المحجوبون وسبب الحجب (' + AR(blk.length) + ')</summary><ul class="plain">';
+    blk.forEach(function (b) { h += '<li>' + b.why + '</li>'; });
+    h += '</ul></details>';
+  }
+
+  r.notes.forEach(function (n) { h += '<div class="note">' + n + '</div>'; });
+  r.warn.forEach(function (w) { h += '<div class="warn">' + w + '</div>'; });
+
+  if (r.rows.length === 0) h += '<div class="stop">مفيش وارث من المذكورين في الحاسبة بياخد في المسألة دي. راجع الاختيار من فوق.</div>';
+  h += '</div>';
+
+  if (r.mushtarika || r.gfaVia || r.akdariyyah || r.omariyyah) {
+    h += '<div class="card"><h2><span class="n">٣</span>موضع الخلاف في هذه المسألة</h2>';
+    if (r.mushtarika) h += '<div class="note">' + (r.law
+      ? 'طُبّق القانون (م١٠): التشريك في الثلث. وظاهر المنهج (ص٢٢): الباقي للأشقاء ولا شيء لهم.'
+      : 'على ظاهر المنهج (ص٢٢): الأشقاء لا شيء لهم. وبأحكام القانون (م١٠): يشتركون مع الإخوة لأم في الثلث.') + '</div>';
+    if (r.gfaVia) h += '<div class="note">الجد مع الإخوة: أُعطي «' + r.gfaVia + '» لأنه الأفضل له في هذه الصورة (ص٥٨–٥٩، م٢٢). ومذهب أبي حنيفة: الجد يحجب الإخوة.</div>';
+    if (r.akdariyyah) h += '<div class="note">المسألة الأكدرية: أصلها ٦، وعالت إلى ٩، ثم جُمع نصيب الجد ونصيب الأخت فقُسم للذكر مثل حظ الأنثيين، فصحت من ٢٧ (ص٥٩–٦٠).</div>';
+    if (r.omariyyah) h += '<div class="note">هذه إحدى المسألتين العمريتين (الغراوين): للأم ثلث الباقي بعد فرض أحد الزوجين، لا ثلث جميع المال (ص١١، ٢٤).</div>';
+    h += '</div>';
+  }
+
+  out.innerHTML = h;
+  solvedOnce = true;
+}
+
+sync();
+calc();
+</script>
+</body>
+</html>
