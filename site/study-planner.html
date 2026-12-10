@@ -69,7 +69,8 @@ input.num{direction:ltr;text-align:right;font-size:18px}
 <div class="hint">اكتب التاريخ بصيغة يوم/شهر/سنة، مثال ٢٠/١٢/٢٠٢٦. ويظهر اسم اليوم في الجدول للتأكد من التاريخ.</div><div class="acts"><button class="btn ghost" onclick="addExam()">+ إضافة امتحان</button></div>
 <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:14px">
 <div><label for="hrs">ساعات المذاكرة في اليوم</label><input class="num" type="text" id="hrs" inputmode="decimal" value="4" oninput="save();"></div>
-<div><label for="start">ابدأ من تاريخ</label><input type="text" inputmode="numeric" id="start" placeholder="يوم/شهر/سنة" oninput="save()"></div></div>
+<div><label for="start">ابدأ من تاريخ</label><input type="text" inputmode="numeric" id="start" placeholder="يوم/شهر/سنة" oninput="save()"></div>
+<div><label for="shour">المذاكرة تبدأ الساعة (٠–٢٣)</label><input class="num" type="text" id="shour" inputmode="numeric" value="16" oninput="save();"></div></div>
 <div class="acts"><button class="btn" onclick="make()">أنشئ الجدول</button><button class="btn ghost" onclick="window.print()">طباعة</button><button class="btn ghost" onclick="clearAll()">مسح البيانات</button></div>
 <div class="hint" style="margin-top:8px">تُحفَظ بياناتك في متصفحك على جهازك فلا تضيع عند تحديث الصفحة، ولا تُرسَل إلى أي جهة.</div>
 <div id="err"></div>
@@ -103,12 +104,13 @@ if(typeof module!=='undefined')module.exports={plan:plan,alloc:alloc,dn:dn};
 </script>
 <script>
 var KEY='mn_planner_v1',exams=[{n:'',d:'',df:'1.5'},{n:'',d:'',df:'1.5'}];
+var lastPlan=null,lastExam={};
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
 function $(i){return document.getElementById(i)}
 function num(s){s=String(s).replace(/[\u0660-\u0669]/g,function(c){return c.charCodeAt(0)-1632}).replace(/[\u066B\u060C,]/g,'.');return parseFloat(s)}
 function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
-function save(){try{localStorage.setItem(KEY,JSON.stringify({exams:exams,hrs:$('hrs').value}))}catch(e){}}
-function load(){try{var s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.exams&&s.exams.length){exams=s.exams;$('hrs').value=s.hrs||'4'}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({exams:exams,hrs:$('hrs').value,sh:$('shour')?$('shour').value:''}))}catch(e){}}
+function load(){try{var s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.exams&&s.exams.length){exams=s.exams;$('hrs').value=s.hrs||'4';if(s.sh&&$('shour'))$('shour').value=s.sh}}catch(e){}}
 function draw(){var h='';exams.forEach(function(e,i){h+='<div class="grid" style="grid-template-columns:minmax(0,1.1fr) minmax(0,2fr) minmax(0,1.2fr) 24px;margin-bottom:8px"><input type="text" placeholder="المادة" value="'+esc(e.n)+'" oninput="exams['+i+'].n=this.value;save()"><input type="text" inputmode="numeric" placeholder="يوم/شهر/سنة" value="'+esc(fmtIso(e.d)) +'" oninput="exams['+i+'].d=this.value;save()"><select onchange="exams['+i+'].df=this.value;save()"><option value="1"'+(e.df=='1'?' selected':'')+'>سهلة</option><option value="1.5"'+(e.df=='1.5'?' selected':'')+'>عادية</option><option value="2"'+(e.df=='2'?' selected':'')+'>صعبة</option></select><button class="x" title="حذف" onclick="delExam('+i+')">×</button></div>'});$('exams').innerHTML=h}
 function addExam(){exams.push({n:'',d:'',df:'1.5'});draw();save()}
 function delExam(i){exams.splice(i,1);if(!exams.length)exams.push({n:'',d:'',df:'1.5'});draw();save()}
@@ -116,11 +118,50 @@ function clearAll(){if(!confirm('هل تريد مسح كل البيانات ال
 function make(){$('err').innerHTML='';var s=dn(toIso($('start').value)||$('start').value);if(s===null){$('err').innerHTML='<div class="err">اكتب تاريخ البداية بصيغة يوم/شهر/سنة، مثال ٢٠/١٢/٢٠٢٦</div>';return}
  var r=plan(exams.map(function(e){return{name:e.n.trim(),dn:dn(toIso(e.d)||e.d),diff:parseFloat(e.df)}}),num($('hrs').value),s);
  if(r.error){$('err').innerHTML='<div class="err">'+esc(r.error)+'</div>';$('out').innerHTML='';return}
+ lastPlan=r;lastExam={};exams.forEach(function(e){var iso=toIso(e.d)||e.d;if(e.n.trim()&&iso)lastExam[e.n.trim()]=iso});
  var h='<div class="card"><b>ملخص الساعات لكل مادة</b><table><tr><th>المادة</th><th>الامتحان</th><th>ساعات المذاكرة</th></tr>';
  r.totals.forEach(function(t){h+='<tr><td>'+esc(t.name)+'</td><td>'+wday(t.dn)+' '+fmtIso(dstr(t.dn))+'</td><td>'+t.h+'</td></tr>'});
  h+='</table></div><div class="card"><b>الجدول اليومي</b><table><tr><th>اليوم</th><th>المذاكرة (بالساعة)</th><th>الامتحان</th></tr>';
  r.days.forEach(function(d){h+='<tr><td>'+wday(d.dn)+'<br><span class="hint">'+fmtIso(dstr(d.dn))+'</span></td><td style="text-align:right">'+(d.study.map(function(x){return esc(x.name)+' — '+x.h}).join('<br>')||'-')+'</td><td>'+(d.exams.map(esc).join('، ')||'')+'</td></tr>'});
- $('out').innerHTML=h+'</table></div>'}
+ h+='</table></div>';
+ h+='<div class="card"><div class="acts" style="margin-top:0"><button class="btn" onclick="exportIcs()">نزّل الخطة لتقويم موبايلك (.ics)</button></div><div class="hint">ملف واحد يفتح في جوجل كالندر أو تقويم الآيفون: سشن كل يوم باسم المادة وعدد الساعات، وعلامة على يوم كل امتحان. المواعيد بوقت جهازك.</div></div>';
+ $('out').innerHTML=h}
+
+function icsEsc(x){return String(x).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n')}
+function icsPad(x){return ('0'+x).slice(-2)}
+function icsFold(line){try{var enc=new TextEncoder(),out='',cur='',n=0,first=true;
+ for(var i=0;i<line.length;i++){var ch=line[i],l=enc.encode(ch).length,max=first?75:74;
+  if(n+l>max){out+=cur+'\r\n ';cur=ch;n=l;first=false}else{cur+=ch;n+=l}}
+ return out+cur}catch(e){return line}}
+function icsYmd(dn){var d=new Date(dn*86400000);return ''+d.getUTCFullYear()+icsPad(d.getUTCMonth()+1)+icsPad(d.getUTCDate())}
+function icsStamp(){var d=new Date();return ''+d.getUTCFullYear()+icsPad(d.getUTCMonth()+1)+icsPad(d.getUTCDate())+'T'+icsPad(d.getUTCHours())+icsPad(d.getUTCMinutes())+icsPad(d.getUTCSeconds())+'Z'}
+function icsClock(min){return icsPad(Math.floor(min/60))+icsPad(min%60)+'00'}
+function buildIcs(){if(!lastPlan)return '';
+ var L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Mategi Naaraf//Study Planner//AR','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:خطة المذاكرة — ماتيجي نعرف'];
+ var stamp=icsStamp(),k=0;
+ var sh=parseInt(num(($('shour')||{}).value||'16'),10);if(!(sh>=0&&sh<=23))sh=16;
+ lastPlan.days.forEach(function(d){
+  var cur=sh*60;
+  d.study.forEach(function(st){
+   var dur=Math.round(st.h*60);if(dur<=0)return;if(cur>=23*60+55)return;
+   var end=Math.min(cur+dur,23*60+59);
+   var exIso=lastExam[st.name];
+   L.push('BEGIN:VEVENT','UID:mn-'+d.dn+'-'+k+'@mategenaaraf.github.io','DTSTAMP:'+stamp,
+    'DTSTART:'+icsYmd(d.dn)+'T'+icsClock(cur),'DTEND:'+icsYmd(d.dn)+'T'+icsClock(end),
+    'SUMMARY:'+icsEsc('مذاكرة '+st.name+' ('+st.h+' ساعة)'),
+    'DESCRIPTION:'+icsEsc('من خطة المذاكرة — ماتيجي نعرف. '+(exIso?'امتحان '+st.name+' يوم '+fmtIso(exIso)+'.':'')),
+    'END:VEVENT');
+   k++;cur=end+10});
+  d.exams.forEach(function(nm){
+   L.push('BEGIN:VEVENT','UID:mn-exam-'+d.dn+'-'+k+'@mategenaaraf.github.io','DTSTAMP:'+stamp,
+    'DTSTART;VALUE=DATE:'+icsYmd(d.dn),'SUMMARY:'+icsEsc('امتحان '+nm),'TRANSP:TRANSPARENT','END:VEVENT');k++})});
+ L.push('END:VCALENDAR');
+ return L.map(icsFold).join('\r\n')+'\r\n'}
+function exportIcs(){var t=buildIcs();if(!t)return;
+ var b=new Blob([t],{type:'text/calendar;charset=utf-8'});
+ var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='khetet-mozakra.ics';
+ document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500)}
+
 if(typeof document!=='undefined'&&document.getElementById('exams')){$('start').value=fmtIso(today());load();draw()}
 </script>
 </body>
