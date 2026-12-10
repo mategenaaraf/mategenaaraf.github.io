@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="/site/manifest.webmanifest">
+<title>حاسبة شراء الذهب — المصنعية والدمغة والضريبة | ماتيجي نعرف</title>
+<link rel="canonical" href="https://mategenaaraf.github.io/site/gold.html">
+<meta name="description" content="احسب تكلفة شراء الذهب: سعر الجرام + المصنعية + الدمغة + ضريبة المصنعية، واعرف السعر الفعلي للجرام قبل ما تدفع. مجانًا وعلى جهازك.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ماتيجي نعرف"><meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="حاسبة شراء الذهب بالمصنعية — ماتيجي نعرف"><meta property="og:description" content="الإجمالي والسعر الفعلي للجرام بعد المصنعية والدمغة والضريبة."><meta property="og:url" content="https://mategenaaraf.github.io/site/gold.html"><meta property="og:image" content="https://mategenaaraf.github.io/site/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://mategenaaraf.github.io/site/og.png">
+<meta name="theme-color" content="#0d4a3a">
+<style>
+:root{--g:#0d4a3a;--g2:#f2c14e;--bg:#f7f0e4;--ink:#16302a;--mut:#64748b;--card:#fff;--bd:#e2e8f0;--red:#dc2626}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cairo","Noto Kufi Arabic","Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;line-height:1.7}
+header{background:linear-gradient(135deg,#0d4a3a,#082d24);color:#fff;padding:28px 16px 70px;text-align:center}
+header h1{margin:0 0 6px;font-size:26px}
+header p{margin:0;opacity:.92}
+main{max-width:860px;margin:-48px auto 40px;padding:0 14px}
+.card{background:var(--card);border-radius:16px;padding:20px;box-shadow:0 6px 24px rgba(15,23,42,.08);margin-bottom:16px}
+label{display:block;font-weight:700;margin:12px 0 4px}
+input[type=number]{width:100%;padding:12px;font:inherit;font-size:20px;border:2px solid var(--bd);border-radius:12px;direction:ltr;text-align:right;background:#fff;color:var(--ink)}
+input[type=number]:focus{outline:none;border-color:var(--g2)}
+.hint{color:var(--mut);font-size:13px}
+.opt{display:flex;align-items:center;gap:8px;margin-top:10px;font-weight:600}
+.opt input{width:18px;height:18px}
+.big{background:linear-gradient(135deg,#0d4a3a,#082d24);color:#fff;text-align:center;border-radius:16px;padding:22px}
+.big .n{font-size:38px;font-weight:800;letter-spacing:.5px}
+.big .n span{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.big .l{opacity:.9;font-size:14px}
+.badge{display:inline-block;background:var(--g2);color:#3a2c00;border-radius:999px;padding:2px 12px;font-size:13px;font-weight:800;margin-bottom:6px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--bd)}
+.row:last-child{border:0}
+.row b{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.row.tot{background:#f0f7f4;border-radius:10px;padding:10px 8px;border-bottom:0;margin-top:6px}
+.warn{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:10px}
+.info{background:#f0f7f4;border:1px solid #cfe3da;color:#134e3a;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:10px}
+.foot{font-size:13px;color:var(--mut)}
+.src{font-size:13.5px;color:#334155;margin-top:10px}
+.src a{color:var(--g);font-weight:700}
+h3{font-size:17px;margin:0 0 8px}
+.seg{display:flex;gap:6px;margin:6px 0}
+.seg button{flex:1;padding:8px 4px;border:2px solid var(--bd);background:#fff;border-radius:10px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;color:var(--mut)}
+.seg button.on{border-color:var(--g);color:var(--g);background:#fffdf8}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.big .n{font-size:30px}.grid2{grid-template-columns:1fr}}
+@media print{header{background:#fff;color:#000;padding:8px}}
+</style>
+</head>
+<body>
+<div style="max-width:860px;margin:0 auto;padding:10px 12px 0;text-align:left"><a href="https://mategenaaraf.github.io/site/" style="display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #0d4a3a;color:#0d4a3a;text-decoration:none;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700">→ الرجوع للموقع</a></div>
+<header>
+<h1>حاسبة شراء الذهب</h1>
+<p>سعر الجرام والمصنعية والدمغة والضريبة في رقم واحد</p>
+</header>
+<main>
+<div class="card">
+<div class="grid2">
+<div><label for="price">سعر جرام الذهب (جنيه)</label><input type="number" id="price" inputmode="decimal" min="0" step="any" placeholder="0" oninput="calc()"></div>
+<div><label for="gram">الوزن (جرام)</label><input type="number" id="gram" inputmode="decimal" min="0" step="any" value="10" oninput="calc()"></div>
+</div>
+<div class="hint">سعر الجرام بيتغيّر كل يوم، والصايغ هو اللي يحدده. الصفحة دي مش بتجيب أي سعر من النت.</div>
+
+<label>المصنعية</label>
+<div class="seg"><button id="mg" class="on" onclick="setMode('m','g')">جنيه لكل جرام</button><button id="mp" onclick="setMode('m','p')">نسبة من قيمة الذهب</button></div>
+<input type="number" id="mk" inputmode="decimal" min="0" step="any" value="150" oninput="calc()">
+<div class="hint" id="mkHint">مصنعية الجرام اللي بيقولها الصايغ. المشغولات بتغلى عن السبائك.</div>
+
+<label>الدمغة</label>
+<div class="seg"><button id="sg" class="on" onclick="setMode('s','g')">جنيه لكل جرام</button><button id="sp" onclick="setMode('s','p')">نسبة من قيمة الذهب</button></div>
+<input type="number" id="st" inputmode="decimal" min="0" step="any" value="0" oninput="calc()">
+<div class="hint">رسم دمغ المصوغات والموازين. سيبها صفر لو الصايغ قال إنها داخلة في المصنعية.</div>
+
+<label class="opt"><input type="checkbox" id="vaton" checked onchange="calc()"> <span>ضريبة القيمة المضافة على المصنعية <span id="vpct" dir="ltr">14%</span></span></label>
+<div class="hint">الضريبة في مصر بتتحسب على المصنعية بس، مش على تمن الذهب نفسه.</div>
+
+<label for="other">رسوم أخرى (جنيه) — اختياري</label>
+<input type="number" id="other" inputmode="decimal" min="0" step="any" value="0" oninput="calc()">
+</div>
+
+<div class="card">
+<div class="big"><div class="badge">الإجمالي المطلوب دفعه</div><div class="l" id="cap">سعر الذهب والمصنعية والضريبة والدمغة</div><div class="n" id="total">-</div><div class="l" id="sub"></div></div>
+<div style="margin-top:14px">
+<div class="row"><span>قيمة الذهب</span><b id="rGold">-</b></div>
+<div class="row"><span>المصنعية</span><b id="rMake">-</b></div>
+<div class="row"><span>ضريبة القيمة المضافة على المصنعية</span><b id="rVat">-</b></div>
+<div class="row"><span>الدمغة</span><b id="rStamp">-</b></div>
+<div class="row"><span>رسوم أخرى</span><b id="rOther">-</b></div>
+<div class="row tot"><span><b>الإجمالي</b></span><b id="rTotal">-</b></div>
+<div class="row"><span><b>السعر الفعلي للجرام</b></span><b id="rEff">-</b></div>
+<div class="row"><span>المصنعية والضريبة والدمغة كنسبة من سعر الذهب</span><b id="rPct">-</b></div>
+</div>
+<div class="info" id="insight">السعر الفعلي للجرام هو الرقم اللي بيقارن بيه بين محلين، لأن بعض المحلات بتقلل سعر الجرام وتزوّد المصنعية.</div>
+</div>
+
+<div class="card">
+<h3>حاجات لازم تعرفها قبل ما تدفع</h3>
+<div class="info"><b>الضريبة على المصنعية فقط:</b> في مصر ضريبة القيمة المضافة 14% بتتحسب على المصنعية، ومش على قيمة الذهب، وبتُحسب على متوسط مصنعية متفق عليه بين مصلحة الضرائب وشعبة الذهب، مش بالضرورة على مصنعية المحل نفسه. متوسط المصنعية لعيار 21 للفترة من يوليو 2026 إلى يونيو 2027 هو 64.41 جنيه للجرام قبل الضريبة.</div>
+<div class="warn"><b>المصنعية مش بترجع:</b> لو بعت القطعة بعدين، الصايغ بيشتريها بسعر ذهبها تقريبًا، فالمصنعية والضريبة والدمغة اللي دفعتهم بيدخلوا في تكلفتك الحقيقية. عشان كده السبائك والجنيهات مصنعيتها أقل من المشغولات.</div>
+<div class="src">
+المصادر: <a href="https://goldatlasarabia.com/articles/egypt-gold-tax-stamp-customs" target="_blank" rel="noopener">ضريبة المصنعية ورسم الدمغة في مصر (أكتوبر 2026) ↗</a> ·
+<a href="https://elfolos.com/gold-workmanship-egypt-2026/" target="_blank" rel="noopener">المصنعية والفرق بينها وبين الدمغة ↗</a>
+</div>
+<div class="hint" style="margin-top:10px">اطلب دائمًا فاتورة فيها الوزن والعيار وسعر الجرام والمصنعية منفصلة. الحساب كله على جهازك.</div>
+</div>
+
+<div class="card"><div class="foot">مجانًا · من أدوات ماتيجي نعرف — بياناتك محفوظة على جهازك فقط</div></div>
+</main>
+<script>
+/*MATH-START*/
+var MMODE='g', SMODE='g', VAT_PCT=14;
+function goldBill(price,g,mk,mkMode,st,stMode,vatOn,vatPct,other){
+  price=Math.max(0,+price||0); g=Math.max(0,+g||0);
+  var gold=price*g;
+  var making = mkMode==='g' ? Math.max(0,+mk||0)*g : gold*Math.max(0,+mk||0)/100;
+  var vat = vatOn ? making*Math.max(0,+vatPct||0)/100 : 0;
+  var stamp = stMode==='g' ? Math.max(0,+st||0)*g : gold*Math.max(0,+st||0)/100;
+  var o=Math.max(0,+other||0);
+  var total=gold+making+vat+stamp+o;
+  var eff = g>0 ? total/g : 0;
+  var add = making+vat+stamp+o;
+  var pct = gold>0 ? add/gold*100 : 0;
+  return {gold:gold,making:making,vat:vat,stamp:stamp,other:o,total:total,eff:eff,add:add,pct:pct};
+}
+/*MATH-END*/
+function fmt(n){
+  var x=Math.round((+n||0)*100)/100, s=x.toFixed(2).replace(/\.00$/,''), p=s.split('.');
+  p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,','); return p.join('.');
+}
+function egp(n){return '<span>'+fmt(n)+'</span> ج.م';}
+function setMode(which,val){
+  if(which=='m'){
+    MMODE=val;
+    document.getElementById('mg').className=(val=='g'?'on':'');
+    document.getElementById('mp').className=(val=='p'?'on':'');
+    document.getElementById('mkHint').textContent=(val=='g'?'مصنعية الجرام اللي بيقولها الصايغ. المشغولات بتغلى عن السبائك.':'اكتب النسبة المئوية من قيمة الذهب، زي 5 أو 10%.');
+  }else{
+    SMODE=val;
+    document.getElementById('sg').className=(val=='g'?'on':'');
+    document.getElementById('sp').className=(val=='p'?'on':'');
+  }
+  calc();
+}
+function calc(){
+  var price=parseFloat(document.getElementById('price').value)||0;
+  var g=parseFloat(document.getElementById('gram').value)||0;
+  var mk=parseFloat(document.getElementById('mk').value)||0;
+  var st=parseFloat(document.getElementById('st').value)||0;
+  var oth=parseFloat(document.getElementById('other').value)||0;
+  var vatOn=document.getElementById('vaton').checked;
+  var r=goldBill(price,g,mk,MMODE,st,SMODE,vatOn,VAT_PCT,oth);
+  var ready=(price>0&&g>0);
+  var dash='<span>—</span>';
+  document.getElementById('total').innerHTML=ready?egp(r.total):dash;
+  document.getElementById('sub').textContent=ready?('وزن '+fmt(g)+' جرام · السعر الفعلي للجرام '+fmt(r.eff)+' ج.م'):'اكتب سعر الجرام والوزن عشان يظهر الحساب';
+  document.getElementById('rGold').innerHTML=ready?egp(r.gold):dash;
+  document.getElementById('rMake').innerHTML=ready?egp(r.making):dash;
+  document.getElementById('rVat').innerHTML=ready?egp(r.vat):dash;
+  document.getElementById('rStamp').innerHTML=ready?egp(r.stamp):dash;
+  document.getElementById('rOther').innerHTML=ready?egp(r.other):dash;
+  document.getElementById('rTotal').innerHTML=ready?egp(r.total):dash;
+  document.getElementById('rEff').innerHTML=ready?egp(r.eff):dash;
+  document.getElementById('rPct').innerHTML=ready?('<span>'+fmt(r.pct)+'%</span>'):dash;
+  if(!ready){document.getElementById('insight').innerHTML='السعر الفعلي للجرام هو الرقم اللي بتقارن بيه بين محلين، لأن بعض المحلات بتقلل سعر الجرام وتزوّد المصنعية.';return;}
+  document.getElementById('cap').textContent='سعر الذهب والمصنعية والضريبة والدمغة';
+  var ins='السعر الفعلي للجرام هو الرقم اللي بتقارن بيه بين محلين، لأن بعض المحلات بتقلل سعر الجرام وتزوّد المصنعية.';
+  if(price>0&&r.pct>=15)ins='المصنعية والرسوم بتزوّد '+fmt(r.pct)+'% على سعر الذهب نفسه، وده رقم كبير. قارن محل تاني أو شوف سبيكة بنفس الوزن.';
+  document.getElementById('insight').innerHTML=ins;
+}
+calc();
+</script>
+</body>
+</html>

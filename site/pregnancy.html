@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="/site/manifest.webmanifest">
+<title>حاسبة الحمل والولادة — تاريخ الولادة المتوقع | ماتيجي نعرف</title>
+<link rel="canonical" href="https://mategenaaraf.github.io/site/pregnancy.html">
+<meta name="description" content="احسبي تاريخ الولادة المتوقع من أول يوم في آخر دورة، مع عمر الحمل بالأسبوع والثلث. تقدير فقط وتاريخ الطبيب هو المعتمد. مجانًا وعلى جهازك.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ماتيجي نعرف"><meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="حاسبة الحمل والولادة — ماتيجي نعرف"><meta property="og:description" content="تاريخ الولادة المتوقع وعمر الحمل بالأسبوع، من آخر دورة."><meta property="og:url" content="https://mategenaaraf.github.io/site/pregnancy.html"><meta property="og:image" content="https://mategenaaraf.github.io/site/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://mategenaaraf.github.io/site/og.png">
+<meta name="theme-color" content="#0d4a3a">
+<style>
+:root{--g:#0d4a3a;--g2:#f2c14e;--bg:#f7f0e4;--ink:#16302a;--mut:#64748b;--card:#fff;--bd:#e2e8f0;--red:#dc2626}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cairo","Noto Kufi Arabic","Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;line-height:1.7}
+header{background:linear-gradient(135deg,#0d4a3a,#082d24);color:#fff;padding:28px 16px 70px;text-align:center}
+header h1{margin:0 0 6px;font-size:26px}
+header p{margin:0;opacity:.92}
+main{max-width:860px;margin:-48px auto 40px;padding:0 14px}
+.card{background:var(--card);border-radius:16px;padding:20px;box-shadow:0 6px 24px rgba(15,23,42,.08);margin-bottom:16px}
+label{display:block;font-weight:700;margin:12px 0 4px}
+input[type=number],input[type=date]{width:100%;padding:12px;font:inherit;font-size:18px;border:2px solid var(--bd);border-radius:12px;background:#fff;color:var(--ink)}
+input:focus{outline:none;border-color:var(--g2)}
+.hint{color:var(--mut);font-size:13px}
+.big{background:linear-gradient(135deg,#0d4a3a,#082d24);color:#fff;text-align:center;border-radius:16px;padding:22px}
+.big .n{font-size:32px;font-weight:800;letter-spacing:.5px}
+.big .n span{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.big .l{opacity:.9;font-size:14px}
+.badge{display:inline-block;background:var(--g2);color:#3a2c00;border-radius:999px;padding:2px 12px;font-size:13px;font-weight:800;margin-bottom:6px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--bd)}
+.row:last-child{border:0}
+.row b{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.warn{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:10px}
+.info{background:#f0f7f4;border:1px solid #cfe3da;color:#134e3a;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:10px}
+.foot{font-size:13px;color:var(--mut)}
+.src{font-size:13.5px;color:#334155;margin-top:10px}
+h3{font-size:17px;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px;text-align:center;border-bottom:1px solid var(--bd)}
+th{background:#f8fafc;color:var(--mut)}
+td.l{text-align:right}
+@media(max-width:520px){.big .n{font-size:26px}}
+@media print{header{background:#fff;color:#000;padding:8px}}
+</style>
+</head>
+<body>
+<div style="max-width:860px;margin:0 auto;padding:10px 12px 0;text-align:left"><a href="https://mategenaaraf.github.io/site/" style="display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #0d4a3a;color:#0d4a3a;text-decoration:none;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700">→ الرجوع للموقع</a></div>
+<header>
+<h1>حاسبة الحمل والولادة</h1>
+<p>تاريخ الولادة المتوقع وعمر الحمل — تقدير، والطبيب هو المرجع</p>
+</header>
+<main>
+<div class="card">
+<label for="lmp">أول يوم في آخر دورة شهرية</label>
+<input type="date" id="lmp" value="2026-10-05" oninput="calc()">
+<div class="hint">التاريخ ده هو بداية حساب عمر الحمل، مش تاريخ التلقيح.</div>
+<div class="hint" id="lmpHint" style="font-weight:700;color:#0d4a3a"></div>
+<label for="cyc">طول الدورة الشهرية (يوم) — اختياري</label>
+<input type="number" id="cyc" min="20" max="45" step="1" value="28" oninput="calc()">
+<div class="hint">لو دورتك منتظمة و28 يومًا، سيبها زي ما هي. لو أطول أو أقصر، عدّلها والنتيجة بتتظبط معاها.</div>
+
+<div class="big" style="margin-top:16px"><div class="badge" id="badge">تاريخ الولادة المتوقع</div><div class="l" id="cap">بعد 40 أسبوعًا من أول يوم في آخر دورة</div><div class="n" id="edd">-</div><div class="l" id="eddSub"></div></div>
+</div>
+
+<div class="card">
+<h3>تفاصيل الحمل</h3>
+<div class="row"><span>عمر الحمل اليوم</span><b id="age">-</b></div>
+<div class="row"><span>الثلث الحالي</span><b id="tri">-</b></div>
+<div class="row"><span>بداية الثلث الثاني (14 أسبوعًا)</span><b id="t2">-</b></div>
+<div class="row"><span>بداية الثلث الثالث (28 أسبوعًا)</span><b id="t3">-</b></div>
+<div class="row"><span>المتبقي على الميعاد</span><b id="left">-</b></div>
+<div class="info" id="note">الحساب على قاعدة Naegele: أول يوم في آخر دورة + 280 يومًا، معدّلة بطول دورتك.</div>
+</div>
+
+<div class="card">
+<h3>قبل ما تعتمدي على الرقم</h3>
+<div class="warn"><b>الرقم تقديري:</b> حوالي 4% فقط من الولادات بتحصل في اليوم المتوقع بالظبط، والأغلبية بين الأسبوع 37 و42. تاريخ الطبيب المبني على السونار (خصوصًا في أول 14 أسبوعًا) هو اللي بيعتمد عليه في المتابعة، وبيتغيّر لو الحمل بتوأم أو الدورة مش منتظمة أو فيه أسباب طبية تانية.</div>
+<div class="info">الحاسبة دي للتنظيم والتخطيط فقط، ومش بديل عن زيارة الطبيب أو متابعة الحمل. لو عندك أي أعراض مقلقة، كلّمي طبيبك فورًا.</div>
+<div class="hint" style="margin-top:10px">كل الحساب بيتم على جهازك، ومفيش أي بيانات بتتبعت لأي حد.</div>
+</div>
+
+<div class="card"><div class="foot">مجانًا · من أدوات ماتيجي نعرف — بياناتك محفوظة على جهازك فقط</div></div>
+</main>
+<script>
+/*MATH-START*/
+var GEST_DAYS=280;
+var MONTHS_G=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+var DAYS=["الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت","الأحد"];
+function g2jdn(y,m,d){var a=Math.floor((14-m)/12),yy=y+4800-a,mm=m+12*a-3;return d+Math.floor((153*mm+2)/5)+365*yy+Math.floor(yy/4)-Math.floor(yy/100)+Math.floor(yy/400)-32045;}
+function jdn2g(j){var a=j+32044,b=Math.floor((4*a+3)/146097),c=a-Math.floor(146097*b/4),d=Math.floor((4*c+3)/1461),e=c-Math.floor(1461*d/4),m=Math.floor((5*e+2)/153);return [100*b+d-4800+Math.floor(m/10), m+3-12*Math.floor(m/10), e-Math.floor((153*m+2)/5)+1];}
+function dowName(j){return DAYS[((j%7)+7)%7];}
+function clampCycle(c){c=Math.round(+c||28);if(c<20)c=20;if(c>45)c=45;return c;}
+function eddJDN(lmpJ,cycle){return lmpJ+GEST_DAYS+(clampCycle(cycle)-28);}
+function gestAge(lmpJ,todayJ){var t=todayJ-lmpJ;return {days:t,weeks:Math.floor(t/7),rem:((t%7)+7)%7};}
+function trimester(w){if(w<14)return 'الثلث الأول';if(w<28)return 'الثلث الثاني';return 'الثلث الثالث';}
+function gregText(g){return g[2]+' '+MONTHS_G[g[1]-1]+' '+g[0]+' م';}
+function dayWord(n){if(n===1)return 'يوم';if(n===2)return 'يومان';if(n>=3&&n<=10)return n+' أيام';return n+' يومًا';}
+function weekWord(n){if(n===1)return 'أسبوع';if(n===2)return 'أسبوعان';if(n>=3&&n<=10)return n+' أسابيع';return n+' أسبوعًا';}
+function wkText(w,d){if(w<=0)return d?dayWord(d):'0';if(!d)return weekWord(w);return weekWord(w)+' و'+dayWord(d);}
+/*MATH-END*/
+
+function todayJDN(){
+  var n=new Date();
+  return g2jdn(n.getFullYear(),n.getMonth()+1,n.getDate());
+}
+function fmtD(g){return g[2]+' '+MONTHS_G[g[1]-1]+' '+g[0];}
+function calc(){
+  var v=document.getElementById('lmp').value;
+  var out=document.getElementById('edd');
+  if(!v){out.textContent='—';return;}
+  var p=v.split('-'),lmpJ=g2jdn(+p[0],+p[1],+p[2]);
+  document.getElementById('lmpHint').textContent='اللي اخترته: '+fmtD([+p[0],+p[1],+p[2]]);
+  var cyc=clampCycle(document.getElementById('cyc').value);
+  var eJ=eddJDN(lmpJ,cyc), eG=jdn2g(eJ), today=todayJDN();
+  var a=gestAge(lmpJ,today);
+  var diff=eJ-today;
+  document.getElementById('edd').textContent=fmtD(eG);
+  document.getElementById('eddSub').textContent=dowName(eJ)+' · '+(diff>0?('باقي '+diff+' يومًا'):(diff===0?'الميعاد النهارده':'فات الميعاد بـ'+Math.abs(diff)+' يومًا'));
+  if(a.days<0){
+    document.getElementById('badge').textContent='راجع التاريخ';
+    document.getElementById('age').textContent='—';
+    document.getElementById('tri').textContent='—';
+    document.getElementById('left').textContent='—';
+    document.getElementById('t2').textContent=fmtD(jdn2g(lmpJ+98));
+    document.getElementById('t3').textContent=fmtD(jdn2g(lmpJ+196));
+    document.getElementById('note').innerHTML='التاريخ اللي اخترته في المستقبل، فمفيش عمر حمل لسه.';
+    return;
+  }
+  document.getElementById('badge').textContent='تاريخ الولادة المتوقع';
+  document.getElementById('age').textContent=wkText(a.weeks,a.rem)+' ('+a.days+' يومًا)';
+  document.getElementById('tri').textContent=trimester(a.weeks);
+  document.getElementById('t2').textContent=fmtD(jdn2g(lmpJ+98));
+  document.getElementById('t3').textContent=fmtD(jdn2g(lmpJ+196));
+  var remDays=eJ-today;
+  document.getElementById('left').textContent=remDays>0?wkText(Math.floor(remDays/7),remDays%7):'خلصت المدة';
+  var adj=cyc-28;
+  var note='الحساب: أول يوم في آخر دورة + 280 يومًا';
+  note+=adj===0?'، ودورتك 28 يومًا فمفيش تعديل.':('، ومعدّل بطول دورتك ('+cyc+' يومًا) بزيادة '+adj+' يوم.');
+  if(adj<0)note=note.replace('بزيادة '+adj+' يوم','بنقص '+Math.abs(adj)+' يوم');
+  if(a.weeks>42)note+=' عمر الحمل فوق 42 أسبوعًا، وده محتاج مراجعة طبية.';
+  document.getElementById('note').innerHTML=note;
+}
+calc();
+</script>
+</body>
+</html>

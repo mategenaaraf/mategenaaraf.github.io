@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="/site/manifest.webmanifest">
+<title>محول التاريخ الهجري والميلادي — بدقة وأساس واضح | ماتيجي نعرف</title>
+<link rel="canonical" href="https://mategenaaraf.github.io/site/hijri.html">
+<meta name="description" content="حوّل التاريخ من الهجري للميلادي وبالعكس، مع أساس التحويل (تقويم أم القرى) وتنبيه أن بداية الشهر قد تختلف يومًا عن الرؤية في مصر. مجانًا وعلى جهازك.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ماتيجي نعرف"><meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="محول التاريخ الهجري/الميلادي — ماتيجي نعرف"><meta property="og:description" content="تحويل في الاتجاهين مع أساس التحويل وتنبيه اختلاف بداية الشهر يومًا."><meta property="og:url" content="https://mategenaaraf.github.io/site/hijri.html"><meta property="og:image" content="https://mategenaaraf.github.io/site/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://mategenaaraf.github.io/site/og.png">
+<meta name="theme-color" content="#0d4a3a">
+<style>
+:root{--g:#0d4a3a;--g2:#f2c14e;--bg:#f7f0e4;--ink:#16302a;--mut:#64748b;--card:#fff;--bd:#e2e8f0;--red:#dc2626}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cairo","Noto Kufi Arabic","Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;line-height:1.7}
+header{background:linear-gradient(135deg,#0d4a3a,#082d24);color:#fff;padding:28px 16px 70px;text-align:center}
+header h1{margin:0 0 6px;font-size:26px}
+header p{margin:0;opacity:.92}
+main{max-width:860px;margin:-48px auto 40px;padding:0 14px}
+.card{background:var(--card);border-radius:16px;padding:20px;box-shadow:0 6px 24px rgba(15,23,42,.08);margin-bottom:16px}
+.tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.tabs button{flex:1 1 45%;padding:10px 4px;font-size:13px;white-space:nowrap;border:2px solid var(--bd);background:#fff;border-radius:12px;font:inherit;font-weight:700;cursor:pointer;color:var(--mut)}
+.tabs button.on{border-color:var(--g);color:var(--g);background:#fffdf8}
+label{display:block;font-weight:700;margin:12px 0 4px}
+input[type=number],input[type=date],select{width:100%;padding:12px;font:inherit;font-size:18px;border:2px solid var(--bd);border-radius:12px;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:none;border-color:var(--g2)}
+.hint{color:var(--mut);font-size:13px}
+.big{background:linear-gradient(135deg,#0d4a3a,#082d24);color:#fff;text-align:center;border-radius:16px;padding:22px}
+.big .n{font-size:36px;font-weight:800;letter-spacing:.5px}
+.big .n span{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.big .l{opacity:.9;font-size:14px}
+.badge{display:inline-block;background:var(--g2);color:#3a2c00;border-radius:999px;padding:2px 12px;font-size:13px;font-weight:800;margin-bottom:6px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--bd)}
+.row:last-child{border:0}
+.row b{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.warn{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:10px}
+.info{background:#f0f7f4;border:1px solid #cfe3da;color:#134e3a;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:10px}
+.foot{font-size:13px;color:var(--mut)}
+.src{font-size:13.5px;color:#334155;margin-top:10px}
+.src a{color:var(--g);font-weight:700}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.shift{display:flex;gap:8px;margin-top:10px}
+.shift button{flex:1;padding:9px 4px;font-size:13.5px;white-space:nowrap;border:2px solid var(--bd);background:#fff;border-radius:12px;font:inherit;font-weight:700;cursor:pointer;color:var(--mut)}
+.shift button.on{border-color:var(--g);color:var(--g);background:#fffdf8}
+h3{font-size:17px;margin:0 0 8px}
+@media(max-width:520px){.big .n{font-size:28px}.grid3{grid-template-columns:1fr 1fr}.grid3>div:first-child{grid-column:1/-1}}
+@media print{header{background:#fff;color:#000;padding:8px}.tabs,button{display:none}}
+</style>
+</head>
+<body>
+<div style="max-width:860px;margin:0 auto;padding:10px 12px 0;text-align:left"><a href="https://mategenaaraf.github.io/site/" style="display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #0d4a3a;color:#0d4a3a;text-decoration:none;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700">→ الرجوع للموقع</a></div>
+<header>
+<h1>محول التاريخ الهجري والميلادي</h1>
+<p>في الاتجاهين، بأساس تحويل مكتوب — مجاني ويعمل على جهازك</p>
+</header>
+<main>
+<div class="card">
+<div class="tabs">
+<button id="t1" class="on" onclick="setMode('g')">من الميلادي للهجري</button>
+<button id="t2" onclick="setMode('h')">من الهجري للميلادي</button>
+</div>
+
+<div id="paneG">
+<label for="gd">التاريخ الميلادي</label>
+<input type="date" id="gd" value="2026-12-10" oninput="calcG()">
+<div class="hint">اضغط على الخانة واختار اليوم من التقويم، أو اكتبه بصيغة يوم/شهر/سنة.</div>
+<div class="hint" id="gdHint" style="font-weight:700;color:#0d4a3a"></div>
+</div>
+
+<div id="paneH" style="display:none">
+<div class="grid3">
+<div><label for="hy">السنة</label><input type="number" id="hy" min="1344" max="1523" step="1" value="1448" oninput="fillDays();calcH()"></div>
+<div><label for="hm">الشهر</label><select id="hm" onchange="fillDays();calcH()"></select></div>
+<div><label for="hd">اليوم</label><select id="hd" onchange="calcH()"></select></div>
+</div>
+<div class="hint">السنة الهجرية من 1344 إلى 1523 هـ (1925 م – 2100 م).</div>
+</div>
+
+<div class="big" style="margin-top:16px"><div class="badge" id="badge">النتيجة</div><div class="l" id="cap">التاريخ الهجري</div><div class="n" id="res">-</div><div class="l" id="sub"></div></div>
+
+<div style="margin-top:14px">
+<div class="hint">لو إعلان دار الإفتاء اختلف يوم عن الحساب، اضبط النتيجة:</div>
+<div class="shift">
+<button id="s0" class="on" onclick="setShift(0)">بدون تعديل</button>
+<button id="sm" onclick="setShift(-1)">− يوم</button>
+<button id="sp" onclick="setShift(1)">+ يوم</button>
+</div>
+</div>
+</div>
+
+<div class="card">
+<h3>الأساس والتنبيهات</h3>
+<div class="info"><b>أساس التحويل:</b> تقويم أم القرى الحسابي (التقويم المعتمد في السعودية)، محسوب على جدول شهور من 1344 إلى 1523 هـ. الشهر الهجري هنا 29 أو 30 يومًا حسب الجدول، والسنة 354 أو 355 يومًا.</div>
+<div class="warn"><b>بداية الشهر قد تختلف يومًا:</b> التقويم المصري الرسمي يثبت بالرؤية الشرعية التي تعلنها دار الإفتاء المصرية، مش بالحساب. فممكن يكون اليوم عندك 30 من الشهر وفي التحويل هنا 1 من الشهر اللي بعده، أو العكس. مثال موثّق: دار الإفتاء أعلنت أن 1 رجب 1448 هـ هو الخميس 10 ديسمبر 2026، وهو نفس ما يعطيه التحويل هنا؛ لكن في شهور تانية بيختلف يوم. القاعدة العملية: للعبادات (الصيام، العيد، الحج) اتبع إعلان دار الإفتاء في بلدك، واستخدم التحويل هنا للمواعيد والتواريخ والأرشيف.</div>
+<div class="src">
+المصادر: <a href="https://www.dar-alifta.org/ar/fatwa/details/12825" target="_blank" rel="noopener">دار الإفتاء المصرية — القواعد والإجراءات المتبعة لرؤية الهلال ↗</a> ·
+<a href="https://www.youm7.com/story/2026/12/9/%D8%AF%D8%A7%D8%B1-%D8%A7%D9%84%D8%A5%D9%81%D8%AA%D8%A7%D8%A1-%D8%AA%D8%B9%D9%84%D9%86-%D8%A7%D9%84%D8%AE%D9%85%D9%8A%D8%B3-%D8%A3%D9%88%D9%84-%D8%A3%D9%8A%D8%A7%D9%85-%D8%B4%D9%87%D8%B1-%D8%B1%D8%AC%D8%A8-1448-%D9%87%D8%AC%D8%B1%D9%8A%D8%A7/7649356" target="_blank" rel="noopener">إعلان 1 رجب 1448 هـ (9 ديسمبر 2026) ↗</a>
+</div>
+<div class="hint" style="margin-top:10px">التاريخ بيتحسب على جهازك، ومفيش أي بيانات بتتبعت لأي حد.</div>
+</div>
+
+<div class="card"><div class="foot">مجانًا · من أدوات ماتيجي نعرف — بياناتك محفوظة على جهازك فقط</div></div>
+</main>
+<script>
+/*MATH-START*/
+var Y0=1344, Y1=1523, BASE=2424354, HEX="acaba4bd25d92dc96d54daa5b52ba55b49b655729754b6a3752b6556aaab52bc95d4ada55caad69574ab94baa5b52b6a5752768b745b5555a95b49da4dd26e936aaad54db25d52da95b4aba55b49b64b715b4ab5a55d25e92ec96d4ae996b4aba93d49da4db2ab94baa5b52ba95b2ab5555c4bd23d91da95b4ab5a56d2b693b49b6556a9754b6a56caad555b29b92ba95d4ada55aaab595749764baa5b52b6a56e4db25b52b6a5ad2ae92f49764b6a56acad655d49da4dd16d955aa5b52da95b4ad5956ca6e4aea4f52b6956aaab54bd25d92ea96d4ada95b4aba55b29b54d6a97547693749b5556aa6b52ba8bd46da35caad64db26b94baa5b52b695751768b725b52b5655b49da4ed16d8b6aa6";
+var MONTHS_H=["محرم","صفر","ربيع الأول","ربيع الآخر","جمادى الأولى","جمادى الآخرة","رجب","شعبان","رمضان","شوال","ذو القعدة","ذو الحجة"];
+var MONTHS_G=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+var DAYS=["الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت","الأحد"];
+function mlen(y,m){var bits=parseInt(HEX.substr((y-Y0)*3,3),16);return (bits&(1<<(12-m)))?30:29;}
+function h2jdn(y,m,d){var j=BASE,i,mm;for(i=Y0;i<y;i++){for(mm=1;mm<=12;mm++)j+=mlen(i,mm);}for(mm=1;mm<m;mm++)j+=mlen(y,mm);return j+d-1;}
+function jdn2h(j){
+  var y=Y0,s=BASE,acc,m;
+  while(true){acc=0;for(m=1;m<=12;m++)acc+=mlen(y,m);if(j<s+acc)break;s+=acc;y++;}
+  m=1;while(true){var L=mlen(y,m);if(j<s+L)break;s+=L;m++;}
+  return [y,m,j-s+1];
+}
+function g2jdn(y,m,d){var a=Math.floor((14-m)/12),yy=y+4800-a,mm=m+12*a-3;return d+Math.floor((153*mm+2)/5)+365*yy+Math.floor(yy/4)-Math.floor(yy/100)+Math.floor(yy/400)-32045;}
+function jdn2g(j){var a=j+32044,b=Math.floor((4*a+3)/146097),c=a-Math.floor(146097*b/4),d=Math.floor((4*c+3)/1461),e=c-Math.floor(1461*d/4),m=Math.floor((5*e+2)/153);return [100*b+d-4800+Math.floor(m/10), m+3-12*Math.floor(m/10), e-Math.floor((153*m+2)/5)+1];}
+function dowName(j){return DAYS[((j%7)+7)%7];}
+function hijriFromGreg(y,m,d,shift){return jdn2h(g2jdn(y,m,d)-(shift||0));}
+function gregFromHijri(y,m,d,shift){return jdn2g(h2jdn(y,m,d)+(shift||0));}
+function hijriText(h){return h[2]+" "+MONTHS_H[h[1]-1]+" "+h[0]+" هـ";}
+function gregText(g){return g[2]+" "+MONTHS_G[g[1]-1]+" "+g[0]+" م";}
+function hijriRangeOK(y){return y>=Y0&&y<=Y1;}
+function pad2(n){return (n<10?'0':'')+n;}
+/*MATH-END*/
+
+var MODE='g', SHIFT=0;
+function setMode(m){
+  MODE=m;
+  document.getElementById('t1').className=(m=='g'?'on':'');
+  document.getElementById('t2').className=(m=='h'?'on':'');
+  document.getElementById('paneG').style.display=(m=='g'?'':'none');
+  document.getElementById('paneH').style.display=(m=='h'?'':'none');
+  if(m=='g')calcG();else calcH();
+}
+function setShift(s){
+  SHIFT=s;
+  document.getElementById('s0').className=(s==0?'on':'');
+  document.getElementById('sm').className=(s==-1?'on':'');
+  document.getElementById('sp').className=(s==1?'on':'');
+  if(MODE=='g')calcG();else calcH();
+}
+function fillMonths(){
+  var sel=document.getElementById('hm'),h='';
+  for(var i=0;i<12;i++)h+='<option value="'+(i+1)+'">'+(i+1)+' - '+MONTHS_H[i]+'</option>';
+  sel.innerHTML=h;
+  sel.value='7';
+}
+function fillDays(){
+  var y=parseInt(document.getElementById('hy').value)||1448;
+  var m=parseInt(document.getElementById('hm').value)||1;
+  var sel=document.getElementById('hd'),cur=parseInt(sel.value)||1;
+  var n=(y>=Y0&&y<=Y1)?mlen(y,m):30;
+  var h='';
+  for(var i=1;i<=n;i++)h+='<option value="'+i+'">'+i+'</option>';
+  sel.innerHTML=h;
+  sel.value=(cur<=n?cur:n);
+}
+function calcG(){
+  var v=document.getElementById('gd').value;
+  if(!v){document.getElementById('res').textContent='—';return;}
+  var p=v.split('-'),y=+p[0],m=+p[1],d=+p[2];
+  var j=g2jdn(y,m,d);
+  var h=jdn2h(j-SHIFT);
+  if(!hijriRangeOK(h[0])){
+    document.getElementById('badge').textContent='خارج النطاق';
+    document.getElementById('cap').textContent='التاريخ الهجري';
+    document.getElementById('res').textContent='—';
+    document.getElementById('sub').textContent='التاريخ بره نطاق التحويل (1925 – 2100 م)';
+    return;
+  }
+  document.getElementById('gdHint').textContent='اللي اخترته: '+gregText([y,m,d]);
+  document.getElementById('badge').textContent='التاريخ الهجري';
+  document.getElementById('cap').textContent=dowName(j)+' · '+gregText([y,m,d]);
+  document.getElementById('res').innerHTML=hijriText(h);
+  document.getElementById('sub').textContent='بالأرقام: '+(h[0])+'-'+pad2(h[1])+'-'+pad2(h[2])+' هـ';
+}
+function calcH(){
+  var y=parseInt(document.getElementById('hy').value)||0;
+  var m=parseInt(document.getElementById('hm').value)||1;
+  var d=parseInt(document.getElementById('hd').value)||1;
+  if(!hijriRangeOK(y)){
+    document.getElementById('badge').textContent='خارج النطاق';
+    document.getElementById('cap').textContent='التاريخ الميلادي';
+    document.getElementById('res').textContent='—';
+    document.getElementById('sub').textContent='السنة الهجرية لازم تكون بين 1344 و1523';
+    return;
+  }
+  var j=h2jdn(y,m,d)+SHIFT;
+  var g=jdn2g(j);
+  document.getElementById('badge').textContent='التاريخ الميلادي';
+  document.getElementById('cap').textContent=dowName(j)+' · '+hijriText([y,m,d]);
+  document.getElementById('res').innerHTML=gregText(g);
+  document.getElementById('sub').textContent='بالأرقام: '+(g[0])+'-'+pad2(g[1])+'-'+pad2(g[2])+' م';
+}
+fillMonths();fillDays();calcG();
+</script>
+</body>
+</html>
