@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ar"><head><meta charset="utf-8"><title>markprobe</title></head>
+<body style="margin:0;font:12px monospace">
+<div id="out" style="white-space:pre-wrap;padding:6px;background:#fff;color:#000;max-height:200px;overflow:auto"></div>
+<iframe id="f" width="390" height="760" style="border:0"></iframe>
+<script>
+var q = new URLSearchParams(location.search).get('u');
+document.getElementById('f').src = q;
+var log = [];
+function say(k, v) { log.push(k + '=' + v); document.getElementById('out').textContent = log.join('\n'); }
+var f = document.getElementById('f');
+f.addEventListener('load', function () {
+  var w = f.contentWindow, d = f.contentDocument;
+  setTimeout(function () {
+    var hits = [];
+    var walk = d.createTreeWalker(d.body, 4 /* TEXT */, null);
+    var n;
+    while ((n = walk.nextNode())) {
+      var t = n.nodeValue || '';
+      if (t.indexOf('(أ)') >= 0 || t.indexOf('أ)') >= 0) {
+        var p = n.parentElement;
+        var r = p.getBoundingClientRect();
+        hits.push(p.tagName + '.' + (p.className || '-') + ' @' + Math.round(r.y) + ' "' + t.replace(/\s+/g, ' ').slice(0, 30) + '" bdi=' + (p.querySelector('bdi') ? 'yes' : 'no'));
+        if (hits.length >= 4) break;
+      }
+    }
+    say('hits', hits.length);
+    hits.forEach(function (h, i) { say('hit' + i, h); });
+    say('bdi_total', d.querySelectorAll('bdi').length);
+    say('DONE', '1');
+  }, 2500);
+});
+</script>
+</body></html>

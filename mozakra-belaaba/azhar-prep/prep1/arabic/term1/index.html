@@ -144,7 +144,7 @@ function renderQuestion(){
   });
 }
 
-function escapeHtml(s){return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function escapeHtml(s){return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])).replace(/\(([أبجد])\)/g,'<bdi>($1)</bdi>');}
 
 function answer(btn, o, q){
   if (answered) return;
