@@ -216,3 +216,15 @@
     o2.addEventListener("click", function (e) { if (e.target === o2) o2.classList.remove("on"); });
   }
 })();
+
+/* ===== analytics (added 2026-12-11) ===== */
+(function(){
+  try{
+    if(window.__mgnGA) return;
+    if(document.querySelector('script[src="/site/ga.js"]')) return;
+    window.__mgnGA = 1;
+    var s=document.createElement('script');
+    s.async=true; s.src='/site/ga.js';
+    document.head.appendChild(s);
+  }catch(e){}
+})();
