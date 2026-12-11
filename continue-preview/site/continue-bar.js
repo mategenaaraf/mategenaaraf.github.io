@@ -100,6 +100,11 @@
       var done = (e.i | 0) + (e.phase === 'cards' ? 1 : 0);
       return { d: Math.min(done, e.order.length), n: e.order.length, word: 'سؤال' };
     }
+    if (rec.k === 's') {
+      var js = lsGet('mbjp:v1:' + pathOf(rec.u));
+      if (!js || !js.h || !js.h.length || !js.n) return null;
+      return { d: js.h.length, n: js.n, word: 'سؤال' };
+    }
     var pg = PAGES[pathOf(rec.u)];
     if (!pg) return null;
     var st = lsGet(pg[0]);
@@ -118,7 +123,8 @@
     if (!p || p.d <= 0 || p.d >= p.n) { host.innerHTML = ''; return; }
     inject();
     var pct = Math.round(p.d / p.n * 100);
-    var href = rec.u + (rec.k === 'j' ? (rec.u.indexOf('#') < 0 ? '#mbj' : '') : '');
+    if (pct < 1) pct = 1;
+    var href = rec.u + (rec.k === 'j' ? (rec.u.indexOf('#') < 0 ? '#mbj' : '') : (rec.k === 's' ? (rec.u.indexOf('#') < 0 ? '#mbjp' : '') : ''));
     var label = rec.k === 'j' ? 'كمّل المراجعة' : (rec.k === 'e' ? 'كمّل الامتحان' : 'كمّل');
     var box = document.createElement('div');
     box.className = 'mbc';
