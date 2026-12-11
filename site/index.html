@@ -197,7 +197,7 @@ main{position:relative;max-width:620px;margin:-48px auto 0;padding:0 12px 26px}
     </a><a class="tile" href="cards/stories.html" style="background:linear-gradient(135deg,#7a4414,#552d0c)">
       <span class="ic"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3.2l2.7 5.7 6.2.8-4.6 4.3 1.2 6.2L12 17.2 6.5 20.2l1.2-6.2L3.1 9.7l6.2-.8z"/></svg></span>
       <span class="tx"><h3>قصص وحكايات</h3><p>حكايات مصورة للأطفال: الرحمة والأمانة والصدق</p></span>
-      <span class="go"><span class="chip" data-c="stories">١٩ حكاية</span><span class="arw"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span></span>
+      <span class="go"><span class="chip" data-c="stories" id="storyChip">١٩ حكاية</span><span class="arw"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span></span>
     </a><a class="tile" href="cards/books.html" style="background:linear-gradient(135deg,#6b2340,#4a172c)">
       <span class="ic"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4.2 14.5v-2.2a7.8 7.8 0 0 1 15.6 0v2.2"/><rect x="2.4" y="13.4" width="4.4" height="7" rx="2.2"/><rect x="17.2" y="13.4" width="4.4" height="7" rx="2.2"/></svg></span>
       <span class="tx"><h3>كتب مقروءة ومسموعة</h3><p>رياض الصالحين، الأربعين النووية، التفسير الميسر، وكتب كاملة تسمعها</p></span>
@@ -316,5 +316,5 @@ document.getElementById('sh').onclick=function(){var u='https://mategenaaraf.git
 <script src="/site/ep-data.js"></script>
 <script>(function(){try{var T=window.T||[];var pub=T.filter(function(x){return x[1]==="p"||x[1]==="pl"}).length;var el=document.getElementById("epChip");if(el&&pub)el.textContent=String(pub).replace(/\d/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d]})+" حلقة";}catch(e){}})();</script>
 <script src="/site/counts-data.js"></script>
-<script>(function(){try{var ar=function(n){return String(n).replace(/\d/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d]})};var c=window.MGN_COUNTS||{};var e=document.getElementById("toolChip");if(e&&c.tools)e.textContent=ar(c.tools)+" أداة";}catch(e){}})();</script>
+<script>(function(){try{var ar=function(n){return String(n).replace(/\d/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d]})};var c=window.MGN_COUNTS||{};var e=document.getElementById("toolChip");if(e&&c.tools)e.textContent=ar(c.tools)+" أداة";var s=document.getElementById("storyChip");if(s&&c.stories)s.textContent=ar(c.stories)+" حكاية";}catch(e){}})();</script>
 </body></html>
