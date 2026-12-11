@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<link rel="icon" href="/site/icons/favicon-32.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="manifest" href="/site/meds.webmanifest">
+<title>مذكّر الأدوية والمواعيد — مجانًا | ماتيجي نعرف</title>
+<link rel="canonical" href="https://mategenaaraf.github.io/site/meds.html">
+<meta name="description" content="مذكّر الأدوية والمواعيد: سجّل أدويتك ومواعيد الدكتور والتحاليل، ونبّهك قبل ما الدواء يخلص، وملف تقويم .ics يشغّل منبّه موبايلك. مجانًا ومن غير حساب، وبياناتك على جهازك فقط.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ماتيجي نعرف"><meta property="og:locale" content="ar_AR">
+<meta property="og:image" content="https://mategenaaraf.github.io/site/og.png">
+<meta property="og:title" content="مذكّر الأدوية والمواعيد | ماتيجي نعرف">
+<meta property="og:description" content="أدويتك بمواعيدها وتنبيه قبل ما تخلص، ومواعيد الدكتور والتحاليل، وملف تقويم يشغّل منبّه موبايلك — مجانًا وبياناتك على جهازك.">
+<meta property="og:url" content="https://mategenaaraf.github.io/site/meds.html">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="مذكّر الأدوية والمواعيد | ماتيجي نعرف"><meta name="twitter:description" content="أدويتك ومواعيدك وتنبيه قبل نفاد الدواء، مع ملف تقويم .ics لمنبّه الموبايل.">
+<meta name="theme-color" content="#0d4a3a">
+<link rel="apple-touch-icon" href="/site/icons/meds-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--green-1:#0b3d2e;--green-2:#146c50;--green-3:#1e8a66;--cream:#f8f4e8;--gold:#c9a24b;--ink:#1d2a24;--red:#a3302b;--amber:#a86a12}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Cairo',system-ui,sans-serif;background:linear-gradient(160deg,var(--green-1),var(--green-2) 60%,#0d4a37);background-attachment:fixed;color:var(--ink);min-height:100vh}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.06;background-image:radial-gradient(circle at 25% 25%,var(--gold) 1.5px,transparent 1.5px),radial-gradient(circle at 75% 75%,#fff 1px,transparent 1px);background-size:44px 44px,30px 30px}
+.topbar{display:flex;justify-content:flex-start;padding:1rem 1.1rem 0}
+.siteback{display:inline-flex;align-items:center;gap:.35rem;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);color:var(--cream);text-decoration:none;border-radius:999px;padding:.5rem 1.05rem;font-size:.92rem;font-weight:600;min-height:44px}
+header{text-align:center;padding:1rem 1rem 1.1rem;color:var(--cream)}
+header h1{font-size:1.55rem;font-weight:700;line-height:1.5}
+header p{opacity:.88;margin-top:.35rem;font-size:.9rem;line-height:1.8}
+.tabs{display:flex;justify-content:center;gap:.4rem;flex-wrap:wrap;padding:0 .7rem 1rem}
+.tabs button{font-family:inherit;font-size:.92rem;font-weight:700;cursor:pointer;background:rgba(255,255,255,.12);color:var(--cream);border:1px solid rgba(255,255,255,.25);padding:.5rem .9rem;border-radius:999px;min-height:44px}
+.tabs button.active{background:var(--gold);color:var(--green-1);border-color:var(--gold)}
+main{max-width:960px;margin:0 auto;padding:0 .8rem 2.5rem}
+.panel{display:none}.panel.active{display:block}
+.card{background:var(--cream);border-radius:16px;padding:1rem 1.05rem;box-shadow:0 6px 24px rgba(0,0,0,.22);margin-bottom:.9rem}
+.card h2{font-size:1.05rem;color:var(--green-1);margin-bottom:.5rem}
+.sub{color:#6d6549;font-size:.89rem;line-height:1.85}
+.btn{font-family:inherit;cursor:pointer;border:none;border-radius:12px;background:var(--green-2);color:#fff;padding:.65rem 1rem;font-size:.96rem;font-weight:700;min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:.4rem;text-decoration:none}
+.btn.alt{background:#fff;color:var(--green-2);border:1.5px solid var(--green-2)}
+.btn.gold{background:var(--gold);color:var(--green-1)}
+.btn.ghost{background:#fff;color:var(--red);border:1.5px solid #e0c6c4}
+.btn.sm{padding:.45rem .75rem;font-size:.86rem;min-height:42px;border-radius:10px}
+.row{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin:.5rem 0}
+.row label{font-weight:600;color:var(--green-1);font-size:.93rem;flex:1 1 150px}
+input[type=text],input[type=number],input[type=date],input[type=time],select,textarea{font-family:inherit;font-size:1rem;padding:.55rem .65rem;border-radius:10px;border:1px solid #d9d2bd;background:#fff;color:var(--ink);min-height:46px;width:100%}
+.row input,.row select{flex:1 1 8rem;width:auto}
+.row input,.row select{min-width:0;max-width:100%}
+textarea{min-height:68px;resize:vertical}
+.times{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.4rem}
+.times input{width:auto;flex:1 1 7rem;min-width:0;max-width:calc(50% - .3rem)}
+.med,.appt{border:1px solid #e2dcc8;background:#fff;border-radius:14px;padding:.75rem .85rem;margin-bottom:.65rem}
+.med.low{border-color:var(--amber);box-shadow:0 0 0 2px rgba(201,162,75,.3) inset}
+.mhead{display:flex;justify-content:space-between;gap:.5rem;align-items:flex-start;flex-wrap:wrap}
+.mhead b{font-size:1rem;color:var(--green-1)}
+.tag{font-size:.76rem;font-weight:700;border-radius:999px;padding:.12rem .55rem;background:#eaf4ee;color:var(--green-2);white-space:nowrap}
+.tag.warn{background:#fdf1dc;color:var(--amber)}
+.tag.off{background:#f6e3e2;color:var(--red)}
+.doses{display:flex;flex-direction:column;gap:.4rem;margin:.6rem 0 .2rem}
+.dose{display:flex;align-items:center;gap:.45rem;background:#fbf8ef;border:1px solid #eee7d3;border-radius:12px;padding:.4rem .55rem;flex-wrap:wrap}
+.dose .tm{font-weight:800;color:var(--green-1);font-size:.95rem;min-width:3.4rem}
+.dose .st{font-size:.82rem;font-weight:700}
+.st.taken{color:var(--green-2)}.st.missed{color:var(--red)}.st.late{color:var(--amber)}.st.pending{color:#8a8264}
+.dose .acts{display:flex;gap:.3rem;margin-inline-start:auto}
+.stock{font-size:.87rem;color:#5f5942;margin-top:.45rem;display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+.bar{height:10px;background:#e6dfc9;border-radius:99px;overflow:hidden;margin:.4rem 0 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green-3),var(--gold));width:0}
+.bar i.warn{background:linear-gradient(90deg,var(--amber),var(--red))}
+.alert{background:#fdf1dc;border:1px solid #e8cf9a;color:#6b4a10;border-radius:14px;padding:.7rem .85rem;margin-bottom:.9rem;font-size:.9rem;line-height:1.85}
+.empty{background:rgba(255,255,255,.92);border:1px dashed #cfc6ac;border-radius:14px;padding:.9rem;text-align:center;color:#6d6549;font-size:.9rem;line-height:1.9}
+.form{display:none;background:#fffdf6;border:1px solid #e2dcc8;border-radius:14px;padding:.85rem;margin-top:.6rem}
+.form.on{display:block}
+.form h3{font-size:.98rem;color:var(--green-1);margin-bottom:.3rem}
+.files{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:.55rem;margin-top:.6rem}
+.file{background:#fff;border:1px solid #e2dcc8;border-radius:12px;padding:.45rem;font-size:.84rem}
+.file .thumb{width:100%;height:92px;border-radius:8px;object-fit:cover;background:#f1ece0;display:flex;align-items:center;justify-content:center;color:#8a8264;font-size:1.5rem;overflow:hidden}
+.file .nm{font-weight:700;color:var(--green-1);margin-top:.3rem;word-break:break-word;font-size:.83rem;line-height:1.5}
+.file .ow{color:#7a7157;font-size:.76rem;margin:.1rem 0 .3rem}
+.file .acts{display:flex;gap:.25rem;flex-wrap:wrap}
+.file .acts a,.file .acts button{font-family:inherit;font-size:.78rem;font-weight:700;border-radius:8px;padding:.3rem .45rem;min-height:34px;text-decoration:none;border:1px solid #e2dcc8;background:#fbf8ef;color:var(--green-1);cursor:pointer;display:inline-flex;align-items:center}
+.steps{background:#fff;border:1px solid #e2dcc8;border-radius:12px;padding:.65rem .85rem;margin-top:.55rem;font-size:.88rem;line-height:1.95}
+.steps b{color:var(--green-1)}
+.chk{display:flex;align-items:center;gap:.5rem;background:#fff;border:1px solid #e2dcc8;border-radius:12px;padding:.55rem .7rem;margin:.35rem 0;font-size:.91rem;font-weight:600;color:var(--green-1);min-height:48px}
+.chk input{width:1.2rem;height:1.2rem;accent-color:var(--green-2);flex:0 0 auto}
+footer{text-align:center;color:rgba(255,255,255,.78);font-size:.77rem;padding:0 1rem 2rem;line-height:1.9}
+footer a{color:var(--gold)}
+.note{background:#fff8e1;border:1px solid #ecd9a0;border-radius:12px;padding:.65rem .85rem;color:#5b4a14;line-height:1.9;font-size:.88rem;margin-top:.6rem}
+.hidden{display:none!important}
+#toast{position:fixed;inset-inline:0;bottom:18px;margin:auto;width:max-content;max-width:88vw;background:var(--green-1);color:#fff;padding:.65rem 1.05rem;border-radius:999px;font-size:.89rem;font-weight:700;box-shadow:0 6px 20px #0006;opacity:0;pointer-events:none;transition:opacity .25s;z-index:9998}
+#toast.on{opacity:1}
+@media(max-width:420px){header h1{font-size:1.35rem}.card{padding:.9rem}.btn{font-size:.93rem}}
+</style>
+<script defer src="/site/ga.js"></script>
+</head>
+<body>
+<div class="topbar"><a class="siteback" href="https://mategenaaraf.github.io/site/">→ الرجوع للموقع</a></div>
+<div data-mn-install style="max-width:960px;margin:0 auto;padding:4px 1.1rem 0"></div>
+<header>
+<h1>مذكّر الأدوية والمواعيد</h1>
+<p>أدويتك ومواعيد الدكتور والتحاليل في مكان واحد، وملف تقويم يشغّل منبّه موبايلك.</p>
+</header>
+<main>
+<div id="lowAlert" class="alert hidden"></div>
+<div class="tabs">
+<button data-tab="meds" class="active">أدويتي</button>
+<button data-tab="appts">مواعيدي</button>
+<button data-tab="files">الورق</button>
+<button data-tab="cal">التقويم</button>
+</div>
+
+<!-- ================= أدويتي ================= -->
+<section class="panel active" id="p-meds">
+<div class="card">
+  <div class="row" style="justify-content:space-between;margin-top:0">
+    <h2 style="margin:0">أدويتي</h2>
+    <button class="btn sm" id="addMedBtn">+ ضيف دواء</button>
+  </div>
+  <p class="sub">اكتب اسم الدواء والجرعة والمواعيد، وحدّد عدد الأقراص اللي عندك عشان ننبّهك قبل ما تخلص.</p>
+  <div class="form" id="medForm">
+    <h3 id="medFormTitle">دواء جديد</h3>
+    <div class="row"><label for="mName">اسم الدواء</label><input type="text" id="mName" placeholder="مثال: أموكسيسيلين 500"></div>
+    <div class="row"><label for="mUnit">شكل الجرعة</label>
+      <select id="mUnit"><option value="قرص">قرص</option><option value="كبسولة">كبسولة</option><option value="نقط">نقط</option><option value="ملعقة">ملعقة</option><option value="حقنة">حقنة</option><option value="بخة">بخة</option></select>
+    </div>
+    <div class="row"><label for="mPerDose">كام في المرة الواحدة؟</label><input type="number" id="mPerDose" min="0.5" step="0.5" value="1"></div>
+    <div class="row"><label for="mTimes">عدد المرات في اليوم</label>
+      <select id="mTimes"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
+    </div>
+    <div class="times" id="mTimeInputs"></div>
+    <div class="row"><label for="mStart">أول يوم للعلاج</label><input type="date" id="mStart"></div>
+    <div class="row"><label for="mDays">مدة العلاج (بالأيام)</label><input type="number" id="mDays" min="1" step="1" value="7"></div>
+    <label class="chk"><input type="checkbox" id="mOngoing"> علاج مستمر (من غير مدة محددة)</label>
+    <div class="row"><label for="mTotal">إجمالي عدد الأقراص اللي عندك</label><input type="number" id="mTotal" min="0" step="1" placeholder="مثال: 20"></div>
+    <div class="row"><label for="mWarn">نبّهني قبل ما يخلص بكام يوم؟</label><input type="number" id="mWarn" min="0" step="1" value="3"></div>
+    <div class="row" style="margin-top:.7rem">
+      <button class="btn" id="saveMed">حفظ الدواء</button>
+      <button class="btn alt" id="cancelMed">إلغاء</button>
+    </div>
+  </div>
+  <div id="medList"></div>
+</div>
+</section>
+
+<!-- ================= مواعيدي ================= -->
+<section class="panel" id="p-appts">
+<div class="card">
+  <div class="row" style="justify-content:space-between;margin-top:0">
+    <h2 style="margin:0">مواعيدي</h2>
+    <button class="btn sm" id="addApptBtn">+ ضيف موعد</button>
+  </div>
+  <p class="sub">دكتور، تحليل، أشعة، أو أي كشف. كل موعد بيطلع له تذكير قبل الموعد بيوم في ملف التقويم.</p>
+  <div class="form" id="apptForm">
+    <h3 id="apptFormTitle">موعد جديد</h3>
+    <div class="row"><label for="aType">النوع</label>
+      <select id="aType"><option value="دكتور">دكتور</option><option value="تحليل">تحليل</option><option value="أشعة">أشعة</option><option value="أسنان">أسنان</option><option value="تاني">تاني</option></select>
+    </div>
+    <div class="row"><label for="aTitle">الموعد إيه؟</label><input type="text" id="aTitle" placeholder="مثال: متابعة ضغط"></div>
+    <div class="row"><label for="aDoctor">اسم الدكتور / المعمل</label><input type="text" id="aDoctor" placeholder="مثال: د. محمد سعيد"></div>
+    <div class="row"><label for="aDate">التاريخ</label><input type="date" id="aDate"></div>
+    <div class="row"><label for="aTime">الوقت</label><input type="time" id="aTime" value="10:00"></div>
+    <div class="row"><label for="aPlace">المكان</label><input type="text" id="aPlace" placeholder="مثال: عيادة المهندسين — الدور التاني"></div>
+    <div class="row"><label for="aNotes">ملاحظات (اختياري)</label><textarea id="aNotes" placeholder="مثال: خد التحاليل معاك"></textarea></div>
+    <div class="row" style="margin-top:.7rem">
+      <button class="btn" id="saveAppt">حفظ الموعد</button>
+      <button class="btn alt" id="cancelAppt">إلغاء</button>
+    </div>
+  </div>
+  <div id="apptList"></div>
+</div>
+</section>
+
+<!-- ================= الورق ================= -->
+<section class="panel" id="p-files">
+<div class="card">
+  <h2>الورق</h2>
+  <p class="sub">روشتة، تحليل، أشعة، أو أي صورة تخص دواء أو موعد. الملفات بتتخزن على جهازك في المتصفح، ومش بتترفع على أي سيرفر.</p>
+  <div class="form on" id="fileForm" style="margin-top:.6rem">
+    <div class="row"><label for="fOwner">يتعلّق بإيه؟</label><select id="fOwner"></select></div>
+    <div class="row"><label>صورة أو ملف (PDF)</label>
+      <label class="btn alt" for="fInput" style="flex:0 0 auto;cursor:pointer">اختار ملف من الجهاز</label>
+      <input type="file" id="fInput" accept="image/*,application/pdf" class="hidden">
+    </div>
+    <div class="row"><span class="sub" id="fPicked">مفيش ملف مختار</span></div>
+    <div class="row"><button class="btn" id="saveFile">حفظ الملف</button></div>
+    <p class="sub" id="fileMsg" style="margin-top:.3rem"></p>
+  </div>
+  <div class="files" id="fileList"></div>
+</div>
+</section>
+
+<!-- ================= التقويم ================= -->
+<section class="panel" id="p-cal">
+<div class="card">
+  <h2>التقويم والتنبيهات</h2>
+  <p class="sub">الصفحة لوحدها مش بتنبه وانت قافل التطبيق. الملف اللي تحت بتحمّله وتفتحه في تقويم موبايلك، والتقويم هو اللي ينبّهك في الميعاد.</p>
+  <label class="chk"><input type="checkbox" id="cMeds" checked> الأدوية بمواعيدها</label>
+  <label class="chk"><input type="checkbox" id="cRefill" checked> تنبيه قبل نفاد الدواء</label>
+  <label class="chk"><input type="checkbox" id="cAppts" checked> المواعيد (تذكير قبل الموعد بيوم)</label>
+  <div class="row"><label for="cLead">التنبيه قبل الجرعة بكام دقيقة؟</label>
+    <select id="cLead"><option value="0">في الميعاد بالظبط</option><option value="5">5 دقايق</option><option value="10" selected>10 دقايق</option><option value="30">نص ساعة</option></select>
+  </div>
+  <div class="row" style="margin-top:.6rem"><button class="btn gold" id="dlIcs">نزّل ملف التقويم (.ics)</button></div>
+  <div class="steps">
+    <b>آيفون:</b> نزّل الملف، افتحه، واختار «إضافة الكل» — بيتحفظ في تقويم الجهاز.<br>
+    <b>أندرويد:</b> نزّل الملف وافتحه، واختار تطبيق التقويم (Google Calendar أو تقويم سامسونج).<br>
+    <b>مهم:</b> بعد الاستيراد افتح حدث واحد وشوف التنبيه متسجل. بعض تطبيقات التقويم بتستبدل تنبيهات الملف بتنبيهاتها الافتراضية.
+  </div>
+  <p class="note">لو غيّرت أي دواء أو موعد، نزّل الملف تاني واستورده. الملف الجديد بيجيب التعديلات.</p>
+  <p class="note" style="background:#f6e3e2;border-color:#e0c6c4;color:#7a2b26"><b>الأداة دي للتنظيم بس.</b> مش بديل عن الطبيب ولا الصيدلي. الجرعات والمواعيد انت اللي بتكتبها، ولو حسّيت بأي عرض جانبي أو الدواء مش جايب نتيجة، كلّم دكتورك.</p>
+</div>
+<div class="card">
+  <h2>نسخة احتياطية</h2>
+  <p class="sub">بياناتك على جهازك بس. لو مسحت بيانات المتصفح أو غيّرت الموبايل، هتضيع. نزّل نسخة واحتفظ بيها.</p>
+  <div class="row" style="margin-top:.6rem">
+    <button class="btn alt" id="backupBtn">نزّل نسخة</button>
+    <button class="btn alt" id="restoreBtn">استرجع من نسخة</button>
+    <input type="file" id="restoreInput" accept="application/json,.json" class="hidden">
+  </div>
+  <p class="sub" id="backupMsg" style="margin-top:.4rem">النسخة فيها الأدوية والمواعيد، مش صور الورق.</p>
+</div>
+</section>
+</main>
+<footer>
+مجانًا · من أدوات <a href="https://mategenaaraf.github.io/site/">ماتيجي نعرف</a> · بياناتك محفوظة على جهازك فقط<br>
+<a href="https://mategenaaraf.github.io/site/privacy.html">الخصوصية</a>
+</footer>
+<div id="toast"></div>
+<script src="/site/install.js" defer data-app="مذكّر الأدوية والمواعيد" data-standalone="tool"></script>
+<script>
+'use strict';
+/* كل حاجة بتتخزن على الجهاز بس. مفيش أي طلب بيتبعت لأي سيرفر من الملف ده. */
+var KEY = 'mn-meds-v1';
+var S = { meds: [], appts: [] };
+
+function load(){ try{ var r=JSON.parse(localStorage.getItem(KEY)||'null'); if(r&&Array.isArray(r.meds)){ S.meds=r.meds; S.appts=Array.isArray(r.appts)?r.appts:[]; } }catch(e){} }
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){ toast('المتصفح مش قادر يحفظ. جرّب تفضّي مساحة.'); } }
+function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
+function pad(n){ return (n<10?'0':'')+n; }
+function todayStr(d){ d=d||new Date(); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+function addDays(ds,n){ var p=ds.split('-'); var d=new Date(+p[0],+p[1]-1,+p[2]); d.setDate(d.getDate()+n); return todayStr(d); }
+function diffDays(a,b){ var pa=a.split('-'),pb=b.split('-'); return Math.round((new Date(+pb[0],+pb[1]-1,+pb[2])-new Date(+pa[0],+pa[1]-1,+pa[2]))/86400000); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function dayWord(n){ n=Number(n)||0; if(n===0) return 'خلص'; if(n===1) return 'يوم واحد'; if(n===2) return 'يومين'; if(n<=10) return n+' أيام'; return n+' يوم'; }
+function toast(m){ var t=document.getElementById('toast'); t.textContent=m; t.classList.add('on'); clearTimeout(t._h); t._h=setTimeout(function(){ t.classList.remove('on'); },2800); }
+
+/* ---------- حسابات الدواء ---------- */
+function perDay(m){ return (Number(m.perDose)||1)*Math.max(1,(m.times||[]).length); }
+function supplyDays(m){ if(m.total==null||m.total===''||isNaN(Number(m.total))) return null; return Math.floor((Number(m.left)||0)/perDay(m)); }
+function isLow(m){ var d=supplyDays(m); return d!==null && d<=(Number(m.warn)||0); }
+function activeOn(m,ds){ if(ds<m.start) return false; if(m.ongoing) return true; return diffDays(m.start,ds)<(Number(m.days)||0); }
+function doseKey(ds,t){ return ds+'|'+t; }
+function doseState(m,ds,t){
+  var lg=(m.log||{})[doseKey(ds,t)];
+  if(lg) return lg;
+  if(ds===todayStr() && t<=pad(new Date().getHours())+':'+pad(new Date().getMinutes())) return 'late';
+  return 'pending';
+}
+var ST={taken:'خدتها',missed:'فوّتتها',late:'متأخرة',pending:'لسه'};
+
+/* ---------- عرض الأدوية ---------- */
+function renderMeds(){
+  var box=document.getElementById('medList'), ds=todayStr(), h='';
+  if(!S.meds.length){ box.innerHTML='<div class="empty">لسه مفيش أدوية. اضغط «+ ضيف دواء» وابدأ بأول دواء.</div>'; }
+  else{
+    S.meds.forEach(function(m){
+      var d=supplyDays(m), low=isLow(m), act=activeOn(m,ds), tg='';
+      if(low) tg='<span class="tag warn">قرّب يخلص</span>';
+      else if(!act && !m.ongoing && diffDays(m.start,ds)>=(Number(m.days)||0)) tg='<span class="tag off">خلصت المدة</span>';
+      else if(act) tg='<span class="tag">شغّال</span>';
+      h+='<div class="med'+(low?' low':'')+'" data-id="'+m.id+'">';
+      h+='<div class="mhead"><div><b>'+esc(m.name)+'</b><div class="sub" style="font-size:.82rem">'+esc(m.perDose)+' '+esc(m.unit||'قرص')+' × '+m.times.length+' في اليوم'+(m.ongoing?' · مستمر':' · '+m.days+' يوم')+'</div></div>'+tg+'</div>';
+      if(act){
+        h+='<div class="doses">';
+        m.times.forEach(function(t){
+          var st=doseState(m,ds,t);
+          h+='<div class="dose"><span class="tm">'+t+'</span><span class="st '+st+'">'+ST[st]+'</span><span class="acts">';
+          if(st==='taken'||st==='missed'){ h+='<button class="btn sm alt" data-act="undo" data-t="'+t+'">تراجع</button>'; }
+          else{
+            h+='<button class="btn sm" data-act="taken" data-t="'+t+'">خدت الجرعة</button>';
+            h+='<button class="btn sm ghost" data-act="missed" data-t="'+t+'">فوّتت</button>';
+          }
+          h+='</span></div>';
+        });
+        h+='</div>';
+      }
+      h+='<div class="stock"><span>'+(d===null?'عدد الأقراص مش محدد':'فاضل <b>'+(Number(m.left)||0)+'</b> '+esc(m.unit||'قرص')+' ≈ '+dayWord(d))+'</span>';
+      h+='<span><button class="btn sm alt" data-act="add" data-t="0">+ زوّد العدد</button> <button class="btn sm ghost" data-act="del" data-t="0">مسح</button></span></div>';
+      if(d!==null){ h+='<div class="bar"><i class="'+(low?'warn':'')+'" style="width:'+Math.max(0,Math.min(100,Math.round(((Number(m.left)||0)/Math.max(1,Number(m.total)||1))*100)))+'%"></i></div>'; }
+      h+='</div>';
+    });
+    box.innerHTML=h;
+  }
+  renderLow();
+}
+
+function renderLow(){
+  var al=document.getElementById('lowAlert'), items=[];
+  S.meds.forEach(function(m){ if(isLow(m)){ var d=supplyDays(m); items.push(esc(m.name)+' — فاضل '+dayWord(d)); } });
+  if(items.length){ al.classList.remove('hidden'); al.innerHTML='<b>دواء قرب يخلص:</b><br>'+items.join('<br>')+'<br>اعمل حسابك تجيب عبوة جديدة.'; }
+  else al.classList.add('hidden');
+}
+
+document.getElementById('medList').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-act]'); if(!b) return;
+  var id=b.closest('.med').getAttribute('data-id'), m=S.meds.filter(function(x){ return x.id===id; })[0]; if(!m) return;
+  var act=b.getAttribute('data-act'), t=b.getAttribute('data-t'), ds=todayStr();
+  if(act==='taken'){ m.log=m.log||{}; m.log[doseKey(ds,t)]='taken'; m.left=Math.max(0,(Number(m.left)||0)-(Number(m.perDose)||1)); save(); toast('تم — سجلناها خدتها'); }
+  else if(act==='missed'){ m.log=m.log||{}; m.log[doseKey(ds,t)]='missed'; save(); toast('اتسجلت إنها اتفوّتت'); }
+  else if(act==='undo'){ if(m.log) delete m.log[doseKey(ds,t)]; save(); toast('اتراجعت'); }
+  else if(act==='add'){ var v=prompt('زوّد كام '+(m.unit||'قرص')+' على العدد؟','10'); if(v===null) return; var n=Number(v); if(!isFinite(n)||n<=0){ toast('اكتب رقم صحيح'); return; } m.left=(Number(m.left)||0)+n; m.total=(Number(m.total)||0)+n; save(); toast('اتزود العدد'); }
+  else if(act==='del'){ if(!confirm('تمسح دواء «'+m.name+'»؟')) return; S.meds=S.meds.filter(function(x){ return x.id!==id; }); save(); toast('اتمسح'); }
+  renderMeds(); fillOwnerSelect();
+});
+
+/* ---------- فورم الدواء ---------- */
+var DEFAULT_TIMES={1:['09:00'],2:['09:00','21:00'],3:['08:00','14:00','20:00'],4:['08:00','12:00','16:00','20:00'],5:['08:00','11:00','14:00','17:00','20:00'],6:['06:00','10:00','13:00','16:00','19:00','22:00']};
+function buildTimeInputs(n,vals){
+  var w=document.getElementById('mTimeInputs'), d=(vals&&vals.length===n)?vals:(DEFAULT_TIMES[n]||['09:00']), h='';
+  for(var i=0;i<n;i++){ h+='<input type="time" value="'+(d[i]||'09:00')+'" aria-label="ميعاد '+(i+1)+'">'; }
+  w.innerHTML=h;
+}
+function openMedForm(m){
+  var f=document.getElementById('medForm');
+  document.getElementById('medFormTitle').textContent=m?'تعديل دواء':'دواء جديد';
+  document.getElementById('mName').value=m?m.name:'';
+  document.getElementById('mUnit').value=m?(m.unit||'قرص'):'قرص';
+  document.getElementById('mPerDose').value=m?m.perDose:1;
+  document.getElementById('mTimes').value=m?m.times.length:3;
+  document.getElementById('mStart').value=m?m.start:todayStr();
+  document.getElementById('mDays').value=m?m.days:7;
+  document.getElementById('mOngoing').checked=!!(m&&m.ongoing);
+  document.getElementById('mTotal').value=(m&&m.total!=null)?m.total:'';
+  document.getElementById('mWarn').value=m?(m.warn==null?3:m.warn):3;
+  buildTimeInputs(m?m.times.length:3,m?m.times:null);
+  f.classList.add('on');
+  f._edit=m?m.id:null;
+  f.scrollIntoView({behavior:'smooth',block:'center'});
+}
+document.getElementById('addMedBtn').addEventListener('click',function(){
+  var f=document.getElementById('medForm');
+  if(f.classList.contains('on')&&!f._edit){ f.classList.remove('on'); return; }
+  openMedForm(null);
+});
+document.getElementById('cancelMed').addEventListener('click',function(){ document.getElementById('medForm').classList.remove('on'); });
+document.getElementById('mTimes').addEventListener('change',function(){ buildTimeInputs(Number(this.value),null); });
+document.getElementById('mOngoing').addEventListener('change',function(){ document.getElementById('mDays').disabled=this.checked; });
+
+document.getElementById('saveMed').addEventListener('click',function(){
+  var f=document.getElementById('medForm');
+  var name=document.getElementById('mName').value.trim();
+  if(!name){ toast('اكتب اسم الدواء الأول'); document.getElementById('mName').focus(); return; }
+  var times=[].map.call(document.querySelectorAll('#mTimeInputs input'),function(i){ return i.value||'09:00'; }).sort();
+  if(!times.length){ toast('حدّد ميعاد واحد على الأقل'); return; }
+  var per=Number(document.getElementById('mPerDose').value)||1;
+  var totalRaw=document.getElementById('mTotal').value, total=totalRaw===''?null:Math.max(0,Number(totalRaw)||0);
+  var obj={
+    id:f._edit||uid(), name:name, unit:document.getElementById('mUnit').value,
+    perDose:per, times:times, start:document.getElementById('mStart').value||todayStr(),
+    days:Math.max(1,Number(document.getElementById('mDays').value)||1),
+    ongoing:document.getElementById('mOngoing').checked,
+    total:total, warn:Math.max(0,Number(document.getElementById('mWarn').value)||0)
+  };
+  if(f._edit){
+    var old=S.meds.filter(function(x){ return x.id===f._edit; })[0]||{};
+    obj.left=(old.left!=null)?old.left:total; obj.log=old.log||{};
+  } else { obj.left=total; obj.log={}; }
+  if(obj.total!=null && (obj.left==null||obj.left>obj.total)) obj.left=obj.total;
+  if(f._edit){ S.meds=S.meds.map(function(x){ return x.id===f._edit?obj:x; }); }
+  else S.meds.push(obj);
+  save(); f.classList.remove('on'); renderMeds(); fillOwnerSelect();
+  toast(f._edit?'اتعدّل':'اتضاف — بالتوفيق');
+});
+
+/* ---------- المواعيد ---------- */
+function apptLabel(a){ return a.type+' · '+(a.title||'موعد')+(a.doctor?' — '+a.doctor:''); }
+function renderAppts(){
+  var box=document.getElementById('apptList'), ds=todayStr(), now=ds+'T'+pad(new Date().getHours())+':'+pad(new Date().getMinutes());
+  var list=S.appts.slice().sort(function(a,b){ return (a.date+a.time)<(b.date+b.time)?-1:1; });
+  if(!list.length){ box.innerHTML='<div class="empty">لسه مفيش مواعيد. اضغط «+ ضيف موعد».</div>'; return; }
+  var h='';
+  list.forEach(function(a){
+    var past=(a.date+(a.time?'T'+a.time:''))<now, dd=diffDays(ds,a.date);
+    var when=dd===0?'النهاردة':dd===1?'بكرة':dd>1?'بعد '+dayWord(dd):'عدّى';
+    h+='<div class="appt" data-id="'+a.id+'" style="'+(past?'opacity:.62':'')+'">';
+    h+='<div class="mhead"><div><b>'+esc(apptLabel(a))+'</b>';
+    h+='<div class="sub" style="font-size:.86rem">'+a.date+(a.time?' — '+a.time:'')+' · '+when+'</div>';
+    if(a.place) h+='<div class="sub" style="font-size:.86rem">المكان: '+esc(a.place)+'</div>';
+    if(a.notes) h+='<div class="sub" style="font-size:.84rem">ملاحظات: '+esc(a.notes)+'</div>';
+    h+='</div>'+(past?'<span class="tag off">عدّى</span>':'<span class="tag">'+(dd===0?'النهاردة':dd===1?'بكرة':'قريب')+'</span>')+'</div>';
+    h+='<div class="row" style="margin:.55rem 0 0"><button class="btn sm alt" data-a="ics">ضيفه للتقويم</button><button class="btn sm ghost" data-a="del">مسح</button></div>';
+    h+='</div>';
+  });
+  box.innerHTML=h;
+}
+function openApptForm(a){
+  var f=document.getElementById('apptForm');
+  document.getElementById('apptFormTitle').textContent=a?'تعديل موعد':'موعد جديد';
+  document.getElementById('aType').value=a?a.type:'دكتور';
+  document.getElementById('aTitle').value=a?a.title:'';
+  document.getElementById('aDoctor').value=a?a.doctor:'';
+  document.getElementById('aDate').value=a?a.date:addDays(todayStr(),1);
+  document.getElementById('aTime').value=a&&a.time?a.time:'10:00';
+  document.getElementById('aPlace').value=a?a.place:'';
+  document.getElementById('aNotes').value=a?a.notes:'';
+  f.classList.add('on'); f._edit=a?a.id:null;
+  f.scrollIntoView({behavior:'smooth',block:'center'});
+}
+document.getElementById('addApptBtn').addEventListener('click',function(){
+  var f=document.getElementById('apptForm');
+  if(f.classList.contains('on')&&!f._edit){ f.classList.remove('on'); return; }
+  openApptForm(null);
+});
+document.getElementById('cancelAppt').addEventListener('click',function(){ document.getElementById('apptForm').classList.remove('on'); });
+document.getElementById('saveAppt').addEventListener('click',function(){
+  var f=document.getElementById('apptForm'), d=document.getElementById('aDate').value;
+  if(!d){ toast('حدّد تاريخ الموعد'); return; }
+  var obj={ id:f._edit||uid(), type:document.getElementById('aType').value, title:document.getElementById('aTitle').value.trim(),
+    doctor:document.getElementById('aDoctor').value.trim(), date:d, time:document.getElementById('aTime').value||'',
+    place:document.getElementById('aPlace').value.trim(), notes:document.getElementById('aNotes').value.trim() };
+  if(f._edit) S.appts=S.appts.map(function(x){ return x.id===f._edit?obj:x; }); else S.appts.push(obj);
+  save(); f.classList.remove('on'); renderAppts(); fillOwnerSelect(); toast('اتحفظ الموعد');
+});
+document.getElementById('apptList').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-a]'); if(!b) return;
+  var id=b.closest('.appt').getAttribute('data-id'), a=S.appts.filter(function(x){ return x.id===id; })[0]; if(!a) return;
+  if(b.getAttribute('data-a')==='del'){ if(!confirm('تمسح الموعد؟')) return; S.appts=S.appts.filter(function(x){ return x.id!==id; }); save(); renderAppts(); fillOwnerSelect(); toast('اتمسح'); }
+  else { downloadICS(buildICS({appts:[a],meds:[],refill:false,lead:10}),'mawid-'+a.date+'.ics'); toast('نزّل الملف — افتحه يتحفظ في التقويم'); }
+});
+
+/* ---------- ملف التقويم .ics ---------- */
+function icsEsc(s){ return String(s==null?'':s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n'); }
+function u8len(c){ var k=c.charCodeAt(0); return k<128?1:(k<2048?2:(k<65536?3:2)); }
+function fold(l){ var out='',cur='',n=0;
+  for(var i=0;i<l.length;i++){ var ch=l[i], b=u8len(ch); if(n+b>73){ out+=cur+'\r\n '; cur=''; n=0; } cur+=ch; n+=b; }
+  return out+cur; }
+function utcStamp(){ var d=new Date(); return d.getUTCFullYear()+pad(d.getUTCMonth()+1)+pad(d.getUTCDate())+'T'+pad(d.getUTCHours())+pad(d.getUTCMinutes())+pad(d.getUTCSeconds())+'Z'; }
+
+function buildICS(o){
+  o=o||{};
+  var lead=(o.lead==null?10:Number(o.lead))||0, stamp=utcStamp();
+  var L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//mategenaaraf//meds//AR','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:أدويتي ومواعيدي'];
+  (o.meds||[]).forEach(function(m){
+    var ds=(m.start||todayStr()).replace(/-/g,'');
+    var rr=m.ongoing?'RRULE:FREQ=DAILY':'RRULE:FREQ=DAILY;COUNT='+Math.max(1,Number(m.days)||1);
+    (m.times||[]).forEach(function(t,i){
+      L.push('BEGIN:VEVENT','UID:mn-med-'+m.id+'-'+i+'@mategenaaraf','DTSTAMP:'+stamp,
+        'DTSTART:'+ds+'T'+(t||'09:00').replace(':','')+'00',rr,
+        'SUMMARY:'+icsEsc('دواء: '+m.name+' — '+(Number(m.perDose)||1)+' '+(m.unit||'قرص')),
+        'DESCRIPTION:'+icsEsc('مذكّر الأدوية والمواعيد — ماتيجي نعرف'),
+        'BEGIN:VALARM','TRIGGER:-PT'+lead+'M','ACTION:DISPLAY','DESCRIPTION:'+icsEsc('وقت دواء '+m.name),'END:VALARM','END:VEVENT');
+    });
+    if(o.refill && m.total!=null && m.total!==''){
+      var d=supplyDays(m);
+      if(d!==null && d<=90){
+        var when=addDays(todayStr(),Math.max(0,d-(Number(m.warn)||0)));
+        L.push('BEGIN:VEVENT','UID:mn-refill-'+m.id+'@mategenaaraf','DTSTAMP:'+stamp,
+          'DTSTART:'+when.replace(/-/g,'')+'T090000',
+          'SUMMARY:'+icsEsc('اشترِ دواء: '+m.name),
+          'DESCRIPTION:'+icsEsc('فاضل حوالي '+dayWord(d)+' من '+m.name+' — ذكّر نفسك تجيب عبوة جديدة.'),
+          'BEGIN:VALARM','TRIGGER:PT0M','ACTION:DISPLAY','DESCRIPTION:'+icsEsc('اقرب معاد لدواء '+m.name),'END:VALARM','END:VEVENT');
+      }
+    }
+  });
+  (o.appts||[]).forEach(function(a){
+    var ds=(a.date||todayStr()).replace(/-/g,''), ts=(a.time||'09:00').replace(':','')+'00';
+    var lines=['BEGIN:VEVENT','UID:mn-appt-'+a.id+'@mategenaaraf','DTSTAMP:'+stamp,'DTSTART:'+ds+'T'+ts,
+      'SUMMARY:'+icsEsc(a.type+': '+(a.title||'موعد')+(a.doctor?' — '+a.doctor:'')),
+      'LOCATION:'+icsEsc(a.place||''),
+      'DESCRIPTION:'+icsEsc((a.notes?a.notes+'\n':'')+'من أداة مذكّر الأدوية والمواعيد — ماتيجي نعرف'),
+      'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:'+icsEsc('فاكر موعد بكرة؟ '+(a.title||'')),'END:VALARM',
+      'BEGIN:VALARM','TRIGGER:-PT2H','ACTION:DISPLAY','DESCRIPTION:'+icsEsc('موعدك بعد ساعتين: '+(a.title||'')),'END:VALARM',
+      'END:VEVENT'];
+    lines.forEach(function(x){ L.push(x); });
+  });
+  L.push('END:VCALENDAR');
+  return L.map(fold).join('\r\n')+'\r\n';
+}
+function downloadICS(text,name){
+  var b=new Blob([text],{type:'text/calendar;charset=utf-8'});
+  var a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); },4000);
+}
+document.getElementById('dlIcs').addEventListener('click',function(){
+  var meds=document.getElementById('cMeds').checked?S.meds:[];
+  var appts=document.getElementById('cAppts').checked?S.appts:[];
+  var refill=document.getElementById('cRefill').checked;
+  if(!meds.length&&!appts.length){ toast('مفيش حاجة تتصدّر — ضيف دواء أو موعد الأول'); return; }
+  downloadICS(buildICS({meds:meds,appts:appts,refill:refill,lead:document.getElementById('cLead').value}),'adwiyati-mawaidi.ics');
+  toast('نزّل الملف — افتحه من التنزيلات واختار التقويم');
+});
+
+/* ---------- الورق (IndexedDB) ---------- */
+var IDB=null, URLS={};
+function openDB(){ return new Promise(function(res,rej){
+  if(IDB) return res(IDB);
+  if(!window.indexedDB) return rej(new Error('no-idb'));
+  var r=indexedDB.open('mn-meds-files',1);
+  r.onupgradeneeded=function(){ if(!r.result.objectStoreNames.contains('files')) r.result.createObjectStore('files',{keyPath:'id'}); };
+  r.onsuccess=function(){ IDB=r.result; res(IDB); };
+  r.onerror=function(){ rej(r.error); };
+}); }
+function store(mode){ return openDB().then(function(db){ return db.transaction('files',mode).objectStore('files'); }); }
+function dbAll(){ return store('readonly').then(function(s){ return new Promise(function(res,rej){ var q=s.getAll(); q.onsuccess=function(){ res(q.result||[]); }; q.onerror=function(){ rej(q.error); }; }); }); }
+function dbPut(o){ return store('readwrite').then(function(s){ return new Promise(function(res,rej){ var q=s.put(o); q.onsuccess=function(){ res(); }; q.onerror=function(){ rej(q.error); }; }); }); }
+function dbDel(id){ return store('readwrite').then(function(s){ return new Promise(function(res,rej){ var q=s.delete(id); q.onsuccess=function(){ res(); }; q.onerror=function(){ rej(q.error); }; }); }); }
+
+function ownerLabel(v){
+  if(!v) return 'من غير ربط';
+  var p=v.split(':'), id=p[1];
+  if(p[0]==='med'){ var m=S.meds.filter(function(x){ return x.id===id; })[0]; return m?('دواء: '+m.name):'دواء اتمسح'; }
+  var a=S.appts.filter(function(x){ return x.id===id; })[0]; return a?('موعد: '+apptLabel(a)):'موعد اتمسح';
+}
+function fillOwnerSelect(){
+  var sel=document.getElementById('fOwner'), cur=sel.value, h='<option value="">من غير ربط</option>';
+  S.meds.forEach(function(m){ h+='<option value="med:'+m.id+'">دواء: '+esc(m.name)+'</option>'; });
+  S.appts.forEach(function(a){ h+='<option value="appt:'+a.id+'">موعد: '+esc(a.type+' · '+(a.title||''))+'</option>'; });
+  sel.innerHTML=h; if(cur) sel.value=cur;
+}
+function renderFiles(){
+  var box=document.getElementById('fileList');
+  dbAll().then(function(rows){
+    if(!rows.length){ box.innerHTML='<div class="empty" style="grid-column:1/-1">لسه مفيش ورق محفوظ.</div>'; return; }
+    rows.sort(function(a,b){ return (b.added||0)-(a.added||0); });
+    var h='';
+    rows.forEach(function(f){
+      if(URLS[f.id]) { URL.revokeObjectURL(URLS[f.id]); delete URLS[f.id]; }
+      var isImg=(f.type||'').indexOf('image/')===0, thumb;
+      var u=URL.createObjectURL(f.blob); URLS[f.id]=u;
+      if(isImg) thumb='<img class="thumb" alt="'+esc(f.name)+'" src="'+u+'">';
+      else thumb='<a href="'+u+'" target="_blank" rel="noopener" class="thumb" style="text-decoration:none;font-weight:800;color:#8a8264;font-size:.95rem">ملف</a>';
+      var kb=Math.round((f.size||0)/1024);
+      h+='<div class="file" data-id="'+f.id+'">'+thumb+'<div class="nm">'+esc(f.name)+'</div><div class="ow">'+esc(ownerLabel(f.owner))+'</div><div class="ow">'+kb+' ك.ب</div>'+
+        '<div class="acts"><a href="'+u+'" target="_blank" rel="noopener" data-f="open">فتح</a><button data-f="del">مسح</button></div></div>';
+    });
+    box.innerHTML=h;
+  }).catch(function(){ box.innerHTML='<div class="empty" style="grid-column:1/-1">المتصفح مش سامح بتخزين الملفات (ممكن تكون في وضع التصفح المتخفي).</div>'; });
+}
+document.getElementById('fInput').addEventListener('change',function(){
+  var f=this.files&&this.files[0];
+  document.getElementById('fPicked').textContent=f?(f.name+' — '+Math.round(f.size/1024)+' ك.ب'):'مفيش ملف مختار';
+});
+document.getElementById('saveFile').addEventListener('click',function(){
+  var inp=document.getElementById('fInput'), msg=document.getElementById('fileMsg');
+  var f=inp.files&&inp.files[0];
+  if(!f){ msg.textContent='اختار صورة أو ملف الأول.'; return; }
+  if(f.size>8*1024*1024){ msg.textContent='الملف أكبر من ٨ ميجا. صوّره بجودة أقل أو قسّمه.'; return; }
+  document.getElementById('fPicked').textContent='مفيش ملف مختار';
+  msg.textContent='بيتحفظ…';
+  dbPut({id:uid(), owner:document.getElementById('fOwner').value, name:f.name, type:f.type, size:f.size, added:Date.now(), blob:f})
+    .then(function(){ inp.value=''; msg.textContent='اتحفظ على جهازك.'; renderFiles(); toast('اتحفظ الملف'); })
+    .catch(function(){ msg.textContent='مش قادر أحفظ الملف. جرّب ملف أصغر.'; });
+});
+document.getElementById('fileList').addEventListener('click',function(e){
+  var el=e.target.closest('[data-f]'); if(!el) return;
+  var id=el.closest('.file').getAttribute('data-id');
+  if(el.getAttribute('data-f')==='del'){ if(!confirm('تمسح الملف؟')) return; dbDel(id).then(function(){ renderFiles(); toast('اتمسح'); }); }
+});
+
+/* ---------- نسخة احتياطية ---------- */
+document.getElementById('backupBtn').addEventListener('click',function(){
+  var b=new Blob([JSON.stringify({v:1,meds:S.meds,appts:S.appts},null,1)],{type:'application/json'});
+  var a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='meds-backup-'+todayStr()+'.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); },4000);
+  toast('نزّلت النسخة');
+});
+document.getElementById('restoreBtn').addEventListener('click',function(){ document.getElementById('restoreInput').click(); });
+document.getElementById('restoreInput').addEventListener('change',function(){
+  var f=this.files&&this.files[0]; if(!f) return;
+  var msg=document.getElementById('backupMsg'), rd=new FileReader();
+  rd.onload=function(){
+    try{
+      var o=JSON.parse(rd.result);
+      if(!o||!Array.isArray(o.meds)) throw 0;
+      if(!confirm('النسخة فيها '+o.meds.length+' دواء و'+((o.appts||[]).length)+' موعد. استبدل اللي موجود دلوقتي؟')) return;
+      S.meds=o.meds; S.appts=o.appts||[]; save(); renderMeds(); renderAppts(); fillOwnerSelect(); msg.textContent='اترجع من النسخة.';
+      toast('رجعت البيانات');
+    }catch(e){ msg.textContent='الملف مش نسخة صحيحة.'; }
+  };
+  rd.readAsText(f);
+});
+
+/* ---------- التبويبات ---------- */
+document.querySelector('.tabs').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-tab]'); if(!b) return;
+  [].forEach.call(this.querySelectorAll('button'),function(x){ x.classList.remove('active'); });
+  b.classList.add('active');
+  [].forEach.call(document.querySelectorAll('.panel'),function(p){ p.classList.remove('active'); });
+  var p=document.getElementById('p-'+b.getAttribute('data-tab')); if(p) p.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+
+/* ---------- تشغيل ---------- */
+load();
+document.getElementById('mStart').value=todayStr();
+buildTimeInputs(3,null);
+renderMeds(); renderAppts(); fillOwnerSelect(); renderFiles();
+document.addEventListener('visibilitychange',function(){ if(!document.hidden){ renderMeds(); renderAppts(); } });
+</script>
+</body>
+</html>
