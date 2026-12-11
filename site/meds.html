@@ -324,13 +324,13 @@ function openMedForm(m){
   document.getElementById('mName').value=m?m.name:'';
   document.getElementById('mUnit').value=m?(m.unit||'قرص'):'قرص';
   document.getElementById('mPerDose').value=m?m.perDose:1;
-  document.getElementById('mTimes').value=m?m.times.length:3;
+  document.getElementById('mTimes').value=m?m.times.length:1;
   document.getElementById('mStart').value=m?m.start:todayStr();
   document.getElementById('mDays').value=m?m.days:7;
   document.getElementById('mOngoing').checked=!!(m&&m.ongoing);
   document.getElementById('mTotal').value=(m&&m.total!=null)?m.total:'';
   document.getElementById('mWarn').value=m?(m.warn==null?3:m.warn):3;
-  buildTimeInputs(m?m.times.length:3,m?m.times:null);
+  buildTimeInputs(m?m.times.length:1,m?m.times:null);
   f.classList.add('on');
   f._edit=m?m.id:null;
   f.scrollIntoView({behavior:'smooth',block:'center'});
