@@ -128,7 +128,7 @@ function prof(){return `<div class="card"><b>اسمك في اللعبة (اخت�
 <div class="pw">${AVS.map(a=>`<button class="btn sec" style="padding:6px 10px;font-size:1.5rem;${(S.av||'🦊')==a?'outline:4px solid #f59e0b':''}" data-oc="setAv('${a}')">${a}</button>`).join('')}</div>
 <div class="pw"><input id="nick" maxlength="12" placeholder="اسم مستعار (اختياري)" value="${esc(S.nick||'')}" style="font:inherit;font-size:1rem;padding:8px 12px;border:2px solid #a7f3d0;border-radius:12px;flex:1;min-width:150px" data-oc="setNick(this.value)"><button class="btn sec" data-oc="setNick('');setAv('🦊')">بدون اسم</button></div></div>`}
 function home(){const l=lvl(),nx=LV[l+1],p=nx?(S.xp-LV[l])/(nx-LV[l])*100:100;
-const doneN=D.levels.filter(v=>S.done[v.id]).length,bossOpen=doneN>=4,bossDone=!!S.done.boss,badge=doneN==D.levels.length&&bossDone;
+const doneN=D.levels.filter(v=>S.done[v.id]).length,bossOpen=true,bossDone=!!S.done.boss,badge=doneN==D.levels.length&&bossDone;
 const maps=D.levels.map(v=>{const d=S.done[v.id];return `<button class="lv ${d?'done':''}" data-oc="play('${v.id}')"><div class="ic">${v.icon}</div><b>${v.title}</b><div class="st">${stars(d?d.stars:0)}</div></button>`}).join('');
 app.innerHTML=header()+`<div class="card"><div class="mascot"><div class="fox">${S.av||'🦊'}</div><div style="flex:1"><div class="bubble">${nm()}${badge?'مبروك! أنت بطل ديسمبر!':doneN?'كمّل الرحلة، باقي '+DIG(D.levels.length-doneN)+' مستويات':'تعال نراجع علوم ديسمبر للصف السادس ونجمع النجوم'}</div>
 <div class="row" style="margin-top:6px"><b>${TITLES[l]} (مستوى ${DIG(l+1)})</b><span>⭐ ${DIG(S.xp)} نقطة</span></div><div class="xp"><i style="width:${p}%"></i></div></div></div></div>

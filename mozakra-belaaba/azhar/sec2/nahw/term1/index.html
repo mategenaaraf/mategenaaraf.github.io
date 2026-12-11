@@ -71,7 +71,7 @@ details .book{font-size:.95rem;line-height:2;margin:8px 0 0;color:#1f2937}
   <div data-january="sec2-nahw-term1-azhar"></div>
   <div class="note">تجريبي ويحتاج مراجعة معلم/شيخ.</div>
   <div class="note">توزيع الترمين: المستويات ١–٩ «أدبي: الترم الأول»، والمستويات ١٠–١٢ «توسعة سنوية» — من صورة توزيع المنهج (صفحة ٣ من ملف توزيع المقررات، والمطبوع ص ١٤)؛ نطاق القسم العلمي غير موثّق.</div>
-  <p class="src">شرح ابن عقيل على ألفية ابن مالك، الجزء الثاني، الصف الثاني الثانوي الأزهري، طبعة ١٤٤٨هـ / ٢٠٢٦–٢٠٢٧، قطاع المعاهد الأزهرية. https://mtrl.azhar.gov.eg/education/books-2026/sec/2/%D8%B4%D8%B1%D8%AD%20%D8%A7%D8%A8%D9%86%20%D8%B9%D9%82%D9%8A%D9%84%202%D8%AB.pdf — إحالات الصفحات إلى المطبوع. الأسئلة والشرح بصياغة تعليمية من محتوى الكتاب وليست نقولًا حرفية. تجريبي ويحتاج مراجعة معلم/شيخ.</p>
+  <p class="src">شرح ابن عقيل على ألفية ابن مالك، الجزء الثاني، الصف الثاني الثانوي الأزهري، طبعة ١٤٤٨هـ / ٢٠٢٦–٢٠٢٧، قطاع المعاهد الأزهرية. <a href="https://mtrl.azhar.gov.eg/education/books-2026/sec/2/%D8%B4%D8%B1%D8%AD%20%D8%A7%D8%A8%D9%86%20%D8%B9%D9%82%D9%8A%D9%84%202%D8%AB.pdf" target="_blank" rel="noopener" style="display:inline-block;background:#065f46;color:#fff;border-radius:999px;padding:6px 14px;font-weight:800;text-decoration:none">📖 كتاب الوزارة — شرح ابن عقيل</a> — إحالات الصفحات إلى المطبوع. الأسئلة والشرح بصياغة تعليمية من محتوى الكتاب وليست نقولًا حرفية. تجريبي ويحتاج مراجعة معلم/شيخ.</p>
 
   <div class="bar"><span class="pill" id="counter">سؤال ١ من ٥٩٦</span><span class="pill" id="score">النقاط: ٠</span></div>
   <div class="prog"><i id="progbar"></i></div>
@@ -139,13 +139,14 @@ function renderQuestion(){
     const b = document.createElement('button');
     b.className = 'opt';
     b.type = 'button';
-    b.innerHTML = '<span class="mk">' + ar(i+1) + '.</span>' + escapeHtml(arText(o.t));
+    b.innerHTML = '<span class="mk">' + ar(i+1) + '.</span>' + bidiMarks(escapeHtml(arText(o.t)));
     b.addEventListener('click', () => answer(b, o, q));
     box.appendChild(b);
   });
 }
 
-function escapeHtml(s){return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function bidiMarks(h){return String(h).replace(/\(([أإآبجد])\)/g,'<bdi>($1)</bdi>');}
+function bidiMarks(escapeHtml(s)){return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 
 function answer(btn, o, q){
   if (answered) return;
@@ -164,9 +165,9 @@ function answer(btn, o, q){
   const fb = $('feedback');
   fb.innerHTML =
     '<div class="res' + (o.ok ? '' : ' bad') + '">' +
-      '<p class="line">' + (o.ok ? 'صح ✔' : 'الإجابة الصح: ' + escapeHtml(arText(q.c))) + '</p>' +
+      '<p class="line">' + (o.ok ? 'صح ✔' : 'الإجابة الصح: ' + bidiMarks(escapeHtml(arText(q.c)))) + '</p>' +
       '<span class="pg">صفحة ' + arText(q.p) + '</span>' +
-      '<details><summary>ليه الإجابة دي؟</summary><p class="book">' + escapeHtml(arText(q.n)) + '</p></details>' +
+      '<details><summary>ليه الإجابة دي؟</summary><p class="book">' + bidiMarks(escapeHtml(arText(q.n))) + '</p></details>' +
     '</div>';
   log.push({q:q, chosen:(o.ok ? '' : o.t), ok:!!o.ok});
   $('next').disabled = false;
@@ -199,10 +200,10 @@ function showResult(){
       rv.innerHTML = wrong.map((w, i) => {
         const L0 = DATA.levels.filter(L => (L.q || []).indexOf(w.q) >= 0)[0] || {};
         return '<div class="res bad">' +
-          '<p class="line">' + ar(i+1) + '. ' + escapeHtml(arText(w.q.t)) + '</p>' +
-          '<p class="line">إجابتك: ' + escapeHtml(arText(w.chosen || '—')) + '</p>' +
-          '<p class="line">الصح: ' + escapeHtml(arText(w.q.c)) + '</p>' +
-          (L0.short ? '<span class="pg">' + escapeHtml(L0.short) + '</span> ' : '') +
+          '<p class="line">' + ar(i+1) + '. ' + bidiMarks(escapeHtml(arText(w.q.t))) + '</p>' +
+          '<p class="line">إجابتك: ' + bidiMarks(escapeHtml(arText(w.chosen || '—'))) + '</p>' +
+          '<p class="line">الصح: ' + bidiMarks(escapeHtml(arText(w.q.c))) + '</p>' +
+          (L0.short ? '<span class="pg">' + bidiMarks(escapeHtml(L0.short)) + '</span> ' : '') +
           (w.q.p ? '<span class="pg">صفحة ' + arText(w.q.p) + '</span>' : '') +
         '</div>';
       }).join('');
@@ -217,7 +218,7 @@ function buildCards(){
   shuffle(DATA.cards).forEach(c => {
     const el = document.createElement('div');
     el.className = 'flip';
-    el.innerHTML = '<div class="q">' + escapeHtml(arText(c.t)) + '</div><div class="a">' + escapeHtml(arText(c.a)) + '</div><div class="hint">اضغط للإجابة</div>';
+    el.innerHTML = '<div class="q">' + bidiMarks(escapeHtml(arText(c.t))) + '</div><div class="a">' + bidiMarks(escapeHtml(arText(c.a))) + '</div><div class="hint">اضغط للإجابة</div>';
     el.addEventListener('click', () => { el.classList.toggle('open'); el.querySelector('.hint').textContent = el.classList.contains('open') ? 'اضغط تاني لتخفيها' : 'اضغط للإجابة'; });
     box.appendChild(el);
   });
