@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ar"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>seed</title></head>
+<body style="font:14px monospace;padding:10px;background:#fff">
+<div id="o">seeding…</div>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var to = q.get('to') || '/continue-preview/home.html';
+  var reviewUrl = location.origin + '/continue-preview/review.html';
+  var n = 40;
+  var a = [];
+  for (var i = 0; i < n; i++) a.push(null);
+  a[0] = 3; a[1] = 1;                 // إجابتين: الأولى معدّلة (٣)، والتانية (١)
+  var now = Date.now();
+  try {
+    localStorage.setItem('mbl:v1', JSON.stringify({
+      u: reviewUrl, t: 'مراجعة يناير — اللغة العربية', k: 'j',
+      bk: 'g4-arabic-term1', n: n, ts: now
+    }));
+    localStorage.setItem('mbj:v1:g4-arabic-term1', JSON.stringify({
+      v: 1, n: n, a: a, i: 1, left: 2280, ts: now
+    }));
+    document.getElementById('o').textContent = 'seeded, going to ' + to;
+  } catch (e) {
+    document.getElementById('o').textContent = 'seed failed: ' + e.message;
+  }
+  setTimeout(function () { location.replace(to); }, 60);
+})();
+</script>
+</body></html>
