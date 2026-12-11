@@ -28,6 +28,12 @@
   }
   function rating(pct) { return pct >= 85 ? 3 : (pct >= 60 ? 2 : (pct > 0 ? 1 : 0)); }
 
+  /* ---- حفظ محلي: كل مراجعة ليها مفتاحها على الجهاز ---- */
+  var SKEY = 'mbj:v1:';
+  function lsGet(k) { try { var r = window.localStorage.getItem(k); return r ? JSON.parse(r) : null; } catch (e) { return null; } }
+  function lsSet(k, v) { try { window.localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+  function lsDel(k) { try { window.localStorage.removeItem(k); } catch (e) {} }
+
   var CSS = ''
     + '.mgnj-card{background:#fffbeb;border:3px solid #f59e0b;border-radius:20px;padding:14px 16px;margin:14px 0;box-shadow:0 6px 0 #b4530922}'
     + '.mgnj-card .mgnj-t{font-weight:900;font-size:1.12rem;color:#7c2d12;display:flex;align-items:center;gap:8px}'
@@ -66,6 +72,13 @@
     + '.mgnj-item .mgnj-qq{font-weight:800;line-height:1.9;margin:0 0 4px}'
     + '.mgnj-item .mgnj-aa{font-size:.92rem;line-height:1.8;margin:0}'
     + '.mgnj-item .mgnj-nn{font-size:.82rem;color:#4b5563;line-height:1.7;margin:4px 0 0}'
+    + '.mgnj-note{font-size:.85rem;color:#065f46;background:#ecfdf5;border:2px solid #a7f3d0;border-radius:12px;padding:7px 10px;margin:0 0 10px;line-height:1.7;font-weight:700}'
+    + '.mgnj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px;margin:6px 0 14px}'
+    + '.mgnj-chip{font:inherit;font-weight:900;min-height:44px;border-radius:12px;border:2px solid #e5e7eb;background:#fff;color:#6b7280;cursor:pointer}'
+    + '.mgnj-chip.on{border-color:#10b981;background:#ecfdf5;color:#065f46}'
+    + '.mgnj-chip.now{box-shadow:0 0 0 3px #fbbf24}'
+    + '.mgnj-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.82rem;color:#4b5563;margin:0 0 10px}'
+    + '.mgnj-legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-inline-end:5px;vertical-align:-1px}'
     + '.mgnj-hide{display:none!important}'
     + '@media (max-width:420px){.mgnj-body{padding:12px}.mgnj-q{font-size:1rem}}';
 
@@ -79,10 +92,21 @@
 
   function buildCard(bank) {
     var n = bank.questions.length;
+    var sv = lsGet(SKEY + bank.key);
+    var has = !!(sv && sv.v === 1 && sv.n === n && sv.a && sv.a.length === n);
+    var answered = 0;
+    if (has) { for (var z = 0; z < n; z++) if (sv.a[z] != null) answered++; }
     var c = el('div', 'mgnj-card');
+    var where = has ? Math.max(1, Math.min((sv.i | 0) + 1, n)) : 0;
     c.innerHTML = '<div class="mgnj-t"><span class="mgnj-s">★</span> مراجعة يناير — ' + esc(bank.subject || '') + '</div>'
-      + '<p class="mgnj-p">' + ar(n) + ' سؤال على كل دروس المنهج · ' + ar(bank.minutes) + ' دقيقة · تقييم بالنجوم في الآخر.</p>'
-      + '<div class="mgnj-r"><button type="button" class="mgnj-b mgnj-start">ابدأ المراجعة</button>'
+      + (has
+        ? '<p class="mgnj-p">وقفت عند سؤال ' + ar(where) + ' من ' + ar(n) + ' · جاوبت ' + ar(answered) + ' سؤال. إجاباتك محفوظة على الجهاز، وتقدر تكمّل من نفس المكان.</p>'
+        : '<p class="mgnj-p">' + ar(n) + ' سؤال على كل دروس المنهج · ' + ar(bank.minutes) + ' دقيقة · تقييم بالنجوم في الآخر.</p>')
+      + '<div class="mgnj-r">'
+      + (has
+        ? '<button type="button" class="mgnj-b mgnj-start">كمّل من سؤال ' + ar(where) + '</button>'
+          + '<button type="button" class="mgnj-b sec mgnj-fresh">ابدأ من الأول</button>'
+        : '<button type="button" class="mgnj-b mgnj-start">ابدأ المراجعة</button>')
       + (bank.pdf ? '<a class="mgnj-b sec" href="' + esc(bank.pdf) + '" download>🖨️ ورقة الأسئلة PDF</a>' : '')
       + '</div>';
     return c;
@@ -91,7 +115,15 @@
   function openExam(bank) {
     injectCSS();
     var Q = bank.questions, N = Q.length, total = bank.minutes * 60;
-    var idx = 0, left = total, timer = null, answers = new Array(N), done = false;
+    var SK = SKEY + bank.key;
+    var sv = lsGet(SK), resumed = false;
+    var answers = new Array(N), idx = 0, left = total, timer = null, done = false;
+    if (sv && sv.v === 1 && sv.n === N && sv.a && sv.a.length === N) {
+      answers = sv.a.slice();
+      idx = Math.max(0, Math.min(sv.i | 0, N - 1));
+      left = Math.max(0, Math.min(sv.left == null ? total : (sv.left | 0), total));
+      resumed = true;
+    }
 
     var ov = el('div', 'mgnj-ov');
     ov.setAttribute('role', 'dialog');
@@ -99,7 +131,7 @@
     var panel = el('div', 'mgnj-panel');
     var top = el('div', 'mgnj-top');
     var countPill = el('span', 'mgnj-pill', '');
-    var timerPill = el('span', 'mgnj-pill mgnj-timer', '⏱ ' + ar(bank.minutes) + ':٠٠');
+    var timerPill = el('span', 'mgnj-pill mgnj-timer', '');
     var closeBtn = el('button', 'mgnj-x', '✕');
     closeBtn.type = 'button';
     closeBtn.setAttribute('aria-label', 'إغلاق');
@@ -112,30 +144,63 @@
     document.body.appendChild(ov);
     document.body.style.overflow = 'hidden';
 
+    function answeredCount() { var c = 0; for (var i = 0; i < N; i++) if (answers[i] != null) c++; return c; }
+
+    /* الحفظ التلقائي: مع كل إجابة وكل تنقّل، وكل ١٠ ثواني، وعند القفل */
+    function save() {
+      if (done) return;
+      lsSet(SK, { v: 1, n: N, a: answers, i: idx, left: left, ts: Date.now() });
+      try {
+        window.localStorage.setItem('mbl:v1', JSON.stringify({
+          u: location.href.split('#')[0], t: 'مراجعة يناير — ' + (bank.subject || ''),
+          k: 'j', bk: bank.key, n: N, ts: Date.now()
+        }));
+      } catch (e) {}
+    }
+
+    function fmt(sec) {
+      var m = Math.floor(Math.max(0, sec) / 60), ss = Math.max(0, sec) % 60;
+      return '⏱ ' + ar(m) + ':' + (ss < 10 ? '٠' : '') + ar(ss);
+    }
+    function paintTimer() {
+      timerPill.textContent = fmt(left);
+      timerPill.className = 'mgnj-pill mgnj-timer' + (left <= 60 ? ' low' : '');
+    }
+    function startTimer() { if (timer === null && !done && left > 0) timer = setInterval(tick, 1000); }
+    function stopTimer() { if (timer) { clearInterval(timer); timer = null; } }
+
     function close() {
-      if (timer) { clearInterval(timer); timer = null; }
+      stopTimer();
+      save();
       document.body.style.overflow = '';
       if (ov.parentNode) ov.parentNode.removeChild(ov);
     }
     closeBtn.addEventListener('click', function () {
-      if (!done && !window.confirm('تقفل المراجعة؟ الإجابات هتضيع.')) return;
+      if (!done && !window.confirm('تقفل المراجعة؟ إجاباتك محفوظة على الجهاز وهتكمّل من نفس السؤال.')) return;
       close();
     });
 
+    /* المؤقت بيعد بس والصفحة مفتوحة وقدّام التلميذ؛ مع القفل بيقف ويتحفظ */
     function tick() {
       left--;
-      var m = Math.floor(Math.max(0, left) / 60), s = Math.max(0, left) % 60;
-      timerPill.textContent = '⏱ ' + ar(m) + ':' + (s < 10 ? '٠' : '') + ar(s);
-      timerPill.className = 'mgnj-pill mgnj-timer' + (left <= 60 ? ' low' : '');
-      if (left <= 0) { if (timer) { clearInterval(timer); timer = null; } finish(true); }
+      paintTimer();
+      if (left <= 0) { stopTimer(); finish(true); return; }
+      if (left % 10 === 0) save();
     }
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) { stopTimer(); save(); }
+      else if (!done) startTimer();
+    });
+    window.addEventListener('pagehide', function () { stopTimer(); save(); });
 
-    function renderQuestion() {
-      if (timer === null && !done) timer = setInterval(tick, 1000);
+    function renderQuestion(firstAfterResume) {
+      if (!done) startTimer();
       var q = Q[idx];
       countPill.textContent = 'سؤال ' + ar(idx + 1) + ' من ' + ar(N);
-      bar.style.width = Math.round((idx + 1) / N * 100) + '%';
-      var h = '<p class="mgnj-q">' + esc(arT(q.t)) + '</p><div class="mgnj-opts">';
+      bar.style.width = Math.round(answeredCount() / N * 100) + '%';
+      var h = '';
+      if (firstAfterResume) h += '<p class="mgnj-note">كمّلت من حيث وقفت — إجاباتك محفوظة على الجهاز.</p>';
+      h += '<p class="mgnj-q">' + esc(arT(q.t)) + '</p><div class="mgnj-opts">';
       for (var i = 0; i < q.o.length; i++) {
         h += '<button type="button" class="mgnj-opt' + (answers[idx] === i ? ' on' : '') + '" data-i="' + i + '">'
           + '<span class="mgnj-l">' + LET[i] + ')</span>' + esc(arT(q.o[i])) + '</button>';
@@ -143,6 +208,7 @@
       h += '</div><div class="mgnj-nav">'
         + (idx > 0 ? '<button type="button" class="mgnj-b sec mgnj-prev">السابق</button>' : '')
         + (idx < N - 1 ? '<button type="button" class="mgnj-b mgnj-next">التالي</button>' : '')
+        + '<button type="button" class="mgnj-b sec mgnj-list">مراجعة قبل التسليم</button>'
         + '<button type="button" class="mgnj-b sec mgnj-fin">تسليم وإنهاء</button>'
         + '</div>';
       body.innerHTML = h;
@@ -152,13 +218,48 @@
           answers[idx] = +this.getAttribute('data-i');
           var all = body.querySelectorAll('.mgnj-opt');
           for (var z = 0; z < all.length; z++) all[z].className = 'mgnj-opt' + (all[z] === this ? ' on' : '');
+          bar.style.width = Math.round(answeredCount() / N * 100) + '%';
+          save();
         });
       }
-      var nx = body.querySelector('.mgnj-next'); if (nx) nx.addEventListener('click', function () { idx++; renderQuestion(); });
-      var pv = body.querySelector('.mgnj-prev'); if (pv) pv.addEventListener('click', function () { idx--; renderQuestion(); });
+      var nx = body.querySelector('.mgnj-next'); if (nx) nx.addEventListener('click', function () { idx++; renderQuestion(); save(); });
+      var pv = body.querySelector('.mgnj-prev'); if (pv) pv.addEventListener('click', function () { idx--; renderQuestion(); save(); });
+      body.querySelector('.mgnj-list').addEventListener('click', function () { reviewScreen(); });
       body.querySelector('.mgnj-fin').addEventListener('click', function () {
-        var blank = 0;
-        for (var i2 = 0; i2 < N; i2++) if (answers[i2] == null) blank++;
+        var blank = N - answeredCount();
+        if (blank && !window.confirm('فيه ' + ar(blank) + ' سؤال مش متجاوب. تسلّم برضه؟')) return;
+        finish(false);
+      });
+      panel.scrollTop = 0;
+      ov.scrollTop = 0;
+    }
+
+    /* شاشة المراجعة قبل التسليم: كل سؤال ورقمه، المتجاوب بلون، ودوسة تروح له */
+    function reviewScreen() {
+      if (!done) startTimer();
+      var answered = answeredCount();
+      countPill.textContent = 'مراجعة قبل التسليم';
+      var h = '<p class="mgnj-msg">جاوبت ' + ar(answered) + ' من ' + ar(N) + ' · فاضل ' + ar(N - answered) + '</p>'
+        + '<div class="mgnj-legend"><span><i style="background:#10b981"></i>اتجاوب</span>'
+        + '<span><i style="background:#e5e7eb"></i>فاضل</span></div><div class="mgnj-grid">';
+      for (var i = 0; i < N; i++) {
+        h += '<button type="button" class="mgnj-chip' + (answers[i] != null ? ' on' : '') + (i === idx ? ' now' : '')
+          + '" data-q="' + i + '">' + ar(i + 1) + '</button>';
+      }
+      h += '</div><div class="mgnj-nav"><button type="button" class="mgnj-b mgnj-backq">رجوع للسؤال ' + ar(idx + 1) + '</button>'
+        + '<button type="button" class="mgnj-b mgnj-fin2">تسليم وإنهاء</button></div>';
+      body.innerHTML = h;
+      var chips = body.querySelectorAll('.mgnj-chip');
+      for (var k = 0; k < chips.length; k++) {
+        chips[k].addEventListener('click', function () {
+          idx = +this.getAttribute('data-q');
+          renderQuestion();
+          save();
+        });
+      }
+      body.querySelector('.mgnj-backq').addEventListener('click', function () { renderQuestion(); });
+      body.querySelector('.mgnj-fin2').addEventListener('click', function () {
+        var blank = N - answeredCount();
         if (blank && !window.confirm('فيه ' + ar(blank) + ' سؤال مش متجاوب. تسلّم برضه؟')) return;
         finish(false);
       });
@@ -169,7 +270,8 @@
     function finish(byTime) {
       if (done) return;
       done = true;
-      if (timer) { clearInterval(timer); timer = null; }
+      stopTimer();
+      lsDel(SK);
       var score = 0, per = {}, wrong = [];
       for (var i = 0; i < N; i++) {
         var q = Q[i], ok = answers[i] === q.a;
@@ -181,6 +283,11 @@
         if (!ok) wrong.push(i);
       }
       var pct = Math.round(score / N * 100), st = rating(pct);
+      lsSet('mbj:res:' + bank.key, { score: score, n: N, pct: pct, ts: Date.now() });
+      try {
+        var _rec = JSON.parse(window.localStorage.getItem('mbl:v1') || 'null');
+        if (_rec && _rec.bk === bank.key) window.localStorage.removeItem('mbl:v1');
+      } catch (e) {}
       countPill.textContent = 'النتيجة';
       var used = total - Math.max(0, left);
       timerPill.textContent = byTime ? '⌛ خلص الوقت' : '⏱ ' + ar(Math.floor(used / 60)) + ':' + (used % 60 < 10 ? '٠' : '') + ar(used % 60);
@@ -216,8 +323,8 @@
       body.innerHTML = h;
       body.querySelector('.mgnj-again').addEventListener('click', function () {
         idx = 0; left = total; answers = new Array(N); done = false;
-        timerPill.textContent = '⏱ ' + ar(bank.minutes) + ':٠٠';
-        timerPill.className = 'mgnj-pill mgnj-timer';
+        lsDel(SK);
+        paintTimer();
         renderQuestion();
       });
       body.querySelector('.mgnj-close2').addEventListener('click', close);
@@ -229,7 +336,8 @@
       ov.scrollTop = 0;
     }
 
-    renderQuestion();
+    paintTimer();
+    renderQuestion(resumed);
   }
 
   function mountAll() {
@@ -247,6 +355,17 @@
         var card = buildCard(bank);
         host.appendChild(card);
         card.querySelector('.mgnj-start').addEventListener('click', function () { openExam(bank); });
+        var fresh = card.querySelector('.mgnj-fresh');
+        if (fresh) fresh.addEventListener('click', function () {
+          if (!window.confirm('تبدأ من الأول؟ إجاباتك المحفوظة هتتشال.')) return;
+          lsDel(SKEY + bank.key);
+          openExam(bank);
+        });
+        /* الشريط بيبعت #mbj عشان المراجعة تفتح على طول */
+        if (/[?&]mbj=1/.test(location.search) || location.hash === '#mbj') {
+          try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+          openExam(bank);
+        }
       })(hosts[i]);
     }
   }

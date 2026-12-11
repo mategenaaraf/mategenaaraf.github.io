@@ -11,6 +11,7 @@
 <h1>الصف الرابع الابتدائي</h1>
 <p class="sub">مواد الصف الرابع الابتدائي بس — اختر المادة:</p>
 <div class="note">نسخة تجريبية: الأسئلة تحتاج مراجعة معلم قبل الاستخدام، وتقسيم الشهور اقتراحنا وليس رسميًا.</div>
+<div id="mbContinue"></div>
 <div class="trk">المسار: <b id="trkName">أزهر</b><button class="trkbtn" id="trkChg" type="button">تغيير المسار</button></div><div id="subjList">
 <a class="card" href="exam/index.html" style="background:#fef3c7;border:2px solid #f59e0b"><b>🎯 امتحان مجمّع — كل المواد</b><small>٤٥ سؤالًا من ٩ مواد، بالنجوم على نتيجتك</small></a>
 <a class="card" href="../../azhar/grade4/arabic/term1/index.html" data-a="../../azhar/grade4/arabic/term1/index.html" data-m="../../ministry/grade4/arabic/term1/index.html" style="border:2px solid #f59e0b"><b>مراجعة يناير — اللغة العربية</b><small>ترم أول · ٤٠ سؤال</small></a>
@@ -49,4 +50,22 @@ sheet(function(){var t=get();location.href=(t==='min')?a.getAttribute('data-m'):
 var B=document.getElementById('trkChg');
 if(B){B.onclick=function(){sheet(null);};}
 apply();
-var any=document.querySelectorAll('#subjList a[data-m]').length;var trk=document.querySelector('.trk');if(trk&&!any)trk.style.display='none';})();</script></body></html>
+var any=document.querySelectorAll('#subjList a[data-m]').length;var trk=document.querySelector('.trk');if(trk&&!any)trk.style.display='none';})();</script><script src="/site/continue-bar.js" defer></script>
+<script>
+(function(){
+  function wire(){
+    var L=document.getElementById('subjList');
+    if(!L||!window.MBContinue)return;
+    var g=(location.pathname.match(/grade([0-9]+)/)||[])[1]||'';
+    L.addEventListener('click',function(e){
+      var a=e.target.closest?e.target.closest('a.card'):null; if(!a)return;
+      var b=a.querySelector('b'), sm=a.querySelector('small');
+      var t=(b?b.textContent:'').trim()+(sm?' · '+sm.textContent.trim():'');
+      var h=a.getAttribute('href')||'';
+      try{window.MBContinue.record({u:a.href,t:t,k:(h.indexOf('exam/')>=0?'e':'p'),g:g,ts:Date.now()});}catch(x){}
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',wire); else wire();
+})();
+</script>
+</body></html>
