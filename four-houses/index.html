@@ -258,6 +258,29 @@ body.hasbar .sndbtn,body.hasbar .mbtn{bottom:calc(94px + env(safe-area-inset-bot
 .qbox{animation:qIn .32s cubic-bezier(.2,.9,.3,1.15)}
 @keyframes qIn{from{opacity:0;transform:translateY(10px) scale(.985)}}
 @media (min-width:820px){.wrap{max-width:600px}.qq{font-size:1.3rem}.opt{min-height:64px;font-size:1.12rem}.hero h1{font-size:2.6rem}.ladder{max-width:520px;margin-inline:auto}}
+
+/* ===== PREVIEW v1: انتقالات ناعمة + شريط تقدم + احتفال فوز ===== */
+.screen{animation:none}
+.screen.in-fwd{animation:inFwd .34s cubic-bezier(.2,.85,.25,1) both}
+.screen.in-back{animation:inBack .34s cubic-bezier(.2,.85,.25,1) both}
+.screen.out-fwd{animation:outFwd .15s ease-in forwards;pointer-events:none}
+.screen.out-back{animation:outBack .15s ease-in forwards;pointer-events:none}
+@keyframes inFwd{from{opacity:0;transform:translateY(18px) scale(.99)}to{opacity:1;transform:none}}
+@keyframes inBack{from{opacity:0;transform:translateY(-18px) scale(.99)}to{opacity:1;transform:none}}
+@keyframes outFwd{to{opacity:0;transform:translateY(-14px) scale(.985)}}
+@keyframes outBack{to{opacity:0;transform:translateY(14px) scale(.985)}}
+.pbar{position:relative;height:10px;border-radius:99px;background:rgba(255,255,255,.16);overflow:hidden;margin:0 0 6px;box-shadow:inset 0 1px 2px rgba(0,0,0,.35)}
+.pbar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--acc),#fff);transition:width .6s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 10px var(--acc)}
+.pbar .tick{position:absolute;top:0;bottom:0;width:2px;background:rgba(0,0,0,.45)}
+.pcap{display:flex;justify-content:space-between;gap:8px;font-size:.78rem;font-weight:700;color:#ffeec2;opacity:.92;margin:0 2px 10px}
+.pcap b{color:#9dffc9}
+.winhead{margin:0 auto 12px;max-width:340px;background:linear-gradient(160deg,#f2c14e,#cf8a14);color:#2a1f05;border-radius:18px;padding:12px 14px;font-weight:900;box-shadow:0 12px 28px rgba(0,0,0,.35);animation:winHead .7s cubic-bezier(.2,.9,.25,1.35) both}
+.winhead .wt{display:block;font-size:2.4rem;line-height:1;margin-bottom:4px;animation:wtSpin 1.1s ease-in-out}
+.winhead b{display:block;font-size:1.14rem;line-height:1.4}
+.winhead small{display:block;font-weight:700;font-size:.82rem;opacity:.75;margin-top:3px}
+@keyframes winHead{from{opacity:0;transform:translateY(-14px) scale(.8)}to{opacity:1;transform:none}}
+@keyframes wtSpin{0%{transform:scale(.4) rotate(-25deg)}60%{transform:scale(1.15) rotate(6deg)}100%{transform:scale(1) rotate(0)}}
+@media (prefers-reduced-motion:reduce){.screen.in-fwd,.screen.in-back,.screen.out-fwd,.screen.out-back{animation:none}.winhead,.winhead .wt{animation:none}.pbar i{transition:none}}
 </style>
 </head>
 <body data-house="">
@@ -411,28 +434,53 @@ function toast(t){const d=document.createElement('div');d.className='toast';d.te
 function floatPts(txt,el){const r=el.getBoundingClientRect(),d=document.createElement('div');d.className='pts';d.textContent=txt;d.style.left=(r.left+r.width/2-20)+'px';d.style.top=(r.top)+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),1000)}
 
 function stopTimer(){if(tId){clearInterval(tId);tId=null}}
+
+/* ===== PREVIEW v1: انتقال ناعم بين الشاشات + شريط تقدم + احتفال فوز ===== */
+let mountTok=0;
+const calmNow=()=>document.body.classList.contains('calm')||!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+function mount(html,dir,cb){
+  const tok=++mountTok;
+  const cur=app.querySelector('.screen');
+  const paint=()=>{
+    if(tok!==mountTok)return;
+    app.innerHTML=html;
+    const s=app.querySelector('.screen');
+    if(s&&cur&&!calmNow())s.classList.add(dir==='back'?'in-back':'in-fwd');
+    if(cb)cb();
+  };
+  if(cur&&!calmNow()){cur.classList.add(dir==='back'?'out-back':'out-fwd');setTimeout(paint,150)}
+  else paint();
+}
+function pbarHTML(){
+  const n=round.length,done=idx+1,pct=Math.round(done/n*100),ok=answers.filter(Boolean).length,left=n-done;
+  const cap=left<=0?'آخر سؤال':('متبقي '+AR(left)+' '+((left>=3&&left<=10)?'أسئلة':'سؤال'));
+  const ticks=mode.ladder?SAFE.map(i=>`<span class="tick" style="right:${Math.round((i+1)/n*100)}%"></span>`).join(''):'';
+  return `<div class="pbar" role="progressbar" aria-label="تقدم الجولة" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${done}"><i id="pbf" data-w="${pct}"></i>${ticks}</div>
+  <div class="pcap"><span>${cap}</span><span><b id="pcapok">✓ ${AR(ok)}</b> صح</span></div>`;
+}
+function paintPbar(){const f=document.getElementById('pbf');if(!f)return;const w=f.dataset.w;f.style.width='0%';requestAnimationFrame(()=>requestAnimationFrame(()=>{if(f.isConnected)f.style.width=w+'%'}))}
+function winHead(txt,sub){return `<div class="winhead"><span class="wt">🏆</span><b>${txt}</b><small>${sub}</small></div>`}
 function home(){
   hideBar();stopTimer();mode=null;house=null;setHouse('');
-  app.innerHTML=`<div class="screen hero"><div class="logo"><span class="moon">🌙</span></div><h1>البيوت الأربعة</h1>
+  mount(`<div class="screen hero"><div class="logo"><span class="moon">🌙</span></div><h1>البيوت الأربعة</h1>
   <div class="sub">بنك ${AR(Object.keys(HOUSES).filter(k=>k!=='all').reduce((n,k)=>n+HOUSES[k].questions.length,0))} سؤالًا موثّقًا — أربعة بيوت، كل بيت له عالمه. اختر سن اللاعب وبيته، واكسب النقاط قبل ما الوقت يخلص، وابنِ سلسلة إجابات صحيحة 🔥</div>
   <h2 class="sec">اختر سن اللاعب</h2>
   <div class="grid modes">${MODES.map((m,i)=>m.ladder?'':`<button type="button" class="card" onclick="pickMode(${i})"><span class="ic">${m.icon}</span>${m.label}<small>${m.sub}</small></button>`).join('')}</div>
   <h2 class="sec">وضع خاص للعائلة</h2>
   <div class="grid fam">${MODES.map((m,i)=>m.ladder?`<button type="button" class="card" onclick="pickMode(${i})"><span class="ic">${m.icon}</span>${m.label}<small>${m.sub}</small></button>`:'').join('')}</div>
   <div id="inst"></div>
-  <div class="disc">مصادر الأسئلة من صفحة دار الإفتاء المصرية وصفحة الأزهر الرسمية وصفحات وزارة الأوقاف المصرية وكتب مذكورة بعنوانها (منها رياض الصالحين) ومشروع المصحف الإلكتروني بجامعة الملك سعود (الأسئلة المأخوذة من بعض الكتب موسومة «مصدر غير رسمي»). اللعبة تعليمية وليست فتوى. مستويات الأسئلة تصنيف تحريري. الجولة بتتحفظ على الجهاز ده بس.</div>${COPY}</div>`;
-  paintInst();
+  <div class="disc">مصادر الأسئلة من صفحة دار الإفتاء المصرية وصفحة الأزهر الرسمية وصفحات وزارة الأوقاف المصرية وكتب مذكورة بعنوانها (منها رياض الصالحين) ومشروع المصحف الإلكتروني بجامعة الملك سعود (الأسئلة المأخوذة من بعض الكتب موسومة «مصدر غير رسمي»). اللعبة تعليمية وليست فتوى. مستويات الأسئلة تصنيف تحريري. الجولة بتتحفظ على الجهاز ده بس.</div>${COPY}</div>`,'back',paintInst);
 }
-function pickMode(i){
+function pickMode(i,dir){
   hideBar();Snd.tap();stopTimer();setHouse('');
   mode=MODES[i];
   const keys=mode.ladder?['all','ibadat','sira','quran','hadith']:['ibadat','sira','quran','hadith'];
   let best={};try{best=JSON.parse(localStorage.getItem('bh_best')||'{}')}catch(e){}
-  app.innerHTML=`<div class="screen"><h1>${mode.icon} ${mode.label}</h1><div class="sub">اختار البيت</div>
+  mount(`<div class="screen"><h1>${mode.icon} ${mode.label}</h1><div class="sub">اختار البيت</div>
   <div class="note">${mode.note}</div>
   <div class="grid houses">${keys.map(k=>{const h=HOUSES[k];const n=h.questions.filter(q=>mode.levels.includes(q.lvl)).length;const b=best[mode.id+'_'+k];
     return `<button type="button" class="card hcard" style="--hc:${h.color}" onclick="enterHouse(this,'${k}')"><span class="ic">${houseIcon(k)}</span>${h.name}<small>${h.desc}</small><small>${AR(n)} من ${AR(h.questions.length)} سؤالًا في مسارك</small>${b!=null?`<small>🏆 أفضل نتيجة: ${AR(b)}</small>`:''}</button>`}).join('')}</div>
-  <button class="btn outline" onclick="home()">رجوع</button></div>`;
+  <button class="btn outline" onclick="home()">رجوع</button></div>`,dir==='back'?'back':'fwd');
 }
 function enterHouse(el,k){Snd.whoosh();el.classList.add('go');setTimeout(()=>pickHouse(k),320)}
 function pickHouse(k){
@@ -464,7 +512,7 @@ function renderQ(sw){
   const q=round[idx];
   hideBar();clearFx();
   const scoreTxt=mode.ladder?AR((idx>0?LADDER[idx-1]:0).toLocaleString('en-US')):AR(points);
-  app.innerHTML=`<div class="screen">
+  mount(`<div class="screen">
    <div class="hud">
     <div class="timer" id="tm"><svg width="46" height="46" viewBox="0 0 54 54"><circle class="bgc" cx="27" cy="27" r="22"/><circle class="fg" id="tfg" cx="27" cy="27" r="22" stroke-dasharray="${R}" stroke-dashoffset="0"/></svg><b id="tnum">${AR(mode.time)}</b></div>
     <div class="hgroup">
@@ -474,16 +522,15 @@ function renderQ(sw){
     </div>
    </div>
    <div class="qhead"><span class="qh1"><button class="qexit" onclick="quitRound()" aria-label="إنهاء الجولة">✕</button>${HOUSES[house].name}</span><span>${mode.ladder?`الخطوة ${AR(idx+1)} · ${AR(LADDER[idx].toLocaleString('en-US'))} نقطة`:'&nbsp;'}</span></div>
-   ${stepperHTML()}
+   ${pbarHTML()}
    ${mode.ladder?lifeHTML():''}
    <div class="qbox" id="qb">
     <div class="qq">${q.q}</div>
     ${q.order.map((oi,pos)=>`<button class="opt" id="o${pos}" onclick="pick(${pos})"><span class="idx">${AR(pos+1)}</span><span class="txt">${q.o[oi]}</span><span class="mk"></span></button>`).join('')}
     <div id="ex" class="hidden"></div>
-   </div></div>`;
-  startTimer();
+   </div></div>`,`fwd`,()=>{paintPbar();startTimer()});
 }
-function quitRound(){if(confirm('تسيب الجولة وترجع تختار من جديد؟')){hideBar();pickMode(MODES.indexOf(mode))}}
+function quitRound(){if(confirm('تسيب الجولة وترجع تختار من جديد؟')){hideBar();pickMode(MODES.indexOf(mode),'back')}}
 function startTimer(){
   stopTimer();tTotal=mode.time;tLeft=tTotal;tStart=Date.now();
   tId=setInterval(()=>{
@@ -518,6 +565,7 @@ function reveal(pos,ok,timedOut){
   if(stkn)stkn.textContent=AR(streak);
   if(stk){stk.classList.toggle('hot',streak>=2);stk.classList.toggle('hide0',streak<2)}
   const sc=document.getElementById('score');if(sc)sc.textContent=AR(points);
+  const pk=document.getElementById('pcapok');if(pk)pk.textContent='✓ '+AR(answers.filter(Boolean).length);
   const lastQ=idx+1>=round.length||(mode.ladder&&!ok);
   showBar(lastQ?'شوف نتيجتك':'السؤال التالي',lastQ?(mode.ladder?'ladderEnd()':'result()'):'goNext()',ok&&!lastQ);
   requestAnimationFrame(()=>{try{
@@ -556,15 +604,15 @@ function ladderEnd(){
   if(reached>=1)Snd.finish();else Snd.sad();
   if(won){confetti(200,20);setTimeout(()=>confetti(120,18),600)}else if(reached>=5)confetti(80,14);
   const misses=round.filter((q,i)=>answers[i]===false);
-  app.innerHTML=`<div class="screen"><div class="result"><div class="stars">${[0,1,2].map(i=>`<span class="${i<(won?3:reached>=10?2:reached>=5?1:0)?'':'off'}" style="animation-delay:${.3+i*.35}s">⭐</span>`).join('')}</div>
+  mount(`<div class="screen"><div class="result">${won?winHead('وصلت للقمة!','رحلة معرفة كاملة'):''}<div class="stars">${[0,1,2].map(i=>`<span class="${i<(won?3:reached>=10?2:reached>=5?1:0)?'':'off'}" style="animation-delay:${.3+i*.35}s">⭐</span>`).join('')}</div>
    <div class="big">${won?'🏆 وصلت للقمة!':AR(reached)+' من ١٥ خطوة'}</div>
    <div class="prize">${AR(prize.toLocaleString('en-US'))} نقطة</div>
    <p>${won?'رحلة معرفة كاملة، ما شاء الله!':prize>0?'ثبّتّ نقاطك عند آخر محطة آمنة.':'جرّب رحلة جديدة، الأسئلة بتتغير كل مرة.'}</p>
    ${reached>0?`<button class="btn share" onclick="shareFH('l',${won?15:reached})">شارك نتيجتك</button><button class="btn share" onclick="shareImgFH('l',${won?15:reached})">شارك صورة النتيجة</button><button class="btn outline" onclick="shareFB()">فيسبوك</button>`:''}
    <button class="btn" onclick="pickHouse(house)">رحلة جديدة</button>
-   <button class="btn outline" onclick="pickMode(MODES.indexOf(mode))">المسارات</button>
+   <button class="btn outline" onclick="pickMode(MODES.indexOf(mode),'back')">المسارات</button>
    <button class="btn outline" onclick="home()">البداية</button></div>
-   ${mode.ladder?ladderMapHTML():''}${misses.map(q=>`<div class="miss"><b>${q.q}</b><br>الصحيح: ${q.o[q.a]}<br>${q.ex} — ${SRC(q)}</div>`).join('')}<div class="foot">اللعبة تعليمية وليست فتوى</div>${COPY}</div>`;
+   ${mode.ladder?ladderMapHTML():''}${misses.map(q=>`<div class="miss"><b>${q.q}</b><br>الصحيح: ${q.o[q.a]}<br>${q.ex} — ${SRC(q)}</div>`).join('')}<div class="foot">اللعبة تعليمية وليست فتوى</div>${COPY}</div>`,'fwd');
   try{const b=JSON.parse(localStorage.getItem('bh_best')||'{}');const key='ladder_'+house;if(!b[key]||prize>b[key]){b[key]=prize;localStorage.setItem('bh_best',JSON.stringify(b))}}catch(e){}
 }
 function goNext(){hideBar();Snd.next();idx++;picked=-1;renderQ()}
@@ -577,14 +625,14 @@ function result(){
   const msg=score===n?(kids?'بطل! جاوبت صح على كل الأسئلة 🌟':'جولة كاملة! جرّب بيتًا تانيًا.')
     :ratio>=.5?'نتيجة حلوة. راجع اللي فاتك تحت.':(kids?'كل غلطة بتعلمنا حاجة جديدة. جرّب تاني!':'البيوت التانية مستنياك، وكل غلطة اتصححت بمرجعها.');
   const misses=round.filter((q,i)=>!answers[i]);
-  app.innerHTML=`<div class="screen"><div class="result"><div class="stars">${[0,1,2].map(i=>`<span class="${i<st?'':'off'}" style="animation-delay:${.3+i*.35}s">⭐</span>`).join('')}</div>
+  mount(`<div class="screen"><div class="result">${st>=2?winHead(st===3?'ما شاء الله! جولة كاملة':'برافو!',st===3?'كل الأسئلة صح':AR(score)+' من '+AR(n)+' صح'):''}<div class="stars">${[0,1,2].map(i=>`<span class="${i<st?'':'off'}" style="animation-delay:${.3+i*.35}s">⭐</span>`).join('')}</div>
    <div class="big" id="cnt">${AR(score)} من ${AR(n)}</div><p>${msg}</p>
    <div class="res-stats"><div class="pill">⭐ النقاط: ${AR(points)}</div><div class="pill">🔥 أطول سلسلة: ${AR(bestStreak)}</div></div>
    ${score>0?`<button class="btn share" onclick="shareFH('n',${score},${n})">شارك نتيجتك</button><button class="btn share" onclick="shareImgFH('n',${score},${n})">شارك صورة النتيجة</button><button class="btn outline" onclick="shareFB()">فيسبوك</button>`:''}
    <button class="btn" onclick="pickHouse(house)">العب تاني</button>
-   <button class="btn outline" onclick="pickMode(MODES.indexOf(mode))">البيوت</button>
+   <button class="btn outline" onclick="pickMode(MODES.indexOf(mode),'back')">البيوت</button>
    <button class="btn outline" onclick="home()">البداية</button></div>
-   ${mode.ladder?ladderMapHTML():''}${misses.map(q=>`<div class="miss"><b>${q.q}</b><br>الصحيح: ${q.o[q.a]}<br>${q.ex} — ${SRC(q)}</div>`).join('')}<div class="foot">اللعبة تعليمية وليست فتوى</div>${COPY}</div>`;
+   ${mode.ladder?ladderMapHTML():''}${misses.map(q=>`<div class="miss"><b>${q.q}</b><br>الصحيح: ${q.o[q.a]}<br>${q.ex} — ${SRC(q)}</div>`).join('')}<div class="foot">اللعبة تعليمية وليست فتوى</div>${COPY}</div>`,'fwd');
   try{const best=JSON.parse(localStorage.getItem('bh_best')||'{}');const key=mode.id+'_'+house;
     if(!best[key]||score>best[key]){best[key]=score;localStorage.setItem('bh_best',JSON.stringify(best));}}catch(e){}
 }
