@@ -32,8 +32,11 @@ def lesson_banks_count():
 def religion_bank_count():
     """Number of questions in the religion bank (azhari-saghir/rel.js -> window.REL.D)."""
     p = os.path.join(REPO, 'azhari-saghir/rel.js')
+    # same filter the study app uses: drop EXCL (retired grade-6 bank) and type 'o' items
     js = ("global.window=globalThis;eval(require('fs').readFileSync(%s,'utf8'));"
-          "console.log((window.REL&&window.REL.D)?window.REL.D.length:0);" % json.dumps(p))
+          "var D=window.REL.D,EX=new Set();"
+          "D.forEach(function(d,i){if(d[0]===6&&!(typeof d[6]==='string'&&d[6].indexOf('\u0645\u0646 \u0627\u0644\u0643\u062a\u0627\u0628')===0))EX.add(i)});"
+          "console.log(D.filter(function(d,i){return !EX.has(i)&&d[2]!=='o'}).length);" % json.dumps(p))
     f = tempfile.NamedTemporaryFile('w', suffix='.js', delete=False, encoding='utf-8')
     f.write(js); f.close()
     try:
