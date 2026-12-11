@@ -191,7 +191,7 @@ main{position:relative;max-width:620px;margin:-48px auto 0;padding:0 12px 26px}
       <span class="ic"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="9" cy="9" r="1.35" fill="currentColor" stroke="none"/><circle cx="15" cy="15" r="1.35" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.35" fill="currentColor" stroke="none"/></svg></span>
       <span class="tx"><h3>ألعاب</h3><p>البيوت الأربعة ورحلة المعرفة — ألعاب للعائلة</p></span>
       <span class="go"><span class="chip" data-c="games">٢ لعبة</span><span class="arw"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span></span>
-    </a><a class="tile" href="cards/tools.html" style="background:linear-gradient(135deg,#0e5a63,#073f46)">
+    </a><a class="tile" id="tools" href="cards/tools.html" style="background:linear-gradient(135deg,#0e5a63,#073f46)">
       <span class="ic"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M15.5 3.6a5.2 5.2 0 0 0-4.2 8.1L4 19l1 1 7.3-7.3a5.2 5.2 0 0 0 8.1-4.2l-3 3-3-3 3-3z"/></svg></span>
       <span class="tx"><h3>أدوات مجانية</h3><p>للسيرة الذاتية والمقابلات، الديون والفواتير، المرتب والزكاة، المذاكرة، وحاسبة الميراث</p></span>
       <span class="go"><span class="chip" data-c="tools" id="toolChip">١٩ أداة</span><span class="arw"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span></span>
@@ -276,7 +276,7 @@ function tick(){
     el.classList.toggle('on',k[0]===ni.key);});
   var H=$('hdate'),G=$('gdate'),dt=new Date(Date.UTC(cn.y,cn.m-1,cn.d));
   if(G){try{G.textContent=new Intl.DateTimeFormat('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(dt)}catch(e){G.textContent=cn.d+'/'+cn.m+'/'+cn.y}}
-  if(H){try{H.textContent=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(dt)+' هـ'}catch(e){}}
+  if(H){try{H.textContent=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(dt)}catch(e){}}
 }
 tick();setInterval(tick,1000);
 })();
