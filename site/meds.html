@@ -303,9 +303,9 @@ document.getElementById('medList').addEventListener('click',function(e){
   var b=e.target.closest('button[data-act]'); if(!b) return;
   var id=b.closest('.med').getAttribute('data-id'), m=S.meds.filter(function(x){ return x.id===id; })[0]; if(!m) return;
   var act=b.getAttribute('data-act'), t=b.getAttribute('data-t'), ds=todayStr();
-  if(act==='taken'){ m.log=m.log||{}; m.log[doseKey(ds,t)]='taken'; m.left=Math.max(0,(Number(m.left)||0)-(Number(m.perDose)||1)); save(); toast('تم — سجلناها خدتها'); }
+  if(act==='taken'){ m.log=m.log||{}; var kt=doseKey(ds,t); m.log[kt]='taken'; var b4=Number(m.left)||0, aft=Math.max(0,b4-(Number(m.perDose)||1)); m.left=aft; m.debit=m.debit||{}; m.debit[kt]=b4-aft; save(); toast('تم — سجلناها خدتها'); }
   else if(act==='missed'){ m.log=m.log||{}; m.log[doseKey(ds,t)]='missed'; save(); toast('اتسجلت إنها اتفوّتت'); }
-  else if(act==='undo'){ if(m.log) delete m.log[doseKey(ds,t)]; save(); toast('اتراجعت'); }
+  else if(act==='undo'){ var ku=doseKey(ds,t); if(m.debit&&m.debit[ku]!=null){ m.left=(Number(m.left)||0)+Number(m.debit[ku]); delete m.debit[ku]; } if(m.log) delete m.log[ku]; save(); toast('اتراجعت'); }
   else if(act==='add'){ var v=prompt('زوّد كام '+(m.unit||'قرص')+' على العدد؟','10'); if(v===null) return; var n=Number(v); if(!isFinite(n)||n<=0){ toast('اكتب رقم صحيح'); return; } m.left=(Number(m.left)||0)+n; m.total=(Number(m.total)||0)+n; save(); toast('اتزود العدد'); }
   else if(act==='del'){ if(!confirm('تمسح دواء «'+m.name+'»؟')) return; S.meds=S.meds.filter(function(x){ return x.id!==id; }); save(); toast('اتمسح'); }
   renderMeds(); fillOwnerSelect();
