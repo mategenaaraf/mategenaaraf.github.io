@@ -2,7 +2,6 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#065f46">
 <meta name="description" content="٣١٤ سؤال اختيار من متعدد في اللغة الإنجليزية (المستوى الرفيع)، مع نص الكتاب ورقم الصفحة بعد كل إجابة، و٣١٤ بطاقة مراجعة. ٤ وحدات: Migration · Human Values · Space · Sports.">
@@ -122,7 +121,7 @@ const MIXED_N = 25;
 
 const $ = id => document.getElementById(id);
   const LTR = !!(DATA && DATA.ltr);
-  const T = v => LTR ? bidiMarks(escapeHtml(String(v == null ? '' : v))) : bidiMarks(escapeHtml(arText(v)));
+  const T = v => LTR ? escapeHtml(String(v == null ? '' : v)) : escapeHtml(arText(v));
 
 function renderQuestion(){
   answered = false;
@@ -150,8 +149,7 @@ function renderQuestion(){
   });
 }
 
-function bidiMarks(h){return String(h).replace(/\(([أإآبجد])\)/g,'<bdi>($1)</bdi>');}
-function bidiMarks(escapeHtml(s)){return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function escapeHtml(s){return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 
 function answer(btn, o, q){
   if (answered) return;
@@ -208,7 +206,7 @@ function showResult(){
           '<p class="line" dir="' + (LTR ? 'auto' : 'rtl') + '">' + ar(i+1) + '. ' + T(w.q.t) + '</p>' +
           '<p class="line" dir="' + (LTR ? 'auto' : 'rtl') + '">إجابتك: ' + T(w.chosen || '—') + '</p>' +
           '<p class="line" dir="' + (LTR ? 'auto' : 'rtl') + '">الصح: ' + T(w.q.c) + '</p>' +
-          (L0.short ? '<span class="pg">' + bidiMarks(escapeHtml(L0.short)) + '</span> ' : '') +
+          (L0.short ? '<span class="pg">' + escapeHtml(L0.short) + '</span> ' : '') +
           (w.q.p ? '<span class="pg">صفحة ' + arText(w.q.p) + '</span>' : '') +
         '</div>';
       }).join('');
@@ -223,7 +221,7 @@ function buildCards(){
   shuffle(DATA.cards).forEach(c => {
     const el = document.createElement('div');
     el.className = 'flip';
-    el.innerHTML = '<div class="q">' + bidiMarks(escapeHtml(arText(c.t))) + '</div><div class="a">' + bidiMarks(escapeHtml(arText(c.a))) + '</div><div class="hint">اضغط للإجابة</div>';
+    el.innerHTML = '<div class="q">' + escapeHtml(arText(c.t)) + '</div><div class="a">' + escapeHtml(arText(c.a)) + '</div><div class="hint">اضغط للإجابة</div>';
     el.addEventListener('click', () => { el.classList.toggle('open'); el.querySelector('.hint').textContent = el.classList.contains('open') ? 'اضغط تاني لتخفيها' : 'اضغط للإجابة'; });
     box.appendChild(el);
   });
@@ -287,7 +285,7 @@ buildTabs();
 renderQuestion();
 </script>
 <script>function mbClear(){try{localStorage.removeItem('mbGrade');}catch(e){}}(function(){try{localStorage.setItem('mbStage','a');localStorage.setItem('mbGrade','2');}catch(e){}})();</script>
-  <script src="/mozakra-belaaba/preview/banks/january/sec2-eng-term1-azhar.js" defer></script>
+  <script src="/banks/january/sec2-eng-term1-azhar.js" defer></script>
   <script src="/site/january-review.js" defer></script>
 </body>
 </html>
