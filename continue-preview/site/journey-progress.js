@@ -73,6 +73,7 @@
     var t = e.target;
     while (t && t !== document) {
       if (t.classList && t.classList.contains('opt')) { setTimeout(onAnswer, 0); return; }
+      if (t.id === 'next') { setTimeout(function () { save({ l: levelIndex(), i: qIndex() }); }, 0); return; }
       t = t.parentNode;
     }
   }, true);
