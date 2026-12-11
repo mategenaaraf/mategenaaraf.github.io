@@ -55,6 +55,10 @@
     return s;
   }
 
+  function inMixed() { try { return (typeof mixed !== 'undefined') && !!mixed; } catch (e) { return false; } }
+  function qCount() { try { return (typeof qs !== 'undefined' && qs) ? qs.length : 0; } catch (e) { return 0; } }
+
+  // بعد الإجابة: الموقع اللي يترجع له هو السؤال اللي بعده، مش اللي اتجاوب
   function onAnswer() {
     try {
       var q = document.getElementById('qtxt');
@@ -64,8 +68,19 @@
         s.h.push(h);
         if (s.h.length > MAXH) s.h = s.h.slice(-MAXH);
       }
-      save({ h: s.h, l: levelIndex(), i: qIndex() });
+      var patch = { h: s.h };
+      if (!inMixed()) {
+        var i = qIndex(), n = qCount();
+        patch.l = levelIndex();
+        patch.i = (i >= 0 && n && i + 1 < n) ? (i + 1) : i;
+      }
+      save(patch);
     } catch (e) {}
+  }
+
+  // أي انتقال (زر التالي أو تغيير المستوى): سجّل المكان الجديد
+  function onMove() {
+    try { if (inMixed()) return; save({ l: levelIndex(), i: qIndex() }); } catch (e) {}
   }
 
   // أي دوسة على اختيار في أي صفحة مادة
@@ -73,7 +88,15 @@
     var t = e.target;
     while (t && t !== document) {
       if (t.classList && t.classList.contains('opt')) { setTimeout(onAnswer, 0); return; }
-      if (t.id === 'next') { setTimeout(function () { save({ l: levelIndex(), i: qIndex() }); }, 0); return; }
+      t = t.parentNode;
+    }
+  }, true);
+
+  // زر «التالي» وتابات المستويات
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    while (t && t !== document) {
+      if (t.id === 'next' || (t.classList && t.classList.contains('tab'))) { setTimeout(onMove, 0); return; }
       t = t.parentNode;
     }
   }, true);
