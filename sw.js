@@ -5,7 +5,7 @@
    - الأصول الثابتة (js/css/صور/خطوط): من الكاش فورًا مع تحديث في الخلفية
    - مفيش تخزين للفيديو/الصوت (range) ولا لمصادر خارجية
    لو غيّرت الملف ده، غيّر رقم النسخة في CACHE. */
-const CACHE = 'mgn-v1';
+const CACHE = 'mgn-v2';
 const OFFLINE = '/offline.html';
 
 const SHELL = [
@@ -20,6 +20,8 @@ const SHELL = [
   '/site/daily-data.js',
   '/site/counts-data.js',
   '/site/ep-data.js',
+  '/site/theme.css',
+  '/site/theme.js',
   '/site/manifest.webmanifest',
   '/site/icons/icon-192.png',
   '/site/icons/icon-512.png',
