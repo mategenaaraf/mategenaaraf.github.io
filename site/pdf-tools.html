@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="/site/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="/site/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/site/icons/apple-touch-icon.png">
+<title>صندوق أدوات PDF المجاني — دمج وتقسيم وترقيم وعلامة مائية | ماتيجي نعرف</title>
+<link rel="canonical" href="https://mategenaaraf.github.io/site/pdf-tools.html">
+<meta name="description" content="ادمج ملفات PDF، قسّمها بنطاق صفحات، حوّل الصور إلى PDF، رقّم الصفحات، وأضف علامة مائية نصية — مجانًا وملفاتك لا تغادر جهازك أبدًا، كل الشغل داخل متصفحك.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ماتيجي نعرف"><meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="صندوق أدوات PDF المجاني — ماتيجي نعرف"><meta property="og:description" content="دمج وتقسيم وترقيم وعلامة مائية وصور إلى PDF — مجانًا، وملفاتك لا تغادر جهازك."><meta property="og:url" content="https://mategenaaraf.github.io/site/pdf-tools.html"><meta property="og:image" content="https://mategenaaraf.github.io/site/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://mategenaaraf.github.io/site/og.png">
+<meta name="theme-color" content="#0d4a3a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0d4a3a;--g2:#f2c14e;--bg:#f7f0e4;--ink:#16302a;--mut:#64748b;--card:#fff;--bd:#e2e8f0;--red:#dc2626}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cairo","Noto Kufi Arabic","Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;line-height:1.7}
+header{background:linear-gradient(135deg,#0d4a3a,#082d24);color:#fff;padding:28px 16px 70px;text-align:center}
+header h1{margin:0 0 6px;font-size:26px}
+header p{margin:0;opacity:.92}
+main{max-width:860px;margin:-48px auto 40px;padding:0 14px}
+.card{background:var(--card);border-radius:16px;padding:20px;box-shadow:0 6px 24px rgba(15,23,42,.08);margin-bottom:16px}
+.tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.tabs button{flex:1 1 30%;padding:10px 4px;font-size:13.5px;white-space:nowrap;border:2px solid var(--bd);background:#fff;border-radius:12px;font:inherit;font-weight:700;cursor:pointer;color:var(--mut)}
+.tabs button.on{border-color:var(--g);color:var(--g);background:#fffdf8}
+label{display:block;font-weight:700;margin:12px 0 4px}
+input[type=text],input[type=number],select{width:100%;padding:12px;font:inherit;font-size:16px;border:2px solid var(--bd);border-radius:12px;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:none;border-color:var(--g2)}
+input[type=range]{width:100%}
+.hint{color:var(--mut);font-size:13px}
+.pick{display:block;border:2px dashed #b9cfc4;background:#f4faf7;border-radius:14px;padding:18px 12px;text-align:center;cursor:pointer;font-weight:700;color:var(--g)}
+.pick small{display:block;font-weight:400;color:var(--mut);font-size:12.5px;margin-top:2px}
+.pick input{display:none}
+.flist{list-style:none;margin:10px 0 0;padding:0}
+.flist li{display:flex;align-items:center;gap:8px;background:#fffdf8;border:1px solid #eee3cb;border-radius:12px;padding:8px 10px;margin-bottom:8px}
+.flist .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;font-weight:700}
+.flist .sz{color:var(--mut);font-size:12px;white-space:nowrap}
+.flist button{border:1px solid var(--bd);background:#fff;border-radius:8px;width:32px;height:32px;font:inherit;cursor:pointer;color:var(--g);flex:none}
+.flist button:disabled{opacity:.35;cursor:default}
+.go{width:100%;margin-top:16px;padding:14px;border:0;border-radius:14px;background:linear-gradient(135deg,#0d4a3a,#082d24);color:#fff;font:inherit;font-size:16px;font-weight:800;cursor:pointer}
+.go:disabled{opacity:.55;cursor:wait}
+.msg{margin-top:12px;font-size:14px;border-radius:10px;padding:10px 12px;display:none}
+.msg.err{display:block;background:#fef2f2;border:1px solid #fecaca;color:#991b1b}
+.msg.ok{display:block;background:#f0f7f4;border:1px solid #cfe3da;color:#134e3a}
+.priv{background:#f0f7f4;border:1px solid #cfe3da;color:#134e3a;border-radius:10px;padding:10px 12px;font-size:14px}
+.warn{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.foot{font-size:13px;color:var(--mut)}
+h3{font-size:17px;margin:0 0 8px}
+@media(max-width:520px){.grid2{grid-template-columns:1fr}.tabs button{flex:1 1 45%}}
+</style>
+<script src="/site/ga.js" defer></script></head>
+<body>
+<div style="max-width:860px;margin:0 auto;padding:10px 12px 0;text-align:left"><a href="https://mategenaaraf.github.io/site/" style="display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #0d4a3a;color:#0d4a3a;text-decoration:none;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700">→ الرجوع للموقع</a></div>
+<header>
+<h1>صندوق أدوات PDF</h1>
+<p>دمج وتقسيم وترقيم وعلامة مائية وصور إلى PDF — مجانًا، ومن غير تسجيل</p>
+</header>
+<main>
+<div class="card">
+<div class="priv"><b>ملفاتك لا تغادر جهازك.</b> كل عملية هنا بتتم داخل متصفحك نفسه، ومفيش أي ملف بيترفع على أي خادم. تقدر تتأكد بنفسك: افتح الصفحة، اقطع الإنترنت، وكمّل شغلك عادي (بعد ما الصفحة ومكتبتها يتحمّلوا أول مرة).</div>
+
+<div class="tabs" style="margin-top:16px">
+<button id="t-merge" class="on" onclick="setTool('merge')">دمج PDF</button>
+<button id="t-split" onclick="setTool('split')">تقسيم PDF</button>
+<button id="t-images" onclick="setTool('images')">صور إلى PDF</button>
+<button id="t-numbers" onclick="setTool('numbers')">ترقيم الصفحات</button>
+<button id="t-watermark" onclick="setTool('watermark')">علامة مائية</button>
+</div>
+
+<!-- دمج -->
+<section id="pane-merge">
+<label class="pick">اختار ملفات PDF اللي عايز تدمجها<input type="file" id="mergeFiles" accept="application/pdf,.pdf" multiple onchange="addFiles('merge',this)"><small>تقدر تختار أكتر من ملف مرة واحدة، وترتّبهم بالأسهم قبل الدمج</small></label>
+<ul class="flist" id="mergeList"></ul>
+<button class="go" id="mergeGo" onclick="runMerge()">ادمج ونزّل الملف</button>
+<div class="msg" id="mergeMsg"></div>
+</section>
+
+<!-- تقسيم -->
+<section id="pane-split" style="display:none">
+<label class="pick">اختار ملف PDF<input type="file" id="splitFile" accept="application/pdf,.pdf" onchange="setSingle('split',this)"><small id="splitInfo">هنقرأ عدد صفحاته على جهازك</small></label>
+<label for="splitRange">الصفحات اللي عايزها</label>
+<input type="text" id="splitRange" dir="ltr" style="text-align:left" placeholder="1-3,5">
+<div class="hint">اكتب نطاقات وأرقام صفحات مفصولة بفواصل، مثال: <span dir="ltr">1-3,5,8-10</span> — الصفحات هتطلع بنفس الترتيب اللي كتبته.</div>
+<button class="go" id="splitGo" onclick="runSplit()">قسّم ونزّل الملف</button>
+<div class="msg" id="splitMsg"></div>
+</section>
+
+<!-- صور -->
+<section id="pane-images" style="display:none">
+<label class="pick">اختار الصور (JPG أو PNG)<input type="file" id="imgFiles" accept="image/jpeg,image/png,.jpg,.jpeg,.png" multiple onchange="addFiles('images',this)"><small>كل صورة في صفحة لوحدها بمقاس A4 مناسب لاتجاهها، ورتّبهم بالأسهم</small></label>
+<ul class="flist" id="imagesList"></ul>
+<button class="go" id="imagesGo" onclick="runImages()">حوّل ونزّل PDF</button>
+<div class="msg" id="imagesMsg"></div>
+</section>
+
+<!-- ترقيم -->
+<section id="pane-numbers" style="display:none">
+<label class="pick">اختار ملف PDF<input type="file" id="numFile" accept="application/pdf,.pdf" onchange="setSingle('numbers',this)"><small id="numbersInfo">هنقرأ عدد صفحاته على جهازك</small></label>
+<div class="grid2">
+<div><label for="numPos">موضع الرقم</label>
+<select id="numPos">
+<option value="bottom-center">أسفل الصفحة — في المنتصف</option>
+<option value="bottom-right">أسفل الصفحة — يمين</option>
+<option value="bottom-left">أسفل الصفحة — شمال</option>
+<option value="top-center">أعلى الصفحة — في المنتصف</option>
+<option value="top-right">أعلى الصفحة — يمين</option>
+<option value="top-left">أعلى الصفحة — شمال</option>
+</select></div>
+<div><label for="numStart">ابدأ الترقيم من</label>
+<input type="number" id="numStart" value="1" min="0" step="1"></div>
+</div>
+<label for="numFmt">شكل الرقم</label>
+<select id="numFmt">
+<option value="n">رقم الصفحة بس (مثال: 3)</option>
+<option value="n-total">رقم الصفحة من الإجمالي (مثال: 3 / 10)</option>
+</select>
+<button class="go" id="numbersGo" onclick="runNumbers()">رقّم ونزّل الملف</button>
+<div class="msg" id="numbersMsg"></div>
+</section>
+
+<!-- علامة مائية -->
+<section id="pane-watermark" style="display:none">
+<label class="pick">اختار ملف PDF<input type="file" id="wmFile" accept="application/pdf,.pdf" onchange="setSingle('watermark',this)"><small id="watermarkInfo">هنقرأ عدد صفحاته على جهازك</small></label>
+<label for="wmText">نص العلامة المائية</label>
+<input type="text" id="wmText" placeholder="مثال: نسخة للمراجعة">
+<div class="grid2">
+<div><label for="wmOpacity">الشفافية: <span id="wmOpacityVal">25٪</span></label>
+<input type="range" id="wmOpacity" min="5" max="80" value="25" oninput="document.getElementById('wmOpacityVal').textContent=this.value+'٪'"></div>
+<div><label for="wmAngle">زاوية الميل (درجة)</label>
+<input type="number" id="wmAngle" value="35" min="-90" max="90" step="1"></div>
+</div>
+<div class="warn"><b>ملحوظة صادقة عن النص العربي:</b> خطوط مكتبة PDF القياسية لا تدعم الحروف العربية، فبنرسم نص العلامة بخط Cairo داخل متصفحك ونضمّنه في الصفحات كصورة شفافة. النتيجة شكلها عربي سليم، لكن النص مش هيكون قابلًا للتحديد أو البحث داخل الملف الناتج.</div>
+<button class="go" id="watermarkGo" onclick="runWatermark()">أضف العلامة ونزّل الملف</button>
+<div class="msg" id="watermarkMsg"></div>
+</section>
+</div>
+
+<div class="card">
+<h3>حدود الأداة — بصراحة</h3>
+<div class="hint" style="font-size:14px">
+• الأداة دي <b>مش</b> بتحوّل PDF إلى Word، و<b>مش</b> بتضغط الملفات ضغطًا احترافيًا — دي خدمات تانية مش موجودة هنا.<br>
+• الملفات المحمية بكلمة سر مش هتتفتح؛ فكّ حمايتها الأول من مصدرها.<br>
+• الملفات الكبيرة جدًا بتتوقف على ذاكرة جهازك، لأن الشغل كله بيحصل عنده؛ لو المتصفح علّق جرّب ملفًا أصغر أو قسّمه الأول.<br>
+• العلامة المائية بتتضاف فوق محتوى كل صفحة، فهي للتمييز والتنبيه، مش حماية ضد النسخ.
+</div>
+</div>
+
+<div class="card"><div class="foot">مجانًا · من أدوات ماتيجي نعرف — ملفاتك محفوظة على جهازك فقط، ولا تغادره أبدًا</div></div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js" integrity="sha384-weMABwrltA6jWR8DDe9Jp5blk+tZQh7ugpCsF3JwSA53WZM9/14PjS5LAJNHNjAI" crossorigin="anonymous"></script>
+<script id="pdf-core">
+/* منطق الأداة الخالص — بلا أي تعامل مع الصفحة، حتى يمكن اختباره مستقلًا.
+   يعتمد على مكتبة pdf-lib (ترخيص MIT) وتُمرَّر له كوسيط. */
+var PDFCore = (function () {
+  function arDigits(s) {
+    return String(s).replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); })
+                    .replace(/[۰-۹]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d); });
+  }
+  function parseRanges(text, total) {
+    var clean = arDigits(text || '').replace(/،/g, ',').replace(/\s+/g, '');
+    if (!clean) throw new Error('اكتب الصفحات اللي عايزها الأول، مثال: 1-3,5');
+    var out = [], parts = clean.split(',');
+    for (var i = 0; i < parts.length; i++) {
+      var p = parts[i];
+      if (!p) throw new Error('في فاصلة زيادة في نطاق الصفحات، راجعه وحاول تاني.');
+      var m = p.match(/^(\d+)(?:-(\d+))?$/);
+      if (!m) throw new Error('مش فاهم «' + p + '» — اكتب أرقام صفحات ونطاقات بس، مثال: 1-3,5');
+      var a = parseInt(m[1], 10), b = m[2] ? parseInt(m[2], 10) : a;
+      if (a < 1 || b < 1) throw new Error('أرقام الصفحات بتبدأ من 1.');
+      if (a > b) throw new Error('النطاق «' + p + '» مقلوب: رقم البداية أكبر من النهاية.');
+      if (b > total) throw new Error('الملف فيه ' + total + ' صفحة بس، وانت طلبت صفحة ' + b + '.');
+      for (var n = a; n <= b; n++) out.push(n - 1);
+    }
+    if (!out.length) throw new Error('مفيش صفحات مختارة.');
+    return out;
+  }
+  function load(PDFLib, bytes, label) {
+    return PDFLib.PDFDocument.load(bytes).catch(function () {
+      throw new Error('تعذّر فتح ' + (label || 'الملف') + ': قد يكون تالفًا أو محميًا بكلمة سر أو مش PDF أصلًا.');
+    });
+  }
+  function merge(PDFLib, buffers) {
+    if (!buffers || buffers.length < 2) return Promise.reject(new Error('اختار ملفين PDF على الأقل للدمج.'));
+    return PDFLib.PDFDocument.create().then(function (out) {
+      var chain = Promise.resolve();
+      buffers.forEach(function (buf, i) {
+        chain = chain.then(function () { return load(PDFLib, buf, 'الملف رقم ' + (i + 1)); })
+          .then(function (src) { return out.copyPages(src, src.getPageIndices()); })
+          .then(function (pages) { pages.forEach(function (pg) { out.addPage(pg); }); });
+      });
+      return chain.then(function () { return out.save(); });
+    });
+  }
+  function split(PDFLib, buffer, rangeText) {
+    return load(PDFLib, buffer).then(function (src) {
+      var idx = parseRanges(rangeText, src.getPageCount());
+      return PDFLib.PDFDocument.create().then(function (out) {
+        return out.copyPages(src, idx).then(function (pages) {
+          pages.forEach(function (pg) { out.addPage(pg); });
+          return out.save();
+        });
+      });
+    });
+  }
+  function imagesToPdf(PDFLib, images) {
+    if (!images || !images.length) return Promise.reject(new Error('اختار صورة واحدة على الأقل.'));
+    return PDFLib.PDFDocument.create().then(function (out) {
+      var chain = Promise.resolve();
+      images.forEach(function (img, i) {
+        chain = chain.then(function () {
+          var emb = img.type === 'png' ? out.embedPng(img.bytes) : out.embedJpg(img.bytes);
+          return emb.catch(function () {
+            throw new Error('تعذّر قراءة الصورة رقم ' + (i + 1) + ' — اتأكد إنها JPG أو PNG سليمة.');
+          });
+        }).then(function (emb) {
+          var A4 = [595.28, 841.89], margin = 36;
+          var landscape = emb.width > emb.height;
+          var pw = landscape ? A4[1] : A4[0], ph = landscape ? A4[0] : A4[1];
+          var scale = Math.min((pw - margin * 2) / emb.width, (ph - margin * 2) / emb.height);
+          var w = emb.width * scale, h = emb.height * scale;
+          var page = out.addPage([pw, ph]);
+          page.drawImage(emb, { x: (pw - w) / 2, y: (ph - h) / 2, width: w, height: h });
+        });
+      });
+      return chain.then(function () { return out.save(); });
+    });
+  }
+  function addPageNumbers(PDFLib, buffer, opts) {
+    opts = opts || {};
+    var pos = opts.position || 'bottom-center';
+    var startAt = (typeof opts.startAt === 'number' && isFinite(opts.startAt)) ? Math.floor(opts.startAt) : 1;
+    return load(PDFLib, buffer).then(function (doc) {
+      return doc.embedFont(PDFLib.StandardFonts.Helvetica).then(function (font) {
+        var pages = doc.getPages(), size = 11, margin = 28;
+        pages.forEach(function (page, i) {
+          var n = startAt + i;
+          var text = opts.withTotal ? (n + ' / ' + (startAt + pages.length - 1)) : String(n);
+          var tw = font.widthOfTextAtSize(text, size);
+          var pw = page.getWidth(), ph = page.getHeight();
+          var x = pos.indexOf('left') > -1 ? margin : pos.indexOf('right') > -1 ? pw - margin - tw : (pw - tw) / 2;
+          var y = pos.indexOf('top') > -1 ? ph - margin - size : margin;
+          page.drawText(text, { x: x, y: y, size: size, font: font, color: PDFLib.rgb(0.35, 0.42, 0.4) });
+        });
+        return doc.save();
+      });
+    });
+  }
+  function addWatermark(PDFLib, buffer, pngBytes, opts) {
+    opts = opts || {};
+    var opacity = Math.min(1, Math.max(0.03, opts.opacity == null ? 0.25 : opts.opacity));
+    var angle = (opts.angleDeg == null ? 35 : opts.angleDeg) * Math.PI / 180;
+    return load(PDFLib, buffer).then(function (doc) {
+      return doc.embedPng(pngBytes).then(function (img) {
+        doc.getPages().forEach(function (page) {
+          var pw = page.getWidth(), ph = page.getHeight();
+          var w = pw * 0.72, h = w * img.height / img.width;
+          if (h > ph * 0.6) { h = ph * 0.6; w = h * img.width / img.height; }
+          var cos = Math.cos(angle), sin = Math.sin(angle);
+          var x = pw / 2 - (w / 2 * cos - h / 2 * sin);
+          var y = ph / 2 - (w / 2 * sin + h / 2 * cos);
+          page.drawImage(img, { x: x, y: y, width: w, height: h, opacity: opacity, rotate: PDFLib.degrees(opts.angleDeg == null ? 35 : opts.angleDeg) });
+        });
+        return doc.save();
+      });
+    });
+  }
+  function pageCount(PDFLib, buffer) {
+    return load(PDFLib, buffer).then(function (doc) { return doc.getPageCount(); });
+  }
+  return { parseRanges: parseRanges, merge: merge, split: split, imagesToPdf: imagesToPdf,
+           addPageNumbers: addPageNumbers, addWatermark: addWatermark, pageCount: pageCount };
+})();
+if (typeof module !== 'undefined' && module.exports) module.exports = PDFCore;
+</script>
+<script>
+var lists = { merge: [], images: [] };
+var singles = { split: null, numbers: null, watermark: null };
+function setTool(t) {
+  ['merge','split','images','numbers','watermark'].forEach(function (k) {
+    document.getElementById('pane-' + k).style.display = k === t ? '' : 'none';
+    document.getElementById('t-' + k).className = k === t ? 'on' : '';
+  });
+}
+function fmtSize(n) {
+  if (n < 1024) return n + ' بايت';
+  if (n < 1048576) return (n / 1024).toFixed(0) + ' كيلوبايت';
+  return (n / 1048576).toFixed(1) + ' ميجابايت';
+}
+function msg(id, text, ok) {
+  var el = document.getElementById(id);
+  el.textContent = text; el.className = 'msg ' + (ok ? 'ok' : 'err');
+}
+function libReady(id) {
+  if (typeof PDFLib !== 'undefined') return true;
+  msg(id, 'مكتبة PDF لسه ما اتحمّلتش — اتأكد من الإنترنت وحدّث الصفحة، وبعد أول تحميل هتشتغل من غير نت.', false);
+  return false;
+}
+function renderList(kind) {
+  var ul = document.getElementById(kind + 'List');
+  ul.innerHTML = '';
+  lists[kind].forEach(function (f, i) {
+    var li = document.createElement('li');
+    var nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = (i + 1) + '. ' + f.name;
+    var sz = document.createElement('span'); sz.className = 'sz'; sz.textContent = fmtSize(f.size);
+    li.appendChild(nm); li.appendChild(sz);
+    [['↑', -1], ['↓', 1], ['✕', 0]].forEach(function (b) {
+      var btn = document.createElement('button'); btn.type = 'button'; btn.textContent = b[0];
+      btn.title = b[1] === -1 ? 'قدّم' : b[1] === 1 ? 'أخّر' : 'احذف';
+      if ((b[1] === -1 && i === 0) || (b[1] === 1 && i === lists[kind].length - 1)) btn.disabled = true;
+      btn.onclick = function () {
+        if (b[1] === 0) lists[kind].splice(i, 1);
+        else { var t = lists[kind][i + b[1]]; lists[kind][i + b[1]] = lists[kind][i]; lists[kind][i] = t; }
+        renderList(kind);
+      };
+      li.appendChild(btn);
+    });
+    ul.appendChild(li);
+  });
+}
+function addFiles(kind, input) {
+  Array.prototype.forEach.call(input.files, function (f) { lists[kind].push(f); });
+  input.value = '';
+  renderList(kind);
+}
+function setSingle(kind, input) {
+  var f = input.files[0] || null;
+  singles[kind] = f;
+  var info = document.getElementById(kind + 'Info');
+  if (!f) { info.textContent = 'هنقرأ عدد صفحاته على جهازك'; return; }
+  info.textContent = f.name + ' — ' + fmtSize(f.size);
+  if (!libReady(kind + 'Msg')) return;
+  f.arrayBuffer().then(function (buf) { return PDFCore.pageCount(PDFLib, buf); })
+    .then(function (n) { info.textContent = f.name + ' — ' + n + ' صفحة — ' + fmtSize(f.size); })
+    .catch(function (e) { msg(kind + 'Msg', e.message, false); });
+}
+function download(bytes, name) {
+  var blob = new Blob([bytes], { type: 'application/pdf' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+}
+function busy(btnId, on) { document.getElementById(btnId).disabled = on; }
+function done(btnId, msgId, bytes, name, note) {
+  download(bytes, name);
+  msg(msgId, 'تمام، نزل الملف «' + name + '» (' + fmtSize(bytes.length) + '). ' + (note || ''), true);
+  busy(btnId, false);
+}
+function fail(btnId, msgId, e) {
+  msg(msgId, (e && e.message) || 'حصلت مشكلة غير متوقعة، جرّب تاني.', false);
+  busy(btnId, false);
+}
+function buffers(files) {
+  return Promise.all(files.map(function (f) { return f.arrayBuffer(); }));
+}
+function runMerge() {
+  if (!libReady('mergeMsg')) return;
+  if (lists.merge.length < 2) { msg('mergeMsg', 'اختار ملفين PDF على الأقل للدمج.', false); return; }
+  busy('mergeGo', true);
+  buffers(lists.merge)
+    .then(function (bufs) { return PDFCore.merge(PDFLib, bufs); })
+    .then(function (bytes) { done('mergeGo', 'mergeMsg', bytes, 'merged.pdf', 'الترتيب زي ما رتّبته فوق بالضبط.'); })
+    .catch(function (e) { fail('mergeGo', 'mergeMsg', e); });
+}
+function runSplit() {
+  if (!libReady('splitMsg')) return;
+  if (!singles.split) { msg('splitMsg', 'اختار ملف PDF الأول.', false); return; }
+  busy('splitGo', true);
+  singles.split.arrayBuffer()
+    .then(function (buf) { return PDFCore.split(PDFLib, buf, document.getElementById('splitRange').value); })
+    .then(function (bytes) { done('splitGo', 'splitMsg', bytes, 'split.pdf'); })
+    .catch(function (e) { fail('splitGo', 'splitMsg', e); });
+}
+function runImages() {
+  if (!libReady('imagesMsg')) return;
+  if (!lists.images.length) { msg('imagesMsg', 'اختار صورة واحدة على الأقل.', false); return; }
+  busy('imagesGo', true);
+  Promise.all(lists.images.map(function (f) {
+    return f.arrayBuffer().then(function (buf) {
+      return { bytes: buf, type: /png$/i.test(f.type) || /\.png$/i.test(f.name) ? 'png' : 'jpg' };
+    });
+  })).then(function (imgs) { return PDFCore.imagesToPdf(PDFLib, imgs); })
+    .then(function (bytes) { done('imagesGo', 'imagesMsg', bytes, 'images.pdf', 'كل صورة في صفحة بمقاس A4.'); })
+    .catch(function (e) { fail('imagesGo', 'imagesMsg', e); });
+}
+function runNumbers() {
+  if (!libReady('numbersMsg')) return;
+  if (!singles.numbers) { msg('numbersMsg', 'اختار ملف PDF الأول.', false); return; }
+  busy('numbersGo', true);
+  singles.numbers.arrayBuffer()
+    .then(function (buf) {
+      return PDFCore.addPageNumbers(PDFLib, buf, {
+        position: document.getElementById('numPos').value,
+        startAt: parseInt(document.getElementById('numStart').value, 10),
+        withTotal: document.getElementById('numFmt').value === 'n-total'
+      });
+    })
+    .then(function (bytes) { done('numbersGo', 'numbersMsg', bytes, 'numbered.pdf'); })
+    .catch(function (e) { fail('numbersGo', 'numbersMsg', e); });
+}
+function watermarkPng(text) {
+  var font = '800 130px Cairo, "Noto Sans Arabic", sans-serif';
+  var ready = (document.fonts && document.fonts.load) ? document.fonts.load(font, text) : Promise.resolve();
+  return ready.then(function () {
+    var c = document.createElement('canvas'), ctx = c.getContext('2d');
+    ctx.font = font;
+    var w = Math.ceil(ctx.measureText(text).width) + 60;
+    c.width = Math.max(w, 200); c.height = 210;
+    ctx = c.getContext('2d');
+    ctx.font = font; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#0d4a3a';
+    ctx.fillText(text, c.width / 2, c.height / 2);
+    return new Promise(function (res, rej) {
+      c.toBlob(function (b) { b ? b.arrayBuffer().then(res, rej) : rej(new Error('تعذّر رسم نص العلامة.')); }, 'image/png');
+    });
+  });
+}
+function runWatermark() {
+  if (!libReady('watermarkMsg')) return;
+  if (!singles.watermark) { msg('watermarkMsg', 'اختار ملف PDF الأول.', false); return; }
+  var text = document.getElementById('wmText').value.trim();
+  if (!text) { msg('watermarkMsg', 'اكتب نص العلامة المائية الأول.', false); return; }
+  busy('watermarkGo', true);
+  Promise.all([singles.watermark.arrayBuffer(), watermarkPng(text)])
+    .then(function (r) {
+      return PDFCore.addWatermark(PDFLib, r[0], r[1], {
+        opacity: parseInt(document.getElementById('wmOpacity').value, 10) / 100,
+        angleDeg: parseInt(document.getElementById('wmAngle').value, 10) || 0
+      });
+    })
+    .then(function (bytes) { done('watermarkGo', 'watermarkMsg', bytes, 'watermarked.pdf', 'النص مضمّن كصورة شفافة عشان العربي يطلع سليم.'); })
+    .catch(function (e) { fail('watermarkGo', 'watermarkMsg', e); });
+}
+</script>
+</body>
+</html>
