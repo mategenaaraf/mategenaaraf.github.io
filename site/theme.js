@@ -30,11 +30,11 @@
     var b = document.createElement('button');
     b.id = 'mbThemeBtn';
     b.type = 'button';
-    var bar = document.querySelector('.bar');
+    var head = document.querySelector('.chead');
     var sb = document.querySelector('.mgn-sb2') || document.querySelector('.share');
-    if (bar) {
-      b.className = 'mb-bar';
-      bar.appendChild(b);
+    if (head) {
+      b.className = 'mb-chead';
+      head.appendChild(b);
     } else if (sb && sb.parentNode) {
       b.className = 'mb-hero';
       sb.parentNode.appendChild(b);
