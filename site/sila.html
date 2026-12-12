@@ -270,7 +270,7 @@ function shareCard(){document.getElementById("card").toBlob(async b=>{
 },"image/png")}
 /* ==== الإشعارات (PWA + Web Push) ==== */
 const VAPID_PUBLIC_KEY="BN11m8b4CVfQsGr2Qa3mPqeRnju_n_ibS0aDEQ0Tb_qkhCQCK_1sYuvl4pqTiCzgCuqxVkjhXLrgFjT0_4_iTxs"; /* يتحط مفتاح VAPID العام هنا وقت نشر الـ Worker */
-const WORKER_URL="https://silah-push.m-ahmed101044.workers.dev"; /* مثال: https://sila-push.example.workers.dev */
+const WORKER_URL="https://mategi-push.pages.dev"; /* مثال: https://sila-push.example.workers.dev */
 function pMsg(t,ok){const m=document.getElementById("pushMsg");m.style.display="block";m.style.color=ok?"#0d4a3a":"#8a2b2b";m.textContent=t}
 function urlB64(t){const p="=".repeat((4-t.length%4)%4);return Uint8Array.from(atob((t+p).replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0))}
 async function enablePush(){

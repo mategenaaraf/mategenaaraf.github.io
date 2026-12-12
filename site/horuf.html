@@ -140,7 +140,7 @@ var H=[
 var STAR='<svg class="star" viewBox="0 0 24 24" fill="#f2c14e"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>';
 function toast(t){var e=document.getElementById('toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(function(){e.style.display='none'},3200)}
 /* one mp3 per letter per voice: <base><voice>/<i>.mp3  (charon = الشيخ, teacher = نسخة المدرس) */
-var AB='https://hosary-audio.m-ahmed101044.workers.dev/horuf/';
+var AB='https://mategi-audio.pages.dev/horuf/';
 var AB_LOCAL='audio/horuf/';
 var voice=localStorage.getItem('kids-voice')||'charon';
 if(voice!=='charon'&&voice!=='teacher')voice='charon';

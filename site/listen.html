@@ -242,7 +242,7 @@ function ensureAudio(){if(!audioEl){audioEl=new Audio();
  audioEl.addEventListener('ended',()=>finishChapter());
  audioEl.addEventListener('error',()=>{stopAll();showMsg('ملف الصوت لسه بيتجهز — جرب قريب');});}
  return audioEl;}
-const AUDIO_CDN='https://hosary-audio.m-ahmed101044.workers.dev';
+const AUDIO_CDN='https://mategi-audio.pages.dev';
 const AUDIO_MAP={'charon/kalila-002.mp3':'/kalila-002.mp3','charon/kalila-003.mp3':'/kalila-003.mp3','charon/bukhala-004.mp3':'/charon/bukhala-004.mp3','charon/bukhala-005.mp3':'/charon/bukhala-005.mp3','charon/bukhala-006.mp3':'/charon/bukhala-006.mp3','sulafat/bukhala-005.mp3':'/sulafat/bukhala-005.mp3','sulafat/bukhala-006.mp3':'/sulafat/bukhala-006.mp3','orus/bukhala-005.mp3':'/orus/bukhala-005.mp3','orus/bukhala-006.mp3':'/orus/bukhala-006.mp3'};
 function audioUrl(c){const k=voice+'/'+c.audio;return AUDIO_MAP[k]?AUDIO_CDN+AUDIO_MAP[k]:'audio/'+k;}
 function tryAudio(c){return new Promise(res=>{if(!c.audio)return res(false);
