@@ -1,23 +1,91 @@
-/* ماتيجي نعرف — premium theme: light/dark, teal/gold/cream */
+/* ماتيجي نعرف — ثيم اختياري (وضع مظلم) + لمسات بريميوم.
+   قاعدة الأمان: كل قواعد الوضع المظلم تحت html[data-theme="dark"] فقط،
+   فالوضع النهاري بيفضل زي الأصل بالظبط، وأي تنسيق إضافي هنا مقصور على المظلم. */
 :root{color-scheme:light}
 html[data-theme="dark"]{color-scheme:dark;--g:#7fd1b9;--g2:#041f18;--gold:#f2c14e;--gold2:#e0aa35;--cream:#07231c;--card:#0b2f26;--ink:#eef6f1;--muted:#a9c2b8;--line:#1d4a3d}
 html[data-theme="dark"] body{background-color:var(--cream);color:var(--ink)}
-html[data-theme="dark"] .prayer,html[data-theme="dark"] .vid,html[data-theme="dark"] .list{background:var(--card);border-color:var(--line);box-shadow:0 18px 40px #0009}
+
+/* أسطح الصفحة */
+html[data-theme="dark"] .prayer,
+html[data-theme="dark"] .vid,
+html[data-theme="dark"] .list,
+html[data-theme="dark"] .row{background:var(--card);border-color:var(--line);box-shadow:0 18px 40px #0009}
 html[data-theme="dark"] .times div{background:#0e3a2f}
 html[data-theme="dark"] .times small{color:#a9c2b8}
 html[data-theme="dark"] .citywrap{background:#0e3a2f;border-color:var(--line)}
 html[data-theme="dark"] .dates span{background:#123f33;color:#f3e3bd}
+html[data-theme="dark"] .dates .hj{background:#ffffff14;color:#a7f3d0}
 html[data-theme="dark"] .row{border-bottom-color:#143d31}
 html[data-theme="dark"] .row .pill{background:#123f33;color:#f3e3bd}
+html[data-theme="dark"] .row .ic{background:#123f33;color:#cfe8df}
+html[data-theme="dark"] .row .ch{background:#ffffff14;color:#cfe8df}
 html[data-theme="dark"] .grp{color:#e8cf8f}
-/* premium polish */
-.tile,.prayer,.vid,.list,.foot{transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease,background-color .35s ease}
-.tile:hover{transform:translateY(-3px);box-shadow:0 18px 36px #082d243d}
-.tile:active{transform:scale(.985)}
-.row{transition:background-color .25s ease}
-.row:hover{background:#f2c14e14}
-.sec h2,.chead h1{letter-spacing:.2px}
-.foot .rights{margin-top:8px;font-size:11px;color:#93a9a1}
-#mbThemeBtn{position:fixed;bottom:16px;inset-inline-end:16px;z-index:60;width:48px;height:48px;border-radius:50%;border:1px solid #f2c14e66;background:#082d24e6;color:#f2c14e;font-size:20px;cursor:pointer;box-shadow:0 10px 24px #0006;display:grid;place-items:center;transition:transform .3s ease}
-#mbThemeBtn:hover{transform:translateY(-2px)}
-@media (prefers-reduced-motion:reduce){.tile,.prayer,.vid,.list,.foot,.row,#mbThemeBtn{transition:none}.tile:hover{transform:none}}
+html[data-theme="dark"] .sec .n,
+html[data-theme="dark"] .note{color:#d8c48c}
+html[data-theme="dark"] .plink{color:#8fd8bf}
+
+/* أزرار بتستخدم --g كخلفية: في المظلم لازم خلفية غامقة ونص فاتح */
+html[data-theme="dark"] .vbtn{background:#0f5c48;border-color:#1d4a3d;color:#f2fbf7}
+html[data-theme="dark"] .navend a,
+html[data-theme="dark"] .navend button{background:var(--card);border-color:var(--line);color:#a7f3d0}
+html[data-theme="dark"] .navend .home{background:#0f5c48;border-color:#1d4a3d;color:#f2c14e}
+html[data-theme="dark"] .navend .exit{background:#3a1a16;border-color:#5c2a22;color:#ffc3b6}
+
+/* «سؤال اليوم» (بيتولد من daily.js) */
+html[data-theme="dark"] .mbd{background:var(--card);border-color:var(--line)}
+html[data-theme="dark"] .mbd h3{color:#f2c14e}
+html[data-theme="dark"] .mbd .q{color:var(--ink)}
+html[data-theme="dark"] .mbd button.o{background:#0e3a2f;border-color:#1d4a3d;color:var(--ink)}
+html[data-theme="dark"] .mbd button.o.ok{background:#0d3b2a;border-color:#10b981;color:#a7f3d0}
+html[data-theme="dark"] .mbd button.o.no{background:#3a1a16;border-color:#ef4444;color:#fecaca}
+html[data-theme="dark"] .mbd .ans{background:#0e3a2f;border-color:#3a5f52}
+html[data-theme="dark"] .mbd .ans b{color:#a7f3d0}
+html[data-theme="dark"] .mbd .src,
+html[data-theme="dark"] .mbd .note{color:#e8cf8f}
+html[data-theme="dark"] .mbd .src a{color:#8fd8bf}
+html[data-theme="dark"] .mbd .streak{color:#f2c14e}
+
+/* شريط «كمّل من حيث وقفت» (بيتولد من continue-bar.js) */
+html[data-theme="dark"] .mbc{background:#2a2210;border-color:#f59e0b;color:#fde68a}
+html[data-theme="dark"] .mbc .mbc-h{color:#fbbf24}
+html[data-theme="dark"] .mbc .mbc-t{color:#fef3c7}
+html[data-theme="dark"] .mbc .mbc-s{color:#fcd34d}
+html[data-theme="dark"] .mbc .mbc-p{background:#4a3a12}
+html[data-theme="dark"] .mbc .mbc-x{color:#fbbf24}
+
+/* حدود وأسطح فاتحة متبقية في صفحات الكروت */
+html[data-theme="dark"] .srch,
+html[data-theme="dark"] .stcard,
+html[data-theme="dark"] .pst .pl,
+html[data-theme="dark"] .nb,
+html[data-theme="dark"] .share{background:var(--card);border-color:var(--line);color:var(--ink)}
+html[data-theme="dark"] .srch input{color:var(--ink)}
+html[data-theme="dark"] .src,
+html[data-theme="dark"] .epcard>.src{color:#d8c48c}
+html[data-theme="dark"] .cnt,
+html[data-theme="dark"] .cta,
+html[data-theme="dark"] .chip{color:#082d24}
+
+/* لمسات بريميوم — في المظلم بس عشان النهاري مايتغيّرش */
+html[data-theme="dark"] .tile,
+html[data-theme="dark"] .prayer,
+html[data-theme="dark"] .vid,
+html[data-theme="dark"] .list,
+html[data-theme="dark"] .foot,
+html[data-theme="dark"] .row{transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease,background-color .35s ease}
+html[data-theme="dark"] .tile:hover{transform:translateY(-3px);box-shadow:0 18px 36px #000a}
+html[data-theme="dark"] .row:hover{background:#123f33}
+html[data-theme="dark"] .sec h2,
+html[data-theme="dark"] .chead h1{letter-spacing:.2px}
+
+/* سطر الحقوق: لونه من لون التذييل (خلفية غامقة في الوضعين) */
+.foot .rights{margin-top:8px;font-size:11px;color:#b9cdc6}
+html[data-theme="dark"] .foot .rights{color:#a9c2b8}
+
+/* زر تبديل الوضع — بيتحط في هيدر الصفحة أو الشريط العلوي، مش عائم فوق المحتوى */
+#mbThemeBtn{width:36px;height:36px;flex:none;border-radius:50%;border:1px solid #ffffff33;background:#ffffff14;color:#f2c14e;font-size:15px;line-height:1;display:grid;place-items:center;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent}
+#mbThemeBtn.mb-hero{position:absolute;top:0;left:88px}
+#mbThemeBtn.mb-bar{position:absolute;top:50%;left:10px;transform:translateY(-50%)}
+#mbThemeBtn.mb-fab{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom,0px));inset-inline-end:14px;z-index:60;width:44px;height:44px;font-size:19px;background:#082d24e6;box-shadow:0 10px 24px #0006}
+#mbThemeBtn:focus-visible{outline:2px solid #f2c14e;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){html[data-theme="dark"] .tile,html[data-theme="dark"] .prayer,html[data-theme="dark"] .vid,html[data-theme="dark"] .list,html[data-theme="dark"] .foot,html[data-theme="dark"] .row,#mbThemeBtn{transition:none}html[data-theme="dark"] .tile:hover{transform:none}}
