@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="/site/manifest.webmanifest">
+<title>استخراج النص العربي من صورة — مجانًا وعلى جهازك | ماتيجي نعرف</title>
+<meta name="description" content="حوّل صورة فيها كلام عربي مطبوع لنص قابل للنسخ والتعديل، بقصّ المنطقة وتحسين الصورة قبل القراءة. مجانًا، بدون حساب، والصورة لا تغادر جهازك.">
+<link rel="canonical" href="https://mategenaaraf.github.io/site/ocr.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ماتيجي نعرف"><meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="استخراج النص العربي من صورة — مجانًا وعلى جهازك | ماتيجي نعرف">
+<meta property="og:description" content="صورة فيها نص عربي؟ اقرأها وانسخ النص أو نزّله ملفًا نصيًا. القراءة تتم على جهازك والصورة لا تُرفع لأي خادم.">
+<meta property="og:url" content="https://mategenaaraf.github.io/site/ocr.html">
+<meta property="og:image" content="https://mategenaaraf.github.io/site/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://mategenaaraf.github.io/site/og.png">
+<meta name="theme-color" content="#0d4a3a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0d4a3a;--g2:#082d24;--gold:#f2c14e;--bg:#f7f0e4;--ink:#16302a;--mut:#5b6f68;--card:#fffdf8;--bd:#e9dfc8;--red:#b3261e}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cairo","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;line-height:1.7;padding-bottom:92px}
+header{background:linear-gradient(135deg,#0d4a3a,#082d24);color:#fff;padding:28px 16px 64px;text-align:center}
+header h1{margin:0 0 6px;font-size:26px;font-weight:800}
+header h1 svg{vertical-align:-4px;margin-left:6px;color:var(--gold)}
+header p{margin:0;opacity:.92;font-size:14.5px}
+main{max-width:860px;margin:-44px auto 40px;padding:0 14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;box-shadow:0 10px 28px rgba(8,45,36,.10);padding:16px;margin-bottom:14px}
+.card h2{margin:0 0 8px;font-size:18px;color:var(--g)}
+.drop{border:2px dashed #cbbd93;border-radius:16px;background:#fff;padding:26px 14px;text-align:center;cursor:pointer;transition:.15s}
+.drop:hover,.drop.over{border-color:#17805f;background:#f2f8f4}
+.drop b{display:block;font-size:17px;color:var(--g)}
+.drop span{font-size:13px;color:var(--mut)}
+.drop input{display:none}
+.priv{display:flex;gap:9px;align-items:flex-start;background:#eef6f1;border:1px solid #cfe4d8;border-radius:14px;padding:11px 13px;font-size:13.5px;margin-top:12px}
+.priv svg{flex:none;color:var(--g);margin-top:3px}
+.hint{font-size:12.5px;color:var(--mut);margin:6px 2px 0}
+.stage{position:relative;display:none;margin-top:14px;border:1px solid var(--bd);border-radius:14px;overflow:hidden;background:#222;touch-action:none;user-select:none;-webkit-user-select:none}
+.stage img{display:block;width:100%;height:auto;pointer-events:none}
+.sel{position:absolute;display:none;border:2px solid var(--gold);background:rgba(242,193,78,.18);box-shadow:0 0 0 9999px rgba(0,0,0,.45);pointer-events:none}
+.meta{font-size:12.5px;color:var(--mut);margin-top:8px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+@media(max-width:520px){.btns{grid-template-columns:1fr}}
+button{font:inherit;cursor:pointer}
+.pri{width:100%;margin-top:14px;background:linear-gradient(135deg,#17805f,#0d4a3a);color:#fff;border:0;border-radius:14px;padding:14px;font-weight:800;font-size:17px}
+.pri:disabled{opacity:.45;cursor:not-allowed}
+.sec{background:#fff;color:var(--g);border:1.5px solid var(--bd);border-radius:14px;padding:11px;font-weight:800;font-size:15px}
+.sec:disabled{opacity:.45;cursor:not-allowed}
+.chk{display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:700;margin-top:12px;cursor:pointer;color:var(--g)}
+.chk input{width:19px;height:19px;accent-color:var(--g)}
+label{display:block;font-size:13px;font-weight:700;color:var(--g);margin:14px 0 4px}
+input[type=range]{width:100%;accent-color:var(--g)}
+select{width:100%;font:inherit;font-size:15px;padding:10px 12px;border:1.5px solid var(--bd);border-radius:12px;background:#fff;color:var(--ink)}
+.prev{display:none;margin-top:12px}
+.prev canvas{max-width:100%;height:auto;border:1px solid var(--bd);border-radius:12px;background:#fff;display:block;margin:0 auto}
+.prog{display:none;margin-top:14px}
+.bar{height:14px;background:#eee5cd;border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#17805f,var(--gold));border-radius:999px;transition:width .25s}
+.prog p{margin:6px 2px 0;font-size:13px;font-weight:700;color:var(--g)}
+textarea{width:100%;font:inherit;font-size:16px;line-height:1.9;padding:12px;border:1.5px solid var(--bd);border-radius:12px;background:#fff;color:var(--ink);min-height:180px;resize:vertical}
+textarea:focus,select:focus{outline:2px solid #17805f55;border-color:#17805f}
+.stats{font-size:12.5px;color:var(--mut);margin-top:6px}
+.err{display:none;margin-top:12px;background:#fdecea;border:1px solid #f3c2bd;color:var(--red);border-radius:12px;padding:10px 12px;font-size:14px;font-weight:700}
+.warn{border-inline-start:5px solid var(--gold);background:#fdf6e0}
+.warn h2{margin:0 0 6px;font-size:17px}
+.warn ul{margin:0;padding-inline-start:20px;font-size:14.5px}
+.warn li{margin:3px 0}
+.note{font-size:14px}
+.note p{margin:0 0 6px}
+.note a{color:#1a6b54;font-weight:700}
+.hide{display:none}
+</style>
+</head>
+<body>
+<header>
+<h1><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M7 9h10M7 12.5h7M7 16h5"/></svg>استخراج النص العربي من صورة</h1>
+<p>صورة فيها كلام عربي مطبوع؟ حوّلها لنص تقدر تنسخه وتعدّله — مجانًا، والصورة لا تغادر جهازك.</p>
+</header>
+<main>
+
+<section class="card" aria-label="رفع الصورة">
+<h2>١ — اختر الصورة</h2>
+<div class="drop" id="drop" role="button" tabindex="0" aria-label="اختيار صورة من الجهاز">
+<b>اضغط هنا لاختيار صورة</b>
+<span>أو اسحبها وأفلتها هنا، أو الصقها من الحافظة (Ctrl+V) — PNG أو JPG أو WebP</span>
+<input type="file" id="file" accept="image/*">
+</div>
+<div class="priv">
+<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+<div><b>خصوصيتك محفوظة:</b> الصورة لا تُرفع لأي خادم ولا تغادر جهازك إطلاقًا؛ القراءة تتم داخل متصفحك. الذي يُنزَّل فقط — عند أول تشغيل — هو محرك القراءة وبيانات اللغة العربية (نحو ١٫٦ ميجا مضغوطة لبيانات العربية، إضافة لحجم المحرك)، من شبكة jsDelivr، ثم يحتفظ بها المتصفح للمرات التالية.</div>
+</div>
+
+<div class="stage" id="stage">
+<img id="img" alt="الصورة المختارة">
+<div class="sel" id="sel"></div>
+</div>
+<p class="meta" id="meta"></p>
+<p class="hint" id="cropHint" style="display:none">لقصّ منطقة: اسحب بإصبعك أو الفأرة فوق الجزء الذي فيه النص فقط، ثم اضغط «اعتماد المنطقة المحددة». القصّ يرفع الدقة عادة لأنه يبعد الصور والزخارف عن القراءة.</p>
+<div class="btns">
+<button type="button" class="sec" id="applyCrop" disabled>اعتماد المنطقة المحددة</button>
+<button type="button" class="sec" id="resetCrop" disabled>الرجوع للصورة كاملة</button>
+</div>
+</section>
+
+<section class="card" aria-label="تحسين الصورة والقراءة">
+<h2>٢ — حسّن الصورة واقرأ النص</h2>
+<label class="chk"><input type="checkbox" id="enhance" checked> تحسين قبل القراءة (تدرّج رمادي + رفع التباين)</label>
+<label for="contrast">قوة التباين: <span id="contrastVal">٤٠٪</span></label>
+<input type="range" id="contrast" min="0" max="100" value="40">
+<label class="chk"><input type="checkbox" id="bw"> تحويل لأبيض وأسود صريح (قد ينفع مع الصور الباهتة، وقد يضر غيرها)</label>
+<label for="lang">لغة النص في الصورة</label>
+<select id="lang">
+<option value="ara" selected>عربي فقط (الأسرع والأدق للنص العربي الخالص)</option>
+<option value="ara+eng">عربي + إنجليزي (لو الصورة فيها كلمات إنجليزية؛ بيانات إضافية عند أول مرة)</option>
+</select>
+<div class="prev" id="prevWrap">
+<p class="hint" style="margin:0 0 6px">معاينة ما سيقرأه المحرك فعلًا بعد القصّ والتحسين:</p>
+<canvas id="prev"></canvas>
+</div>
+<button type="button" class="pri" id="run" disabled>اقرأ النص من الصورة</button>
+<div class="prog" id="prog" aria-live="polite">
+<div class="bar"><i id="progBar"></i></div>
+<p id="progTxt">جارٍ التحضير…</p>
+</div>
+<div class="err" id="err" role="alert"></div>
+</section>
+
+<section class="card" aria-label="النص المستخرج">
+<h2>٣ — النص المستخرج</h2>
+<textarea id="out" placeholder="سيظهر النص هنا بعد القراءة، وتقدر تعدّله قبل النسخ…" aria-label="النص المستخرج"></textarea>
+<p class="stats" id="stats"></p>
+<div class="btns">
+<button type="button" class="sec" id="copy" disabled>نسخ النص</button>
+<button type="button" class="sec" id="dl" disabled>تنزيل ملف نصي (.txt)</button>
+</div>
+<p class="hint">راجع النص دائمًا قبل استعماله؛ القراءة الآلية قد تخطئ في حرف أو رقم، خصوصًا مع الصور الضعيفة.</p>
+</section>
+
+<section class="card warn" aria-label="حدود الأداة">
+<h2>حدود صريحة — اقرأها قبل ما تعتمد عليها</h2>
+<ul>
+<li><b>خط اليد:</b> المحرك مدرَّب على النص المطبوع أساسًا؛ خط اليد غالبًا يخرج مشوّشًا أو غير مقروء، فلا تعتمد عليه للمخطوطات والملاحظات اليدوية.</li>
+<li><b>الجداول:</b> النص يُقرأ لكن ترتيب الأعمدة والصفوف لا يُحفظ؛ ستضطر لإعادة ترتيب الجدول بنفسك.</li>
+<li><b>التشكيل والهمزات:</b> قد تسقط علامات التشكيل أو تختلط الحروف المتشابهة (ب/ت/ث، د/ذ) في الصور منخفضة الجودة.</li>
+<li><b>الصورة المائلة أو المقلوبة أو البعيدة:</b> صحّح اتجاهها واقترب من النص قبل التصوير؛ كلما كبرت الحروف ووضحت، زادت الدقة.</li>
+<li>النصوص المزخرفة جدًا (خطوط العناوين والشعارات) أصعب من نص الكتب والمستندات العادي.</li>
+</ul>
+</section>
+
+<section class="card note" aria-label="عن المحرك والترخيص">
+<h2>عن المحرك والترخيص</h2>
+<p>القراءة تتم بمحرك <b>Tesseract.js</b> مفتوح المصدر، وهو نسخة المتصفح من محرك Tesseract، وكلاهما مرخّص برخصة <b>Apache-2.0</b>. يُحمَّل المحرك وبيانات اللغة العربية عند أول تشغيل فقط من شبكة jsDelivr الموثوقة (بيانات العربية نحو ١٫٦ ميجا مضغوطة)، ثم يحتفظ بها متصفحك. الصورة نفسها لا تُرسل لأي جهة.</p>
+<p>المصدر والترخيص: <a href="https://github.com/naptha/tesseract.js" target="_blank" rel="noopener">Tesseract.js على GitHub</a> — <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener">نص رخصة Apache-2.0</a></p>
+</section>
+
+</main>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+/*PURE-START*/
+function clampCrop(c,imgW,imgH){
+  var x=Math.max(0,Math.min(c.x,imgW-1)),y=Math.max(0,Math.min(c.y,imgH-1));
+  var w=Math.max(1,Math.min(c.w,imgW-x)),h=Math.max(1,Math.min(c.h,imgH-y));
+  return {x:Math.round(x),y:Math.round(y),w:Math.round(w),h:Math.round(h)};
+}
+function displayToNatural(sel,dispW,dispH,natW,natH){
+  var sx=natW/dispW,sy=natH/dispH;
+  return clampCrop({x:sel.x*sx,y:sel.y*sy,w:sel.w*sx,h:sel.h*sy},natW,natH);
+}
+function contrastFactor(pct){ /* 0..100 -> multiplier 1..2.2 */
+  var p=Math.max(0,Math.min(100,pct));return 1+(p/100)*1.2;
+}
+function enhancePixel(r,g,b,factor,bw){
+  var gray=0.299*r+0.587*g+0.114*b;
+  var v=(gray-128)*factor+128;
+  v=Math.max(0,Math.min(255,v));
+  if(bw)v=v>=160?255:0;
+  return Math.round(v);
+}
+function countWords(t){var m=(t||"").trim().match(/\S+/g);return m?m.length:0}
+function arNum(n){return String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[+d]})}
+function statusAr(s){
+  var map={
+    "loading tesseract core":"جارٍ تحميل محرك القراءة (أول مرة فقط)…",
+    "initializing tesseract":"جارٍ تهيئة المحرك…",
+    "loading language traineddata":"جارٍ تحميل بيانات اللغة العربية (أول مرة فقط)…",
+    "initializing api":"جارٍ تجهيز القراءة…",
+    "recognizing text":"جارٍ قراءة النص من الصورة…"
+  };
+  return map[s]||"جارٍ العمل…";
+}
+/*PURE-END*/
+
+var imgEl=$("img"),stage=$("stage"),selEl=$("sel");
+var natW=0,natH=0,crop=null,pendingSel=null,objUrl=null,worker=null,workerLang=null,busy=false;
+
+function showErr(msg){var e=$("err");e.textContent=msg;e.style.display=msg?"block":"none"}
+function setProg(pct,txt){
+  $("prog").style.display="block";
+  $("progBar").style.width=Math.round(Math.max(0,Math.min(1,pct))*100)+"%";
+  $("progTxt").textContent=txt+" ("+arNum(Math.round(Math.max(0,Math.min(1,pct))*100))+"٪)";
+}
+function hideProg(){$("prog").style.display="none"}
+
+function loadFile(file){
+  showErr("");
+  if(!file)return;
+  if(!/^image\//.test(file.type)){showErr("هذا الملف ليس صورة. اختر صورة PNG أو JPG أو WebP.");return}
+  if(file.size>20*1024*1024){showErr("الصورة أكبر من ٢٠ ميجا؛ صغّرها أولًا حتى لا يتعطل المتصفح.");return}
+  if(objUrl)URL.revokeObjectURL(objUrl);
+  objUrl=URL.createObjectURL(file);
+  imgEl.onload=function(){
+    natW=imgEl.naturalWidth;natH=imgEl.naturalHeight;
+    crop=null;pendingSel=null;selEl.style.display="none";
+    stage.style.display="block";
+    $("cropHint").style.display="block";
+    $("meta").textContent="الصورة: "+arNum(natW)+"×"+arNum(natH)+" بكسل"+(natW<800?" — ملحوظة: الصورة صغيرة، والدقة قد تكون محدودة؛ صورة أكبر أوضح أفضل.":"");
+    $("applyCrop").disabled=true;$("resetCrop").disabled=true;
+    $("run").disabled=false;
+    renderPreview();
+  };
+  imgEl.onerror=function(){showErr("تعذّر فتح هذه الصورة؛ جرّب صيغة أخرى مثل PNG أو JPG.")};
+  imgEl.src=objUrl;
+}
+
+/* ---- اختيار الملف: نقر / سحب / لصق ---- */
+var drop=$("drop"),fileIn=$("file");
+drop.addEventListener("click",function(){fileIn.click()});
+drop.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();fileIn.click()}});
+fileIn.addEventListener("change",function(){loadFile(fileIn.files[0]);fileIn.value=""});
+["dragover","dragenter"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add("over")})});
+["dragleave","drop"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove("over")})});
+drop.addEventListener("drop",function(e){if(e.dataTransfer.files.length)loadFile(e.dataTransfer.files[0])});
+document.addEventListener("paste",function(e){
+  var items=(e.clipboardData||{}).items||[];
+  for(var i=0;i<items.length;i++){if(/^image\//.test(items[i].type)){loadFile(items[i].getAsFile());break}}
+});
+
+/* ---- قصّ المنطقة بالسحب فوق الصورة ---- */
+var dragStart=null;
+function stagePos(e){
+  var r=stage.getBoundingClientRect();
+  return {x:Math.max(0,Math.min(e.clientX-r.left,r.width)),y:Math.max(0,Math.min(e.clientY-r.top,r.height)),w:r.width,h:r.height};
+}
+stage.addEventListener("pointerdown",function(e){
+  if(!natW)return;
+  dragStart=stagePos(e);pendingSel=null;
+  stage.setPointerCapture(e.pointerId);
+  selEl.style.display="block";
+  selEl.style.left=dragStart.x+"px";selEl.style.top=dragStart.y+"px";
+  selEl.style.width="0px";selEl.style.height="0px";
+});
+stage.addEventListener("pointermove",function(e){
+  if(!dragStart)return;
+  var p=stagePos(e);
+  var x=Math.min(dragStart.x,p.x),y=Math.min(dragStart.y,p.y);
+  var w=Math.abs(p.x-dragStart.x),h=Math.abs(p.y-dragStart.y);
+  selEl.style.left=x+"px";selEl.style.top=y+"px";
+  selEl.style.width=w+"px";selEl.style.height=h+"px";
+  pendingSel={x:x,y:y,w:w,h:h,dispW:p.w,dispH:p.h};
+});
+stage.addEventListener("pointerup",function(){
+  dragStart=null;
+  var ok=pendingSel&&pendingSel.w>24&&pendingSel.h>24;
+  $("applyCrop").disabled=!ok;
+  if(pendingSel&&!ok){selEl.style.display="none";pendingSel=null}
+});
+$("applyCrop").addEventListener("click",function(){
+  if(!pendingSel)return;
+  crop=displayToNatural(pendingSel,pendingSel.dispW,pendingSel.dispH,natW,natH);
+  $("resetCrop").disabled=false;$("applyCrop").disabled=true;
+  $("meta").textContent="المنطقة المعتمدة للقراءة: "+arNum(crop.w)+"×"+arNum(crop.h)+" بكسل من الصورة الأصلية.";
+  renderPreview();
+});
+$("resetCrop").addEventListener("click",function(){
+  crop=null;pendingSel=null;selEl.style.display="none";
+  $("resetCrop").disabled=true;$("applyCrop").disabled=true;
+  $("meta").textContent="ستُقرأ الصورة كاملة: "+arNum(natW)+"×"+arNum(natH)+" بكسل.";
+  renderPreview();
+});
+
+/* ---- تجهيز الصورة للقراءة: قصّ + تكبير الصغير + تحسين ---- */
+function buildCanvas(){
+  var src=crop||{x:0,y:0,w:natW,h:natH};
+  var scale=src.w<1200?Math.min(2.5,1200/src.w):1;
+  if(src.w*scale>3000)scale=3000/src.w;
+  var c=document.createElement("canvas");
+  c.width=Math.max(1,Math.round(src.w*scale));
+  c.height=Math.max(1,Math.round(src.h*scale));
+  var ctx=c.getContext("2d");
+  ctx.fillStyle="#fff";ctx.fillRect(0,0,c.width,c.height);
+  ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
+  ctx.drawImage(imgEl,src.x,src.y,src.w,src.h,0,0,c.width,c.height);
+  if($("enhance").checked||$("bw").checked){
+    var f=contrastFactor(parseInt($("contrast").value,10)||0);
+    var bw=$("bw").checked;
+    var data=ctx.getImageData(0,0,c.width,c.height),d=data.data;
+    for(var i=0;i<d.length;i+=4){
+      var v=enhancePixel(d[i],d[i+1],d[i+2],$("enhance").checked?f:1,bw);
+      d[i]=d[i+1]=d[i+2]=v;d[i+3]=255;
+    }
+    ctx.putImageData(data,0,0);
+  }
+  return c;
+}
+function renderPreview(){
+  if(!natW)return;
+  var src=buildCanvas(),prev=$("prev");
+  var maxW=760,scale=Math.min(1,maxW/src.width);
+  prev.width=Math.round(src.width*scale);prev.height=Math.round(src.height*scale);
+  prev.getContext("2d").drawImage(src,0,0,prev.width,prev.height);
+  $("prevWrap").style.display="block";
+}
+["enhance","bw"].forEach(function(id){$(id).addEventListener("change",renderPreview)});
+$("contrast").addEventListener("input",function(){
+  $("contrastVal").textContent=arNum($("contrast").value)+"٪";
+  renderPreview();
+});
+
+/* ---- تحميل المحرك عند الحاجة فقط ثم القراءة ---- */
+function loadEngine(){
+  return new Promise(function(resolve,reject){
+    if(window.Tesseract)return resolve();
+    var s=document.createElement("script");
+    s.src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js";
+    s.onload=function(){window.Tesseract?resolve():reject(new Error("engine"))};
+    s.onerror=function(){reject(new Error("cdn"))};
+    document.head.appendChild(s);
+  });
+}
+$("run").addEventListener("click",function(){
+  if(busy||!natW)return;
+  busy=true;showErr("");$("run").disabled=true;
+  var lang=$("lang").value;
+  setProg(0.02,"جارٍ تحميل محرك القراءة (أول مرة فقط)…");
+  loadEngine().then(function(){
+    if(worker&&workerLang===lang)return worker;
+    var mk=function(){
+      return Tesseract.createWorker(lang,1,{
+        logger:function(m){
+          if(m&&typeof m.progress==="number")
+            setProg(0.05+m.progress*0.9,statusAr(m.status));
+        }
+      }).then(function(w){worker=w;workerLang=lang;return w});
+    };
+    if(worker){var old=worker;worker=null;workerLang=null;return old.terminate().then(mk,mk)}
+    return mk();
+  }).then(function(w){
+    setProg(0.95,"جارٍ قراءة النص من الصورة…");
+    return w.recognize(buildCanvas());
+  }).then(function(ret){
+    var text=((ret&&ret.data&&ret.data.text)||"").trim();
+    $("out").value=text;
+    updateStats(ret&&ret.data?ret.data.confidence:null);
+    setProg(1,text?"تمت القراءة — راجع النص وعدّله قبل النسخ.":"لم يُعثر على نص مقروء في هذه الصورة.");
+    if(!text)showErr("لم يجد المحرك نصًا مقروءًا. جرّب قصّ منطقة النص فقط، أو صورة أوضح وأكبر، أو أوقف التحويل لأبيض وأسود إن كان مفعّلًا.");
+  }).catch(function(){
+    hideProg();
+    showErr("تعذّر إتمام القراءة. تأكد من اتصال الإنترنت عند أول تشغيل (لتحميل المحرك وبيانات اللغة)، ثم حاول مرة أخرى. الصورة لم تغادر جهازك في أي حال.");
+  }).then(function(){
+    busy=false;$("run").disabled=false;
+  });
+});
+
+function updateStats(conf){
+  var t=$("out").value;
+  var s=t?("النص: "+arNum(countWords(t))+" كلمة، "+arNum(t.length)+" حرفًا"):"";
+  if(typeof conf==="number"&&t)s+=" — ثقة المحرك التقريبية: "+arNum(Math.round(conf))+"٪ (تقدير لا يغني عن المراجعة)";
+  $("stats").textContent=s;
+  $("copy").disabled=!t.trim();$("dl").disabled=!t.trim();
+}
+$("out").addEventListener("input",function(){updateStats(null)});
+
+$("copy").addEventListener("click",function(){
+  var t=$("out").value;if(!t.trim())return;
+  var done=function(){$("copy").textContent="اتنسخ ✓";setTimeout(function(){$("copy").textContent="نسخ النص"},1600)};
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(done,function(){$("out").select();document.execCommand("copy");done()});
+  }else{$("out").select();document.execCommand("copy");done()}
+});
+$("dl").addEventListener("click",function(){
+  var t=$("out").value;if(!t.trim())return;
+  var blob=new Blob(["\ufeff"+t],{type:"text/plain;charset=utf-8"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download="النص-المستخرج.txt";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+});
+})();
+</script>
+<script src="/site/install.js" defer data-app="استخراج النص من صورة"></script>
+<script src="/site/nav.js" defer></script>
+</body>
+</html>
