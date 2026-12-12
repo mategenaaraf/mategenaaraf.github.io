@@ -47,7 +47,7 @@
     'box-shadow:0 4px 0 #b4530922;color:#7c2d12;font-size:.94rem}' +
     '.mbd h3{margin:0 0 6px;font-size:.82rem;color:#b45309;font-weight:900;letter-spacing:.2px}' +
     '.mbd .q{font-weight:800;margin:0 0 10px;line-height:1.6;color:#3f2a12}' +
-    '.mbd button.o{display:block;width:100%;text-align:right;margin:6px 0;padding:10px 12px;border:2px solid #e7c99a;' +
+    '.mbd button.o{display:block;box-sizing:border-box;width:100%;text-align:right;margin:6px 0;padding:10px 12px;border:2px solid #e7c99a;' +
     'border-radius:12px;background:#fff;font:inherit;font-weight:700;color:#3f2a12;cursor:pointer}' +
     '.mbd button.o:disabled{opacity:.95;cursor:default}' +
     '.mbd button.o.ok{border-color:#10b981;background:#ecfdf5;color:#065f46}' +
