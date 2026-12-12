@@ -227,4 +227,20 @@
     s.async=true; s.src='/site/ga.js';
     document.head.appendChild(s);
   }catch(e){}
+  /* Service Worker واحد لجذر النطاق — بيفتح الموقع أوفلاين بعد أول زيارة.
+     بنشيل تسجيل /site/sw.js القديم عشان ما يبقاش فيه اتنين. */
+  try {
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        try {
+          navigator.serviceWorker.getRegistrations().then(function (rs) {
+            rs.forEach(function (r) {
+              if (r.scope === location.origin + '/site/') { try { r.unregister(); } catch (e) {} }
+            });
+          }).catch(function () {});
+          navigator.serviceWorker.register('/sw.js').catch(function () {});
+        } catch (e) {}
+      });
+    }
+  } catch (e) {}
 })();

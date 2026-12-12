@@ -7,7 +7,7 @@
   // 1) تسجيل الـservice worker (تثبيت + فتح بدون نت)
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('/site/sw.js').catch(function () {});
+      navigator.serviceWorker.register('/sw.js').catch(function () {});
     });
   }
 
