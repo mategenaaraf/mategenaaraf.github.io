@@ -52,7 +52,7 @@
     '/mozakra-belaaba/ministry/grade6/science/november/index.html':['mb-ministry-sci6-g6-nov',8],
     '/mozakra-belaaba/ministry/grade6/social/december/index.html':['mb-ministry-soc6-g6-dec',21],
     '/mozakra-belaaba/ministry/grade6/social/november/index.html':['mb-ministry-soc6-g6-nov',18],
-    '/mozakra-belaaba/ministry/grade4/math/december/index.html':['mb-ministry-math-g4-dec',50],
+    '/mozakra-belaaba/ministry/grade4/math/december/index.html':['mb-ministry-math-g4-oct',50],
     '/mozakra-belaaba/ministry/grade4/arabic/term1/index.html':['mb-ministry-ar-g4-oct',39],
     '/mozakra-belaaba/ministry/grade4/english/term1/index.html':['mb-ministry-en-g4-t1',22],
     '/mozakra-belaaba/ministry/grade4/science/december/index.html':['mb-ministry-sci-g4-dec',10],
