@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="/site/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="/site/icons/favicon-32.png">
+<title>أوراق عمل مطبوعة من بنوك الأسئلة — ورقة طالب ومفتاح إجابة للمعلم | ماتيجي نعرف</title>
+<meta name="description" content="اختر الصف والمادة وعدد الأسئلة، وولّد ورقة عمل عشوائية جاهزة للطباعة من بنوك أسئلة الموقع، مع مفتاح إجابة منفصل للمعلم يُطبع وحده.">
+<meta name="theme-color" content="#0d4a3a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0d4a3a;--g2:#082d24;--gold:#f2c14e;--cream:#f7f0e4;--card:#fffdf8;--ink:#16302a;--muted:#5b6f68;--line:#e9dfc8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;line-height:1.8}
+header{background:linear-gradient(135deg,var(--g),var(--g2));color:#fff;padding:26px 16px 64px;text-align:center}
+header h1{margin:0 0 6px;font-size:26px;font-weight:800}
+header p{margin:0;opacity:.92}
+main{max-width:860px;margin:-44px auto 40px;padding:0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 6px 24px rgba(8,45,36,.08);margin-bottom:16px}
+label{display:block;font-weight:700;margin:12px 0 4px}
+select,input[type=text],input[type=number],input[type=date]{width:100%;padding:11px;font:inherit;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+select:focus,input:focus{outline:none;border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+button{font:inherit;font-weight:800;cursor:pointer;border-radius:12px;padding:11px 18px;border:2px solid var(--g)}
+.primary{background:linear-gradient(135deg,var(--g),var(--g2));color:#fff}
+.ghost{background:#fff;color:var(--g)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.warn{background:#fff7e0;border:1px solid var(--gold);border-radius:12px;padding:12px 14px;font-size:14.5px}
+.msg{font-size:14.5px;color:var(--muted);min-height:1.8em}
+.err{color:#b3261e;font-weight:700}
+.sheet{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px 24px;box-shadow:0 6px 24px rgba(8,45,36,.08)}
+.sheet h2{margin:0 0 2px;font-size:21px;text-align:center;color:var(--g2)}
+.sheet .sub{text-align:center;color:var(--muted);margin:0 0 14px;font-size:14.5px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 26px;border-top:2px solid var(--line);border-bottom:2px solid var(--line);padding:8px 2px;margin-bottom:16px;font-weight:700}
+.meta .fill{border-bottom:1px dotted #999;min-width:170px;display:inline-block;padding:0 6px;font-weight:600}
+.q{margin:0 0 18px;break-inside:avoid}
+.q .qt{font-weight:700;margin:0 0 6px}
+.opts{list-style:none;margin:0;padding:0 22px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:2px 22px}
+@media(max-width:560px){.opts{grid-template-columns:1fr}}
+.opts li{padding:2px 0}
+.opts .ltr{font-weight:800;color:var(--g)}
+.key table{width:100%;border-collapse:collapse;font-size:14.5px}
+.key th,.key td{border:1px solid var(--line);padding:6px 9px;text-align:right;vertical-align:top}
+.key th{background:var(--cream)}
+.key .note{color:var(--muted);font-size:13.5px}
+.foot{text-align:center;color:var(--muted);font-size:13px;margin-top:18px}
+[hidden]{display:none!important}
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff}
+  header,.controls,.noprint{display:none!important}
+  main{max-width:none;margin:0;padding:0}
+  .sheet{border:0;border-radius:0;box-shadow:none;padding:0}
+  body[data-print="sheet"] .key{display:none!important}
+  body[data-print="key"] .worksheet{display:none!important}
+  .q{break-inside:avoid}
+  .opts .ltr{color:#000}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>أوراق عمل مطبوعة</h1>
+  <p>ولّد ورقة عمل عشوائية من بنوك أسئلة الموقع واطبعها، مع مفتاح إجابة منفصل للمعلم</p>
+</header>
+<main>
+  <section class="card controls" aria-label="إعدادات ورقة العمل">
+    <div class="grid">
+      <div>
+        <label for="grade">الصف</label>
+        <select id="grade"></select>
+      </div>
+      <div>
+        <label for="bank">المادة / بنك الأسئلة</label>
+        <select id="bank"></select>
+      </div>
+      <div>
+        <label for="count">عدد الأسئلة</label>
+        <input type="number" id="count" min="1" max="100" step="1" value="10" inputmode="numeric">
+      </div>
+      <div>
+        <label for="student">اسم الطالب (اختياري — يظهر على الورقة)</label>
+        <input type="text" id="student" autocomplete="off" placeholder="اتركه فارغًا ليُكتب باليد">
+      </div>
+      <div>
+        <label for="date">التاريخ</label>
+        <input type="date" id="date">
+      </div>
+    </div>
+    <div class="btns">
+      <button class="primary" id="gen" type="button">توليد ورقة العمل</button>
+      <button class="ghost" id="regen" type="button" disabled>إعادة توليد (أسئلة مختلفة)</button>
+      <button class="ghost" id="printSheet" type="button" disabled>طباعة ورقة العمل</button>
+      <button class="ghost" id="printKey" type="button" disabled>طباعة مفتاح الإجابة وحده</button>
+    </div>
+    <p class="msg" id="msg" role="status"></p>
+    <p class="warn">تنبيه: الأسئلة تُختار عشوائيًا من بنوك أسئلة الموقع كما هي، وقد تحتاج إلى مراجعة معلم قبل الاعتماد عليها في تقييم رسمي. راجع ورقة العمل ومفتاح الإجابة قبل التوزيع.</p>
+  </section>
+
+  <section class="sheet worksheet" id="sheet" hidden aria-label="ورقة العمل"></section>
+  <section class="sheet key" id="key" hidden aria-label="مفتاح الإجابة للمعلم"></section>
+  <p class="foot noprint"><a href="/site/cards/tools.html">رجوع إلى أدوات الموقع</a> · ماتيجي نعرف</p>
+</main>
+
+<script src="../azhari-saghir/banklist.js"></script>
+<script>
+"use strict";
+/*LOGIC-START*/
+var GRADE_LABELS={"4":"الصف الرابع الابتدائي","5":"الصف الخامس الابتدائي","6":"الصف السادس الابتدائي","sec1":"الصف الأول الثانوي الأزهري","sec2":"الصف الثاني الثانوي الأزهري","sec3":"الصف الثالث الثانوي الأزهري"};
+var SCOPE_LABELS={"azhar":"أزهري","ministry":"تربية وتعليم","shared":"مشترك"};
+var LETTERS=["أ","ب","ج","د","هـ","و"];
+function gradeLabel(g){return GRADE_LABELS[String(g)]||("الصف "+g);}
+function bankLabel(b){
+  var s=b.subject+" — "+b.unit;
+  if(b.scope&&b.scope!=="shared")s+=" ("+(SCOPE_LABELS[b.scope]||b.scope)+")";
+  if(b.n)s+=" · "+b.n+" سؤالًا في البنك";
+  return s;
+}
+function shuffled(arr,rng){
+  var a=arr.slice(),r=rng||Math.random;
+  for(var i=a.length-1;i>0;i--){var j=Math.floor(r()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}
+  return a;
+}
+function validQuestions(levels){
+  if(!Array.isArray(levels))return [];
+  return levels.filter(function(q){
+    return q&&typeof q.q==="string"&&q.q.trim()&&typeof q.c==="string"&&q.c.trim()
+      &&Array.isArray(q.w)&&q.w.some(function(x){return typeof x==="string"&&x.trim()&&x!==q.c;});
+  });
+}
+/* يختار count سؤالًا عشوائيًا دون تكرار، ويخلط ترتيب الاختيارات،
+   ويعيد لكل سؤال: نصه واختياراته وحرف الإجابة الصحيحة وملحوظة البنك إن وجدت. */
+function pickQuestions(levels,count,rng){
+  var pool=validQuestions(levels);
+  var n=Math.max(0,Math.min(Math.floor(count)||0,pool.length));
+  return shuffled(pool,rng).slice(0,n).map(function(q){
+    var wrong=[];var seen={};seen[q.c]=1;
+    q.w.forEach(function(x){if(typeof x==="string"&&x.trim()&&!seen[x]){seen[x]=1;wrong.push(x);}});
+    var options=shuffled([q.c].concat(wrong),rng);
+    return {q:q.q,options:options,answerIndex:options.indexOf(q.c),
+            answerLetter:LETTERS[options.indexOf(q.c)]||"",answer:q.c,note:q.n||""};
+  });
+}
+/*LOGIC-END*/
+
+var $=function(id){return document.getElementById(id);};
+var catalog=Array.isArray(window.MGN)?window.MGN:[];
+var currentBank=null,currentQuestions=[];
+
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function setMsg(t,isErr){var m=$("msg");m.textContent=t||"";m.className="msg"+(isErr?" err":"");}
+
+function fillGrades(){
+  var seen={},grades=[];
+  catalog.forEach(function(b){var g=String(b.grade);if(!seen[g]){seen[g]=1;grades.push(g);}});
+  $("grade").innerHTML=grades.map(function(g){
+    return '<option value="'+esc(g)+'">'+esc(gradeLabel(g))+"</option>";}).join("");
+  fillBanks();
+}
+function fillBanks(){
+  var g=$("grade").value;
+  var banks=catalog.filter(function(b){return String(b.grade)===g;});
+  $("bank").innerHTML=banks.map(function(b){
+    return '<option value="'+esc(b.id)+'">'+esc(bankLabel(b))+"</option>";}).join("");
+}
+function selectedBank(){
+  var id=$("bank").value;
+  for(var i=0;i<catalog.length;i++)if(catalog[i].id===id)return catalog[i];
+  return null;
+}
+/* تحميل بنك واحد وقت التشغيل من ملفه القائم في banks/ دون نسخ بياناته هنا */
+function loadBank(id){
+  return new Promise(function(resolve,reject){
+    if(window.MGNB&&window.MGNB[id])return resolve(window.MGNB[id]);
+    var sc=document.createElement("script");
+    sc.src="../banks/"+encodeURIComponent(id)+".js";
+    sc.onload=function(){
+      if(window.MGNB&&window.MGNB[id])resolve(window.MGNB[id]);
+      else reject(new Error("bank-missing"));
+    };
+    sc.onerror=function(){reject(new Error("bank-load"));};
+    document.head.appendChild(sc);
+  });
+}
+function fmtDate(v){
+  if(!v)return "………………";
+  var p=v.split("-");if(p.length!==3)return v;
+  return p[2]+"/"+p[1]+"/"+p[0];
+}
+function render(){
+  var b=currentBank,qs=currentQuestions;
+  var name=$("student").value.trim();
+  var head='<h2>ورقة عمل — '+esc(b.subject)+"</h2>"
+    +'<p class="sub">'+esc(gradeLabel(b.grade))+" · "+esc(b.unit)
+    +(b.scope&&b.scope!=="shared"?" · "+esc(SCOPE_LABELS[b.scope]||b.scope):"")+"</p>"
+    +'<div class="meta"><span>اسم الطالب: <span class="fill">'+esc(name||"")+"</span></span>"
+    +"<span>التاريخ: "+esc(fmtDate($("date").value))+"</span>"
+    +"<span>عدد الأسئلة: "+qs.length+"</span></div>"
+    +"<p>اختر الإجابة الصحيحة لكل سؤال مما يأتي:</p>";
+  var body=qs.map(function(q,i){
+    var opts=q.options.map(function(o,j){
+      return '<li><span class="ltr">'+LETTERS[j]+" )</span> <span dir=\"auto\">"+esc(o)+"</span></li>";
+    }).join("");
+    return '<div class="q"><p class="qt">'+(i+1)+'. <span dir="auto">'+esc(q.q)+'</span></p><ul class="opts">'+opts+"</ul></div>";
+  }).join("");
+  $("sheet").innerHTML=head+body+'<p class="foot">ماتيجي نعرف — ورقة مولّدة من بنوك أسئلة الموقع، وتحتاج مراجعة معلم قبل الاعتماد.</p>';
+  $("sheet").hidden=false;
+
+  var rows=qs.map(function(q,i){
+    return "<tr><td>"+(i+1)+"</td><td><b>"+esc(q.answerLetter)+"</b></td>"
+      +'<td dir="auto">'+esc(q.answer)+"</td>"
+      +'<td class="note" dir="auto">'+esc(q.note)+"</td></tr>";
+  }).join("");
+  $("key").innerHTML="<h2>مفتاح الإجابة — للمعلم</h2>"
+    +'<p class="sub">'+esc(b.subject)+" · "+esc(gradeLabel(b.grade))+" · "+esc(b.unit)
+    +" · التاريخ: "+esc(fmtDate($("date").value))+"</p>"
+    +"<table><thead><tr><th>السؤال</th><th>الحرف</th><th>الإجابة الصحيحة</th><th>ملحوظة من البنك</th></tr></thead>"
+    +"<tbody>"+rows+"</tbody></table>"
+    +'<p class="foot">مفتاح منفصل لا يُوزَّع على الطلاب — راجعه قبل الاعتماد.</p>';
+  $("key").hidden=false;
+  $("regen").disabled=false;$("printSheet").disabled=false;$("printKey").disabled=false;
+}
+function generate(){
+  var meta=selectedBank();
+  if(!meta){setMsg("لا توجد بنوك متاحة لهذا الاختيار.",true);return;}
+  var count=parseInt($("count").value,10);
+  if(!count||count<1){setMsg("اكتب عدد أسئلة صحيحًا (1 فأكثر).",true);return;}
+  setMsg("جارٍ تحميل بنك الأسئلة…");
+  $("gen").disabled=true;$("regen").disabled=true;
+  loadBank(meta.id).then(function(bank){
+    currentBank=bank;
+    currentQuestions=pickQuestions(bank.levels,count);
+    if(!currentQuestions.length){setMsg("هذا البنك لا يحتوي أسئلة صالحة للطباعة.",true);return;}
+    render();
+    setMsg(currentQuestions.length<count
+      ?"تم توليد "+currentQuestions.length+" سؤالًا فقط، وهو كل الأسئلة الصالحة في هذا البنك."
+      :"تم توليد ورقة من "+currentQuestions.length+" سؤالًا. «إعادة توليد» تعطي أسئلة وترتيبًا مختلفين.");
+  }).catch(function(){
+    setMsg("تعذّر تحميل بنك الأسئلة. تحقق من الاتصال ثم جرّب مرة أخرى.",true);
+  }).then(function(){$("gen").disabled=false;});
+}
+function printOnly(which){
+  document.body.setAttribute("data-print",which);
+  window.print();
+}
+window.addEventListener("afterprint",function(){document.body.removeAttribute("data-print");});
+
+if(!catalog.length){
+  setMsg("تعذّر تحميل قائمة بنوك الأسئلة. حدّث الصفحة أو جرّب لاحقًا.",true);
+  $("gen").disabled=true;
+}else{
+  fillGrades();
+  var today=new Date();
+  $("date").value=today.getFullYear()+"-"+String(today.getMonth()+1).padStart(2,"0")+"-"+String(today.getDate()).padStart(2,"0");
+  $("grade").addEventListener("change",fillBanks);
+  $("gen").addEventListener("click",generate);
+  $("regen").addEventListener("click",generate);
+  $("printSheet").addEventListener("click",function(){printOnly("sheet");});
+  $("printKey").addEventListener("click",function(){printOnly("key");});
+  $("student").addEventListener("input",function(){if(currentBank)render();});
+  $("date").addEventListener("change",function(){if(currentBank)render();});
+}
+</script>
+</body>
+</html>
