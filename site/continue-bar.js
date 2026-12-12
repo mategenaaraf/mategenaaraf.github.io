@@ -9,6 +9,10 @@
   var MAXAGE = 30 * 86400000;
   var AR = '٠١٢٣٤٥٦٧٨٩';
   var PAGES = {
+    '/mozakra-belaaba/azhar-prep/prep1/math/term1/index.html':['mb-prep1-math-t1',483],
+    '/mozakra-belaaba/azhar-prep/prep1/science/term1/index.html':['mb-prep1-sci-t1',480],
+    '/mozakra-belaaba/azhar-prep/prep1/social/term1/index.html':['mb-prep1-soc-t1',440],
+    '/mozakra-belaaba/azhar-prep/prep1/english/term1/index.html':['mb-prep1-eng-t1',362],
     '/mozakra-belaaba/azhar/grade6/math/term1/index.html':['mb-ministry-math-g6-t1',33],
     '/mozakra-belaaba/azhar/grade6/arabic/term1/index.html':['mb-ministry-ar-g6-t1',37],
     '/mozakra-belaaba/azhar/grade6/english/term1/index.html':['mb-ministry-en-g6-t1',38],
