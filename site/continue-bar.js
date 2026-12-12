@@ -9,6 +9,19 @@
   var MAXAGE = 30 * 86400000;
   var AR = '٠١٢٣٤٥٦٧٨٩';
   var PAGES = {
+    '/mozakra-belaaba/azhar/sec1/adab/term1/index.html':['mb-sec1-adab-t1',193],
+    '/mozakra-belaaba/azhar/sec1/balagha/term1/index.html':['mb-sec1-balagha-t1',215],
+    '/mozakra-belaaba/azhar/sec1/english/term1/index.html':['mb-sec1-english-t1',60],
+    '/mozakra-belaaba/azhar/sec1/fiqh/term1/index.html':['mb-sec1-fiqh-t1',400],
+    '/mozakra-belaaba/azhar/sec1/french/term1/index.html':['mb-sec1-french-t1',80],
+    '/mozakra-belaaba/azhar/sec1/history/term1/index.html':['mb-sec1-history-t1',90],
+    '/mozakra-belaaba/azhar/sec1/ict/term1/index.html':['mb-sec1-ict-t1',130],
+    '/mozakra-belaaba/azhar/sec1/math/term1/index.html':['mb-sec1-math-t1',120],
+    '/mozakra-belaaba/azhar/sec1/mutalaa/term1/index.html':['mb-sec1-mutalaa-t1',70],
+    '/mozakra-belaaba/azhar/sec1/quran/term1/index.html':['mb-sec1-quran-t1',75],
+    '/mozakra-belaaba/azhar/sec1/sarf/term1/index.html':['mb-sec1-sarf-t1',201],
+    '/mozakra-belaaba/azhar/sec1/science/term1/index.html':['mb-sec1-science-t1',140],
+    '/mozakra-belaaba/azhar/sec1/thaqafa/term1/index.html':['mb-sec1-thaqafa-t1',130],
     '/mozakra-belaaba/azhar-prep/prep1/quran/term1/index.html':['mb-prep1-quran-t1',132],
     '/mozakra-belaaba/azhar-prep/prep1/fiqh/term1/index.html':['mb-prep1-fiqh-t1',648],
     '/mozakra-belaaba/azhar-prep/prep1/ict/term1/index.html':['mb-prep1-ict-t1',151],
