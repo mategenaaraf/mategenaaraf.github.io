@@ -87,7 +87,7 @@ textarea:focus,select:focus{outline:2px solid #17805f55;border-color:#17805f}
 </div>
 <div class="priv">
 <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
-<div><b>خصوصيتك محفوظة:</b> الصورة لا تُرفع لأي خادم ولا تغادر جهازك إطلاقًا؛ القراءة تتم داخل متصفحك. الذي يُنزَّل فقط — عند أول تشغيل — هو محرك القراءة وبيانات اللغة العربية (نحو ١٫٦ ميجا مضغوطة لبيانات العربية، إضافة لحجم المحرك)، من شبكة jsDelivr، ثم يحتفظ بها المتصفح للمرات التالية.</div>
+<div><b>خصوصيتك محفوظة:</b> الصورة لا تُرفع لأي خادم ولا تغادر جهازك إطلاقًا؛ القراءة تتم داخل متصفحك. الذي يُنزَّل فقط — عند أول تشغيل — هو محرك القراءة وبيانات اللغة العربية (نحو ١٫٦ ميجا مضغوطة لبيانات العربية، إضافة لحجم المحرك)، من ملفات الموقع نفسه (مستضافة معه، مش من شبكة خارجية)، ثم يحتفظ بها المتصفح للمرات التالية.</div>
 </div>
 
 <div class="stage" id="stage">
@@ -149,7 +149,7 @@ textarea:focus,select:focus{outline:2px solid #17805f55;border-color:#17805f}
 
 <section class="card note" aria-label="عن المحرك والترخيص">
 <h2>عن المحرك والترخيص</h2>
-<p>القراءة تتم بمحرك <b>Tesseract.js</b> مفتوح المصدر، وهو نسخة المتصفح من محرك Tesseract، وكلاهما مرخّص برخصة <b>Apache-2.0</b>. يُحمَّل المحرك وبيانات اللغة العربية عند أول تشغيل فقط من شبكة jsDelivr الموثوقة (بيانات العربية نحو ١٫٦ ميجا مضغوطة)، ثم يحتفظ بها متصفحك. الصورة نفسها لا تُرسل لأي جهة.</p>
+<p>القراءة تتم بمحرك <b>Tesseract.js</b> مفتوح المصدر، وهو نسخة المتصفح من محرك Tesseract، وكلاهما مرخّص برخصة <b>Apache-2.0</b>. يُحمَّل المحرك وبيانات اللغة العربية عند أول تشغيل فقط من ملفات الموقع نفسه، مش من شبكة خارجية (بيانات العربية نحو ١٫٦ ميجا مضغوطة)، ثم يحتفظ بها متصفحك. الصورة نفسها لا تُرسل لأي جهة.</p>
 <p>المصدر والترخيص: <a href="https://github.com/naptha/tesseract.js" target="_blank" rel="noopener">Tesseract.js على GitHub</a> — <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener">نص رخصة Apache-2.0</a></p>
 </section>
 
@@ -323,7 +323,7 @@ function loadEngine(){
   return new Promise(function(resolve,reject){
     if(window.Tesseract)return resolve();
     var s=document.createElement("script");
-    s.src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js";
+    s.src="/site/vendor/tesseract/tesseract.min.js";
     s.onload=function(){window.Tesseract?resolve():reject(new Error("engine"))};
     s.onerror=function(){reject(new Error("cdn"))};
     document.head.appendChild(s);
@@ -338,6 +338,9 @@ $("run").addEventListener("click",function(){
     if(worker&&workerLang===lang)return worker;
     var mk=function(){
       return Tesseract.createWorker(lang,1,{
+        workerPath:"/site/vendor/tesseract/worker.min.js",
+        corePath:"/site/vendor/tesseract/",
+        langPath:"/site/vendor/tesseract/lang",
         logger:function(m){
           if(m&&typeof m.progress==="number")
             setProg(0.05+m.progress*0.9,statusAr(m.status));
