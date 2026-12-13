@@ -54,3 +54,9 @@
 .bottomnav .ic2{display:flex;align-items:center;justify-content:center;color:#065D69}
 .bottomnav .ic2 svg{width:21px;height:21px;display:block}
 .qic svg{vertical-align:-2px}
+
+/* التاب النشط في الشريط السفلي */
+.bottomnav button,.bottomnav a{color:#7a8a83}
+.bottomnav button.on,.bottomnav a.on{color:#065D69;background:#F3E6C8;border-radius:12px}
+.bottomnav button.on .ic2,.bottomnav a.on .ic2{color:#065D69}
+.em-ico{display:inline-flex;align-items:center;justify-content:center;vertical-align:-2px}
