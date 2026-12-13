@@ -25,7 +25,7 @@
     try { return localStorage.getItem("mbStage") || ""; } catch (e) { return ""; }
   }
   function txt(el) { return el ? (el.textContent || "").replace(/\s+/g, " ").trim() : ""; }
-  function bare(s) { return (s || "").replace(/^[٠-٩0-9]+[\.\u066B]?\s*/, "").trim(); }
+  function bare(s) { return (s || "").replace(/^([٠-٩0-9]+[\.\u066B]?|[أ-ي]\s*[\)\.])\s*/, "").trim(); }
   function k(u, q) { return u + "|" + (q || "").slice(0, 140); }
 
   function add(o) {
@@ -47,29 +47,46 @@
   function remove(kk) { var d = load(); delete d.items[kk]; save(d); }
   function clear() { try { localStorage.removeItem(KEY); } catch (e) {} }
 
-  /* الالتقاط: نفس نمط صفحات الأسئلة — الاختيار الغلط بياخد .bad والإجابة الصح بتاخد .ok */
+  /* الالتقاط: بيشتغل مع أي صفحة أسئلة بتعلّم الاختيار الغلط (bad/no/wrong/err)
+     والإجابة الصح (ok/right/correct/good)، وبيقدر يقرا الإجابة الصح من صندوق التغذية الراجعة كمان. */
+  var NOCLS = /(^| )(bad|no|wrong|err)( |$)/, OKCLS = /(^| )(ok|right|correct|good)( |$)/;
+  function has(el, re) { return re.test(" " + ((el && el.className) || "").toString().toLowerCase() + " "); }
   document.addEventListener("click", function (ev) {
-    var b = ev.target && ev.target.closest ? ev.target.closest("#opts .opt, .opts .opt") : null;
+    var t = ev.target;
+    var b = t && t.closest ? t.closest(".opt, #opts button, .opts button, .opts .opt") : null;
     if (!b) return;
     setTimeout(function () {
       try {
-        if (!b.classList.contains("bad")) return;
-        var box = b.parentElement, okEl = box ? box.querySelector(".ok") : null;
-        var fb = document.getElementById("feedback");
+        if (!has(b, NOCLS)) return;
+        var okEl = document.querySelector("#opts .ok, .opts .ok, .opt.ok, button.ok");
+        if (!okEl) {
+          var cands = (b.parentElement || document).querySelectorAll(".opt, button");
+          for (var i = 0; i < cands.length; i++) if (has(cands[i], OKCLS)) { okEl = cands[i]; break; }
+        }
+        var fb = document.getElementById("feedback") || document.getElementById("fb");
         var corr = "";
-        if (fb) { var line = fb.querySelector(".res .line"); if (line) corr = txt(line).replace(/^الإجابة الصح\s*:?\s*/, ""); }
+        if (fb) {
+          var line = fb.querySelector(".res .line, .line");
+          if (line) corr = txt(line).replace(/^الإجابة الصح\s*:?\s*/, "");
+          if (!corr) {
+            var t2 = txt(fb);
+            var m = t2.match(/الإجابة الصح\s*:?\s*(.+)$/);
+            if (m) corr = m[1].split("|")[0].slice(0, 120);
+          }
+        }
         if (!corr && okEl) corr = bare(txt(okEl));
         var pg = "";
         if (fb) { var pe = fb.querySelector(".pg"); if (pe) pg = txt(pe).replace(/^صفحة\s*/, ""); }
+        var qt = document.getElementById("qtxt") || document.querySelector(".q, .qtext, #q");
         var h1 = document.querySelector("h1");
         add({
-          q: bare(txt(document.getElementById("qtxt"))),
+          q: bare(txt(qt)),
           c: corr, ch: bare(txt(b)),
           t: h1 ? txt(h1) : (document.title || ""),
           u: location.pathname, p: pg, st: stage()
         });
       } catch (e) {}
-    }, 400);
+    }, 900);
   }, true);
 
   window.MBWrong = { list: list, clear: clear, remove: remove, KEY: KEY };
