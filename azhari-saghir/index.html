@@ -217,7 +217,18 @@ body:has(.bottomnav)::after{content:"";position:fixed;left:0;right:0;bottom:0;he
 .exb{background:#fffaf0;border-color:#d9c79a;color:#173b3f}.exb .rt{color:#006d77}
 .mgn-end,.mgn-rel{background:#fffaf0;border-color:#e3d3ae;color:#173b3f}.mgn-rel h3{color:#006d77}
 @media(max-width:380px){.welcome .jc{width:92px!important}.welcome h2{font-size:21px}.sj b{font-size:17px}}
-</style></head><body>
+</style><style id="fix13dec">
+/* ملاحظات مستر أحمد ١٣ ديسمبر — شاشة الاختبار على الموبايل */
+@media (max-width:520px){
+  .charcard{width:88px!important;height:88px!important;border-radius:50%!important;box-shadow:inset 0 0 0 3px #FCF6E6,0 6px 14px rgba(35,39,33,.18)!important}
+  .charcard img{object-position:50% 12%!important}
+}
+body{padding-bottom:calc(64px + 46px)!important;scroll-padding-bottom:120px}
+html{scroll-padding-top:var(--mgn-top,148px)}
+.mute{top:calc(var(--mgn-top,148px) + 8px)!important}
+.mgn-bar .mgn-crumb{font-size:13px!important;line-height:1.7!important}
+</style>
+</head><body>
 <div id="gw"><span aria-label="القسم الحالي: ابتدائي">🎓 ابتدائي (٤–٦)</span><a id="prepBtn" href="#subjects&g=prep1&s=all">🎒 إعدادي أزهر</a><a id="dinBtn" href="sec.html">🕌 ثانوي أزهر</a><a id="mbBtn" href="https://mategenaaraf.github.io/mozakra-belaaba/">📚 باقي المواد</a></div><a id="siteBtn" href="https://mategenaaraf.github.io/site/" aria-label="العودة إلى موقع ماتيجي نعرف">🏠 الموقع</a>
 <div class="crescent"></div><div class="land" id="land"></div><div class="stars"></div><canvas id="cv"></canvas><canvas id="bg" style="position:fixed;inset:0;pointer-events:none;z-index:0"></canvas>
 <main id="app"></main>
@@ -816,7 +827,7 @@ function show(){
  const isText=["blank","verse","half"].includes(q.kind);
  const order=q.kind==="tf"?opts.map((o,i)=>i):shuf(opts.map((o,i)=>i));
  const srcHTML=`<div class="src ${q.off?"":"unoff"}">${q.off?"✔ رسمي":((q.src||"").indexOf("من الكتاب")===0?"📖":"⚠ غير رسمي")} · ${(q.src||"").replace(/ص (\d+(?:-\d+)?)/g,function(m,p1){return 'ص <span class="pgn">'+arDigits(p1)+'</span>'})}</div>`;
- app.innerHTML=`<div class="jtop solo"><button class="back2" onclick="subjects()" aria-label="رجوع للمواد">‹</button><div class="qhead">${charBox(JourneyCore.stageOf(bankGrade()))}<div><h1>اختبار</h1><small class="qmeta"><span class="mi">السؤال <bdi dir="ltr">${arDigits(R.i+1)}</bdi> من <bdi dir="ltr">${arDigits(R.qs.length)}</bdi></span><i class="qsep" aria-hidden="true"></i><span class="mi"><i class="qic">★</i>صحيح <bdi dir="ltr">${arDigits(R.ok)}</bdi></span><i class="qsep" aria-hidden="true"></i><span class="mi"><i class="qic"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.4c3.1 3.3 5 5.7 5 8.3a5 5 0 0 1-10 0c0-2.6 1.9-5 5-8.3z"/></svg></i>متتالية <bdi dir="ltr">${arDigits(R.streak)}</bdi></span></small></div></div></div>${R.ex?exBar():(R.timer?`<div class="tmw" id="tmw"><div class="tb"><i id="tbi"></i></div>${TMVAL(R.timer)}</div>`:"")}${tagHTML}<div class="card qcard"><span class="qbadge">السؤال ${R.i+1}</span><div class="bar"><i style="width:${R.i/R.qs.length*100}%"></i></div>${body}
+ app.innerHTML=`<div class="jtop solo"><button class="back2" onclick="subjects()" aria-label="رجوع للمواد">‹</button><div class="qhead">${charBox(JourneyCore.stageOf(bankGrade()))}<div><h1>اختبار</h1><small class="qmeta"><span class="mi">السؤال <bdi dir="ltr">${arDigits(R.i+1)}</bdi> من <bdi dir="ltr">${arDigits(R.qs.length)}</bdi></span><i class="qsep" aria-hidden="true"></i><span class="mi"><i class="qic">★</i>صحيح <bdi dir="ltr">${arDigits(R.ok)}</bdi></span><i class="qsep" aria-hidden="true"></i><span class="mi"><i class="qic"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.4c3.1 3.3 5 5.7 5 8.3a5 5 0 0 1-10 0c0-2.6 1.9-5 5-8.3z"/></svg></i>متتالية <bdi dir="ltr">${arDigits(R.streak)}</bdi></span></small></div></div></div>${R.ex?exBar():(R.timer?`<div class="tmw" id="tmw"><div class="tb"><i id="tbi"></i></div>${TMVAL(R.timer)}</div>`:"")}${tagHTML}<div class="card qcard"><span class="qbadge">السؤال ${R.i+1}</span><div class="bar"><i style="width:${(R.i+1)/R.qs.length*100}%"></i></div>${body}
  <div id="opts">${order.map((i,k)=>`<button class="opt ${isText?"ayah":""}" data-i="${i}"><span class="arb">${"أبجد"[k]||""}</span><span>${opts[i]}</span></button>`).join("")}</div><button class="cfm" id="cfm" disabled onclick="confirmOpt()">تأكيد الإجابة</button><div class="fb" id="fb"></div>${srcHTML}</div>${NAVHTML}`;
  fixMath();
  (()=>{const q0=document.querySelector(".q"),len=q0.textContent.length;q0.style.fontSize=(len<50?34:len<90?30:len<140?26:len<200?23:20)+"px";
