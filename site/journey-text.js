@@ -5,6 +5,15 @@
   if (window.__jt) return; window.__jt = 1;
   var AR = "٠١٢٣٤٥٦٧٨٩";
   function conv(s) { return s.replace(/[0-9]/g, function (d) { return AR[+d]; }); }
+  /* صيغة واحدة للأرقام: فاصل الآلاف العربي ٬ للأعداد من ٥ خانات وأكثر،
+     والأعداد ذات ٤ خانات تفضل زي ما هي (السنوات وأرقام الصفحات). */
+  function group(s) {
+    return s.replace(/[0-9\u0660-\u0669][0-9\u0660-\u0669,٬]*/g, function (m) {
+      var digits = m.replace(/[,٬]/g, "").replace(/[0-9]/g, function (d) { return AR[+d]; });
+      if (digits.length < 5) return digits;
+      return digits.replace(/\B(?=(?:.{3})+$)/g, "\u066C");
+    });
+  }
   function process(el) {
     if (!el || el.nodeType !== 1) return;
     if (el.getAttribute("data-jt") === "1") return;
@@ -25,18 +34,18 @@
       var s = t.nodeValue, out = "", i = 0;
       var re = /([0-9\u0660-\u0669][0-9\u0660-\u0669.,٬]*)([.!؟]?)/g, m;
       while ((m = re.exec(s))) {
-        out += conv(s.slice(i, m.index));
-        out += '<bdi class="jt-nb" dir="ltr">' + conv(m[1]) + (m[2] || "") + "</bdi>";
+        out += group(conv(s.slice(i, m.index)));
+        out += '<bdi class="jt-nb" dir="ltr">' + group(conv(m[1])) + (m[2] || "") + "</bdi>";
         i = m.index + m[0].length;
       }
-      out += conv(s.slice(i));
+      out += group(conv(s.slice(i)));
       if (out !== conv(s)) {
         var sp = document.createElement("span");
         sp.className = "jt-wrap";
         sp.innerHTML = out;
         t.parentNode.replaceChild(sp, t);
-      } else if (s !== conv(s)) {
-        t.nodeValue = conv(s);
+      } else if (s !== group(conv(s))) {
+        t.nodeValue = group(conv(s));
       }
     });
   }

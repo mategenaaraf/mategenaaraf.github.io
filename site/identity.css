@@ -265,7 +265,7 @@ body:has(.qcard){
 /* الأزرار: تيل مليان بنص كريمي، أو كريمي بإطار ذهبي */
 .qcard .cfm,.qcard .pa-next{background:linear-gradient(180deg,#0A7280,#065D69)!important;color:#F8F0E0!important;
   border:1.5px solid var(--rf-gold)!important;border-radius:14px!important;font-weight:900!important;box-shadow:0 8px 18px rgba(6,93,105,.22)!important}
-.qcard .cfm[disabled],.qcard .cfm:disabled{opacity:1!important;background:linear-gradient(180deg,#7FA8AD,#5E8E94)!important;color:#FFFDF8!important;border-color:rgba(192,152,72,.55)!important;box-shadow:none!important}
+.qcard .cfm[disabled],.qcard .cfm:disabled{opacity:1!important;background:linear-gradient(180deg,#0E6672,#0A5058)!important;color:#F2DFB4!important;border:1.5px solid #C09848!important;box-shadow:0 4px 10px rgba(6,93,105,.18)!important;cursor:default}
 .jt-nb{white-space:nowrap;unicode-bidi:isolate}
 .qcard .pa-video{background:var(--rf-cream)!important;color:var(--rf-teal)!important;border:1.5px solid var(--rf-gold)!important;border-radius:14px!important;font-weight:900!important}
 /* بعد الإجابة: بانر + كروت بإطار مذهّب، نص على كريمي سادة */
