@@ -221,7 +221,7 @@ body:has(.bottomnav)::after{content:"";position:fixed;left:0;right:0;bottom:0;he
 <div id="gw"><span aria-label="القسم الحالي: ابتدائي">🎓 ابتدائي (٤–٦)</span><a id="prepBtn" href="#subjects&g=prep1&s=all">🎒 إعدادي أزهر</a><a id="dinBtn" href="sec.html">🕌 ثانوي أزهر</a><a id="mbBtn" href="https://mategenaaraf.github.io/mozakra-belaaba/">📚 باقي المواد</a></div><a id="siteBtn" href="https://mategenaaraf.github.io/site/" aria-label="العودة إلى موقع ماتيجي نعرف">🏠 الموقع</a>
 <div class="crescent"></div><div class="land" id="land"></div><div class="stars"></div><canvas id="cv"></canvas><canvas id="bg" style="position:fixed;inset:0;pointer-events:none;z-index:0"></canvas>
 <main id="app"></main>
-<script src="data.js"></script><script src="rel.js"></script><script src="nz.js"></script><script src="journey-core.js"></script><script src="banklist.js"></script><script src="journey-catalog.js"></script>
+<script src="/site/counts-data.js"></script><script src="data.js"></script><script src="rel.js"></script><script src="nz.js"></script><script src="journey-core.js"></script><script src="banklist.js"></script><script src="journey-catalog.js"></script>
 <script>
 const $=s=>document.querySelector(s),app=$("#app");
 const S=JSON.parse(localStorage.getItem("az4")||"null")||{seen:{},stars:0,streak:0,best:0,played:0,rounds:0};S.grade=S.grade||4;S.mute=!!S.mute;
@@ -476,10 +476,10 @@ function progress(){
  const g=S.grade;theme();let prevP=null;
  const rows=EX().map(ex=>{const st=exStats(g,ex);if(!st)return `<div class="pg"><span class="n">${ex.t.replace("امتحان ","")}</span><span class="b"><i style="width:0"></i></span><span class="v" style="opacity:.6">لم يُجرَّب</span></div>`;
   const p=Math.round(st.best/st.n*100),last=st.h[st.h.length-1].p,d=prevP===null?"":(p>prevP?` ⬆${p-prevP}`:p<prevP?` ⬇${prevP-p}`:" =");prevP=p;
-  return `<div class="pg"><span class="n">${ex.t.replace("امتحان ","")}</span><span class="b"><i data-w="${p}"></i></span><span class="v"><bdi dir="ltr">${arDigits(p)}%</bdi>${d}</span></div>`}).join("");
+  return `<div class="pg"><span class="n">${ex.t.replace("امتحان ","")}</span><span class="b"><i data-w="${p}"></i></span><span class="v"><bdi dir="ltr">${arDigits(p)}٪</bdi>${d}</span></div>`}).join("");
  const done=EX().map(ex=>exStats(g,ex)).filter(Boolean);
  const avg=done.length?Math.round(done.reduce((a,b)=>a+b.best/b.n*100,0)/done.length):0;
- app.innerHTML=`<h1>📈 تقدمي</h1><div class="sub">الصف ${GN[g]} الابتدائي · أفضل نتيجة في كل امتحان</div><div class="card">${rows}<div style="text-align:center;margin-top:10px"><span class="chip">امتحانات مجرَّبة ${arDigits(done.length)}/${arDigits(EX().length)}</span><span class="chip">المتوسط <bdi dir="ltr">${arDigits(avg)}%</bdi>${done.length?" · "+rating(avg):""}</span></div></div>
+ app.innerHTML=`<h1>📈 تقدمي</h1><div class="sub">الصف ${GN[g]} الابتدائي · أفضل نتيجة في كل امتحان</div><div class="card">${rows}<div style="text-align:center;margin-top:10px"><span class="chip">امتحانات مجرَّبة ${arDigits(done.length)}/${arDigits(EX().length)}</span><span class="chip">المتوسط <bdi dir="ltr">${arDigits(avg)}٪</bdi>${done.length?" · "+rating(avg):""}</span></div></div>
  <div class="row"><button class="big m2" onclick="exams()">الامتحانات</button><button class="big" onclick="home()">الرئيسية</button></div>
  ${bankProgressHTML()}${NAVHTML}`;
  muteBtn();setTimeout(()=>document.querySelectorAll(".pg .b i[data-w]").forEach(i=>i.style.width=i.dataset.w+"%"),80)
@@ -510,7 +510,7 @@ function certificate(id){
 function bankProgressHTML(){
  const rows=allBanks().filter(m=>S.bp[m.id]&&(S.bp[m.id].played||Object.keys(S.bp[m.id].seen||{}).length)).map(m=>{
   const pr=JourneyCore.bankProgress(S.bp[m.id],m.n);
-  return `<div class="pg"><span class="n">${m.subject} · ${m.unit}</span><span class="b"><i data-w="${pr.pct}"></i></span><span class="v"><bdi dir="ltr">${arDigits(pr.pct)}%</bdi>${pr.stars?" "+"★".repeat(pr.stars):""}</span></div>`}).join("");
+  return `<div class="pg"><span class="n">${m.subject} · ${m.unit}</span><span class="b"><i data-w="${pr.pct}"></i></span><span class="v"><bdi dir="ltr">${arDigits(pr.pct)}٪</bdi>${pr.pct>=80?" ★★★":pr.pct>=50?" ★★":pr.pct>=20?" ★":""}</span></div>`}).join("");
  return rows?`<h1 style="font-size:22px">📚 تقدّمي في المواد</h1><div class="card">${rows}</div><button class="big" onclick="openMaterials()">📚 كل المواد</button>`:"";
 }
 function setGrade(x){S.grade=x;save();home()}
@@ -561,10 +561,11 @@ function bankStats(sec){
 function sections(){
   theme();
   const a=bankStats("shar"), b=bankStats("gen");
+  const C=window.MGN_COUNTS||{};
   app.innerHTML=`<h1>📚 مواد المذاكرة</h1><div class="sub">اختار القسم الأول، وبعدها صفك، وبعدها مادتك.</div>
    <div class="seccards">
-     <button class="seccard shar" onclick="setBankSec('shar')"><span class="seclab">شرعي</span><span class="ic">📖</span><b>رحلة الأزهري الصغير</b><small>القرآن والمواد الشرعية</small><span class="meta">${a.subs} مادة · ${a.q} سؤال</span><span class="sn2">${a.banks} بنك أسئلة + التربية الدينية + النماذج</span><span class="go">‹</span></button>
-     <button class="seccard gen" onclick="setBankSec('gen')"><span class="seclab">عام</span><span class="ic">🎯</span><b>مذاكرة بلعبة</b><small>المواد العامة: رياضيات، علوم، دراسات، عربي، إنجليزي</small><span class="meta">${b.subs} مادة · ${b.q} سؤال</span><span class="sn2">${b.banks} بنك أسئلة</span><span class="go">‹</span></button>
+     <button class="seccard shar" onclick="setBankSec('shar')"><span class="seclab">شرعي</span><span class="ic">📖</span><b>رحلة الأزهري الصغير</b><small>القرآن والمواد الشرعية</small><span class="meta">${arDigits(a.subs)} مادة · ${arDigits(C.religionBank||a.q)} سؤال</span><span class="sn2">${a.banks} بنك أسئلة + التربية الدينية + النماذج</span><span class="go">‹</span></button>
+     <button class="seccard gen" onclick="setBankSec('gen')"><span class="seclab">عام</span><span class="ic">🎯</span><b>مذاكرة بلعبة</b><small>المواد العامة: رياضيات، علوم، دراسات، عربي، إنجليزي</small><span class="meta">${arDigits(b.subs)} مادة · ${arDigits(C.lessonBanks||b.q)} سؤال</span><span class="sn2">${b.banks} بنك أسئلة</span><span class="go">‹</span></button>
    </div>
    <div class="warn">القسم بيحدد نوع المواد. المسار (أزهرى / وزارة) بيتحدد جوّه المادة نفسها.</div>
    <div class="warn">نسخة تجريبية — الأسئلة تحتاج مراجعة معلم أو شيخ قبل الاستخدام. راجع دائمًا كتابك.</div>
@@ -607,7 +608,7 @@ function subjects(){
   const stage=JourneyCore.stageOf(g);
   const stageGrades=avail.filter(([k])=>JourneyCore.stageOf(k)===stage);
   app.innerHTML=`<div class="jtop"><button class="back2" onclick="home()" aria-label="رجوع">‹</button><h1>المواد الدراسية</h1><small>${JourneyCore.STAGES.filter(x=>x.id===stage)[0].label} · ${JourneyCore.gradeLabel(g)}</small></div>
-   <div class="welcome">${charBox(stage)}<div><h2>أهلاً! 👋</h2><p>جاهز نكمّل اليوم؟ كل موادك في رحلة واحدة، وتقدّمك القديم محفوظ.</p><div class="xppill"><span>⭐ ${S.xp||0} XP</span><span>🔥 سلسلة التعلم: ${S.best} يوم</span><span>★ ${S.stars} نجمة</span><span>${lvl(S.xp||0)}</span></div></div></div>
+   <div class="welcome">${charBox(stage)}<div><h2>أهلاً! 👋</h2><p>جاهز نكمّل اليوم؟ كل موادك في رحلة واحدة، وتقدّمك القديم محفوظ.</p><div class="xppill"><span>${arDigits(S.xp||0)} نقطة</span><span>سلسلة التعلم: ${arDigits(S.best)} يوم</span><span>${arDigits(S.stars)} نجمة</span><span>${lvl(S.xp||0)}</span></div></div></div>
    <div class="stagesel">${JourneyCore.STAGES.map(st=>`<button class="${st.id===stage?"on":""}" onclick="setStage('${st.id}')">${st.id==="primary"?"<svg viewBox='0 0 24 24' width='18' height='18' fill='none' stroke='currentColor' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round' style='vertical-align:-3px' aria-hidden='true'><path d='M4 20V9.5h16V20'/><path d='M3.5 9.5 12 4l8.5 5.5'/><path d='M10 20v-4.6h4V20'/><path d='M2 20h20'/></svg>":st.id==="prep"?"📚":"🎓"} ${st.label}</button>`).join("")}</div>
    <div class="bgsel">${stageGrades.map(([k,l])=>`<button class="${String(k)===String(g)?"on":""}" onclick="setBankGrade('${k}')">${l}</button>`).join("")}</div>
    <div class="secsub">اختر مادة لتبدأ</div><div class="subjgrid">${cards||empty}</div>
