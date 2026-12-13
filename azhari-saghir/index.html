@@ -143,19 +143,29 @@ body.flashbad{animation:flb .45s}@keyframes flb{30%{box-shadow:inset 0 0 90px 30
 .sj .pbar i{display:block;height:100%;background:linear-gradient(90deg,#14a06e,#f2c14e);border-radius:6px}
 .sj .pmeta{display:flex;justify-content:space-between;font-size:11.5px;color:#4a6b5c;font-weight:800;margin-top:4px}
 .sj .units button.exam{background:linear-gradient(135deg,#7a1fa2,#c2185b);color:#fff;border-color:#fff3}
+.jhero .jrow{display:flex;align-items:center;gap:12px}.jhero .jtxt{flex:1;min-width:0}
+.jc{flex:0 0 auto;width:84px;height:auto;filter:drop-shadow(0 6px 8px rgba(0,0,0,.3));animation:jcbob 3.2s ease-in-out infinite}
+.jc-primary{width:76px}.jc-prep{width:80px}.jc-secondary{width:82px}
+.hero .jc{position:absolute;inset-inline-end:8%;bottom:2px;width:92px}
+.hero{position:relative}
+@keyframes jcbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@media (prefers-reduced-motion:reduce){.jc{animation:none}}
+.stagesel{display:flex;gap:6px;flex-wrap:wrap;padding:2px 0 6px}
+.stagesel button{flex:1 1 auto;border:2px solid #f2c14e88;background:rgba(0,0,0,.25);border-radius:14px;padding:9px 10px;font-weight:900;color:#fff;font-size:15px}
+.stagesel button.on{background:#f2c14e;color:#0b3d2f;border-color:#f2c14e}
 .expl{margin-top:8px;background:#1fae6233;border:2px solid #7dffb0;border-radius:14px;padding:10px 12px;font-size:16.5px;line-height:1.8;text-align:right}
 .mgn-end{background:#06361f;border:1px solid #ffffff26;border-radius:16px;padding:10px;margin:0 auto 26px}
 .mgn-end .navend{margin-top:0}
 </style></head><body>
-<div id="gw"><span aria-label="القسم الحالي: ابتدائي">🎓 ابتدائي (٤–٦)</span><a id="dinBtn" href="sec.html">🕌 ثانوي أزهر</a><a id="mbBtn" href="https://mategenaaraf.github.io/mozakra-belaaba/">📚 باقي المواد</a></div><a id="siteBtn" href="https://mategenaaraf.github.io/site/" aria-label="العودة إلى موقع ماتيجي نعرف">🏠 الموقع</a>
+<div id="gw"><span aria-label="القسم الحالي: ابتدائي">🎓 ابتدائي (٤–٦)</span><a id="prepBtn" href="#subjects&g=prep1&s=all">🎒 إعدادي أزهر</a><a id="dinBtn" href="sec.html">🕌 ثانوي أزهر</a><a id="mbBtn" href="https://mategenaaraf.github.io/mozakra-belaaba/">📚 باقي المواد</a></div><a id="siteBtn" href="https://mategenaaraf.github.io/site/" aria-label="العودة إلى موقع ماتيجي نعرف">🏠 الموقع</a>
 <div class="crescent"></div><div class="land" id="land"></div><div class="stars"></div><canvas id="cv"></canvas><canvas id="bg" style="position:fixed;inset:0;pointer-events:none;z-index:0"></canvas>
 <main id="app"></main>
-<script src="data.js"></script><script src="rel.js"></script><script src="nz.js"></script><script src="journey-core.js"></script><script src="banklist.js"></script>
+<script src="data.js"></script><script src="rel.js"></script><script src="nz.js"></script><script src="journey-core.js"></script><script src="banklist.js"></script><script src="journey-catalog.js"></script>
 <script>
 const $=s=>document.querySelector(s),app=$("#app");
 const S=JSON.parse(localStorage.getItem("az4")||"null")||{seen:{},stars:0,streak:0,best:0,played:0,rounds:0};S.grade=S.grade||4;S.mute=!!S.mute;
 const save=()=>localStorage.setItem("az4",JSON.stringify(S));
-S.bp=S.bp||{};try{if(window.JourneyCore&&JourneyCore.migrateLegacy(localStorage,S).migrated)save();}catch(e){}
+S.bp=S.bp||{};try{if(window.JourneyCore&&JourneyCore.migrateLegacy(localStorage,S,window.JourneyCatalog||[]).migrated)save();}catch(e){}
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const WAQF=/^[ۖۗۚۛۘۙۜ]+$/;
 const words=t=>t.split(" ").reduce((r,w)=>{WAQF.test(w)&&r.length?r[r.length-1]+=" "+w:r.push(w);return r},[]);
@@ -339,13 +349,13 @@ let deferred;addEventListener("beforeinstallprompt",e=>{e.preventDefault();defer
 function home(){
  const g=S.grade,P=GP();
  const qn=ids("quran").length,isn=ids("islamic").length,nzn=NZA(g).length,isOff=(g===4?ISLA.filter(a=>a[0].off).length:0);
- app.innerHTML=`<div class="hero">${heroSVG()}</div><h1>رحلة الأزهري الصغير</h1><div class="sub">تدريب القرآن الكريم والتربية الإسلامية، الصف ${GN[g]} الابتدائي</div>
+ app.innerHTML=`<div class="hero">${heroSVG()}${JourneyCore.characterSVG("primary")}</div><h1>رحلة الأزهري الصغير</h1><div class="sub">تدريب القرآن الكريم والتربية الإسلامية، الصف ${GN[g]} الابتدائي</div>
  <div class="grades">${[1,2,3,4,5,6].map(x=>`<button class="gb ${x===g?"on":""}" onclick="setGrade(${x})">${x}</button>`).join("")}</div>
  <div class="lvl">${lvl(S.xp||0)} · ${S.xp||0} نقطة</div><div class="card stat"><div><b>⭐ ${S.stars}</b>نجوم</div><div><b>🔥 ${S.best}</b>أفضل سلسلة</div><div><b>${S.rounds}</b>جولات</div></div>
  <button class="big" onclick="start('q1')">📖 القرآن، الترم الأول</button><button class="big" onclick="start('q2')">📖 القرآن، الترم الثاني</button><button class="big" onclick="start('quran')">📖 القرآن، المقرر كله</button><div class="warn" style="margin:6px 0">حسب شهور المنهج الرسمي 2026/2027</div>${P.map(p=>`<button class="big" onclick="start('${p.id}')">🗓️ ${p.t}</button>`).join("")}
  ${isn?`<button class="big" onclick="start('islamic')">🕌 التربية الإسلامية</button><button class="big" onclick="start('mix')">🎲 جولة مشكلة</button>`:`<div class="warn">التربية الإسلامية لهذا الصف قيد الإعداد.</div>`}
  ${nzn?`<button class="big" onclick="start('nz')">🏛️ نماذج الأزهر الاسترشادية (${nzn})</button>`:""}
- <button class="big" onclick="openMaterials()">📚 كل المواد في رحلتي (عربي، رياضيات، علوم، دراسات، إنجليزي…)</button><button class="big" onclick="exams()">📝 الامتحانات الشهرية</button>
+ <button class="big" onclick="openMaterials()">📚 كل المواد في رحلتي — ابتدائي وإعدادي وثانوي أزهر ومراجعة يناير</button><button class="big" onclick="exams()">📝 الامتحانات الشهرية</button>
  <button class="big" id="inst" onclick="deferred&&deferred.prompt()">📲 ثبّت اللعبة على الموبايل</button>
  <div class="warn"><b>نسخة تجريبية صدقة جارية، وتحتاج إلى مراجعة معلم.</b> تطبيق تعليمي غير رسمي للتدريب، وليس فتوى ولا بديلا عن كتابك ومعلمك. بنك القرآن للصف ${GN[g]}: ${qn} سؤال من مقرر الأزهر الرسمي 2026/2027 (نص الآيات من api.quran.com). أسئلة التربية الدينية (${isn}) من كتاب التربية الدينية المدرسي، ومصدر كل سؤال مكتوب تحته ${isOff?"(بعضها من نموذج رسمي)":"(من الكتاب: الدرس والصفحات)"}. تحقق من المصدر دائما، وأخبرنا بأي ملاحظة.${nzn?` ومعها ${nzn} سؤالًا من نماذج الأزهر الاسترشادية الرسمية 2026/2027 (شهري أكتوبر ونوفمبر والفصل الأول).`:""}</div>
  <div class="ref">أسئلتك لا تتكرر حتى ينتهي البنك. الأسئلة والاختيارات بترتيب عشوائي.</div>`;
@@ -437,7 +447,7 @@ function certificate(id){
  draw();$("#nm").oninput=e=>{S.name=e.target.value.slice(0,40);save();draw()};boom(120);sfx("win");muteBtn();
 }
 function bankProgressHTML(){
- const rows=(window.MGN||[]).filter(m=>S.bp[m.id]&&(S.bp[m.id].played||Object.keys(S.bp[m.id].seen||{}).length)).map(m=>{
+ const rows=allBanks().filter(m=>S.bp[m.id]&&(S.bp[m.id].played||Object.keys(S.bp[m.id].seen||{}).length)).map(m=>{
   const pr=JourneyCore.bankProgress(S.bp[m.id],m.n);
   return `<div class="pg"><span class="n">${m.subject} · ${m.unit}</span><span class="b"><i data-w="${pr.pct}"></i></span><span class="v">${pr.pct}%${pr.stars?" "+"★".repeat(pr.stars):""}</span></div>`}).join("");
  return rows?`<h1 style="font-size:22px">📚 تقدّمي في المواد</h1><div class="card">${rows}</div><button class="big" onclick="openMaterials()">📚 كل المواد</button>`:"";
@@ -446,9 +456,12 @@ function setGrade(x){S.grade=x;save();home()}
 let R;
 
 /* ================= MGN: طبقة المواد (نموذج أولي) ================= */
-const BANKGRADES=[["4","الصف الرابع"],["5","الصف الخامس"],["6","الصف السادس"],["sec2","ثانية ثانوي أزهرى"],["sec3","ثالثة ثانوي أزهرى"]];
 const NATGRADES=[["1","الصف الأول"],["2","الصف الثاني"],["3","الصف الثالث"],["4","الصف الرابع"],["5","الصف الخامس"],["6","الصف السادس"]];
-const ORDERG=[["1","الصف الأول"],["2","الصف الثاني"],["3","الصف الثالث"],["4","الصف الرابع"],["5","الصف الخامس"],["6","الصف السادس"],["sec2","ثانية ثانوي أزهرى"],["sec3","ثالثة ثانوي أزهرى"]];
+const ORDERG=[["1","أولى ابتدائي"],["2","ثانية ابتدائي"],["3","ثالثة ابتدائي"],["4","رابعة ابتدائي"],["5","خامسة ابتدائي"],["6","سادسة ابتدائي"],["prep1","أولى إعدادي أزهر"],["prep2","ثانية إعدادي أزهر"],["prep3","ثالثة إعدادي أزهر"],["sec1","أولى ثانوي أزهر (بكالوريا)"],["sec2","ثانية ثانوي أزهر"],["sec3","ثالثة ثانوي أزهر"]];
+/* كل البنوك: banklist (ابتدائي ٤–٦ وثانوي) + كتالوج الإعدادي/الثانوي/يناير، دون تكرار */
+function allBanks(){const seen={},out=[];((window.MGN||[]).concat(window.JourneyCatalog||[])).forEach(m=>{if(m&&m.id&&!seen[m.id]){seen[m.id]=1;out.push(m)}});return out}
+function bankMeta(id){return allBanks().filter(m=>m.id===id)[0]||null}
+function setStage(st){const g=JourneyCore.STAGES.filter(x=>x.id===st)[0];if(!g)return;if(JourneyCore.stageOf(bankGrade())!==st)S.bg=g.grades.filter(k=>ORDERG.some(o=>o[0]===k)&&(st==="primary"?["4","5","6"].includes(k):true))[0]||g.grades[0];save();subjects()}
 function nativeCounts(gkey){
   const n=Number(gkey); if(!(n>=1&&n<=6)) return null;
   const prev=S.grade; S.grade=n; const c={q1:0,q2:0,quran:0,islamic:0,nz:0};
@@ -468,15 +481,15 @@ function natUnits(gkey){
 function startNative(sec,g){S.grade=Number(g);save();start(sec)}
 function bankGrade(){ if(S.bg==null) S.bg=String(S.grade); return S.bg; }
 function setBankGrade(g){ S.bg=g; save(); subjects(); }
-const SHAR=["القرآن","التفسير","الحديث","التوحيد","الفقه","الميراث","النحو","الصرف","البلاغة","المنطق"];
-const SIC={"القرآن":"📖","التربية الدينية":"🕌","نماذج الأزهر":"🏛️","التفسير":"📚","الحديث":"📜","التوحيد":"☝️","الفقه":"⚖️","الميراث":"🧮","النحو":"✒️","الصرف":"📝","البلاغة":"🎨","المنطق":"🧠","الرياضيات":"➗","العلوم":"🔬","الدراسات الاجتماعية":"🗺️","اللغة العربية":"🗣️","اللغة الإنجليزية":"🌐","الأدب":"📕","القراءة":"📗"};
+const SHAR=["القرآن","القرآن والتجويد","التفسير","الحديث","التوحيد","الفقه","الميراث","النحو","الصرف","البلاغة","المنطق","أصول الدين","الثقافة الإسلامية","الفِرَق","مذكرة الفِرَق","العروض والقافية","القرآن الكريم","نماذج القرآن الكريم","الفقه الشافعي"];
+const SIC={"القرآن":"📖","التربية الدينية":"🕌","نماذج الأزهر":"🏛️","التفسير":"📚","الحديث":"📜","التوحيد":"☝️","الفقه":"⚖️","الميراث":"🧮","النحو":"✒️","الصرف":"📝","البلاغة":"🎨","المنطق":"🧠","الرياضيات":"➗","العلوم":"🔬","الدراسات الاجتماعية":"🗺️","اللغة العربية":"🗣️","اللغة الإنجليزية":"🌐","الأدب":"📕","القراءة":"📗","أصول الدين":"🕌","القرآن والتجويد":"📖","القرآن الكريم":"📖","نماذج القرآن الكريم":"📖","الفقه الشافعي":"⚖️","الثقافة الإسلامية":"🌙","الفِرَق":"📚","مذكرة الفِرَق":"📚","العروض والقافية":"🎼","المطالعة والإنشاء":"📗","الأدب والنصوص":"📕","التاريخ":"🏺","اللغة الفرنسية":"🇫🇷","البرمجة والذكاء الاصطناعي":"💻","الكمبيوتر وتكنولوجيا المعلومات":"💻","العلوم المتكاملة":"🔬","اللغة الإنجليزية (المستوى الرفيع)":"🌐"};
 const isShar=sub=>SHAR.indexOf(sub)>-1;
 function bankSec(){return S.bsec==="gen"?"gen":(S.bsec==="shar"?"shar":(S.bsec==="all"?"all":null));}
 function setBankSec(t){S.bsec=t;save();subjects();}
 function backToSec(){S.bsec=null;save();subjects();}
 function openMaterials(){S.bsec='all';save();subjects();}
 function bankStats(sec){
-  const xs=(window.MGN||[]).filter(m=>sec==="shar"?isShar(m.subject):!isShar(m.subject));
+  const xs=allBanks().filter(m=>sec==="shar"?isShar(m.subject):!isShar(m.subject));
   const subs=new Set(xs.map(m=>m.subject)); let q=xs.reduce((a,m)=>a+(m.n||0),0);
   if(sec==="shar")NATGRADES.forEach(function(gk){
     natUnits(gk[0]).forEach(function(x){if(x.sub!=="القرآن"){subs.add(x.sub);q+=x.n}});
@@ -500,7 +513,7 @@ function subjects(){
   theme();
   const sec=bankSec();
   if(!sec){return sections();}
-  const secAll=(window.MGN||[]).filter(m=>sec==="all"?true:(sec==="shar"?isShar(m.subject):!isShar(m.subject)));
+  const secAll=allBanks().filter(m=>sec==="all"?true:(sec==="shar"?isShar(m.subject):!isShar(m.subject)));
   const natAll={}; if(sec==="shar"||sec==="all")NATGRADES.forEach(function(gk){natAll[gk[0]]=natUnits(gk[0])});
   const avail=ORDERG.filter(function(gk){
     if((sec==="shar"||sec==="all")&&natAll[gk[0]]&&natAll[gk[0]].length)return true;
@@ -530,21 +543,49 @@ function subjects(){
   const empty=sec==="shar"
     ? '<div class="warn">مفيش محتوى شرعي لده الصف.</div>'
     : '<div class="warn">مفيش مواد عامة لده الصف.</div>';
-  app.innerHTML=`<div class="jhero"><h1>🌙 رحلة الأزهري الصغير</h1><div class="sub" style="color:#dff3e7">كل موادك في رحلة واحدة: جولات وامتحانات وشهادات</div><div class="jbar"><span>⭐ ${S.stars} نجمة</span><span>🏆 ${S.xp||0} نقطة · ${lvl(S.xp||0)}</span><span>🔥 أفضل سلسلة ${S.best}</span><span>${S.rounds} جولة</span></div></div>
-   <div class="sub">اختار صفك، وبعدها مادتك. كل مادة بنفس شكل الجولة والنقاط.</div>
-   <div class="bgsel">${avail.map(([k,l])=>`<button class="${String(k)===String(g)?"on":""}" onclick="setBankGrade('${k}')">${l}</button>`).join("")}</div>
+  const stage=JourneyCore.stageOf(g);
+  const stageGrades=avail.filter(([k])=>JourneyCore.stageOf(k)===stage);
+  app.innerHTML=`<div class="jhero"><div class="jrow">${JourneyCore.characterSVG(stage)}<div class="jtxt"><h1>🌙 رحلة الأزهري الصغير</h1><div class="sub" style="color:#dff3e7">${JourneyCore.gradeLabel(g)} — كل موادك في رحلة واحدة: جولات وامتحانات وشهادات</div><div class="jbar"><span>⭐ ${S.stars} نجمة</span><span>🏆 ${S.xp||0} نقطة · ${lvl(S.xp||0)}</span><span>🔥 أفضل سلسلة ${S.best}</span><span>${S.rounds} جولة</span></div></div></div></div>
+   <div class="sub">اختار مرحلتك وصفك، وبعدها مادتك. كل مادة بنفس شكل الجولة والنقاط، وتقدّمك القديم في مذاكرة بلعبة محفوظ.</div>
+   <div class="stagesel">${JourneyCore.STAGES.map(st=>`<button class="${st.id===stage?"on":""}" onclick="setStage('${st.id}')">${st.id==="primary"?"🎒":st.id==="prep"?"📚":"🎓"} ${st.label}</button>`).join("")}</div>
+   <div class="bgsel">${stageGrades.map(([k,l])=>`<button class="${String(k)===String(g)?"on":""}" onclick="setBankGrade('${k}')">${l}</button>`).join("")}</div>
    <div class="subjgrid">${cards||empty}</div>
    <div class="warn">نسخة تجريبية — الأسئلة تحتاج مراجعة معلم أو شيخ قبل الاستخدام. راجع دائمًا كتابك.</div>
    <button class="big" onclick="home()">🏠 الرئيسية</button>`;
 }
-function openBank(id){
-  if((window.MGNB||{})[id]) return startBank(id);
-  app.innerHTML='<div class="warn">بيتحمّل…</div>';
+/* تحميل كسول من المصدر الأصلي دون نسخ: بنك كلاسيكي، أو مراجعة يناير،
+   أو صفحة مادة مذاكرة بلعبة (نقرأ نصها ونحلّل DATA فقط، بلا تنفيذ كودها) */
+function loadBank(id,done){
+  if((window.MGNB||{})[id]) return done(true);
+  const m=bankMeta(id);
+  const fail=()=>done(false);
+  const finish=(levels)=>{if(!levels||!levels.length)return fail();
+    window.MGNB=window.MGNB||{};
+    window.MGNB[id]={subject:m?m.subject:"",unit:m?m.unit:"",grade:m?m.grade:"",levels:levels};
+    const rec=bankRec(id);JourneyCore.applyLegacySeen(rec,levels);save();done(true);};
+  if(m&&m.kind==="page"){
+    fetch(m.src).then(r=>{if(!r.ok)throw 0;return r.text()})
+      .then(html=>finish(JourneyCore.extractPageQuestions(html))).catch(fail);
+    return;
+  }
   const sc=document.createElement("script");
-  sc.src="../banks/"+id+".js";
-  sc.onload=()=>startBank(id);
-  sc.onerror=()=>{app.innerHTML='<div class="warn">تعذّر تحميل المادة. جرّب تاني.</div><button class="big" onclick="subjects()">رجوع</button>'};
+  sc.src=(m&&m.src)?m.src:("../banks/"+id+".js");
+  sc.onload=()=>{
+    if(m&&m.kind==="january"){
+      const jan=(window.MGNJAN||{})[m.janKey];
+      return finish(JourneyCore.flattenJanuary(jan));
+    }
+    const b=(window.MGNB||{})[id];
+    if(b&&b.levels){const rec=bankRec(id);JourneyCore.applyLegacySeen(rec,b.levels);save();return done(true);}
+    fail();
+  };
+  sc.onerror=fail;
   document.head.appendChild(sc);
+}
+function bankLoadFail(){app.innerHTML='<div class="warn">تعذّر تحميل المادة. جرّب تاني.</div><button class="big" onclick="subjects()">رجوع</button>'}
+function openBank(id){
+  app.innerHTML='<div class="warn">بيتحمّل…</div>';
+  loadBank(id,ok=>ok?startBank(id):bankLoadFail());
 }
 function cleanSrc(s){
   return (s||"").replace(/(?<![\u0621-\u064A])\(?\s*ص\s*\.?\s*[0-9\u0660-\u0669]+(?:\s*[-–—]\s*[0-9\u0660-\u0669]+)?\s*\)?/g," ")
@@ -582,13 +623,8 @@ function startBank(id){
   sfx("start"); show();
 }
 function openBankExam(id){
-  if((window.MGNB||{})[id]) return startBankExam(id);
   app.innerHTML='<div class="warn">بيتحمّل…</div>';
-  const sc=document.createElement("script");
-  sc.src="../banks/"+id+".js";
-  sc.onload=()=>startBankExam(id);
-  sc.onerror=()=>{app.innerHTML='<div class="warn">تعذّر تحميل المادة. جرّب تاني.</div><button class="big" onclick="subjects()">رجوع</button>'};
-  document.head.appendChild(sc);
+  loadBank(id,ok=>ok?startBankExam(id):bankLoadFail());
 }
 function startBankExam(id){
   const d=drawBank(id,20);
@@ -632,7 +668,7 @@ function bankCertificate(id){
     x.fillStyle="#333";x.font=F(26);x.fillText("تُمنح هذه الشهادة للطالب / الطالبة",450,230);
     x.fillStyle="#0b5d3b";x.font="bold "+F(48);x.fillText(S.name||"..............................",450,300);
     x.fillStyle="#333";x.font=F(26);x.fillText(`لاجتيازه امتحان ${b.subject} — ${b.unit}`,450,360);
-    x.fillText(`الصف ${GN[Number(b.grade)]||b.grade} الابتدائي`,450,400);
+    x.fillText(JourneyCore.gradeLabel(b.grade),450,400);
     x.fillStyle="#b8860b";x.font="bold "+F(34);x.fillText(`النتيجة ${rec.exam.best} / ${rec.exam.n} (${p}%) · تقدير ${rating(p)}`,450,460);
     const star=(cx,cy,r,on)=>{x.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;x.lineTo(cx+rr*Math.cos(a),cy+rr*Math.sin(a))}x.closePath();x.fillStyle=on?"#f2b705":"#ddd";x.fill();x.strokeStyle="#b8860b";x.lineWidth=2;x.stroke()};
     const ns=JourneyCore.starsOfPct(p);[0,1,2].forEach(i=>star(390+i*60,505,24,i<ns));
@@ -710,7 +746,7 @@ function azHash(){
     var h=location.hash||"";
     if(h.indexOf("#bank=")===0){
       var id=h.slice(6).split("&")[0];
-      var m=(window.MGN||[]).filter(function(x){return x.id===id})[0];
+      var m=bankMeta(id);
       if(m){S.bg=String(m.grade);save();}
       openBank(id);
     } else if(h.indexOf("#sections")===0){ S.bsec=null;save(); subjects(); }
