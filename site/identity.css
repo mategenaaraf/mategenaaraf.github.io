@@ -63,3 +63,6 @@
 .bottomnav button.on .ic2,.bottomnav a.on .ic2{color:#054E58}
 .bottomnav button.on .ic2,.bottomnav a.on .ic2{color:#065D69}
 .em-ico{display:inline-flex;align-items:center;justify-content:center;vertical-align:-2px}
+
+/* مساحة تحت المحتوى عشان الشريط السفلي مايغطيش آخر الكروت */
+#app{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
