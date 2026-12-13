@@ -62,6 +62,28 @@
       nav.appendChild(a);
     });
     document.body.appendChild(nav);
+    /* أي زر مثبّت تحت الصفحة (position:fixed قريب من القاع) بيترفع فوق الشريط عشان مايتغطاش */
+    function liftFixed() {
+      try {
+        var all = document.body.getElementsByTagName("*");
+        for (var i = 0; i < all.length; i++) {
+          var e = all[i];
+          if (e === nav || nav.contains(e)) continue;
+          var cs = getComputedStyle(e);
+          if (cs.position !== "fixed") continue;
+          var q = e.getBoundingClientRect();
+          if (q.height < 24 || q.height > innerHeight * 0.5) continue;
+          if (q.bottom < innerHeight - 96 || q.bottom > innerHeight + 4) continue;
+          var b = parseFloat(cs.bottom);
+          if (isNaN(b)) b = 0;
+          if (e.getAttribute("data-mb-lifted")) continue;
+          e.setAttribute("data-mb-lifted", "1");
+          e.style.setProperty("bottom", Math.round(b + 84) + "px", "important");
+        }
+      } catch (err) {}
+    }
+    setTimeout(liftFixed, 500);
+    setTimeout(liftFixed, 1500);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build);
   else build();
