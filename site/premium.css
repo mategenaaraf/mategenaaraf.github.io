@@ -69,3 +69,18 @@ html[data-theme="dark"] .pm-nav a.pm-on{color:var(--pm-gold2)}
 }
 @media(max-width:400px){.hero .wm b{font-size:23px!important}}
 @media(max-width:340px){.hero .wm b{font-size:20px!important}.hero .brand{padding-left:118px!important}.hero .logo{width:34px!important;height:34px!important}.hero .share{width:34px!important;height:34px!important}.mgn-sb2{width:34px!important;height:34px!important;left:40px!important}#mbThemeBtn.mb-hero{width:34px!important;height:34px!important;left:80px!important}}
+
+/* مرحلة 3: مطابقة صور مستر أحمد */
+body{background-image:radial-gradient(circle at 85% 0,rgba(217,164,65,.14),transparent 34%),repeating-linear-gradient(45deg,rgba(217,164,65,.035) 0 1px,transparent 1px 26px),repeating-linear-gradient(-45deg,rgba(217,164,65,.035) 0 1px,transparent 1px 26px)}
+.hero{margin:14px;border-radius:38px!important}
+.chead{margin:14px;border-radius:34px!important}
+.pm-sections{max-width:880px;margin:26px auto 4px;padding:0 18px;font-size:26px;color:var(--pm-ink);text-align:right}
+.pm-sections::after{content:" ✦";color:var(--pm-gold);font-size:18px}
+.tile{align-items:center;text-align:center}
+.tile .ic{width:64px;height:64px;border-radius:18px;font-size:30px}
+.tile h3{font-size:21px}.tile p{font-size:14px}
+.list .row{align-items:center;text-align:center}
+.list .row .ic{width:60px;height:60px;font-size:28px;background:transparent;border:1.5px solid rgba(217,164,65,.45)}
+.pm-nav{border-radius:34px;padding:10px 8px}
+.pm-nav a{font-size:13px}.pm-nav a .pm-ic{font-size:23px}
+.pm-emblem{width:72px;height:72px;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;font-size:36px;color:#7a5510;background:radial-gradient(circle at 35% 30%,#ffe9a8,#d9a441 70%);box-shadow:0 12px 28px rgba(160,110,20,.35)}

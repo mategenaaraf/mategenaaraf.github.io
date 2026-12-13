@@ -18,7 +18,7 @@
       '<form class="pm-search" role="search"><input type="search" id="pmQ" autocomplete="off" placeholder="' +
       (isTools ? 'ابحث عن أداة…' : 'ابحث عن درس أو قصة أو أداة…') +
       '" aria-label="بحث"><button class="pm-go" type="submit" aria-label="ابحث">⌕</button></form>' +
-      (isTools ? '' : '<div class="pm-welcome"><b>مرحباً! جاهز لرحلتك التعليمية اليوم؟</b><span>ابدأ الآن — جميع المحتويات مجانية 100%، من غير تسجيل ولا إعلانات.</span></div>') +
+      (isTools ? '' : '<div class="pm-welcome"><b>مرحباً! جاهز لرحلتك التعليمية اليوم؟</b><span>ابدأ الآن — جميع المحتويات مجانية 100%</span></div>') +
       '<p class="pm-none" id="pmNone">لا توجد نتائج مطابقة — جرّب كلمة أخرى.</p></div>');
     anchor.insertBefore(wrap, anchor.firstChild);
 
@@ -40,16 +40,42 @@
   }
 
   /* التنقل السفلي */
-  var links = [
-    ['الرئيسية', '⌂', base + 'index.html', !isTools],
-    ['الأقسام', '✦', base + 'index.html#tools', false],
-    ['الأدوات', '⚒', isTools ? 'tools.html' : 'cards/tools.html', isTools],
-    ['الحلقات', '▶', base + 'cards/episodes.html', false],
-    ['المصادر', '❦', base + 'sources.html', false]
+  var links = isTools ? [
+    ['الأدوات', '▦', 'tools.html', true],
+    ['المفضلة', '♡', 'tools.html', false],
+    ['الرئيسية', '⌂', '../index.html', false],
+    ['الملف الشخصي', '○', '../passport.html', false]
+  ] : [
+    ['الرئيسية', '⌂', 'index.html', true],
+    ['الأنشطة', '✦', 'cards/games.html', false],
+    ['التعلم', '▤', 'cards/study.html', false],
+    ['المحفوظات', '⚑', 'cards/books.html', false],
+    ['حسابي', '○', 'passport.html', false]
   ];
   var nav = el('<nav class="pm-nav" aria-label="التنقل الرئيسي">' + links.map(function (l) {
     return '<a href="' + l[2] + '"' + (l[3] ? ' class="pm-on" aria-current="page"' : '') +
       '><span class="pm-ic" aria-hidden="true">' + l[1] + '</span>' + l[0] + '</a>';
   }).join('') + '</nav>');
+
   document.body.appendChild(nav);
+  /* مرحلة 3: نصوص وترتيب الصور المتفق عليها */
+  var slogan=document.querySelector('.hero .slogan'); if(slogan) slogan.textContent='منصّة تعليمية مجانية • تعلّم بثقة وأناقة';
+  if(isTools){
+    var h=document.querySelector('.chead h1'); if(h){var em=el('<div class="pm-emblem" aria-hidden="true">✦</div>');h.parentNode.insertBefore(em,h);}
+    var rows=Array.prototype.slice.call(document.querySelectorAll('.list .row'));
+    var want=['PDF','إزالة الخلفية','QR','ضغط','استخراج النص','الزكاة'];
+    var list=document.querySelector('.list');
+    if(list){want.forEach(function(w){var r=rows.filter(function(x){return x.textContent.indexOf(w)>-1})[0]; if(r)list.appendChild(r);});
+      rows.forEach(function(r){list.appendChild(r);});
+      var gh=el('<h2 class="pm-sections">الأدوات المتاحة</h2>'); list.parentNode.insertBefore(gh,list);}
+  } else {
+    var tiles=Array.prototype.slice.call(document.querySelectorAll('.tiles .tile'));
+    var map={'cards/quran.html':['قرآن وأذكار','تلاوة • أذكار الصباح والمساء'],'cards/study.html':['مذاكرة','دروس • ملخصات • تمارين'],'cards/games.html':['ألعاب','ألعاب تعليمية وتفاعلية'],'cards/tools.html':['أدوات مجانية','حاسبة • محوّل • أدوات مفيدة'],'cards/stories.html':['قصص','قصص هادفة وتعليمية'],'cards/episodes.html':['حلقات','سلاسل وحلقات تعليمية']};
+    var order=Object.keys(map), box=document.querySelector('.tiles');
+    if(box){var sh=el('<h2 class="pm-sections">الأقسام</h2>');box.parentNode.insertBefore(sh,box);
+      order.forEach(function(href){var tile=tiles.filter(function(x){return (x.getAttribute('href')||'').indexOf(href)>-1})[0];
+        if(tile){var h3=tile.querySelector('h3'),p=tile.querySelector('p');if(h3)h3.textContent=map[href][0];if(p)p.textContent=map[href][1];box.appendChild(tile);}});
+      tiles.forEach(function(tile){box.appendChild(tile);});}
+  }
+
 })();
