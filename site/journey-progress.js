@@ -38,7 +38,7 @@
       var i = t.indexOf('الصف');
       if (i > 0) t = t.slice(0, i);
       t = t.replace(/\s*[—–-]\s*الترم\s.*$/, '').replace(/\s*[—–-]\s*٢٠٢٦.*$/, '');
-      t = t.replace(/[\s،,—–-]+$/, '').trim();
+      t = t.replace(/[\s،,—–\-|:·]+$/, '').trim();
       return t || document.title || '';
     } catch (e) { return document.title || ''; }
   }
