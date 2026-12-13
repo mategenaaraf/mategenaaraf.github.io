@@ -40,8 +40,22 @@
  </a>
 </div>
 <p class="snote">الدواير بتتحرك من إجاباتك انت — النسبة = الإجابات الصحيحة من إجمالي اللي جاوبته في المرحلة.</p>
-<div class="foot">لا نجمع أي بيانات عن التلميذ.</div>
+<a class="card rev" id="revcard" href="review.html" style="display:none;align-items:center;gap:10px"><span style="flex:none;display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:12px;background:#F1E7CC;border:2px solid #C09848"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#065D69" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 4.8h15v14.4h-15z"/><path d="M8 9h8M8 12.6h8M8 16.2h5"/></svg></span><span style="flex:1"><b style="display:block;font-size:1.05rem;color:#065D69">راجع غلطاتك</b><small id="revsub" style="display:block;color:#4b6b63;font-size:.88rem;margin-top:2px">الأسئلة اللي غلطت فيها والإجابة الصح</small></span><span id="revcount" style="flex:none;background:#065D69;color:#F3D98A;border:2px solid #C09848;border-radius:999px;padding:2px 11px;font-weight:900;font-size:.85rem"></span></a><style>.card.rev{display:flex;background:#FDF8EC;border:2px solid #C09848;border-radius:18px;padding:12px 14px;margin:10px 0 6px;text-decoration:none;color:inherit;box-shadow:0 5px 0 #E4D6B4;font-family:Cairo,system-ui,sans-serif}</style><div class="foot">لا نجمع أي بيانات عن التلميذ.</div>
 <script src="mozakra-progress.js"></script>
+<script src="/mozakra-belaaba/mb-review.js" defer></script>
+<script>(function(){try{
+  var AR='٠١٢٣٤٥٦٧٨٩';
+  function ar(n){return String(n).replace(/[0-9]/g,function(d){return AR[+d]})}
+  function paint(){
+    if(!window.MBWrong)return;
+    var it=MBWrong.list(),c=document.getElementById('revcount'),card=document.getElementById('revcard'),sub=document.getElementById('revsub');
+    if(!card)return;
+    card.style.display='flex';
+    if(it.length){c.style.display='inline-block';c.textContent=ar(it.length);sub.textContent=(it.length===1)?'عندك سؤال واحد محتاج مراجعة':('عندك '+ar(it.length)+' أسئلة محتاجة مراجعة');}
+    else{c.style.display='none';sub.textContent='مفيش حاجة تراجعها — جرب امتحان';}
+  }
+  document.addEventListener('DOMContentLoaded',paint);setTimeout(paint,600);
+}catch(e){}})();</script>
 <script>(function(){try{
   var AR='٠١٢٣٤٥٦٧٨٩',C=314.16;
   function ar(n){return String(n).replace(/[0-9]/g,function(d){return AR[+d]})}
