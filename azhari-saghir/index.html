@@ -261,6 +261,21 @@ main{max-width:540px;padding:14px 14px 26px}body{padding-bottom:calc(92px + env(
 #mute,#siteBtn{background:#065D69;border-color:#D6B16F}
 .blank{border-bottom-color:#C09848;color:#C09848}
 /* الشريط السفلي — ٥ تابات */
+/* هيدر شاشة السؤال: فواصل حقيقية مش نقط */
+.jtop .qhead{flex-wrap:wrap}
+.jtop .qmeta{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:6px;flex:1 0 100%}
+.jtop .qmeta .qic{font-style:normal;margin-inline-end:4px}
+.jtop .qmeta .mi{background:#0a4f59;border:1px solid #ffffff38;border-radius:999px;padding:2px 9px;font-weight:800;font-size:14px;color:#F2DFB4;white-space:nowrap;line-height:1.75}
+.jtop .qsep{flex:none;width:1px;height:18px;background:#F2DFB4;opacity:.5;border-radius:1px}
+/* المؤقت: تعبئة ذهبية صريحة + وحدة «ث» */
+.tmw .tb i{background:linear-gradient(90deg,#C09848,#E7CF97)}
+.tmw b.tval{display:inline-flex;align-items:center;gap:5px;background:#D6B16F;color:#232721;border-radius:999px;padding:3px 12px;font-weight:900;font-size:16px;font-variant-numeric:tabular-nums;min-width:0}
+.tmw b.tval .tic{width:14px;height:14px;flex:none}
+.tmw b.tval .tunit{font-size:12px;font-weight:800;opacity:.8}
+.tmw.low b.tval{background:#C84540;color:#fff}
+/* خلفية كريمي تسدّ الفراغ تحت الشريط السفلي العائم */
+body:has(.bottomnav)::after{content:"";position:fixed;left:0;right:0;bottom:0;height:12px;background:#FDF6E7;z-index:54;pointer-events:none}
+@supports not (selector(:has(*))){.bottomnav{bottom:0;border-radius:20px 20px 0 0;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}}
 .bottomnav{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;width:min(520px,94vw);background:#FDF6E7;border:1.5px solid #E6DCC4;border-radius:20px;box-shadow:0 12px 30px rgba(35,39,33,.18);display:flex;justify-content:space-around;padding:8px 4px;z-index:55}
 .bottomnav a,.bottomnav button{background:none;border:0;color:#5b6b63;font-weight:800;font-size:11px;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:3px;padding:2px 4px;line-height:1.2}
 .bottomnav svg{width:21px;height:21px;stroke:#065D69;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
@@ -273,6 +288,7 @@ main{max-width:540px;padding:14px 14px 26px}body{padding-bottom:calc(92px + env(
 .sj .units button.exam i{color:#232721!important}
 .sj:nth-child(odd) .sic{color:#F2DFB4}
 .sj .units button.exam{background:#C09848!important;color:#232721!important;border-color:#C09848!important}
+@media(max-width:360px){.jtop .qmeta{gap:6px}.jtop .qmeta .qic{display:none}.jtop .qsep{display:none}.jtop .qmeta .mi{padding:2px 8px;font-size:13px}}
 @media(max-width:380px){.welcome .jc{width:88px!important}.welcome h2{font-size:20px}.sj b{font-size:16px}.bottomnav a,.bottomnav button{font-size:10px}}
 
 .rrow{display:flex;align-items:center;gap:10px;background:#FDF6E7;border:1.5px solid #E6DCC4;border-radius:14px;padding:10px 12px;margin:0 0 8px}
@@ -538,7 +554,8 @@ function theme(){const g=S.grade;land();document.body.dataset.g=g;const m=docume
 const EXI=e=>EX().find(x=>x.id===e);
 const rating=p=>p>=90?"ممتاز":p>=80?"جيد جدا":p>=65?"جيد":p>=50?"مقبول":"يحتاج مراجعة";
 const starsOf=p=>p>=90?3:p>=75?2:p>=50?1:0;
-function exBar(){const ex=EXI(R.exid);return `<div class="exh">📝 ${ex.t}</div><div class="tmw" id="tmw"><div class="tb"><i id="tbi"></i></div><b id="tmn">${exLimit(S.grade)}</b></div>`}
+function TMVAL(v){return `<b class="tval"><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8.2"/><path d="M12 9.4V13l2.6 2"/><path d="M9.2 2.4h5.6"/></svg><span id="tmn">${arDigits(v)}</span><span class="tunit">ث</span></b>`}
+function exBar(){const ex=EXI(R.exid);return `<div class="exh">📝 ${ex.t}</div><div class="tmw" id="tmw"><div class="tb"><i id="tbi"></i></div>${TMVAL(exLimit(S.grade))}</div>`}
 function startTimer(onEnd,lim){const L=(lim||exLimit(S.grade))*1000,t0=Date.now();R.tv=setInterval(()=>{const left=Math.max(0,L-(Date.now()-t0)),i=$("#tbi"),n=$("#tmn"),w=$("#tmw");if(!i){clearInterval(R.tv);return}i.style.width=left/L*100+"%";n.textContent=arDigits(Math.ceil(left/1000));const low=left<=10000;w.classList.toggle("low",low);if(left<=0){clearInterval(R.tv);R.tv=0;onEnd()}},100)}
 function exams(){
  const g=S.grade;theme();
@@ -977,7 +994,7 @@ function show(){
  const isText=["blank","verse","half"].includes(q.kind);
  const order=q.kind==="tf"?opts.map((o,i)=>i):shuf(opts.map((o,i)=>i));
  const srcHTML=`<div class="src ${q.off?"":"unoff"}">${q.off?ICO_OK+" رسمي":((q.src||"").indexOf("من الكتاب")===0?ICO_BOOK:ICO_WARN+" غير رسمي")} · ${(q.src||"").replace(/ص (\d+(?:-\d+)?)/g,'ص <bdi dir="ltr">$1</bdi>')}</div>`;
- app.innerHTML=`<div class="jtop"><button class="back2" onclick="subjects()" aria-label="رجوع للمواد">‹</button><div class="qhead">${JourneyCore.characterSVG(JourneyCore.stageOf(bankGrade()))}<div><h1>اختبار</h1><small>السؤال ${R.i+1} من ${R.qs.length} · ⭐ ${R.ok} · 🔥 ${R.streak}</small></div></div></div>${R.ex?exBar():(R.timer?`<div class="tmw" id="tmw"><div class="tb"><i id="tbi"></i></div><b id="tmn">${R.timer}</b></div>`:"")}${tagHTML}<div class="card qcard"><span class="qbadge">السؤال ${R.i+1}</span><div class="bar"><i style="width:${R.i/R.qs.length*100}%"></i></div>${body}
+ app.innerHTML=`<div class="jtop"><button class="back2" onclick="subjects()" aria-label="رجوع للمواد">‹</button><div class="qhead">${JourneyCore.characterSVG(JourneyCore.stageOf(bankGrade()))}<div><h1>اختبار</h1></div></div><small class="qmeta"><span class="mi">السؤال <bdi dir="ltr">${arDigits(R.i+1)}</bdi> من <bdi dir="ltr">${arDigits(R.qs.length)}</bdi></span><i class="qsep" aria-hidden="true"></i><span class="mi"><i class="qic">★</i>صحيح <bdi dir="ltr">${arDigits(R.ok)}</bdi></span><i class="qsep" aria-hidden="true"></i><span class="mi"><i class="qic">🔥</i>سلسلة <bdi dir="ltr">${arDigits(R.streak)}</bdi></span></small></div>${R.ex?exBar():(R.timer?`<div class="tmw" id="tmw"><div class="tb"><i id="tbi"></i></div>${TMVAL(R.timer)}</div>`:"")}${tagHTML}<div class="card qcard"><span class="qbadge">السؤال ${R.i+1}</span><div class="bar"><i style="width:${R.i/R.qs.length*100}%"></i></div>${body}
  <div id="opts">${order.map((i,k)=>`<button class="opt ${isText?"ayah":""}" data-i="${i}"><span class="ltr">${"أبجد"[k]||""}</span><span>${opts[i]}</span></button>`).join("")}</div><div class="fb" id="fb"></div>${srcHTML}</div>${bnav("learn")}`;
  fixMath();
  (()=>{const q0=document.querySelector(".q"),len=q0.textContent.length;q0.style.fontSize=(len<50?34:len<90?30:len<140?26:len<200?23:20)+"px";
