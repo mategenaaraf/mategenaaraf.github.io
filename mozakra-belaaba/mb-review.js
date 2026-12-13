@@ -13,7 +13,16 @@
     } catch (e) { return { v: 1, items: {}, t: 0 }; }
   }
   function save(d) { try { d.t = Date.now(); localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {} }
-  function stage() { try { return localStorage.getItem("mbStage") || ""; } catch (e) { return ""; } }
+  function stage() {
+    /* مسار الصفحة أولًا (الصفحة بتاعة مرحلة معيّنة)، وبعدها mbStage */
+    try {
+      var p = (location && location.pathname) || "";
+      if (p.indexOf("/azhar-prep/") > -1) return "e";
+      if (p.indexOf("/primary/") > -1) return "p";
+      if (p.indexOf("/azhar/") > -1) return "a";
+    } catch (e) {}
+    try { return localStorage.getItem("mbStage") || ""; } catch (e) { return ""; }
+  }
   function txt(el) { return el ? (el.textContent || "").replace(/\s+/g, " ").trim() : ""; }
   function bare(s) { return (s || "").replace(/^[٠-٩0-9]+[\.\u066B]?\s*/, "").trim(); }
   function k(u, q) { return u + "|" + (q || "").slice(0, 140); }
