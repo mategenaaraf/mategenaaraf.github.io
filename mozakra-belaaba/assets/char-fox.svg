@@ -14,11 +14,23 @@
   <path d="M28 54 C22 30 26 16 34 10 C44 18 52 30 54 44 Z" fill="url(#fxEar)"/>
   <path d="M112 54 C118 30 114 16 106 10 C96 18 88 30 86 44 Z" fill="url(#fxEar)"/>
   <path d="M33 44 C31 30 33 22 36 18 C42 24 46 33 47 41 Z" fill="#F7E3C8" opacity=".95"/>
+  <path d="M28 54 C22 30 26 16 34 10 C44 18 52 30 54 44 Z" fill="none" stroke="#8A4318" stroke-width="1.6" opacity=".5"/>
   <path d="M107 44 C109 30 107 22 104 18 C98 24 94 33 93 41 Z" fill="#F7E3C8" opacity=".95"/>
+  <path d="M112 54 C118 30 114 16 106 10 C96 18 88 30 86 44 Z" fill="none" stroke="#8A4318" stroke-width="1.6" opacity=".5"/>
   <path d="M27 24 C25 18 26 13 30 10 C34 15 36 21 36 27 Z" fill="#4A2C17"/>
   <path d="M113 24 C115 18 114 13 110 10 C106 15 104 21 104 27 Z" fill="#4A2C17"/>
   <!-- الرأس -->
   <path d="M70 18 C98 18 118 38 118 62 C118 88 98 108 70 108 C42 108 22 88 22 62 C22 38 42 18 70 18 Z" fill="url(#fxHead)"/>
+  <!-- خط حبر رفيع على الحدود -->
+  <path d="M70 18 C98 18 118 38 118 62 C118 88 98 108 70 108 C42 108 22 88 22 62 C22 38 42 18 70 18 Z" fill="none" stroke="#8A4318" stroke-width="1.7" opacity=".5"/>
+  <!-- تظليل ناعم تحت الذقن -->
+  <path d="M42 90 C50 100 60 105 70 105 C80 105 90 100 98 90 C92 102 82 108 70 108 C58 108 48 102 42 90 Z" fill="#B85A1E" opacity=".22"/>
+  <!-- ظل خفيف على حواف الفرو -->
+  <path d="M24 64 C25 86 42 104 62 107 C40 104 27 88 24 64 Z" fill="#B85A1E" opacity=".2"/>
+  <path d="M116 64 C115 86 98 104 78 107 C100 104 113 88 116 64 Z" fill="#B85A1E" opacity=".2"/>
+  <!-- فرو خفيف على الجنبين -->
+  <path d="M22 66 L16 70 L22 74 Z" fill="#DE7430"/>
+  <path d="M118 66 L124 70 L118 74 Z" fill="#DE7430"/>
   <!-- خدود -->
   <ellipse cx="40" cy="76" rx="15" ry="11" fill="url(#fxCheek)"/>
   <ellipse cx="100" cy="76" rx="15" ry="11" fill="url(#fxCheek)"/>
