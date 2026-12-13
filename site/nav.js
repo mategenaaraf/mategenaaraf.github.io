@@ -98,7 +98,7 @@
   css += ".mgn-end{max-width:1040px;margin:0 auto;padding:6px 14px 30px}"
    + ".mgn-end .navend{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:18px}"
    + ".mgn-end .navend a,.mgn-end .navend button{display:flex;align-items:center;justify-content:center;gap:5px;border-radius:14px;padding:11px 4px;font-size:12.5px;font-weight:800;font-family:inherit;border:1px solid #dfd3b4;background:#fffdf8;color:#0d4a3a;cursor:pointer;text-decoration:none}"
-   + ".mgn-end .navend .home{background:#0d4a3a;color:#f2c14e;border-color:#0d4a3a}"
+   + ".mgn-end .navend .home{background:#065D69;color:#F8F0E0;border-color:#065D69}"
    + ".mgn-end .navend .exit{background:#fff5f4;border-color:#f0d4cf;color:#a53b28}"
    + "@media(max-width:380px){.mgn-end .navend a,.mgn-end .navend button{font-size:11.5px;padding:10px 2px;gap:3px}}"
    + ".mgn-toast{position:fixed;inset-inline:14px;bottom:16px;background:#082d24;color:#fff;border-radius:14px;padding:12px 14px;font-size:12.5px;text-align:center;box-shadow:0 10px 30px #0006;opacity:0;transform:translateY(12px);transition:.25s;pointer-events:none;z-index:100001;font-family:Cairo,system-ui,sans-serif}"
