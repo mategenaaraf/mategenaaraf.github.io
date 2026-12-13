@@ -1,5 +1,5 @@
 /* ماتيجي نعرف — طبقة بريميم لصفحات الأقسام (الألعاب / الكتب / الأدوات)
-   تُربط بعد theme.css في صفحة القسم: <link rel="stylesheet" href="/site/premium.css">
+   تُربط بعد theme.css في صفحة القسم: <link rel="stylesheet" href="/site/premium-sections.css">
    قاعدة: شكل فقط — مفيش أي تغيير في النصوص ولا الأرقام ولا اللينكات.
    كل القواعد محصورة في الوضع النهاري (html:not([data-theme="dark"])) عشان الوضع المظلم يفضل زي ما هو. */
 :root{
