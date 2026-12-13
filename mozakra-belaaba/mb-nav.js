@@ -16,15 +16,15 @@
   var CSS = ''
     + '.mb-bottomnav{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;width:min(520px,94vw);'
     + 'background:#FDF8EC;border:2px solid #C09848;border-radius:22px;box-shadow:0 12px 30px #8a6d2f33;'
-    + 'display:flex;justify-content:space-around;padding:6px 6px;z-index:2147483000;box-sizing:border-box;'
+    + 'display:flex;justify-content:space-around;align-items:stretch;padding:5px 6px;height:66px;z-index:2147483000;box-sizing:border-box;'
     + 'font-family:Cairo,system-ui,sans-serif;direction:rtl}'
     + '.mb-bottomnav a{background:none;border:0;color:#3d5a54;font-weight:800;font-size:13px;text-decoration:none;'
-    + 'display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;flex:1;min-height:52px;'
-    + 'padding:4px 2px;border-radius:14px;line-height:1.1}'
-    + '.mb-bottomnav a .mbic{display:flex;align-items:center;justify-content:center;height:26px;color:#065D69}'
-    + '.mb-bottomnav a svg{width:26px;height:26px}'
+    + 'display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;flex:1 1 0;min-width:0;min-height:0;'
+    + 'padding:4px 2px;border-radius:14px;line-height:1.05;box-sizing:border-box}'
+    + '.mb-bottomnav a .mbic{display:flex;align-items:center;justify-content:center;height:24px;color:#065D69}'
+    + '.mb-bottomnav a svg{width:24px;height:24px;flex:none}'
     + '.mb-bottomnav a.on{background:#F1E7CC;color:#065D69}'
-    + 'body{padding-bottom:calc(64px + 40px)!important}';
+    + 'body{padding-bottom:calc(64px + 40px + env(safe-area-inset-bottom,0px))!important}';
   function quizOpen() {
     try {
       var opts = document.querySelectorAll("#opts button, .opts .opt, .opt");
@@ -48,7 +48,9 @@
     ITEMS.forEach(function (it) {
       var a = document.createElement("a");
       a.href = it.href;
-      if (it.on || here.indexOf(it.href) === 0 && it.href !== "/site/") a.className = "on";
+      var isOn = it.href !== "/site/" && here.indexOf(it.href) === 0;
+      if (isOn) { a.className = "on"; a.setAttribute("aria-current", "page"); }
+      else if (it.on && here.indexOf("/mozakra-belaaba/") === 0 && !document.querySelector(".mb-bottomnav a.on")) a.className = "on";
       a.innerHTML = '<span class="mbic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
         + 'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + it.ic + "</svg></span>" + it.t;
       a.addEventListener("click", function (ev) {
