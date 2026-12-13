@@ -49,3 +49,8 @@
 .cfm{display:block;width:100%;min-height:52px;margin:12px 0 4px;border-radius:14px;background:#065D69;color:#F8F0E0;border:1.5px solid #065D69;font:900 17px/1.2 Cairo,system-ui,sans-serif;letter-spacing:0}
 .cfm:disabled{opacity:.42}
 .opt.sel{background:#F7E9C6!important;border-color:#C09848!important}
+
+/* أيقونات SVG بدل الإيموجي (المربعات الفاضية) */
+.bottomnav .ic2{display:flex;align-items:center;justify-content:center;color:#065D69}
+.bottomnav .ic2 svg{width:21px;height:21px;display:block}
+.qic svg{vertical-align:-2px}
