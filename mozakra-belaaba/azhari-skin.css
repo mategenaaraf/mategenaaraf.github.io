@@ -21,7 +21,8 @@ body{
 .top .pill{background:#ffffff22 !important;border-color:#C09848}
 .top .btn.ghost{background:#ffffff1a !important;color:#F8F0E0 !important;border-color:#C09848 !important;box-shadow:none !important}
 .stat{color:#0d4a3a !important}
-.top h1{color:#0d4a3a;font-weight:900}
+.top h1{color:#FBF3DF !important;font-weight:900}
+.top h1 svg path{fill:#F3D98A !important}
 .pill{background:#0d4a3a12 !important;color:#0d4a3a !important;border:1px solid #C09848;font-weight:800}
 /* الأزرار: تيل مليان أو كريمي بحاشية ذهبية */
 .btn{background:#065D69 !important;color:#F8F0E0 !important;border:1.5px solid #065D69;box-shadow:0 4px 0 #04444d !important;font-weight:900}
@@ -71,3 +72,12 @@ h1{color:#0d4a3a !important}
 /* نص الاختيار يتسطّر يمين جنب الدايرة */
 .opt .tx{display:block;text-align:right !important;line-height:1.6}
 .trk b{color:#065D69 !important}
+/* ===== المرحلة ٢: شخصيات SVG ===== */
+.mascot .fox img.ch-av{width:64px;height:64px;display:block;margin-top:2px}
+.fox img.ch-av{width:64px;height:64px;display:block}
+.ch-hero{display:flex;justify-content:center;margin:2px 0 8px}
+.ch-hero img{width:132px;height:auto;filter:drop-shadow(0 6px 12px #8a6d2f22)}
+/* شريط الروابط العلوي في بنك الأسئلة (كان فاتح على كريمي) */
+.brandbar{background:transparent !important}
+.brandbar a{color:#0d4a3a !important;font-weight:800;text-decoration:none;
+  border-bottom:1.5px solid #C0984855;padding-bottom:1px}

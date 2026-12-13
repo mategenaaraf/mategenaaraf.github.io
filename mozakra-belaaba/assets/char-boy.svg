@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 180" width="140" height="180" role="img" aria-label="ولد">
+  <defs>
+    <linearGradient id="bSkin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F0C69B"/><stop offset="1" stop-color="#E0AC7E"/>
+    </linearGradient>
+    <linearGradient id="bHair" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3A2C21"/><stop offset="1" stop-color="#241A13"/>
+    </linearGradient>
+    <linearGradient id="bCoat" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#12776A"/><stop offset="1" stop-color="#0A4F46"/>
+    </linearGradient>
+    <linearGradient id="bShirt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFDF6"/><stop offset="1" stop-color="#EFE4CC"/>
+    </linearGradient>
+    <radialGradient id="bCheek" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#E89A78" stop-opacity=".55"/><stop offset="1" stop-color="#E89A78" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- الرقبة -->
+  <path d="M62 100 h16 v18 q-8 6 -16 0 z" fill="#D9A374"/>
+  <!-- القميص -->
+  <path d="M70 112 L88 122 L82 152 L58 152 L52 122 Z" fill="url(#bShirt)"/>
+  <!-- الجاكيت -->
+  <path d="M70 118 C54 118 40 126 34 140 C29 152 27 168 26 180 L114 180 C113 168 111 152 106 140 C100 126 86 118 70 118 Z" fill="url(#bCoat)"/>
+  <!-- الأكمام -->
+  <path d="M37 135 C28 145 23 160 21 180 L39 180 C40 161 42 147 46 137 Z" fill="url(#bCoat)"/>
+  <path d="M103 135 C112 145 117 160 119 180 L101 180 C100 161 98 147 94 137 Z" fill="url(#bCoat)"/>
+  <path d="M37 135 C28 145 23 160 21 180 L26 180 C28 160 33 146 40 136 Z" fill="#063A34" opacity=".45"/>
+  <path d="M103 135 C112 145 117 160 119 180 L114 180 C112 160 107 146 100 136 Z" fill="#1B8C7C" opacity=".45"/>
+  <!-- إضاءة الكتف -->
+  <path d="M70 118 C58 118 48 122 41 129 C53 126 62 130 70 135 Z" fill="#1E9484" opacity=".5"/>
+  <path d="M70 118 C82 118 92 122 99 129 C87 126 78 130 70 135 Z" fill="#063A34" opacity=".28"/>
+  <!-- ياقة القميص -->
+  <path d="M63 117 L70 126 L59 131 Z" fill="#FFFDF6" stroke="#E4D6B4" stroke-width=".8"/>
+  <path d="M77 117 L70 126 L81 131 Z" fill="#FFFDF6" stroke="#E4D6B4" stroke-width=".8"/>
+  <!-- طيات الجاكيت -->
+  <path d="M70 128 L60 180" stroke="#08423B" stroke-width="2.4" opacity=".55"/>
+  <path d="M70 128 L80 180" stroke="#08423B" stroke-width="2.4" opacity=".55"/>
+  <!-- أزرار ذهبية -->
+  <circle cx="63" cy="146" r="3.1" fill="#C09848"/><circle cx="63" cy="160" r="3.1" fill="#C09848"/>
+  <circle cx="77" cy="146" r="3.1" fill="#C09848"/><circle cx="77" cy="160" r="3.1" fill="#C09848"/>
+  <!-- حمالات الشنطة -->
+  <path d="M50 120 C44 132 42 150 42 168" stroke="#0A4F46" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <path d="M90 120 C96 132 98 150 98 168" stroke="#0A4F46" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <path d="M50 120 C44 132 42 150 42 168" stroke="#12776A" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+  <path d="M90 120 C96 132 98 150 98 168" stroke="#12776A" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+  <!-- نجمة الهوية -->
+  <path d="M96 140 l2.6 5.6 6.1 .8 -4.5 4.2 1.2 6 -5.4-3 -5.4 3 1.2-6 -4.5-4.2 6.1-.8z" fill="#C09848" opacity=".95"/>
+  <!-- الوجه -->
+  <ellipse cx="70" cy="72" rx="31" ry="33" fill="url(#bSkin)"/>
+  <!-- الأذنين -->
+  <ellipse cx="39" cy="76" rx="6.5" ry="8.5" fill="#E0AC7E"/>
+  <ellipse cx="101" cy="76" rx="6.5" ry="8.5" fill="#E0AC7E"/>
+  <!-- الشعر -->
+  <path d="M70 36 C90 36 104 50 104 66 C104 70 103 74 101 77 C99 66 94 60 88 58 C84 64 76 66 70 64 C62 62 56 58 52 54 C46 60 41 66 39 77 C37 74 36 70 36 66 C36 50 50 36 70 36 Z" fill="url(#bHair)"/>
+  <path d="M62 40 C56 44 51 50 48 56 C54 52 60 50 66 50 Z" fill="#4A3A2C" opacity=".75"/>
+  <!-- حواجب -->
+  <path d="M50 66 C54 63 62 63 66 66" stroke="#241A13" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M74 66 C78 63 86 63 90 66" stroke="#241A13" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <!-- العينين -->
+  <ellipse cx="58" cy="76" rx="8.6" ry="9.6" fill="#FFFDF8"/>
+  <ellipse cx="82" cy="76" rx="8.6" ry="9.6" fill="#FFFDF8"/>
+  <circle cx="58.5" cy="77" r="5.6" fill="#3A2A1C"/>
+  <circle cx="81.5" cy="77" r="5.6" fill="#3A2A1C"/>
+  <circle cx="60.6" cy="74.4" r="2.1" fill="#FFFFFF"/>
+  <circle cx="83.6" cy="74.4" r="2.1" fill="#FFFFFF"/>
+  <circle cx="56.2" cy="80.4" r="1.1" fill="#FFFFFF" opacity=".7"/>
+  <circle cx="79.2" cy="80.4" r="1.1" fill="#FFFFFF" opacity=".7"/>
+  <!-- الأنف -->
+  <path d="M70 84 C73 84 75 86 75 88 C75 90 73 91 70 91 C67 91 65 90 65 88 C65 86 67 84 70 84 Z" fill="#D0946A"/>
+  <!-- الفم -->
+  <path d="M61 95 C65 101 75 101 79 95" stroke="#A85F4A" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+  <path d="M65 97.5 C67.5 101 72.5 101 75 97.5 C71 99.6 69 99.6 65 97.5 Z" fill="#C2695A" opacity=".7"/>
+  <!-- خدود -->
+  <ellipse cx="46" cy="88" rx="9" ry="6.5" fill="url(#bCheek)"/>
+  <ellipse cx="94" cy="88" rx="9" ry="6.5" fill="url(#bCheek)"/>
+</svg>
