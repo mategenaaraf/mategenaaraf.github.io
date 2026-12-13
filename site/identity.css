@@ -40,3 +40,12 @@
 .opt{border:1.5px solid #E0D5BC!important}
 .opt .arb{margin-inline-start:0!important;background:#065D69!important;color:#F2DFB4!important;border:1.5px solid #C09848}
 .opt.sel,.opt.on{background:#F7E9C6!important;border-color:#C09848!important}
+
+/* صفوف الاختيارات: تنكمش على المحتوى والنص في النص */
+.opt{min-height:58px!important;padding:10px 14px!important;align-items:center}
+.opt>span:nth-child(2){flex:1 1 auto;text-align:center}
+
+/* زرار تأكيد الإجابة */
+.cfm{display:block;width:100%;min-height:52px;margin:12px 0 4px;border-radius:14px;background:#065D69;color:#F8F0E0;border:1.5px solid #065D69;font:900 17px/1.2 Cairo,system-ui,sans-serif;letter-spacing:0}
+.cfm:disabled{opacity:.42}
+.opt.sel{background:#F7E9C6!important;border-color:#C09848!important}

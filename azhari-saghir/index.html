@@ -783,12 +783,14 @@ function show(){
  const order=q.kind==="tf"?opts.map((o,i)=>i):shuf(opts.map((o,i)=>i));
  const srcHTML=`<div class="src ${q.off?"":"unoff"}">${q.off?"✔ رسمي":((q.src||"").indexOf("من الكتاب")===0?"📖":"⚠ غير رسمي")} · ${(q.src||"").replace(/ص (\d+(?:-\d+)?)/g,'ص <bdi dir="ltr">$1</bdi>')}</div>`;
  app.innerHTML=`<div class="jtop"><button class="back2" onclick="subjects()" aria-label="رجوع للمواد">‹</button><div class="qhead">${charBox(JourneyCore.stageOf(bankGrade()))}<div><h1>اختبار</h1><small class="qmeta"><span class="mi">السؤال <bdi dir="ltr">${arDigits(R.i+1)}</bdi> من <bdi dir="ltr">${arDigits(R.qs.length)}</bdi></span><i class="qsep" aria-hidden="true"></i><span class="mi"><i class="qic">★</i>صحيح <bdi dir="ltr">${arDigits(R.ok)}</bdi></span><i class="qsep" aria-hidden="true"></i><span class="mi"><i class="qic">🔥</i>متتالية <bdi dir="ltr">${arDigits(R.streak)}</bdi></span></small></div></div></div>${R.ex?exBar():(R.timer?`<div class="tmw" id="tmw"><div class="tb"><i id="tbi"></i></div>${TMVAL(R.timer)}</div>`:"")}${tagHTML}<div class="card qcard"><span class="qbadge">السؤال ${R.i+1}</span><div class="bar"><i style="width:${R.i/R.qs.length*100}%"></i></div>${body}
- <div id="opts">${order.map((i,k)=>`<button class="opt ${isText?"ayah":""}" data-i="${i}"><span class="arb">${"أبجد"[k]||""}</span><span>${opts[i]}</span></button>`).join("")}</div><div class="fb" id="fb"></div>${srcHTML}</div><nav class="bottomnav"><button onclick="home()"><span class="ic2">🏠</span>الرئيسية</button><button onclick="subjects()"><span class="ic2">📖</span>الدروس</button><button onclick="progress()"><span class="ic2">🏆</span>التقدم</button><button onclick="home()"><span class="ic2">👤</span>حسابي</button></nav>`;
+ <div id="opts">${order.map((i,k)=>`<button class="opt ${isText?"ayah":""}" data-i="${i}"><span class="arb">${"أبجد"[k]||""}</span><span>${opts[i]}</span></button>`).join("")}</div><button class="cfm" id="cfm" disabled onclick="confirmOpt()">تأكيد الإجابة</button><div class="fb" id="fb"></div>${srcHTML}</div><nav class="bottomnav"><button onclick="home()"><span class="ic2">🏠</span>الرئيسية</button><button onclick="subjects()"><span class="ic2">📖</span>الدروس</button><button onclick="progress()"><span class="ic2">🏆</span>التقدم</button><button onclick="home()"><span class="ic2">👤</span>حسابي</button></nav>`;
  fixMath();
  (()=>{const q0=document.querySelector(".q"),len=q0.textContent.length;q0.style.fontSize=(len<50?34:len<90?30:len<140?26:len<200?23:20)+"px";
   const os=[...document.querySelectorAll(".opt")],ml=Math.max(...os.map(o=>o.textContent.length));const f=ml<=25?24:ml<=50?21:ml<=90?18:ml<=140?16:14;os.forEach(o=>{o.style.fontSize=f+"px";if(f<=18)o.style.padding="7px 10px"})})();
  const correct=["blank","verse","half","surah","open"].includes(q.kind)?0:q.ans;
- const answer=(b,i)=>{
+ window.selectOpt=function(b,i){document.querySelectorAll(".opt").forEach(function(x){x.classList.remove("sel")});b.classList.add("sel");window.__sel={b:b,i:i};var c=document.getElementById("cfm");if(c)c.disabled=false};
+ window.confirmOpt=function(){var s=window.__sel;if(!s)return;window.__sel=null;var c=document.getElementById("cfm");if(c)c.disabled=true;s.b.classList.remove("sel");(window.__answer)(s.b,s.i)};
+ const answer=window.__answer=(b,i)=>{
   if(R.tv){clearInterval(R.tv);R.tv=0}
   document.querySelectorAll(".opt").forEach(x=>x.onclick=null);
   const ok=b&&i===correct;
@@ -801,7 +803,7 @@ function show(){
   setTimeout(()=>{R.i++;R.i<R.qs.length?show():end()},q.expl?3200:1500);
  };
  if(q.kind==="open"){const ob=document.querySelector(".opt");ob.onclick=()=>{$("#mdl").style.display="block";$("#opts").innerHTML=`<button class="opt" data-i="0">✅ عرفتها</button><button class="opt" data-i="1">❌ لم أعرفها</button>`;document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(b,+b.dataset.i))}}
- else document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(b,+b.dataset.i));
+ else document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>selectOpt(b,+b.dataset.i));
  if(R.ex||R.timer){startTimer(()=>answer(null,-1),R.timer)}
 }
 /* مشاركة النتيجة: اسم اللعبة والرابط فقط */
