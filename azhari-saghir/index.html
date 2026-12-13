@@ -856,7 +856,7 @@ function renderPost(ok,b,q){
   var OKI='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M7.8 12.3l2.8 2.8 5.6-5.6"/></svg>';
   var NOI='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.6 8.6l6.8 6.8M15.4 8.6l-6.8 6.8"/></svg>';
   var head=ok?{cls:"ok",ic:OKI,t:"إجابة صحيحة!"}:(b?{cls:"no",ic:NOI,t:"إجابة خاطئة"}:{cls:"no",ic:NOI,t:"انتهى الوقت"});
-  var expl=q.expl?'<p class="pa-txt">'+q.expl+'</p>':(function(){var a=null;if(q.kind==='open'&&q.model)a=q.model;else if(q.opts&&q.opts[q.ans]!=null)a=q.opts[q.ans];if(!a)return '<p class="pa-empty">الشرح والتعليل لسه مش متاح للسؤال ده — بيتضاف من فريق المحتوى.</p>';return '<p class="pa-txt">الإجابة الصحيحة: <b>'+a+'</b></p>';})();
+  var _ar=/[\u0600-\u06FF]/.test(q.expl||'');var _x=(q.expl&&!_ar)?'<bdi dir="ltr">'+q.expl+'</bdi>':(q.expl||'');var expl=q.expl?'<p class="pa-txt">'+_x+'</p>':(function(){var a=null;if(q.kind==='open'&&q.model)a=q.model;else if(q.opts&&q.opts[q.ans]!=null)a=q.opts[q.ans];if(!a)return '<p class="pa-empty">الشرح والتعليل لسه مش متاح للسؤال ده — بيتضاف من فريق المحتوى.</p>';return '<p class="pa-txt">الإجابة الصحيحة: <b>'+((/[\u0600-\u06FF]/.test(a))?a:'<bdi dir="ltr">'+a+'</bdi>')+'</b></p>';})();
   var azh=q.azh||(R.bank&&R.bank.azh)||'';
   fb.className="pa";
   fb.innerHTML='<div class="pa-banner '+head.cls+'"><span class="pa-ic">'+head.ic+'</span><span class="pa-bt">'+head.t+'</span>'+(pts?'<span class="pa-pts">+'+arDigits(pts)+' نقاط</span>':'')+'</div>'
