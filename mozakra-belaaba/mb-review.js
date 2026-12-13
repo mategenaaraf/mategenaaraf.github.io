@@ -19,6 +19,7 @@
       var p = (location && location.pathname) || "";
       if (p.indexOf("/azhar-prep/") > -1) return "e";
       if (p.indexOf("/primary/") > -1) return "p";
+      if (p.indexOf("/ministry/") > -1) return "p";   /* وزارة: رابع/خامس/سادس ابتدائي */
       if (p.indexOf("/azhar/") > -1) return "a";
     } catch (e) {}
     try { return localStorage.getItem("mbStage") || ""; } catch (e) { return ""; }
