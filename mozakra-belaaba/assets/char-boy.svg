@@ -22,14 +22,21 @@
   <path d="M70 112 L88 122 L82 152 L58 152 L52 122 Z" fill="url(#bShirt)"/>
   <!-- الجاكيت -->
   <path d="M70 118 C54 118 40 126 34 140 C29 152 27 168 26 180 L114 180 C113 168 111 152 106 140 C100 126 86 118 70 118 Z" fill="url(#bCoat)"/>
+  <path d="M70 118 C54 118 40 126 34 140 C29 152 27 168 26 180 L114 180 C113 168 111 152 106 140 C100 126 86 118 70 118 Z" fill="none" stroke="#06322C" stroke-width="2.4" opacity=".7"/>
   <!-- الأكمام -->
   <path d="M37 135 C28 145 23 160 21 180 L39 180 C40 161 42 147 46 137 Z" fill="url(#bCoat)"/>
+  <path d="M37 135 C28 145 23 160 21 180 L39 180 C40 161 42 147 46 137 Z" fill="none" stroke="#06322C" stroke-width="2.2" opacity=".6"/>
   <path d="M103 135 C112 145 117 160 119 180 L101 180 C100 161 98 147 94 137 Z" fill="url(#bCoat)"/>
+  <path d="M103 135 C112 145 117 160 119 180 L101 180 C100 161 98 147 94 137 Z" fill="none" stroke="#06322C" stroke-width="2.2" opacity=".6"/>
   <path d="M37 135 C28 145 23 160 21 180 L26 180 C28 160 33 146 40 136 Z" fill="#063A34" opacity=".45"/>
   <path d="M103 135 C112 145 117 160 119 180 L114 180 C112 160 107 146 100 136 Z" fill="#1B8C7C" opacity=".45"/>
+  <path d="M44 124 C52 119 60 118 70 118 C60 121 52 126 47 132 Z" fill="#1B8C7C" opacity=".45"/>
+  <path d="M96 124 C88 119 80 118 70 118 C80 121 88 126 93 132 Z" fill="#1B8C7C" opacity=".3"/>
   <!-- إضاءة الكتف -->
   <path d="M70 118 C58 118 48 122 41 129 C53 126 62 130 70 135 Z" fill="#1E9484" opacity=".5"/>
   <path d="M70 118 C82 118 92 122 99 129 C87 126 78 130 70 135 Z" fill="#063A34" opacity=".28"/>
+  <!-- ظل ناعم تحت الذقن -->
+  <path d="M52 124 C58 134 82 134 88 124 C86 136 78 142 70 142 C62 142 54 136 52 124 Z" fill="#063A34" opacity=".3"/>
   <!-- ياقة القميص -->
   <path d="M63 117 L70 126 L59 131 Z" fill="#FFFDF6" stroke="#E4D6B4" stroke-width=".8"/>
   <path d="M77 117 L70 126 L81 131 Z" fill="#FFFDF6" stroke="#E4D6B4" stroke-width=".8"/>
@@ -44,6 +51,8 @@
   <path d="M90 120 C96 132 98 150 98 168" stroke="#0A4F46" stroke-width="9" fill="none" stroke-linecap="round"/>
   <path d="M50 120 C44 132 42 150 42 168" stroke="#12776A" stroke-width="4.5" fill="none" stroke-linecap="round"/>
   <path d="M90 120 C96 132 98 150 98 168" stroke="#12776A" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+  <path d="M34 140 C30 152 28 166 27 180 L34 180 C35 164 37 150 40 142 Z" fill="#063A34" opacity=".18"/>
+  <path d="M106 140 C110 152 112 166 113 180 L106 180 C105 164 103 150 100 142 Z" fill="#063A34" opacity=".18"/>
   <!-- نجمة الهوية -->
   <path d="M96 140 l2.6 5.6 6.1 .8 -4.5 4.2 1.2 6 -5.4-3 -5.4 3 1.2-6 -4.5-4.2 6.1-.8z" fill="#C09848" opacity=".95"/>
   <!-- الوجه -->
