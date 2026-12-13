@@ -1,0 +1,219 @@
+/* هوية ماتيجي نعرف — إطار ذهبي مزدوج + نجمة ثمانية في الأركان + نقش باهت + عنوان ذهبي متدرّج
+   قابلة للتركيب على أي صفحة: <link rel="stylesheet" href="/site/identity.css">
+   الأصول: /site/assets/identity/char-{primary,prep,sec}.png */
+/* ===== الهوية الجديدة: إطار ذهبي مزدوج + نجمة ثمانية في الأركان + نقش باهت ===== */
+.jtop{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'><path d='M13 1.6l3.1 8.3 8.3 3.1-8.3 3.1L13 24.4l-3.1-8.3L1.6 13l8.3-3.1z' fill='none' stroke='%23C09848' stroke-width='1.1'/></svg>") 10px 10px/24px 24px no-repeat,url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'><path d='M13 1.6l3.1 8.3 8.3 3.1-8.3 3.1L13 24.4l-3.1-8.3L1.6 13l8.3-3.1z' fill='none' stroke='%23C09848' stroke-width='1.1'/></svg>") right 10px top 10px/24px 24px no-repeat,url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'><path d='M13 1.6l3.1 8.3 8.3 3.1-8.3 3.1L13 24.4l-3.1-8.3L1.6 13l8.3-3.1z' fill='none' stroke='%23C09848' stroke-width='1.1'/></svg>") left 10px bottom 10px/24px 24px no-repeat,url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'><path d='M13 1.6l3.1 8.3 8.3 3.1-8.3 3.1L13 24.4l-3.1-8.3L1.6 13l8.3-3.1z' fill='none' stroke='%23C09848' stroke-width='1.1'/></svg>") right 10px bottom 10px/24px 24px no-repeat,repeating-linear-gradient(45deg,rgba(6,93,105,.05) 0 1px,transparent 1px 15px),repeating-linear-gradient(-45deg,rgba(6,93,105,.05) 0 1px,transparent 1px 15px),linear-gradient(180deg,#FCF6E6,#F6EEDB);color:#065D69;border:1.5px solid #C09848;border-radius:18px;box-shadow:inset 0 0 0 5px #FCF6E6,inset 0 0 0 6.5px #D6B16F,0 10px 26px rgba(35,39,33,.13);padding:22px 18px 26px;text-align:center}
+.jtop:after{content:"✦";position:absolute;left:22px;right:22px;bottom:7px;height:12px;line-height:12px;font-size:11px;color:#C09848;background:linear-gradient(90deg,#C09848,#C09848) left center/calc(50% - 16px) 1px no-repeat,linear-gradient(90deg,#C09848,#C09848) right center/calc(50% - 16px) 1px no-repeat}
+.jtop h1{background:linear-gradient(180deg,#DFBB74,#8E6A1E);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;font-weight:900;letter-spacing:0}
+.jtop small{color:#0A5A66;font-weight:800}
+.jtop .qmeta .mi{background:#065D69;border:1px solid #C09848;color:#F2DFB4}
+.jtop .qsep{background:#C09848;opacity:.75}
+.qbadge{background:#065D69!important;color:#EFD9A6!important;border:1.5px solid #C09848;box-shadow:0 6px 14px rgba(6,93,105,.22)}
+.tag,.sj .tag{background:#065D69!important;color:#EFD9A6!important;border:1px solid #C09848!important}
+.charcard{flex:0 0 auto;display:block;width:112px;height:142px;border-radius:14px;overflow:hidden;background:#F8F0E0;border:1.5px solid #C09848;box-shadow:inset 0 0 0 3px #FCF6E6,0 6px 16px rgba(35,39,33,.16)}
+.charcard img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 10%}
+.qhead .charcard{width:86px;height:110px;border-radius:12px}
+.welcome .charcard{width:104px;height:132px}
+.lvcard .charcard{width:64px;height:82px;border-radius:10px;box-shadow:inset 0 0 0 2px #FCF6E6,0 4px 10px rgba(35,39,33,.14)}
+
+/* pill المؤقت: أيقونة ساعة + الرقم + وحدة «ث» */
+.tmw b.tval{display:inline-flex;align-items:center;gap:5px;background:#D6B16F;color:#232721;border-radius:999px;padding:3px 12px;font-weight:900;font-size:16px;font-variant-numeric:tabular-nums;min-width:0}
+.tmw b.tval .tic{width:14px;height:14px;flex:none}
+.tmw b.tval .tunit{font-size:12px;font-weight:800;opacity:.8}
+.tmw.low b.tval{background:#C84540;color:#fff}
+
+/* هيدر السؤال: ٣ pill بفواصل خط رأسية (البنية نفسها في طبقة الهوية) */
+.jtop .qhead{flex-wrap:wrap}
+.jtop .qmeta{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:6px;flex:1 0 100%}
+.jtop .qmeta .mi{background:#065D69;border:1px solid #C09848;border-radius:999px;padding:2px 8px;font-weight:800;font-size:14px;color:#F2DFB4;white-space:nowrap;line-height:1.75}
+.jtop .qmeta .qic{font-style:normal;margin-inline-end:4px}
+.jtop .qsep{flex:none;width:1px;height:18px;background:#C09848;opacity:.75;border-radius:1px}
+@media(max-width:360px){.jtop .qmeta{gap:6px}.jtop .qmeta .qic{display:none}.jtop .qsep{display:none}.jtop .qmeta .mi{padding:2px 7px;font-size:13px}}
+
+/* شاشة الاختبار: أفاتار صغير جانب العنوان بدل الكارت الكبير (أقل توهان) */
+.qhead .charcard{width:46px;height:46px;border-radius:50%;box-shadow:inset 0 0 0 2px #FCF6E6,0 3px 8px rgba(35,39,33,.16)}
+.qhead .charcard img{object-position:50% 18%}
+/* شريط المؤقت: رفيع ولونه وقت مش تقدم */
+.tmw .tb{height:8px;border-radius:6px}
+
+/* الاختيارات: حد موحّد + دايرة الحرف العربي على اليمين (بداية السطر) */
+.opt{border:1.5px solid #E0D5BC!important}
+.opt .arb{margin-inline-start:0!important;background:#065D69!important;color:#F2DFB4!important;border:1.5px solid #C09848}
+.opt.sel,.opt.on{background:#F7E9C6!important;border-color:#C09848!important}
+
+/* صفوف الاختيارات: تنكمش على المحتوى والنص في النص */
+.opt{min-height:58px!important;padding:10px 14px!important;align-items:center}
+.opt>span:nth-child(2){flex:1 1 auto;text-align:center}
+
+/* زرار تأكيد الإجابة */
+.cfm{display:block;width:100%;min-height:52px;margin:12px 0 4px;border-radius:14px;background:#065D69;color:#F8F0E0;border:1.5px solid #065D69;font:900 17px/1.2 Cairo,system-ui,sans-serif;letter-spacing:0}
+.cfm:disabled{opacity:.42}
+.opt.sel{background:#F7E9C6!important;border-color:#C09848!important}
+
+/* أيقونات SVG بدل الإيموجي (المربعات الفاضية) */
+.bottomnav .ic2{display:flex;align-items:center;justify-content:center;color:#065D69}
+.bottomnav .ic2 svg{width:21px;height:21px;display:block}
+.qic svg{vertical-align:-2px}
+
+/* التاب النشط في الشريط السفلي */
+.bottomnav button,.bottomnav a{color:#7a8a83}
+.bottomnav button,.bottomnav a{color:#8AA9A4}
+.bottomnav button.on,.bottomnav a.on{color:#054E58;background:none;position:relative;font-weight:900}
+.bottomnav button.on::after,.bottomnav a.on::after{content:"";position:absolute;left:22%;right:22%;bottom:-2px;height:3px;border-radius:2px;background:#C09848}
+.bottomnav button.on .ic2,.bottomnav a.on .ic2{color:#054E58}
+.bottomnav button.on .ic2,.bottomnav a.on .ic2{color:#065D69}
+.em-ico{display:inline-flex;align-items:center;justify-content:center;vertical-align:-2px}
+
+/* مساحة تحت المحتوى عشان الشريط السفلي مايغطيش آخر الكروت */
+#app{padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
+
+/* كروت المواد: شكل واحد تيل للاتنين، والفرق في لافتة مش في اللون */
+.seccard,.seccard.shar,.seccard.gen{background:#065D69!important;color:#F8F0E0!important;border:1.5px solid #C09848!important;box-shadow:none!important}
+.seccard .meta,.seccard.gen .meta{background:rgba(248,240,224,.16)!important;color:#F2DFB4!important}
+.seccard .sn2{color:#F2DFB4!important;opacity:.9!important}
+.seccard .ic{color:#F2DFB4!important}
+.seccard .go{position:absolute;left:14px;bottom:14px;width:34px;height:34px;border-radius:50%;background:rgba(248,240,224,.16);border:1.5px solid rgba(248,240,224,.55);display:flex;align-items:center;justify-content:center;font-size:17px;line-height:1;transform:none;top:auto;opacity:1}
+.seclab{position:absolute;top:14px;left:14px;background:#F2DFB4;color:#065D69;border-radius:999px;padding:2px 10px;font-size:11.5px;font-weight:900;z-index:2}
+
+/* شاشة بعد الإجابة: بانر + كارت التعليل + معلومة أزهرية + أزرار */
+.pa{margin:12px 0 0;padding:0;background:none;border:0}
+.pa-banner{display:flex;align-items:center;gap:10px;border-radius:14px;padding:12px 14px;font-weight:900;font-size:16px}
+.pa-banner.ok{background:#E7F3E4;border:1.5px solid #2E7D32;color:#1F5D22}
+.pa-banner.no{background:#FBE9E7;border:1.5px solid #C84540;color:#A93226}
+.pa-banner .pa-ic{display:inline-flex;flex:none}
+.pa-banner .pa-bt{flex:1 1 auto}
+.pa-banner .pa-pts{background:#2E7D32;color:#fff;border-radius:999px;padding:3px 12px;font-size:13px;white-space:nowrap}
+.pa-banner.no .pa-pts{background:#C84540}
+.pa-card{background:#FFFDF7;border:1.5px solid #E0D5BC;border-radius:16px;padding:14px;margin-top:10px}
+.pa-card h3{margin:0 0 8px;color:#065D69;font-size:17px;font-weight:900}
+.pa-txt{margin:0;color:#232721;font-size:15px;line-height:1.9}
+.pa-empty{margin:0;color:#7a8a83;font-size:14px;font-weight:700;line-height:1.8}
+.pa-azhari{background:#FBF3DF;border:1.5px solid #C09848;border-radius:14px;padding:12px;margin-top:10px}
+.pa-azhari b{display:block;color:#065D69;font-size:15px;font-weight:900;margin-bottom:4px}
+.pa-actions{display:flex;gap:10px;margin-top:12px}
+.pa-video[hidden]{display:none}
+.pa-next{flex:1 1 auto;min-height:50px;border-radius:14px;border:1.5px solid #065D69;background:#065D69;color:#F8F0E0;font:900 16px/1.2 Cairo,system-ui,sans-serif}
+
+/* الهيدر الثابت بيغطي أول الشاشة: أي قفزة لموضع تحت الهيدر لازم تحترم ارتفاعه */
+html{scroll-padding-top:calc(var(--mgn-top,268px) + 12px)}
+/* الناف السفلي ثابت: لازم مساحة تحته تساوي ارتفاعه + الهوامش، وإلا آخر بلوك يستخبى وراه */
+body:has(.bottomnav){padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+
+/* أزرار موحّدة: تيل سادة بدون ظل 3D، والمشاركة ذهبي */
+.big,.big.m0,.big.m1,.big.m2,.big.m3,.big.m4,.big.m5{background:#065D69;color:#F8F0E0;border:1.5px solid #065D69;box-shadow:none;border-radius:14px}
+.big.share{background:#C09848;border-color:#C09848;color:#fff;box-shadow:none!important}
+.big:active{transform:none;box-shadow:none;filter:brightness(.94)}
+/* شريط التقدم: لون واحد بدل التدرج */
+.bar{background:#E8DCC0}
+.bar i{background:#C09848!important;box-shadow:none!important}
+.bar i:after{display:none!important}
+.sj .pbar{background:#E8DCC0}.sj .pbar i{background:#C09848!important}
+.pg .b{background:#E8DCC0!important}.pg .b i{background:#C09848!important;box-shadow:none!important}
+
+/* ===== بريميم: أسطح أنعم وزخرفة ذهبية خفيفة (شكل فقط، مفيش تغيير محتوى) ===== */
+:root{
+  --mgn-gold:#C09848; --mgn-teal:#065D69; --mgn-cream:#FFFDF8;
+  --mgn-pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 34 34'%3E%3Cg fill='none' stroke='%23C09848' stroke-opacity='.17' stroke-width='.55'%3E%3Cpath d='M17 2.5l4.1 7.1 7.4-2-2 7.4 7.1 4.1-7.1 4.1 2 7.4-7.4-2L17 31.5l-4.1-7.1-7.4 2 2-7.4L.4 17l7.1-4.1-2-7.4 7.4 2z'/%3E%3C/g%3E%3C/svg%3E");
+  --mgn-pat-soft:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='38' height='38' viewBox='0 0 26 26'%3E%3Cg fill='none' stroke='%23C09848' stroke-opacity='.11' stroke-width='.5'%3E%3Cpath d='M13 1.6l3.2 5.5 5.7-1.5-1.5 5.7 5.5 3.2-5.5 3.2 1.5 5.7-5.7-1.5L13 24.4l-3.2-5.5-5.7 1.5 1.5-5.7L.1 13l5.5-3.2-1.5-5.7 5.7 1.5z'/%3E%3C/g%3E%3C/svg%3E");
+}
+/* خلفية الصفحة: دفء خفيف + شبكة نجمة ذهبية باهتة */
+body{
+  background-color:#F7EDD9!important;
+  background-image:radial-gradient(125% 55% at 50% -10%,#FFFCF3 0%,#FBF3E1 45%,#F3E6CB 100%),var(--mgn-pat-soft)!important;
+  background-attachment:fixed!important;
+}
+/* هيدر الصفحة الداخلي: تيل متدرّج بحاشية ذهبية وزخرفة أعلى */
+.jtop{
+  background:linear-gradient(165deg,#0A7280 0%,#065D69 55%,#054A54 100%)!important;
+  border:1px solid rgba(192,152,72,.42)!important;border-bottom:0!important;
+  border-radius:26px 26px 0 0!important;
+  box-shadow:0 16px 34px rgba(6,93,105,.20)!important;
+  overflow:hidden;position:relative;
+}
+.jtop::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:var(--mgn-pat);opacity:.22;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 78%);
+  mask-image:linear-gradient(180deg,#000 0%,transparent 78%);
+}
+/* الكروت: سطح عاجي ناعم بحاشية ذهبية رقيقة وزخرفة شبه شفافة */
+.card,.pa-card,.q{
+  background:linear-gradient(180deg,#FFFDF8 0%,#FCF5E7 100%)!important;
+  border:1.5px solid #E7D9B6!important;border-radius:22px!important;
+  box-shadow:0 10px 26px rgba(150,120,60,.11),inset 0 1px 0 #fff!important;
+  position:relative;overflow:hidden;
+}
+.card::before,.pa-card::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:var(--mgn-pat-soft);opacity:.55;
+}
+.card>*,.pa-card>*,.q>*{position:relative;z-index:1}
+/* كارت الترحيب */
+.welcome{
+  background:linear-gradient(180deg,#FFFDF8 0%,#FAF0DA 100%)!important;
+  border:1.5px solid #E7D9B6!important;border-radius:24px!important;
+  box-shadow:0 16px 34px rgba(150,120,60,.13),inset 0 1px 0 #fff!important;
+  overflow:hidden;position:relative;
+}
+.welcome::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:var(--mgn-pat);opacity:.22}
+.welcome>*{position:relative;z-index:1}
+/* كارت المعلومة الأزهرية: ورق دافئ */
+.pa-azhari{
+  background:linear-gradient(180deg,#FDF7E6 0%,#F8EBCB 100%)!important;
+  border:1.5px solid #D9BE84!important;border-radius:18px!important;
+  box-shadow:inset 0 1px 0 #fff,0 6px 16px rgba(192,152,72,.13)!important;
+}
+/* الاختيارات وأزرار الوحدات: سطح مرتفع خفيف */
+.opt,.subjgrid button{
+  background:linear-gradient(180deg,#FFFDF8 0%,#FBF4E4 100%)!important;
+  border:1.5px solid #E3D3AE!important;border-radius:16px!important;
+  box-shadow:0 3px 10px rgba(150,120,60,.08),inset 0 1px 0 #fff!important;
+}
+/* الشيبس والشرائح */
+.chip,.bgsel button:not(.on),.stagesel button:not(.on){
+  background:linear-gradient(180deg,#FFF9EA 0%,#F6E7C6 100%)!important;
+  border:1px solid #E0CD9E!important;
+  box-shadow:inset 0 1px 0 #fff,0 2px 6px rgba(150,120,60,.08)!important;
+}
+/* كروت الأقسام التيل: زخرفة ذهبية + عمق */
+.seccard{
+  background-image:var(--mgn-pat),linear-gradient(160deg,#0A7280 0%,#065D69 58%,#054A54 100%)!important;
+  border:1px solid rgba(192,152,72,.45)!important;border-radius:24px!important;
+  box-shadow:0 16px 32px rgba(6,93,105,.20),inset 0 1px 0 rgba(255,255,255,.14)!important;
+}
+/* الناف السفلي: زجاج عاجي */
+.bottomnav{
+  background:linear-gradient(180deg,rgba(255,253,248,.98) 0%,rgba(249,240,220,.98) 100%)!important;
+  border:1.5px solid #E3D3AE!important;
+  box-shadow:0 18px 36px rgba(150,120,60,.20),inset 0 1px 0 #fff!important;
+}
+/* عنوان الشاشة: خط ذهبي رفيع تحته */
+#app>h1{position:relative;padding-bottom:10px}
+#app>h1::after{
+  content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:0;
+  width:58px;height:3px;border-radius:3px;
+  background:linear-gradient(90deg,transparent,#C09848,transparent);
+}
+
+/* وردة ذهبية خفيفة في ركن كارت القسم */
+.seccard::after{
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background-image:
+    radial-gradient(circle at 100% 0%,rgba(248,240,224,.10) 0 46px,transparent 47px),
+    radial-gradient(circle at 100% 0%,transparent 0 62px,rgba(192,152,72,.42) 63px 64.5px,transparent 65px),
+    radial-gradient(circle at 100% 0%,transparent 0 78px,rgba(192,152,72,.22) 79px 80px,transparent 81px);
+}
+.seccard{overflow:hidden}
+
+/* شريط النقاط: حبة ذهبية واحدة ناعمة */
+.xppill{background:linear-gradient(180deg,#FBF0D2 0%,#F2DFAE 100%)!important;border:1px solid #E0CD9E!important;border-radius:999px!important;box-shadow:inset 0 1px 0 #fff,0 3px 10px rgba(150,120,60,.12)!important}
+.xppill span{background:none!important;border:0!important;box-shadow:none!important}
+
+/* هيدر شاشة السؤال: مقفول من تحت بتدوير وحاشية ذهبية (مش مقطوع) */
+.jtop.solo{border-radius:26px!important;border-bottom:1px solid rgba(192,152,72,.42)!important;margin-bottom:14px;box-shadow:0 16px 34px rgba(6,93,105,.22)!important}
+/* العنوان الفرعي في الهيدر: تباين واضح على التيال */
+.jtop small{color:#FFE9BE!important}
+/* سهم الرجوع: في دايرة واضحة زي سهم الكروت */
+.jtop .back2{width:38px;height:38px;border-radius:50%;background:rgba(248,240,224,.14);border:1.5px solid rgba(248,240,224,.55);display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1;color:#FFE9BE!important;padding:0}
+/* نسيج أهدى على الكروت */
+.card::before,.pa-card::before{opacity:.30}
