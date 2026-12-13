@@ -27,10 +27,19 @@
   function save(d) { try { d.t = Date.now(); root.localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {} }
 
   function currentStage() {
+    /* مسار الصفحة هو الأصدق: الصفحة بتاعة مرحلة معيّنة، فالإجابة تتحسب عليها
+       حتى لو mbStage قديم من مرحلة تانية اتفتحت قبل كده. */
+    try {
+      var p = (root.location && root.location.pathname) || "";
+      if (p.indexOf("/azhar-prep/") > -1) return "e";
+      if (p.indexOf("/primary/") > -1) return "p";
+      if (p.indexOf("/azhar/") > -1) return "a";
+    } catch (e) {}
     try {
       var s = root.localStorage.getItem("mbStage");
-      return STAGES.indexOf(s) > -1 ? s : null;
-    } catch (e) { return null; }
+      if (STAGES.indexOf(s) > -1) return s;
+    } catch (e) {}
+    return null;
   }
 
   /* تسجيل إجابة واحدة. stage اختياري — لو مش موجود بياخده من mbStage (قراءة بس). */
