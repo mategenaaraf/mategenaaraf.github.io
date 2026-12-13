@@ -35,3 +35,8 @@
 .qhead .charcard img{object-position:50% 18%}
 /* شريط المؤقت: رفيع ولونه وقت مش تقدم */
 .tmw .tb{height:8px;border-radius:6px}
+
+/* الاختيارات: حد موحّد + دايرة الحرف العربي على اليمين (بداية السطر) */
+.opt{border:1.5px solid #E0D5BC!important}
+.opt .arb{margin-inline-start:0!important;background:#065D69!important;color:#F2DFB4!important;border:1.5px solid #C09848}
+.opt.sel,.opt.on{background:#F7E9C6!important;border-color:#C09848!important}
