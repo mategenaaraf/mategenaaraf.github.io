@@ -156,13 +156,6 @@
   };
   if (!document.querySelector(".mgn-end .navend")) {
     var tb = document.createElement("div"); tb.className = "mgn-toast"; tb.id = "mgn-toast"; document.body.appendChild(tb);
-    var endbox = document.createElement("div"); endbox.className = "mgn-end";
-    endbox.innerHTML = '<div class="navend">'
-      + '<button onclick="mgnBack()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg> رجوع</button>'
-      + '<a class="home" href="/site/"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 10.5L12 3l8 7.5"/><path d="M6.5 9.5V20h11V9.5"/></svg> رجوع للموقع</a>'
-      + '<button class="exit" onclick="mgnExit()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 5H6v14h8"/><path d="M11 12h10"/><path d="M18 9l3 3-3 3"/></svg> خروج</button>'
-      + '</div>';
-    document.body.appendChild(endbox);
   }
   var ov = document.createElement("div"); ov.className = "mgn-ov";
   ov.innerHTML = '<input type="search" placeholder="دوّر على صفحة أو أداة…" aria-label="بحث"><div class="res"></div>';
