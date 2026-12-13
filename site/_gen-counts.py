@@ -78,11 +78,18 @@ def games_count():
     return len(re.findall(r'class="row"', s))
 
 
+def quran_count():
+    """عدد صفحات ركن القرآن = صفوف صفحة كروته (كلها صفحات موجودة)."""
+    s = open(os.path.join(ROOT, 'cards/quran.html'), encoding='utf-8').read()
+    return len(re.findall(r'class="row" href="/site/', s))
+
+
 counts = {
     'tools': tools_count(),
     'stories': stories_count(),
     'books': books_count(),
     'games': games_count(),
+    'quran': quran_count(),
     'lessonBanks': lesson_banks_count(),
     'religionBank': religion_bank_count(),
 }
