@@ -66,9 +66,23 @@ def religion_bank_count():
         os.unlink(f.name)
 
 
+def books_count():
+    """عدد الكتب المقروءة/المسموعة = صفوف صفحة الكروت، وكل كتاب لازم صفحته تفتح."""
+    s = open(os.path.join(ROOT, 'cards/books.html'), encoding='utf-8').read()
+    return len(re.findall(r'class="row"', s))
+
+
+def games_count():
+    """عدد الألعاب الشغالة = صفوف صفحة كروت الألعاب."""
+    s = open(os.path.join(ROOT, 'cards/games.html'), encoding='utf-8').read()
+    return len(re.findall(r'class="row"', s))
+
+
 counts = {
     'tools': tools_count(),
     'stories': stories_count(),
+    'books': books_count(),
+    'games': games_count(),
     'lessonBanks': lesson_banks_count(),
     'religionBank': religion_bank_count(),
 }
