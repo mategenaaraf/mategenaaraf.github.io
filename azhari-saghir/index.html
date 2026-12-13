@@ -500,7 +500,7 @@ function flash(ok){document.body.classList.remove("flash","flashbad");void docum
 const PRAISE=["ما شاء الله!","بارك الله فيك!","أحسنت!","ممتاز!","رائع!"];
 const LEVELS=[[0,"مبتدئ 🌱"],[30,"مجتهد 📗"],[100,"حافظ صغير 📖"],[250,"نجم الأزهر 🌟"],[500,"بطل القرآن 🏆"]];
 const lvl=x=>LEVELS.filter(l=>x>=l[0]).pop()[1];
-function countUp(el,to){let n=0;const iv=setInterval(()=>{n++;el.textContent=n;if(n>=to)clearInterval(iv)},60)}
+function countUp(el,to){let n=0;const iv=setInterval(()=>{n++;el.textContent=arDigits(n);if(n>=to)clearInterval(iv)},60)}
 // ---- screens
 let deferred;addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;const b=$("#inst");b&&(b.style.display="block")});
 function home(){
@@ -695,7 +695,7 @@ function subjects(){
     const tot=arr.reduce((a,m)=>a+m.n,0), seen=arr.reduce((a,m)=>a+JourneyCore.bankProgress(S.bp[m.id],m.n).seen,0);
     const pct=tot?Math.min(100,Math.round(seen/tot*100)):0;
     const st=arr.reduce((a,m)=>a+((S.bp[m.id]||{}).stars||0),0);
-    return `<div class="sj"><b><span class="sic">${SIC[sub]||"📘"}</span>${sub}</b><div class="units">${units}</div>${tot?`<div class="pbar"><i style="width:${pct}%"></i></div><div class="pmeta"><span>تقدّمك ${pct}%</span><span>${st?"★".repeat(Math.min(st,5))+" ":""}${seen}/${tot} سؤال</span></div>`:""}<span class="tag ${sc}">${sc==="shared"?"مشتركة":sc==="both"?"مسارين":sc==="azhar"?"أزهرى":"وزارة"}</span></div>`;
+    return `<div class="sj"><b><span class="sic">${SIC[sub]||"📘"}</span>${sub}</b><div class="units">${units}</div>${tot?`<div class="pbar"><i style="width:${pct}%"></i></div><div class="pmeta"><span>تقدّمك ${pct}%</span><span>${st?"★".repeat(Math.min(st,5))+" ":""}${fr(seen,tot)} سؤال</span></div>`:""}<span class="tag ${sc}">${sc==="shared"?"مشتركة":sc==="both"?"مسارين":sc==="azhar"?"أزهرى":"وزارة"}</span></div>`;
   }).join("");
   const nm=sec==="gen"?"مذاكرة بلعبة":"رحلة الأزهري الصغير";
   const empty=sec==="shar"
@@ -801,7 +801,7 @@ function endBank(){
     rec.stars=Math.max(rec.stars,st);S.stars+=st;S.rounds++;S.xp=(S.xp||0)+sc*5;save();
     if(st>=2){boom(280);banner(st===3?"🏆 مبروك!":"👏 أحسنت!")}sfx(st===3?"win":st>=1?"okend":"tryagain");
     const b=(window.MGNB||{})[id]||{};
-    app.innerHTML=`<h1>📝 امتحان ${b.subject||""}</h1><div class="sub">${b.unit||""}</div><div class="card"><div class="rate">${rating(p)}</div><div class="stars3">${[1,2,3].map(i=>`<span style="animation-delay:${i*.3}s">${i<=st?"★":"☆"}</span>`).join("")}</div><div class="cnt shine" dir="ltr">${sc} / ${n}</div><div style="text-align:center">${newBest&&prev?`<span class="newrec">🎉 رقم قياسي جديد</span><br>`:""}<span class="chip">أفضل نتيجة ${Math.round(rec.exam.best/n*100)}%</span><span class="chip">محاولات ${rec.exam.h.length}</span></div></div>
+    app.innerHTML=`<h1>📝 امتحان ${b.subject||""}</h1><div class="sub">${b.unit||""}</div><div class="card"><div class="rate">${rating(p)}</div><div class="stars3">${[1,2,3].map(i=>`<span style="animation-delay:${i*.3}s">${i<=st?"★":"☆"}</span>`).join("")}</div><div class="cnt shine" dir="ltr">${fr(sc,n)}</div><div style="text-align:center">${newBest&&prev?`<span class="newrec">🎉 رقم قياسي جديد</span><br>`:""}<span class="chip">أفضل نتيجة ${Math.round(rec.exam.best/n*100)}%</span><span class="chip">محاولات ${rec.exam.h.length}</span></div></div>
     <div class="row">${p>=50?`<button class="big m3" onclick="bankCertificate('${id}')">🎓 الشهادة</button>`:""}<button class="big m1" onclick="startBankExam('${id}')">🔁 امتحان بأسئلة جديدة</button></div>
     <button class="big share" onclick="shareAZ('e',${sc},${n})">شارك نتيجتك</button>
     <div class="row"><button class="big m2" onclick="subjects()">📚 المواد</button><button class="big" onclick="home()">الرئيسية</button></div>`;
@@ -809,7 +809,7 @@ function endBank(){
   }
   rec.stars=Math.max(rec.stars,st);S.stars+=st;S.rounds++;save();
   if(st>=2){boom(260);banner(st===3?"🏆 بطل!":"👏 أحسنت!")}sfx(st===3?"win":st>=1?"okend":"tryagain");
-  app.innerHTML=`<h1>${st===3?"🏆 ممتاز!":st?"👏 أحسنت!":"💪 كمّل وهتتحسن"}</h1><div class="card"><div class="stars3">${[1,2,3].map(i=>`<span style="animation-delay:${i*.3}s">${i<=st?"★":"☆"}</span>`).join("")}</div><div class="cnt shine" dir="ltr">${sc} / ${n}</div></div><div class="lvl">${lvl(S.xp||0)} · ${S.xp||0} نقطة</div>
+  app.innerHTML=`<h1>${st===3?"🏆 ممتاز!":st?"👏 أحسنت!":"💪 كمّل وهتتحسن"}</h1><div class="card"><div class="stars3">${[1,2,3].map(i=>`<span style="animation-delay:${i*.3}s">${i<=st?"★":"☆"}</span>`).join("")}</div><div class="cnt shine" dir="ltr">${fr(sc,n)}</div></div><div class="lvl">${lvl(S.xp||0)} · إجمالي ${S.xp||0} نقطة</div>
   <button class="big share" onclick="shareAZ('r',${sc},${n})">شارك نتيجتك</button>
   <div class="row"><button class="big m3" onclick="rev()">🧾 راجع أسئلتك</button></div><div class="row"><button class="big" onclick="startBank('${id}')">جولة جديدة</button><button class="big" onclick="subjects()">📚 المواد</button></div>${bnav("learn")}`;
 }
@@ -860,13 +860,27 @@ const EI={
 const EI_RE=new RegExp("("+Object.keys(EI).join("|")+")");
 const ARD={"0":"\u0660","1":"\u0661","2":"\u0662","3":"\u0663","4":"\u0664","5":"\u0665","6":"\u0666","7":"\u0667","8":"\u0668","9":"\u0669"};
 function arDigits(v){return String(v).replace(/[0-9]/g,function(d){return ARD[d]})}
+function fr(a,b){return '<bdi dir="ltr">'+arDigits(a)+'</bdi> / <bdi dir="ltr">'+arDigits(b)+'</bdi>'}
 function deEmoji(root){
   if(!root)return;
   const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null,false),nodes=[];
   let n;while(n=w.nextNode())nodes.push(n);
+  const PAIR=/[0-9]+\s*[\/\-\u2013]\s*[0-9]+/;
   nodes.forEach(function(t){
     var v=t.nodeValue;
     if(!v)return;
+    if(PAIR.test(v)&&!t.parentNode.closest(".noconv")){
+      var segs=v.split(new RegExp("("+PAIR.source+")")),frag2=document.createDocumentFragment();
+      segs.forEach(function(seg){
+        if(!seg)return;
+        if(PAIR.test(seg)&&seg.replace(/\D/g,"").length>1){
+          var bd=document.createElement("bdi");bd.dir="ltr";bd.textContent=arDigits(seg);frag2.appendChild(bd);
+        } else if(/[0-9]/.test(seg)) frag2.appendChild(document.createTextNode(arDigits(seg)));
+        else frag2.appendChild(document.createTextNode(seg));
+      });
+      if(t.parentNode)t.parentNode.replaceChild(frag2,t);
+      return;
+    }
     if(!EI_RE.test(v)){
       if(/[0-9]/.test(v)&&!t.parentNode.closest(".noconv")){t.nodeValue=arDigits(v)}
       return;
@@ -929,7 +943,7 @@ function achv(){
   var b3=st>=7?{on:1,ic:"🔥",t:"باحث · ٧ أيام"}:{on:0,ic:"🔒",t:"باحث · ٧ أيام"};
   var goal=st<5?('استمر للوصول ٥ أيام متتالية! <b style="color:#065D69">+50 XP</b>'):(st<7?'فاضل '+(7-st)+' أيام على الوسام الذهبي':'الوسام الذهبي اتحقق 🎉');
   var html='<div class="jtop"><button class="back2" onclick="subjects()" aria-label="رجوع">‹</button><div class="qhead"><div><h1>تقدمك / الإنجازات</h1><small>'+JourneyCore.gradeLabel(bankGrade())+' · '+lvl(xp)+'</small></div></div></div>'
-   +'<div class="lvcard"><div class="lvh">'+JourneyCore.characterSVG(JourneyCore.stageOf(bankGrade()))+'<div><div>'+((S.name||"طالب")+' · المستوى '+lv)+'</div><div class="lvsub" dir="ltr">'+rest+' / 500 XP</div></div></div>'
+   +'<div class="lvcard"><div class="lvh">'+JourneyCore.characterSVG(JourneyCore.stageOf(bankGrade()))+'<div><div>'+((S.name||"طالب")+' · المستوى '+lv)+'</div><div class="lvsub" dir="ltr">'+fr(rest,500)+' XP</div></div></div>'
    +'<div class="lvbar"><i style="width:'+Math.round(rest/500*100)+'%"></i></div>'
    +'<div class="lvsub">'+(500-rest)+' XP للمستوى '+(lv+1)+' · إجمالي '+(xp)+' XP</div></div>'
    +'<div class="lvcard"><div class="lvh"><span style="font-size:20px">🔥</span><div>سلسلة التعلم: '+st+' '+(st===1?'يوم':'أيام')+'</div></div>'
@@ -996,14 +1010,14 @@ function end(){
  if(R.bank)return endBank();
  if(R.ex)return endExam();
  const n=R.qs.length,r=R.ok/n,st=r>=.9?3:r>=.6?2:r>=.3?1:0;S.stars+=st;S.rounds++;save();if(st>=2){boom(260);banner(st===3?"🏆 بطل!":"👏 أحسنت!")}sfx(st===3?"win":st>=1?"okend":"tryagain");
- setTimeout(()=>{const c=$("#cn");c&&countUp(c,R.ok)},0);app.innerHTML=`<h1>${st===3?"🏆 ممتاز!":st?"👏 أحسنت!":"💪 كمّل وهتتحسن"}</h1><div class="card"><div class="stars3">${[1,2,3].map(i=>`<span style="animation-delay:${i*.3}s">${i<=st?"★":"☆"}</span>`).join("")}</div><div class="cnt shine" dir="ltr"><span id="cn">0</span> / ${n}</div></div><div class="lvl">${lvl(S.xp||0)} · ${S.xp||0} نقطة</div>
+ setTimeout(()=>{const c=$("#cn");c&&countUp(c,R.ok)},0);app.innerHTML=`<h1>${st===3?"🏆 ممتاز!":st?"👏 أحسنت!":"💪 كمّل وهتتحسن"}</h1><div class="card"><div class="stars3">${[1,2,3].map(i=>`<span style="animation-delay:${i*.3}s">${i<=st?"★":"☆"}</span>`).join("")}</div><div class="cnt shine" dir="ltr"><bdi dir="ltr"><span id="cn">٠</span></bdi> / <bdi dir="ltr">${n}</bdi></div></div><div class="lvl">${lvl(S.xp||0)} · إجمالي ${S.xp||0} نقطة</div>
  <button class="big share" onclick="shareAZ('r',${R.ok},${n})">شارك نتيجتك</button>
  <div class="row"><button class="big" onclick="start('${R.sec}')">جولة جديدة</button><button class="big" onclick="home()">الرئيسية</button></div>`;
 }
 if(false);
 home();
 
-new MutationObserver(()=>{document.body.classList.toggle("ishome",!!app.querySelector(".hero"));deEmoji(app);}).observe(app,{childList:true,subtree:true});document.body.classList.toggle("ishome",!!app.querySelector(".hero"));
+new MutationObserver(()=>{document.body.classList.toggle("ishome",!!app.querySelector(".hero"));deEmoji(app);}).observe(app,{childList:true,subtree:true,characterData:true});document.body.classList.toggle("ishome",!!app.querySelector(".hero"));
 const AZS_VER="v20 · 2026-12-04";
 if("serviceWorker"in navigator){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!rl&&!document.querySelector(".opt,.exh,#tmw")){rl=true;location.reload()}});navigator.serviceWorker.register("sw.js").then(r=>r.update()).catch(()=>{})}
 setInterval(()=>{if(app.innerText.includes("القرآن، الترم الأول")&&!app.querySelector(".azsv"))app.insertAdjacentHTML("beforeend",'<div class="azsv noconv" style="text-align:center;opacity:.6;font-size:12px;margin:14px 0 24px">الإصدار '+AZS_VER+'</div>')},400);
