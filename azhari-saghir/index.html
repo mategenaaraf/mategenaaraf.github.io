@@ -199,6 +199,7 @@ h1{color:#006d77;text-shadow:none}.sub{color:#5a6b66;opacity:1}
 .opt .arb{margin-inline-start:0;width:34px;height:34px;border-radius:50%;background:#065D69;color:#F2DFB4;border:1.5px solid #C09848;display:flex;align-items:center;justify-content:center;font-weight:900;flex:0 0 auto}
 .opt.ok{background:#dff3e2;border-color:#2e9e5b}.opt.no{background:#fde3e0;border-color:#c0392b}
 .expl{background:#fff3d6;border:2px solid #d9a441;color:#173b3f;border-radius:16px}
+.pa,.pa-banner{scroll-margin-top:calc(var(--mgn-top,0px) + 12px)}
 .expl:before{content:"التعليل والشرح";display:block;font-weight:900;color:#006d77;font-size:19px;margin-bottom:4px}
 .tmw .tb{background:#e8dcc0;border-color:#d9c79a}.tmw .tb i{background:linear-gradient(90deg,#C09848,#E7CF97)}
 .tmw b{background:#d9a441;color:#fff;border-radius:999px;padding:3px 14px}
@@ -855,12 +856,14 @@ function renderPost(ok,b,q){
   var OKI='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M7.8 12.3l2.8 2.8 5.6-5.6"/></svg>';
   var NOI='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.6 8.6l6.8 6.8M15.4 8.6l-6.8 6.8"/></svg>';
   var head=ok?{cls:"ok",ic:OKI,t:"إجابة صحيحة!"}:(b?{cls:"no",ic:NOI,t:"إجابة خاطئة"}:{cls:"no",ic:NOI,t:"انتهى الوقت"});
-  var expl=q.expl?'<p class="pa-txt">'+q.expl+'</p>':'<p class="pa-empty">الشرح والتعليل لسه مش متاح للسؤال ده — بيتضاف من فريق المحتوى.</p>';
+  var expl=q.expl?'<p class="pa-txt">'+q.expl+'</p>':(function(){var a=null;if(q.kind==='open'&&q.model)a=q.model;else if(q.opts&&q.opts[q.ans]!=null)a=q.opts[q.ans];if(!a)return '<p class="pa-empty">الشرح والتعليل لسه مش متاح للسؤال ده — بيتضاف من فريق المحتوى.</p>';return '<p class="pa-txt">الإجابة الصحيحة: <b>'+a+'</b></p>';})();
+  var azh=q.azh||(R.bank&&R.bank.azh)||'';
   fb.className="pa";
   fb.innerHTML='<div class="pa-banner '+head.cls+'"><span class="pa-ic">'+head.ic+'</span><span class="pa-bt">'+head.t+'</span>'+(pts?'<span class="pa-pts">+'+arDigits(pts)+' نقاط</span>':'')+'</div>'
    +'<div class="pa-card"><h3>التعليل والشرح</h3>'+expl+'</div>'
-   +'<div class="pa-azhari"><b>معلومة أزهرية</b><p class="pa-empty">لسه مفيش معلومة أزهرية مربوطة بالسؤال ده.</p></div>'
+   +'<div class="pa-azhari"><b>معلومة أزهرية</b>'+(azh?'<p class="pa-txt">'+azh+'</p>':'<p class="pa-empty">لسه مفيش معلومة أزهرية مربوطة بالسؤال ده.</p>')+'</div>'
    +'<div class="pa-actions"><button class="pa-video" hidden type="button">شرح فيديو</button><button class="pa-next" type="button" onclick="window.__nextQ()">السؤال التالي</button></div>';
+  try{var mt=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--mgn-top'))||0;var rr=fb.getBoundingClientRect();var yy=rr.top+window.scrollY-mt-10;if(yy>0)window.scrollTo({top:yy,behavior:'smooth'})}catch(e){}
 }
 function end(){
  if(R.bank)return endBank();

@@ -72,6 +72,7 @@
    + ".mgn-crumb a{color:#0d4a3a;text-decoration:none;font-weight:700}"
    + ".mgn-rel,.mgn-why{max-width:1040px;margin:0 auto;padding:22px 14px 12px;font-family:Cairo,system-ui,sans-serif}"
    + ".mgn-rel{margin:26px auto 30px}"
+   + "body:has(.bottomnav) .mgn-rel{margin-bottom:calc(96px + env(safe-area-inset-bottom,0px))}"
    + ":where(.mgn-rel) h3,:where(.mgn-why) h2{font-size:15px;color:#0d4a3a;margin:0 0 10px;font-weight:800}"
    + ".mgn-why .cs,.mgn-rel .r{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}"
    + ".mgn-why .c,.mgn-rel .r a{display:flex;align-items:center;gap:10px;min-width:0;margin:0;background:#fffdf7;border:1.5px solid #e8dfc4;border-radius:13px;padding:11px 12px;min-height:64px;text-decoration:none;color:#0d4a3a;line-height:1.45;box-sizing:border-box}"
