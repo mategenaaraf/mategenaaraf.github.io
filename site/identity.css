@@ -65,11 +65,14 @@
 .em-ico{display:inline-flex;align-items:center;justify-content:center;vertical-align:-2px}
 
 /* مساحة تحت المحتوى عشان الشريط السفلي مايغطيش آخر الكروت */
-#app{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+#app{padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
 
 /* كروت المواد: شكل واحد تيل للاتنين، والفرق في لافتة مش في اللون */
-.seccard.gen{background:#065D69!important;color:#F8F0E0!important;border:1.5px solid #C09848!important}
-.seccard.gen .meta{background:rgba(248,240,224,.16)!important;color:#F2DFB4!important}
+.seccard,.seccard.shar,.seccard.gen{background:#065D69!important;color:#F8F0E0!important;border:1.5px solid #C09848!important;box-shadow:none!important}
+.seccard .meta,.seccard.gen .meta{background:rgba(248,240,224,.16)!important;color:#F2DFB4!important}
+.seccard .sn2{color:#F2DFB4!important;opacity:.9!important}
+.seccard .ic{color:#F2DFB4!important}
+.seclab{position:absolute;top:14px;left:14px;background:#F2DFB4;color:#065D69;border-radius:999px;padding:2px 10px;font-size:11.5px;font-weight:900;z-index:2}
 
 /* شاشة بعد الإجابة: بانر + كارت التعليل + معلومة أزهرية + أزرار */
 .pa{margin:12px 0 0;padding:0;background:none;border:0}
@@ -89,3 +92,19 @@
 .pa-actions{display:flex;gap:10px;margin-top:12px}
 .pa-video[hidden]{display:none}
 .pa-next{flex:1 1 auto;min-height:50px;border-radius:14px;border:1.5px solid #065D69;background:#065D69;color:#F8F0E0;font:900 16px/1.2 Cairo,system-ui,sans-serif}
+
+/* الهيدر الثابت بيغطي أول الشاشة: أي قفزة لموضع تحت الهيدر لازم تحترم ارتفاعه */
+html{scroll-padding-top:calc(var(--mgn-top,268px) + 12px)}
+/* الناف السفلي ثابت: لازم مساحة تحته تساوي ارتفاعه + الهوامش، وإلا آخر بلوك يستخبى وراه */
+body:has(.bottomnav){padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+
+/* أزرار موحّدة: تيل سادة بدون ظل 3D، والمشاركة ذهبي */
+.big,.big.m0,.big.m1,.big.m2,.big.m3,.big.m4,.big.m5{background:#065D69;color:#F8F0E0;border:1.5px solid #065D69;box-shadow:none;border-radius:14px}
+.big.share{background:#C09848;border-color:#C09848;color:#fff}
+.big:active{transform:none;box-shadow:none;filter:brightness(.94)}
+/* شريط التقدم: لون واحد بدل التدرج */
+.bar{background:#E8DCC0}
+.bar i{background:#C09848!important;box-shadow:none!important}
+.bar i:after{display:none!important}
+.sj .pbar{background:#E8DCC0}.sj .pbar i{background:#C09848!important}
+.pg .b{background:#E8DCC0!important}.pg .b i{background:#C09848!important;box-shadow:none!important}

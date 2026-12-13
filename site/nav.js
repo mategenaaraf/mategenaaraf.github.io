@@ -138,6 +138,7 @@
   }
   try { var on = bar.querySelector(".mgn-g.on"); if (on) on.scrollIntoView({ block: "nearest", inline: "center" }); } catch (e) {}
   document.body.style.paddingTop = bar.offsetHeight + "px";
+  document.documentElement.style.setProperty("--mgn-top", bar.offsetHeight + "px");
   var r = REL[cur ? cur[0] : ""];
   if (!r) { r = []; for (i = 0; i < P.length; i++) if (P[i][1] === gate && P[i][0] !== p && r.length < 3) r.push(P[i][0]); }
   if (r.length && p !== "/site/") {
