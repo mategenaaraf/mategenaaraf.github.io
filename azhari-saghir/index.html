@@ -861,7 +861,7 @@ function renderPost(ok,b,q){
   fb.className="pa";
   fb.innerHTML='<div class="pa-banner '+head.cls+'"><span class="pa-ic">'+head.ic+'</span><span class="pa-bt">'+head.t+'</span>'+(pts?'<span class="pa-pts">+'+arDigits(pts)+' نقاط</span>':'')+'</div>'
    +'<div class="pa-card"><h3>التعليل والشرح</h3>'+expl+'</div>'
-   +'<div class="pa-azhari"><b>معلومة أزهرية</b>'+(azh?'<p class="pa-txt">'+azh+'</p>':'<p class="pa-empty">لسه مفيش معلومة أزهرية مربوطة بالسؤال ده.</p>')+'</div>'
+   +(azh?'<div class="pa-azhari"><b>معلومة أزهرية</b><p class="pa-txt">'+azh+'</p></div>':'')
    +'<div class="pa-actions"><button class="pa-video" hidden type="button">شرح فيديو</button><button class="pa-next" type="button" onclick="window.__nextQ()">السؤال التالي</button></div>';
   try{var mt=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--mgn-top'))||0;var rr=fb.getBoundingClientRect();var yy=rr.top+window.scrollY-mt-10;if(yy>0)window.scrollTo({top:yy,behavior:'smooth'})}catch(e){}
 }
