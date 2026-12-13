@@ -208,3 +208,12 @@ body{
 /* شريط النقاط: حبة ذهبية واحدة ناعمة */
 .xppill{background:linear-gradient(180deg,#FBF0D2 0%,#F2DFAE 100%)!important;border:1px solid #E0CD9E!important;border-radius:999px!important;box-shadow:inset 0 1px 0 #fff,0 3px 10px rgba(150,120,60,.12)!important}
 .xppill span{background:none!important;border:0!important;box-shadow:none!important}
+
+/* هيدر شاشة السؤال: مقفول من تحت بتدوير وحاشية ذهبية (مش مقطوع) */
+.jtop.solo{border-radius:26px!important;border-bottom:1px solid rgba(192,152,72,.42)!important;margin-bottom:14px;box-shadow:0 16px 34px rgba(6,93,105,.22)!important}
+/* العنوان الفرعي في الهيدر: تباين واضح على التيال */
+.jtop small{color:#FFE9BE!important}
+/* سهم الرجوع: في دايرة واضحة زي سهم الكروت */
+.jtop .back2{width:38px;height:38px;border-radius:50%;background:rgba(248,240,224,.14);border:1.5px solid rgba(248,240,224,.55);display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1;color:#FFE9BE!important;padding:0}
+/* نسيج أهدى على الكروت */
+.card::before,.pa-card::before{opacity:.30}
