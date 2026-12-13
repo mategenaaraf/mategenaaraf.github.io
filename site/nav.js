@@ -72,7 +72,7 @@
    + ".mgn-crumb a{color:#0d4a3a;text-decoration:none;font-weight:700}"
    + ".mgn-rel,.mgn-why{max-width:1040px;margin:0 auto;padding:22px 14px 12px;font-family:Cairo,system-ui,sans-serif}"
    + ".mgn-rel{margin:26px auto 30px}"
-   + "body:has(.bottomnav) .mgn-rel{margin-bottom:calc(96px + env(safe-area-inset-bottom,0px))}"
+   + "body:has(.bottomnav) .mgn-rel{margin-bottom:calc(44px + env(safe-area-inset-bottom,0px))}"
    + "body:has(.bottomnav) .mgn-end .navend .exit{display:none}"
    + "body:has(.bottomnav) .mgn-end .navend{justify-content:center}"
    + ":where(.mgn-rel) h3,:where(.mgn-why) h2{font-size:15px;color:#0d4a3a;margin:0 0 10px;font-weight:800}"
