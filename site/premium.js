@@ -34,7 +34,7 @@
     });
     wrap.querySelector('form').addEventListener('submit', function (e) {
       e.preventDefault();
-      if (!isTools && input.value.trim()) location.href = base + 'search.html';
+      if (!isTools && input.value.trim()) location.href = base + 'search.html?q=' + encodeURIComponent(input.value.trim());
       else input.blur();
     });
   }

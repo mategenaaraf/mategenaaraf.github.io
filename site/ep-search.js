@@ -105,6 +105,11 @@
     var input = document.getElementById("q"), box = document.getElementById("results"),
         countEl = document.getElementById("cnt"), data = window.EP_SEARCH || [];
     if (!input || !box) return;
+    try {
+      var params = new URLSearchParams(location.search);
+      var initial = params.get("q") || params.get("query") || "";
+      if (initial) input.value = initial;
+    } catch (e) {}
     function run() { render(search(data, input.value, 30), box, countEl, input.value); }
     input.addEventListener("input", run);
     document.querySelectorAll("[data-example]").forEach(function (b) {

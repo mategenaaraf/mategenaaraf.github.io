@@ -3,7 +3,12 @@
    تعمل مع السمة المظلمة/النهارية (theme.css) دون مكتبات جديدة. */
 :root{--pm-teal:#075e6b;--pm-teal2:#043f49;--pm-gold:#d9a441;--pm-gold2:#f2c14e;--pm-cream:#f7efdd;--pm-card:#fffaf0;--pm-ink:#173f3a;--pm-muted:#5d7268;--pm-line:#e7d9b8}
 html[data-theme="dark"]{--pm-teal:#0a3d3a;--pm-teal2:#062a28;--pm-cream:#07231c;--pm-card:#0b2f26;--pm-ink:#eef6f1;--pm-muted:#a9c2b8;--pm-line:#1d4a3d}
-body{background:var(--pm-cream);padding-bottom:96px}
+html{scroll-padding-bottom:calc(132px + env(safe-area-inset-bottom,0px))}
+body{background:var(--pm-cream);padding-bottom:calc(132px + env(safe-area-inset-bottom,0px))!important}
+main,.wrap{padding-bottom:calc(36px + env(safe-area-inset-bottom,0px))}
+/* زر الوضع بعيد عن عنوان الهيرو في الشاشات الضيقة */
+@media(max-width:480px){#mbThemeBtn.mb-hero{top:12px!important;left:12px!important;inset-inline-start:auto;z-index:6}.hero{padding-inline:56px!important}}
+@media(max-width:340px){#mbThemeBtn.mb-hero{width:34px;height:34px}.hero{padding-inline:48px!important}.hero .wm b{font-size:32px!important}}
 /* الهيرو */
 .hero,.chead{background:linear-gradient(160deg,var(--pm-teal),var(--pm-teal2))!important;border-radius:0 0 34px 34px;padding:34px 22px 30px!important;box-shadow:0 22px 44px rgba(4,63,73,.28);position:relative;overflow:hidden}
 .hero .wm b,.chead h1{color:var(--pm-gold2)!important;font-size:clamp(34px,9vw,52px)!important;line-height:1.15;letter-spacing:0}
