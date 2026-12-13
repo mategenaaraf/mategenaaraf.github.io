@@ -33,6 +33,7 @@ h1{font-size:1.5rem;margin:6px 0 4px;color:#065D69;font-weight:900}
 .btn{display:inline-block;background:#065D69;color:#F3D98A;border:2px solid #C09848;border-radius:14px;padding:10px 22px;font-weight:900;text-decoration:none;font-size:.98rem;box-shadow:0 4px 0 #04444d}
 .clear{display:block;margin:18px auto 0;background:none;border:0;color:#8a6d2f;font-family:inherit;font-weight:700;font-size:.85rem;text-decoration:underline;cursor:pointer}
 .stg{color:#065D69;font-weight:800}
+.v.hintline{color:#6b7a72;font-weight:700}
 .shead{display:flex;justify-content:space-between;align-items:center;background:#F1E7CC;border:2px solid #C09848;border-radius:14px;padding:6px 12px;margin:14px 0 10px;font-weight:900;color:#065D69;font-size:.92rem}
 .shead span{background:#065D69;color:#F3D98A;border-radius:999px;padding:0 9px;font-size:.8rem}
 .foot{color:#6b7a72;font-size:.78rem;text-align:center;margin-top:16px;line-height:1.8}
@@ -70,13 +71,17 @@ h1{font-size:1.5rem;margin:6px 0 4px;color:#065D69;font-weight:900}
     items.forEach(function(it){var st=it.st||"";if(!seen[st]){seen[st]=1;stages.push(st)}});
     function card(it){
       var n=(it.n>1)?'<span class="badge">غلطت فيها '+ar(it.n)+' مرات</span>':'';
-      var pg=it.p?('صفحة '+it.p):'';
+      var pg=it.p?('صفحة '+ar(it.p)):'';
       var st=it.st&&LBL[it.st]?LBL[it.st]:'';
+      var lname=(window.MBWrong&&MBWrong.lessonName)?(MBWrong.lessonName(it.u)||it.t||""):(it.t||"");
+      var correct = it.c
+        ? '<div class="row"><span class="k right">الصح</span><span class="v right">'+esc(it.c)+'</span></div>'
+        : '<div class="row"><span class="k right">الصح</span><span class="v right hintline">الإجابة الصح في الدرس</span></div>';
       return '<div class="card">'
         +'<p class="q">'+esc(it.q)+n+'</p>'
         +(it.ch?'<div class="row"><span class="k mine">إجابتك</span><span class="v mine">'+esc(it.ch)+'</span></div>':'')
-        +(it.c?'<div class="row"><span class="k right">الصح</span><span class="v right">'+esc(it.c)+'</span></div>':'')
-        +'<div class="meta"><span>'+(st?'<b class="stg">'+esc(st)+'</b> · ':'')+esc(it.t||"")+(pg?' · '+esc(pg):'')+'</span><a href="'+esc(it.u||"#")+'">افتح الدرس</a></div>'
+        +correct
+        +'<div class="meta"><span>'+(st?'<b class="stg">'+esc(st)+'</b> · ':'')+esc(lname)+(pg?' · '+esc(pg):'')+'</span><a href="'+esc(it.u||"#")+'">افتح الدرس</a></div>'
         +'</div>';
     }
     var head=items.length===1
