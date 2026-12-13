@@ -6,15 +6,52 @@
 .big b{font-size:1.3rem}.foot{color:#d1fae5;font-size:.8rem;text-align:center;margin-top:18px;line-height:1.8}
 .back{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}.back a,.back button{color:#fde68a;font-weight:800;text-decoration:none;background:#ffffff22;border:0;border-radius:999px;padding:6px 12px;display:inline-block;font-family:inherit;font-size:.92rem;cursor:pointer}
 .card.hl{background:#fef3c7}.grid{display:grid;gap:10px;grid-template-columns:1fr 1fr}@media(max-width:520px){.grid{grid-template-columns:1fr}}
-.grid .card{margin:0}</style><script src="/site/ga.js" defer></script></head><body><div class="w">
+.grid .card{margin:0}
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
+.sdials{display:grid;gap:8px;grid-template-columns:repeat(3,1fr);margin:6px 0 4px}
+.sdial{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:#0d4a3a;background:#FDF8EC;border:2px solid #C09848;border-radius:18px;padding:10px 6px 9px;box-shadow:0 6px 0 #E4D6B4;font-family:Cairo,system-ui,sans-serif}
+.sdial:active{transform:translateY(2px);box-shadow:0 4px 0 #E4D6B4}
+.sdial .sring{position:relative;display:block;width:92px;height:92px}
+.sdial .sring svg{display:block;width:92px;height:92px}
+.sdial .sbg{fill:none;stroke:#E7DCC0;stroke-width:11}
+.sdial .sfg{fill:none;stroke:#C09848;stroke-width:11;stroke-linecap:round;stroke-dasharray:314.16;stroke-dashoffset:314.16;transition:stroke-dashoffset .9s ease-out}
+.sdial .sring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:.68rem;font-weight:900;color:#065D69;line-height:1.2;padding:0 5px}
+.sdial .slab{font-size:.66rem;font-weight:700;color:#5a6b66;text-align:center;line-height:1.35}
+.sdial .sval{font-size:.66rem;font-weight:900;color:#0d4a3a;background:#F5EFE0;border:1px solid #E4D6B4;border-radius:999px;padding:2px 7px;text-align:center;line-height:1.4}
+.snote{color:#d1fae5;font-size:.78rem;line-height:1.8;text-align:center;margin:6px 0 12px}
+</style><script src="/site/ga.js" defer></script></head><body><div class="w">
 <div class="back"><a href="https://mategenaaraf.github.io/site/">← الرجوع للموقع</a></div>
 <h1>مذاكرة بلعبة</h1>
 <p class="sub">مراجعة واختبارات بالألعاب، مجانًا وبدون إعلانات. اختر المرحلة:</p>
 <div class="note">نسخة تجريبية: الأسئلة تحتاج مراجعة معلم قبل الاستخدام، وتقسيم الشهور اقتراحنا وليس رسميًا.</div>
-<a class="card hl" href="https://mategenaaraf.github.io/azhari-saghir/"><b>🕌 الدين والقرآن ← الأزهري الصغير</b><small>القرآن والتفسير والحديث والفقه والتوحيد والسيرة مكانها هناك. هنا باقي المواد: عربي، إنجليزي، رياضة، علوم، دراسات.</small></a><a class="card big" href="primary/index.html" onclick="mbSet('p','4')"><b>الابتدائي</b><small>الصفوف الرابع والخامس والسادس — مراجعات وبنوك أسئلة لكل مادة.</small></a>
-<a class="card big" href="azhar/index.html" onclick="mbSet('a','2')"><b>أزهر ثانوي</b><small>الصف الأول والثاني والثالث الثانوي الأزهري — النحو والبلاغة والصرف والعروض والأدب والمطالعة والإنجليزي. (الدين والقرآن في قسم «ثانوي أزهر» جوه الأزهري الصغير.)</small></a>
-<a class="card big" href="azhar-prep/index.html"><b>إعدادي أزهر</b><small>الصف الأول الإعدادي الأزهري — عربي (الترم الأول) — وباقي الصفوف والمواد تُضاف تباعًا.</small></a>
+<a class="card hl" href="https://mategenaaraf.github.io/azhari-saghir/"><b>🕌 الدين والقرآن ← الأزهري الصغير</b><small>القرآن والتفسير والحديث والفقه والتوحيد والسيرة مكانها هناك. هنا باقي المواد: عربي، إنجليزي، رياضة، علوم، دراسات.</small></a><div class="sdials">
+ <a class="sdial" data-stage="p" href="primary/index.html" onclick="mbSet('p','4')">
+  <span class="sring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="sbg" cx="60" cy="60" r="50"/><circle class="sfg" data-stage="p" cx="60" cy="60" r="50" transform="rotate(-90 60 60)"/></svg><b>الابتدائي</b></span>
+  <span class="slab">رابع · خامس · سادس</span><span class="sval" data-val="p">لسه مفيش تقدّم</span>
+ </a>
+ <a class="sdial" data-stage="e" href="azhar-prep/index.html">
+  <span class="sring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="sbg" cx="60" cy="60" r="50"/><circle class="sfg" data-stage="e" cx="60" cy="60" r="50" transform="rotate(-90 60 60)"/></svg><b>إعدادي أزهر</b></span>
+  <span class="slab">أولى · ثانية · ثالثة</span><span class="sval" data-val="e">لسه مفيش تقدّم</span>
+ </a>
+ <a class="sdial" data-stage="a" href="azhar/index.html" onclick="mbSet('a','2')">
+  <span class="sring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="sbg" cx="60" cy="60" r="50"/><circle class="sfg" data-stage="a" cx="60" cy="60" r="50" transform="rotate(-90 60 60)"/></svg><b>أزهر ثانوي</b></span>
+  <span class="slab">أولى · ثانية · ثالثة</span><span class="sval" data-val="a">لسه مفيش تقدّم</span>
+ </a>
+</div>
+<p class="snote">الدواير بتتحرك من إجاباتك انت — النسبة = الإجابات الصحيحة من إجمالي اللي جاوبته في المرحلة.</p>
 <div class="foot">لا نجمع أي بيانات عن التلميذ.</div>
+<script src="mozakra-progress.js"></script>
+<script>(function(){try{
+  var AR='٠١٢٣٤٥٦٧٨٩',C=314.16;
+  function ar(n){return String(n).replace(/[0-9]/g,function(d){return AR[+d]})}
+  if(!window.MBProgress)return;
+  ['p','e','a'].forEach(function(st){
+    var s=MBProgress.stats(st),fg=document.querySelector('.sfg[data-stage="'+st+'"]'),v=document.querySelector('.sval[data-val="'+st+'"]');
+    if(s.pct===null){if(v)v.textContent='لسه مفيش تقدّم';return}
+    if(fg)fg.style.strokeDashoffset=String(C-(C*s.pct/100));
+    if(v)v.textContent=ar(s.pct)+'٪ · '+ar(s.correct)+'/'+ar(s.total);
+  });
+}catch(e){}})();</script>
 </div><script>function mbSet(s,g){try{localStorage.setItem('mbStage',s);localStorage.setItem('mbGrade',g);}catch(e){}}
 (function(){try{var p=location.search.indexOf('pick=1')>=0;var s=localStorage.getItem('mbStage'),g=localStorage.getItem('mbGrade');
 if(p){localStorage.removeItem('mbGrade');return;}
