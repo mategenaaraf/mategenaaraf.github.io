@@ -476,10 +476,10 @@ function progress(){
  const g=S.grade;theme();let prevP=null;
  const rows=EX().map(ex=>{const st=exStats(g,ex);if(!st)return `<div class="pg"><span class="n">${ex.t.replace("امتحان ","")}</span><span class="b"><i style="width:0"></i></span><span class="v" style="opacity:.6">لم يُجرَّب</span></div>`;
   const p=Math.round(st.best/st.n*100),last=st.h[st.h.length-1].p,d=prevP===null?"":(p>prevP?` ⬆${p-prevP}`:p<prevP?` ⬇${prevP-p}`:" =");prevP=p;
-  return `<div class="pg"><span class="n">${ex.t.replace("امتحان ","")}</span><span class="b"><i data-w="${p}"></i></span><span class="v">${p}%${d}</span></div>`}).join("");
+  return `<div class="pg"><span class="n">${ex.t.replace("امتحان ","")}</span><span class="b"><i data-w="${p}"></i></span><span class="v"><bdi dir="ltr">${arDigits(p)}%</bdi>${d}</span></div>`}).join("");
  const done=EX().map(ex=>exStats(g,ex)).filter(Boolean);
  const avg=done.length?Math.round(done.reduce((a,b)=>a+b.best/b.n*100,0)/done.length):0;
- app.innerHTML=`<h1>📈 تقدمي</h1><div class="sub">الصف ${GN[g]} الابتدائي · أفضل نتيجة في كل امتحان</div><div class="card">${rows}<div style="text-align:center;margin-top:10px"><span class="chip">امتحانات مجرَّبة ${done.length}/${EX().length}</span><span class="chip">المتوسط ${avg}% · ${done.length?rating(avg):"-"}</span></div></div>
+ app.innerHTML=`<h1>📈 تقدمي</h1><div class="sub">الصف ${GN[g]} الابتدائي · أفضل نتيجة في كل امتحان</div><div class="card">${rows}<div style="text-align:center;margin-top:10px"><span class="chip">امتحانات مجرَّبة ${arDigits(done.length)}/${arDigits(EX().length)}</span><span class="chip">المتوسط <bdi dir="ltr">${arDigits(avg)}%</bdi>${done.length?" · "+rating(avg):""}</span></div></div>
  <div class="row"><button class="big m2" onclick="exams()">الامتحانات</button><button class="big" onclick="home()">الرئيسية</button></div>
  ${bankProgressHTML()}${NAVHTML}`;
  muteBtn();setTimeout(()=>document.querySelectorAll(".pg .b i[data-w]").forEach(i=>i.style.width=i.dataset.w+"%"),80)
@@ -510,7 +510,7 @@ function certificate(id){
 function bankProgressHTML(){
  const rows=allBanks().filter(m=>S.bp[m.id]&&(S.bp[m.id].played||Object.keys(S.bp[m.id].seen||{}).length)).map(m=>{
   const pr=JourneyCore.bankProgress(S.bp[m.id],m.n);
-  return `<div class="pg"><span class="n">${m.subject} · ${m.unit}</span><span class="b"><i data-w="${pr.pct}"></i></span><span class="v">${pr.pct}%${pr.stars?" "+"★".repeat(pr.stars):""}</span></div>`}).join("");
+  return `<div class="pg"><span class="n">${m.subject} · ${m.unit}</span><span class="b"><i data-w="${pr.pct}"></i></span><span class="v"><bdi dir="ltr">${arDigits(pr.pct)}%</bdi>${pr.stars?" "+"★".repeat(pr.stars):""}</span></div>`}).join("");
  return rows?`<h1 style="font-size:22px">📚 تقدّمي في المواد</h1><div class="card">${rows}</div><button class="big" onclick="openMaterials()">📚 كل المواد</button>`:"";
 }
 function setGrade(x){S.grade=x;save();home()}
@@ -608,7 +608,7 @@ function subjects(){
   const stageGrades=avail.filter(([k])=>JourneyCore.stageOf(k)===stage);
   app.innerHTML=`<div class="jtop"><button class="back2" onclick="home()" aria-label="رجوع">‹</button><h1>المواد الدراسية</h1><small>${JourneyCore.STAGES.filter(x=>x.id===stage)[0].label} · ${JourneyCore.gradeLabel(g)}</small></div>
    <div class="welcome">${charBox(stage)}<div><h2>أهلاً! 👋</h2><p>جاهز نكمّل اليوم؟ كل موادك في رحلة واحدة، وتقدّمك القديم محفوظ.</p><div class="xppill"><span>⭐ ${S.xp||0} XP</span><span>🔥 سلسلة التعلم: ${S.best} يوم</span><span>★ ${S.stars} نجمة</span><span>${lvl(S.xp||0)}</span></div></div></div>
-   <div class="stagesel">${JourneyCore.STAGES.map(st=>`<button class="${st.id===stage?"on":""}" onclick="setStage('${st.id}')">${st.id==="primary"?"🎒":st.id==="prep"?"📚":"🎓"} ${st.label}</button>`).join("")}</div>
+   <div class="stagesel">${JourneyCore.STAGES.map(st=>`<button class="${st.id===stage?"on":""}" onclick="setStage('${st.id}')">${st.id==="primary"?"<svg viewBox='0 0 24 24' width='18' height='18' fill='none' stroke='currentColor' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round' style='vertical-align:-3px' aria-hidden='true'><path d='M4 20V9.5h16V20'/><path d='M3.5 9.5 12 4l8.5 5.5'/><path d='M10 20v-4.6h4V20'/><path d='M2 20h20'/></svg>":st.id==="prep"?"📚":"🎓"} ${st.label}</button>`).join("")}</div>
    <div class="bgsel">${stageGrades.map(([k,l])=>`<button class="${String(k)===String(g)?"on":""}" onclick="setBankGrade('${k}')">${l}</button>`).join("")}</div>
    <div class="secsub">اختر مادة لتبدأ</div><div class="subjgrid">${cards||empty}</div>
    <div class="warn">نسخة تجريبية — الأسئلة تحتاج مراجعة معلم أو شيخ قبل الاستخدام. راجع دائمًا كتابك.</div>
