@@ -36,12 +36,26 @@ h1{font-size:1.5rem;margin:6px 0 4px;color:#065D69;font-weight:900}
 .foot{color:#6b7a72;font-size:.78rem;text-align:center;margin-top:16px;line-height:1.8}
 .printbtn{display:block;margin:16px auto 0;background:none;border:2px solid #C09848;color:#065D69;font-family:inherit;font-weight:800;font-size:.9rem;border-radius:12px;padding:8px 18px;cursor:pointer}
 @media print{
- @page{size:A4;margin:14mm}
+ @page{size:A4;margin:10mm}
  .name input::placeholder{color:transparent}
  body{background:#fff;background-image:none}
  .back,h1,.sub,.printbtn,.foot,.mb-bottomnav{display:none!important}
- .w{padding:0}
- .cert{box-shadow:none}
+ .w{padding:0;max-width:none;width:100%}
+ .cert{min-height:238mm;display:flex!important;flex-direction:column;justify-content:center;align-items:center;gap:3mm;
+   padding:16mm 12mm;border-width:4px;border-radius:6mm;box-shadow:none}
+ .cert:before{inset:6mm;border-width:3px;border-radius:4mm}
+ .cert .kicker{font-size:1rem;padding:2mm 6mm;border-width:3px}
+ .cert h2{font-size:2rem;margin:4mm 0 1mm}
+ .cert .for{font-size:1.15rem;margin:0 0 5mm}
+ .cert .name{font-size:1.7rem;min-width:60%;padding:0 8mm 3mm;border-bottom-width:3px}
+ .cert .name input{font-size:1.7rem;width:70%}
+ .seal{width:30mm;height:30mm;font-size:2.2rem;margin:6mm auto 2mm;border-width:4px;box-shadow:none}
+ .stats{gap:5mm;margin:6mm 0 2mm;width:100%}
+ .stat{padding:5mm 2mm;border-radius:4mm;border-width:3px}
+ .stat b{font-size:1.5rem}
+ .stat span{font-size:.85rem;margin-top:1mm}
+ .line{font-size:1.05rem;margin-top:6mm}
+ .date{font-size:.95rem;margin-top:4mm}
 }
 </style></head><body>
 <div class="w">
