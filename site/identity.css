@@ -240,8 +240,8 @@ body{
 body:has(.qcard){
   background-color:var(--rf-cream)!important;
   background-image:
-    radial-gradient(120% 45% at 50% 0%,#FBF6EA 0%,#F5EFE0 55%,#EFE7D3 100%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23C09848' stroke-opacity='.13' stroke-width='1'%3E%3Cpath d='M36 6l7.5 15.5L59 14l-7.5 15.5L67 36l-15.5 7.5L59 59l-15.5-7.5L36 67l-7.5-15.5L13 59l7.5-15.5L5 36l15.5-7.5L13 13l15.5 7.5z'/%3E%3Ccircle cx='36' cy='36' r='7'/%3E%3C/g%3E%3C/svg%3E")!important;
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23C09848' stroke-opacity='.20' stroke-width='1'%3E%3Cpath d='M36 6l7.5 15.5L59 14l-7.5 15.5L67 36l-15.5 7.5L59 59l-15.5-7.5L36 67l-7.5-15.5L13 59l7.5-15.5L5 36l15.5-7.5L13 13l15.5 7.5z'/%3E%3Ccircle cx='36' cy='36' r='7'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(120% 45% at 50% 0%,#FBF6EA 0%,#F5EFE0 55%,#EFE7D3 100%)!important;
   background-attachment:fixed,fixed!important;
   background-size:auto,72px 72px!important;
 }
@@ -265,6 +265,8 @@ body:has(.qcard){
 /* الأزرار: تيل مليان بنص كريمي، أو كريمي بإطار ذهبي */
 .qcard .cfm,.qcard .pa-next{background:linear-gradient(180deg,#0A7280,#065D69)!important;color:#F8F0E0!important;
   border:1.5px solid var(--rf-gold)!important;border-radius:14px!important;font-weight:900!important;box-shadow:0 8px 18px rgba(6,93,105,.22)!important}
+.qcard .cfm[disabled],.qcard .cfm:disabled{opacity:1!important;background:linear-gradient(180deg,#7FA8AD,#5E8E94)!important;color:#FFFDF8!important;border-color:rgba(192,152,72,.55)!important;box-shadow:none!important}
+.jt-nb{white-space:nowrap;unicode-bidi:isolate}
 .qcard .pa-video{background:var(--rf-cream)!important;color:var(--rf-teal)!important;border:1.5px solid var(--rf-gold)!important;border-radius:14px!important;font-weight:900!important}
 /* بعد الإجابة: بانر + كروت بإطار مذهّب، نص على كريمي سادة */
 .qcard .pa-banner{border-radius:14px!important;border-width:1.5px!important;font-weight:900!important}
