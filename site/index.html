@@ -301,7 +301,7 @@ document.getElementById('sh').onclick=function(){var u='https://mategenaaraf.git
     games:{u:'/site/cards/games.html',c:rows},
     tools:{u:'/site/cards/tools.html',c:rows},
     books:{u:'/site/cards/books.html',c:rows},
-    stories:{u:'/site/stories/',c:function(h){return (h.match(/<article class="ep"/g)||[]).length+(h.match(/class="more"/g)||[]).length}},
+    /* الحكايات: العدّاد من counts-data.js (مصدر واحد) — مفيش عدّ من صفحة الحكايات */
     episodes:{u:'/site/episodes.html',c:function(h){var m=h.match(/const E\s*=\s*(\[[\s\S]*?\]);/);if(!m)return 0;try{return JSON.parse(m[1]).length}catch(e){return (m[1].match(/"id":/g)||[]).length}}}
   };
   function run(){
