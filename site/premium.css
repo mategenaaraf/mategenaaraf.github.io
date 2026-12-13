@@ -1,0 +1,159 @@
+/* ماتيجي نعرف — طبقة بريميم لصفحات الأقسام (الألعاب / الكتب / الأدوات)
+   تُربط بعد theme.css في صفحة القسم: <link rel="stylesheet" href="/site/premium.css">
+   قاعدة: شكل فقط — مفيش أي تغيير في النصوص ولا الأرقام ولا اللينكات.
+   كل القواعد محصورة في الوضع النهاري (html:not([data-theme="dark"])) عشان الوضع المظلم يفضل زي ما هو. */
+:root{
+  --g:#065D69; --g2:#054A54; --gold:#C09848; --gold2:#A8832F;
+  --cream:#F7EDD9; --card:#FFFDF8; --ink:#232721; --muted:#6B7A74; --line:#E7D9B6;
+  --pm-pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34' viewBox='0 0 34 34'%3E%3Cg fill='none' stroke='%23C09848' stroke-opacity='.16' stroke-width='.55'%3E%3Cpath d='M17 2.5l4.1 7.1 7.4-2-2 7.4 7.1 4.1-7.1 4.1 2 7.4-7.4-2L17 31.5l-4.1-7.1-7.4 2 2-7.4L.4 17l7.1-4.1-2-7.4 7.4 2z'/%3E%3C/g%3E%3C/svg%3E");
+  --pm-pat-soft:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='38' height='38' viewBox='0 0 26 26'%3E%3Cg fill='none' stroke='%23C09848' stroke-opacity='.10' stroke-width='.5'%3E%3Cpath d='M13 1.6l3.2 5.5 5.7-1.5-1.5 5.7 5.5 3.2-5.5 3.2 1.5 5.7-5.7-1.5L13 24.4l-3.2-5.5-5.7 1.5 1.5-5.7L.1 13l5.5-3.2-1.5-5.7 5.7 1.5z'/%3E%3C/g%3E%3C/svg%3E");
+}
+/* ===== خلفية الصفحة: كريمي دافئ + شبكة نجمة ذهبية باهتة ===== */
+html:not([data-theme="dark"]) body{
+  background-color:#F7EDD9;
+  background-image:radial-gradient(125% 50% at 50% 0%,#FFFCF3 0%,#FBF3E1 45%,#F3E6CB 100%),var(--pm-pat-soft);
+  background-attachment:fixed,scroll;
+  color:#232721;
+}
+/* ===== شريط أعلى الصفحة: تيل بحاشية ذهبية ===== */
+html:not([data-theme="dark"]) .bar{
+  background:linear-gradient(180deg,#0A7280 0%,#065D69 100%);
+  border-bottom:1px solid rgba(192,152,72,.55);
+  box-shadow:0 6px 18px rgba(6,93,105,.22);
+}
+html:not([data-theme="dark"]) .bar .ttl{color:#F2DFB4;letter-spacing:0}
+html:not([data-theme="dark"]) .nb{
+  background:rgba(248,240,224,.14);
+  border:1px solid rgba(248,240,224,.42);
+  color:#F8F0E0;border-radius:999px;
+}
+html:not([data-theme="dark"]) .nb:active{background:#D6B16F;color:#0A3A42;border-color:#D6B16F}
+/* ===== هيدر القسم: تيل متدرّج + زخرفة نجمة + حاشية ذهبية ===== */
+html:not([data-theme="dark"]) .chead{
+  background:linear-gradient(165deg,#0A7280 0%,#065D69 55%,#054A54 100%)!important;
+  border-bottom:1.5px solid rgba(192,152,72,.55);
+  border-radius:0 0 26px 26px;
+  box-shadow:0 16px 34px rgba(6,93,105,.20);
+  overflow:hidden;
+}
+html:not([data-theme="dark"]) .chead:before{
+  background-image:var(--pm-pat)!important;
+  background-size:34px!important;
+  opacity:.30;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 88%);
+  mask-image:linear-gradient(180deg,#000 0%,transparent 88%);
+}
+/* وردة أقواس ذهبية في ركن الهيدر */
+html:not([data-theme="dark"]) .chead:after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:
+    radial-gradient(circle at 0% 100%,rgba(248,240,224,.08) 0 44px,transparent 45px),
+    radial-gradient(circle at 0% 100%,transparent 0 60px,rgba(192,152,72,.34) 61px 62.5px,transparent 63.5px),
+    radial-gradient(circle at 0% 100%,transparent 0 76px,rgba(192,152,72,.18) 77px 78px,transparent 79px);
+}
+html:not([data-theme="dark"]) .chead>*{position:relative;z-index:1}
+html:not([data-theme="dark"]) .chead .ic{
+  background:rgba(248,240,224,.14);
+  border:1px solid rgba(192,152,72,.55);
+  color:#F2DFB4;border-radius:16px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16);
+}
+html:not([data-theme="dark"]) .chead h1{
+  background:linear-gradient(180deg,#F7E6BE,#D6B16F);
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent;-webkit-text-fill-color:transparent;
+  font-weight:900;
+}
+html:not([data-theme="dark"]) .chead p{color:#FFE9BE}
+html:not([data-theme="dark"]) .chead .cnt{
+  background:linear-gradient(180deg,#F3E1B4,#D6B16F);
+  color:#0A3A42;border:1px solid #EBD9AC;
+  box-shadow:0 3px 10px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.5);
+}
+/* ===== عناوين المجموعات: خط ذهبي رفيع يمتد لآخر السطر ===== */
+html:not([data-theme="dark"]) .grp{color:#065D69;font-weight:900}
+html:not([data-theme="dark"]) .grp .dot{background:#C09848;box-shadow:0 0 0 3px rgba(192,152,72,.14)}
+html:not([data-theme="dark"]) .grp:after{
+  content:"";flex:1 1 auto;height:1px;min-width:24px;
+  background:linear-gradient(270deg,rgba(192,152,72,.65),rgba(192,152,72,0));
+}
+/* ===== كروت العناصر: سطح عاجي بحاشية ذهبية وظل ناعم ===== */
+html:not([data-theme="dark"]) .list,
+html:not([data-theme="dark"]) .apps{background:none;border:0;box-shadow:none}
+html:not([data-theme="dark"]) .row{
+  background:linear-gradient(180deg,#FFFDF8 0%,#FCF5E7 100%);
+  border:1.5px solid #E7D9B6!important;
+  border-radius:18px;
+  box-shadow:0 8px 20px rgba(150,120,60,.10),inset 0 1px 0 #fff;
+}
+html:not([data-theme="dark"]) .row:last-child{border-bottom:1.5px solid #E7D9B6!important}
+html:not([data-theme="dark"]) .row .ic{
+  background:linear-gradient(180deg,#FFF9EA 0%,#F4E6C6 100%);
+  border:1px solid #E0CD9E;color:#065D69;border-radius:13px;
+  box-shadow:inset 0 1px 0 #fff;
+}
+html:not([data-theme="dark"]) .row b{color:#065D69;font-weight:900}
+html:not([data-theme="dark"]) .row small{color:#6B7A74}
+html:not([data-theme="dark"]) .row .pill{
+  background:linear-gradient(180deg,#FBF0D2 0%,#F2DFAE 100%);
+  border:1px solid #E0CD9E;color:#8A6A1E;
+  box-shadow:inset 0 1px 0 #fff,0 2px 6px rgba(150,120,60,.10);
+}
+html:not([data-theme="dark"]) .row .ch{background:rgba(6,93,105,.08);color:#065D69;border:1px solid rgba(192,152,72,.45)}
+@media(hover:hover) and (min-width:760px){
+  html:not([data-theme="dark"]) .row:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(150,120,60,.16),inset 0 1px 0 #fff;border-color:#D6B16F!important}
+}
+/* كروت الحكايات (نفس عائلة البطاقات) */
+html:not([data-theme="dark"]) .stcard{
+  background:linear-gradient(180deg,#FFFDF8 0%,#FCF5E7 100%);
+  border:1.5px solid #E7D9B6;border-radius:18px;
+  box-shadow:0 8px 20px rgba(150,120,60,.10);
+}
+html:not([data-theme="dark"]) .stx b{color:#065D69;font-weight:900}
+html:not([data-theme="dark"]) .stx small{color:#6B7A74}
+/* ===== أزرار آخر الصفحة ===== */
+html:not([data-theme="dark"]) .navend a,
+html:not([data-theme="dark"]) .navend button{
+  background:linear-gradient(180deg,#FFFDF8 0%,#FBF4E4 100%);
+  border:1.5px solid #E3D3AE;color:#065D69;
+  box-shadow:0 3px 10px rgba(150,120,60,.10),inset 0 1px 0 #fff;
+}
+html:not([data-theme="dark"]) .navend .home{
+  background:linear-gradient(165deg,#0A7280,#065D69 60%,#054A54);
+  border-color:rgba(192,152,72,.6);color:#F8F0E0;
+  box-shadow:0 8px 18px rgba(6,93,105,.22);
+}
+html:not([data-theme="dark"]) .navend .exit{background:#FFF6F4;border-color:#EFD3CD;color:#A53B28}
+html:not([data-theme="dark"]) .note{color:#7A8A83}
+/* ===== بطاقة الفيديو (صفحة الأدوات) ===== */
+html:not([data-theme="dark"]) .card{
+  background:linear-gradient(180deg,#FFFDF8 0%,#FCF5E7 100%);
+  border:1.5px solid #E7D9B6;border-radius:22px;
+  box-shadow:0 10px 26px rgba(150,120,60,.11),inset 0 1px 0 #fff;
+}
+html:not([data-theme="dark"]) .card video{
+  border:1.5px solid #D9BE84!important;
+  border-radius:16px!important;
+  box-shadow:inset 0 0 0 3px #FCF6E6;
+}
+html:not([data-theme="dark"]) .card p{color:#6B7A74!important;font-weight:700}
+/* ===== شريط تثبيت التطبيق: عاجي بحاشية ذهبية بدل الذهبي المصمت ===== */
+html:not([data-theme="dark"]) #mnib button{
+  background:linear-gradient(180deg,#FFFDF8 0%,#FBF4E4 100%)!important;
+  border:1.5px solid #D9BE84!important;color:#065D69!important;
+  border-radius:18px!important;
+  box-shadow:0 8px 20px rgba(150,120,60,.14)!important;
+}
+html:not([data-theme="dark"]) #mnib b{color:#065D69!important}
+html:not([data-theme="dark"]) #mnib small{color:#6B7A74!important}
+html:not([data-theme="dark"]) #mnib .mnib-ic{
+  background:linear-gradient(180deg,#F3E1B4,#D6B16F)!important;
+  color:#0A3A42!important;border:1px solid #EBD9AC;
+}
+html:not([data-theme="dark"]) #mnib .mnib-arw{background:rgba(6,93,105,.10)!important;color:#065D69!important}
+/* ===== صندوق البحث (لو ظهر في الصفحة) ===== */
+html:not([data-theme="dark"]) .srch{
+  background:linear-gradient(180deg,#FFFDF8,#FBF4E4);
+  border:1.5px solid #E3D3AE;border-radius:16px;
+  box-shadow:0 6px 16px rgba(150,120,60,.10);
+}
