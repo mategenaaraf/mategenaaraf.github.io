@@ -1,0 +1,17 @@
+/* هوية ماتيجي نعرف — إطار ذهبي مزدوج + نجمة ثمانية في الأركان + نقش باهت + عنوان ذهبي متدرّج
+   قابلة للتركيب على أي صفحة: <link rel="stylesheet" href="/site/identity.css">
+   الأصول: /site/assets/identity/char-{primary,prep,sec}.png */
+/* ===== الهوية الجديدة: إطار ذهبي مزدوج + نجمة ثمانية في الأركان + نقش باهت ===== */
+.jtop{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'><path d='M13 1.6l3.1 8.3 8.3 3.1-8.3 3.1L13 24.4l-3.1-8.3L1.6 13l8.3-3.1z' fill='none' stroke='%23C09848' stroke-width='1.1'/></svg>") 10px 10px/24px 24px no-repeat,url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'><path d='M13 1.6l3.1 8.3 8.3 3.1-8.3 3.1L13 24.4l-3.1-8.3L1.6 13l8.3-3.1z' fill='none' stroke='%23C09848' stroke-width='1.1'/></svg>") right 10px top 10px/24px 24px no-repeat,url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'><path d='M13 1.6l3.1 8.3 8.3 3.1-8.3 3.1L13 24.4l-3.1-8.3L1.6 13l8.3-3.1z' fill='none' stroke='%23C09848' stroke-width='1.1'/></svg>") left 10px bottom 10px/24px 24px no-repeat,url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'><path d='M13 1.6l3.1 8.3 8.3 3.1-8.3 3.1L13 24.4l-3.1-8.3L1.6 13l8.3-3.1z' fill='none' stroke='%23C09848' stroke-width='1.1'/></svg>") right 10px bottom 10px/24px 24px no-repeat,repeating-linear-gradient(45deg,rgba(6,93,105,.05) 0 1px,transparent 1px 15px),repeating-linear-gradient(-45deg,rgba(6,93,105,.05) 0 1px,transparent 1px 15px),linear-gradient(180deg,#FCF6E6,#F6EEDB);color:#065D69;border:1.5px solid #C09848;border-radius:18px;box-shadow:inset 0 0 0 5px #FCF6E6,inset 0 0 0 6.5px #D6B16F,0 10px 26px rgba(35,39,33,.13);padding:22px 18px 26px;text-align:center}
+.jtop:after{content:"✦";position:absolute;left:22px;right:22px;bottom:7px;height:12px;line-height:12px;font-size:11px;color:#C09848;background:linear-gradient(90deg,#C09848,#C09848) left center/calc(50% - 16px) 1px no-repeat,linear-gradient(90deg,#C09848,#C09848) right center/calc(50% - 16px) 1px no-repeat}
+.jtop h1{background:linear-gradient(180deg,#DFBB74,#8E6A1E);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;font-weight:900;letter-spacing:0}
+.jtop small{color:#0A5A66;font-weight:800}
+.jtop .qmeta .mi{background:#065D69;border:1px solid #C09848;color:#F2DFB4}
+.jtop .qsep{background:#C09848;opacity:.75}
+.qbadge{background:#065D69!important;color:#EFD9A6!important;border:1.5px solid #C09848;box-shadow:0 6px 14px rgba(6,93,105,.22)}
+.tag,.sj .tag{background:#065D69!important;color:#EFD9A6!important;border:1px solid #C09848!important}
+.charcard{flex:0 0 auto;display:block;width:112px;height:142px;border-radius:14px;overflow:hidden;background:#F8F0E0;border:1.5px solid #C09848;box-shadow:inset 0 0 0 3px #FCF6E6,0 6px 16px rgba(35,39,33,.16)}
+.charcard img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 10%}
+.qhead .charcard{width:86px;height:110px;border-radius:12px}
+.welcome .charcard{width:104px;height:132px}
+.lvcard .charcard{width:64px;height:82px;border-radius:10px;box-shadow:inset 0 0 0 2px #FCF6E6,0 4px 10px rgba(35,39,33,.14)}
