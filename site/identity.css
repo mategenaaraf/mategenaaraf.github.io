@@ -70,3 +70,22 @@
 /* كروت المواد: شكل واحد تيل للاتنين، والفرق في لافتة مش في اللون */
 .seccard.gen{background:#065D69!important;color:#F8F0E0!important;border:1.5px solid #C09848!important}
 .seccard.gen .meta{background:rgba(248,240,224,.16)!important;color:#F2DFB4!important}
+
+/* شاشة بعد الإجابة: بانر + كارت التعليل + معلومة أزهرية + أزرار */
+.pa{margin:12px 0 0;padding:0;background:none;border:0}
+.pa-banner{display:flex;align-items:center;gap:10px;border-radius:14px;padding:12px 14px;font-weight:900;font-size:16px}
+.pa-banner.ok{background:#E7F3E4;border:1.5px solid #2E7D32;color:#1F5D22}
+.pa-banner.no{background:#FBE9E7;border:1.5px solid #C84540;color:#A93226}
+.pa-banner .pa-ic{display:inline-flex;flex:none}
+.pa-banner .pa-bt{flex:1 1 auto}
+.pa-banner .pa-pts{background:#2E7D32;color:#fff;border-radius:999px;padding:3px 12px;font-size:13px;white-space:nowrap}
+.pa-banner.no .pa-pts{background:#C84540}
+.pa-card{background:#FFFDF7;border:1.5px solid #E0D5BC;border-radius:16px;padding:14px;margin-top:10px}
+.pa-card h3{margin:0 0 8px;color:#065D69;font-size:17px;font-weight:900}
+.pa-txt{margin:0;color:#232721;font-size:15px;line-height:1.9}
+.pa-empty{margin:0;color:#7a8a83;font-size:14px;font-weight:700;line-height:1.8}
+.pa-azhari{background:#FBF3DF;border:1.5px solid #C09848;border-radius:14px;padding:12px;margin-top:10px}
+.pa-azhari b{display:block;color:#065D69;font-size:15px;font-weight:900;margin-bottom:4px}
+.pa-actions{display:flex;gap:10px;margin-top:12px}
+.pa-video[hidden]{display:none}
+.pa-next{flex:1 1 auto;min-height:50px;border-radius:14px;border:1.5px solid #065D69;background:#065D69;color:#F8F0E0;font:900 16px/1.2 Cairo,system-ui,sans-serif}

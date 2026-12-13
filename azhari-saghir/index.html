@@ -801,7 +801,7 @@ function start(sec){sfx("start");const qs=pick(sec,10);if(!qs.length)return;R={q
 function show(){
  const q=R.qs[R.i];let body="",opts=[];
  const ICON=`<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-1.6v13c3-.4 6 .1 8 1.6 2-1.5 5-2 8-1.6v-13C17 4 14 4.5 12 6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 6v13" stroke="currentColor" stroke-width="1.8"/></svg>`;
- const bookHTML=q.book?`<div class="bk2"><span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px" aria-hidden="true"><path d="M12 6.5C10.5 5 8.5 4.6 4 4.6v13.2c4.5 0 6.5.4 8 1.9 1.5-1.5 3.5-1.9 8-1.9V4.6c-4.5 0-6.5.4-8 1.9z"/><path d="M12 6.5v13.2"/></svg> من الكتاب${q.book.pg?` <b class="pg">ص <bdi dir="ltr">${arDigits(q.book.pg)}</bdi></b>`:""}</span><span class="mt">${q.book.sub} · ${q.book.unit}</span></div>`:"";
+ const bookHTML=q.book?`<div class="bk2"><span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px" aria-hidden="true"><path d="M12 6.5C10.5 5 8.5 4.6 4 4.6v13.2c4.5 0 6.5.4 8 1.9 1.5-1.5 3.5-1.9 8-1.9V4.6c-4.5 0-6.5.4-8 1.9z"/><path d="M12 6.5v13.2"/></svg> من الكتاب${q.book.pg?` <b class="pg">ص <span class="pgn">${arDigits(q.book.pg)}</span></b>`:""}</span><span class="mt">${q.book.sub} · ${q.book.unit}</span></div>`:"";
  const bk=q.gr?`<span class="bk">📘 من مقرر التربية الإسلامية، الصف ${GN[q.gr]} الابتدائي (الأزهر)</span><br>`:"";
  const tagHTML=(q.tag?`<div class="hdr ${q.tag.length>34?"long":""}">${ICON}<span>${q.tag.replace(/من سورة ([^؟]+)/,'من <b class="sn">سورة $1</b>')}</span></div>`:"");
  if(q.kind==="blank"){body=`<div class="q ayah">${q.pre} <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;</span> ${q.post}</div>`;opts=[q.ans,...q.pool];}
@@ -812,7 +812,7 @@ function show(){
  else{body=`<div class="q">${bk}${bookHTML}${q.q}</div>`;opts=q.opts.slice();}
  const isText=["blank","verse","half"].includes(q.kind);
  const order=q.kind==="tf"?opts.map((o,i)=>i):shuf(opts.map((o,i)=>i));
- const srcHTML=`<div class="src ${q.off?"":"unoff"}">${q.off?"✔ رسمي":((q.src||"").indexOf("من الكتاب")===0?"📖":"⚠ غير رسمي")} · ${(q.src||"").replace(/ص (\d+(?:-\d+)?)/g,'ص <bdi dir="ltr">$1</bdi>')}</div>`;
+ const srcHTML=`<div class="src ${q.off?"":"unoff"}">${q.off?"✔ رسمي":((q.src||"").indexOf("من الكتاب")===0?"📖":"⚠ غير رسمي")} · ${(q.src||"").replace(/ص (\d+(?:-\d+)?)/g,function(m,p1){return 'ص <span class="pgn">'+arDigits(p1)+'</span>'})}</div>`;
  app.innerHTML=`<div class="jtop"><button class="back2" onclick="subjects()" aria-label="رجوع للمواد">‹</button><div class="qhead">${charBox(JourneyCore.stageOf(bankGrade()))}<div><h1>اختبار</h1><small class="qmeta"><span class="mi">السؤال <bdi dir="ltr">${arDigits(R.i+1)}</bdi> من <bdi dir="ltr">${arDigits(R.qs.length)}</bdi></span><i class="qsep" aria-hidden="true"></i><span class="mi"><i class="qic">★</i>صحيح <bdi dir="ltr">${arDigits(R.ok)}</bdi></span><i class="qsep" aria-hidden="true"></i><span class="mi"><i class="qic"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.4c3.1 3.3 5 5.7 5 8.3a5 5 0 0 1-10 0c0-2.6 1.9-5 5-8.3z"/></svg></i>متتالية <bdi dir="ltr">${arDigits(R.streak)}</bdi></span></small></div></div></div>${R.ex?exBar():(R.timer?`<div class="tmw" id="tmw"><div class="tb"><i id="tbi"></i></div>${TMVAL(R.timer)}</div>`:"")}${tagHTML}<div class="card qcard"><span class="qbadge">السؤال ${R.i+1}</span><div class="bar"><i style="width:${R.i/R.qs.length*100}%"></i></div>${body}
  <div id="opts">${order.map((i,k)=>`<button class="opt ${isText?"ayah":""}" data-i="${i}"><span class="arb">${"أبجد"[k]||""}</span><span>${opts[i]}</span></button>`).join("")}</div><button class="cfm" id="cfm" disabled onclick="confirmOpt()">تأكيد الإجابة</button><div class="fb" id="fb"></div>${srcHTML}</div><nav class="bottomnav"><button class="" onclick="home()"><span class="ic2"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6.5 10v9h11v-9"/></svg></span>الرئيسية</button><button class="on" onclick="subjects()"><span class="ic2"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.5 5 8.5 4.6 4 4.6v13.2c4.5 0 6.5.4 8 1.9 1.5-1.5 3.5-1.9 8-1.9V4.6c-4.5 0-6.5.4-8 1.9z"/><path d="M12 6.5v13.2"/></svg></span>التعلم</button><button class="" onclick="location.href='/site/cards/games.html'"><span class="ic2"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5h17v9a2 2 0 0 1-2 2H5.5a2 2 0 0 1-2-2z"/><path d="M8 8.5V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2.5"/></svg></span>الأنشطة</button><button class="" onclick="location.href='/site/cards/books.html'"><span class="ic2"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h6.5a2 2 0 0 1 2 2v11a1.6 1.6 0 0 0-1.6-1.6H4z"/><path d="M20 5.5h-6.5a2 2 0 0 0-2 2v11a1.6 1.6 0 0 1 1.6-1.6H20z"/></svg></span>الكتب</button><button class="" onclick="location.href='/site/cards/tools.html'"><span class="ic2"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.5 3.6a5.2 5.2 0 0 0-4.2 8.1L4 19l1 1 7.3-7.3a5.2 5.2 0 0 0 8.1-4.2l-3 3-3-3 3-3z"/></svg></span>الأدوات</button></nav>`;
  fixMath();
@@ -828,10 +828,9 @@ function show(){
   if(R.ex){R.res.push({id:q.id,ok:!!ok,to:!b})}
   b&&b.classList.add(ok?"ok":"no");
   if(!ok&&q.kind!=="open")document.querySelector(`.opt[data-i="${correct}"]`).classList.add("ok");
-  const rc=(b||document.querySelector(`.opt[data-i="${correct}"]`)).getBoundingClientRect();if(b)flash(ok);if(ok){const pts=10+Math.min(R.streak,5)*2;S.xp=(S.xp||0)+pts;floatTxt("+"+pts,rc.left+rc.width/2-20,rc.top);burstAt(rc.left+rc.width/2,rc.top+rc.height/2,70);R.ok++;R.streak++;S.streak=R.streak;S.best=Math.max(S.best,R.streak);(R.streak%3===0?(sfx("streak"),vib(30)):good());if(R.streak%3===0){boom(160);banner(`🔥 سلسلة ${R.streak}`);$("#fb").textContent=PRAISE[R.streak%5]}else $("#fb").textContent="✅ "+PRAISE[R.ok%5]}
-  else{R.streak=0;bad();$("#fb").textContent=b?"❌ حاول مرة تانية في الجولة الجاية. الصح باللون الأخضر.":"⏰ انتهى الوقت. الصح باللون الأخضر."}
-  if(q.expl)$("#fb").insertAdjacentHTML("afterend",`<div class="expl">💡 ${q.expl}</div>`);
-  setTimeout(()=>{R.i++;R.i<R.qs.length?show():end()},q.expl?3200:1500);
+  const rc=(b||document.querySelector(`.opt[data-i="${correct}"]`)).getBoundingClientRect();if(b)flash(ok);if(ok){const pts=window.__pts=10+Math.min(R.streak,5)*2;S.xp=(S.xp||0)+pts;floatTxt("+"+pts,rc.left+rc.width/2-20,rc.top);burstAt(rc.left+rc.width/2,rc.top+rc.height/2,70);R.ok++;R.streak++;S.streak=R.streak;S.best=Math.max(S.best,R.streak);(R.streak%3===0?(sfx("streak"),vib(30)):good());if(R.streak%3===0){boom(160);banner(`🔥 سلسلة ${R.streak}`);$("#fb").textContent=PRAISE[R.streak%5]}else $("#fb").textContent="✅ "+PRAISE[R.ok%5]}
+  else{window.__pts=0;R.streak=0;bad();$("#fb").textContent=b?"❌ حاول مرة تانية في الجولة الجاية. الصح باللون الأخضر.":"⏰ انتهى الوقت. الصح باللون الأخضر."}
+  renderPost(ok,b,q);
  };
  if(q.kind==="open"){const ob=document.querySelector(".opt");ob.onclick=()=>{$("#mdl").style.display="block";$("#opts").innerHTML=`<button class="opt" data-i="0">✅ عرفتها</button><button class="opt" data-i="1">❌ لم أعرفها</button>`;document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(b,+b.dataset.i))}}
  else document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>selectOpt(b,+b.dataset.i));
@@ -843,6 +842,22 @@ function shareAZ(k,a,b){
   const url='https://mategenaaraf.github.io/azhari-saghir/';
   if(navigator.share){navigator.share({text:msg,url:url}).catch(function(){})}
   else{window.open('https://wa.me/?text='+encodeURIComponent(msg+' '+url),'_blank','noopener')}
+}
+
+function nextQ(){R.i++;R.i<R.qs.length?show():end()}
+window.__nextQ=nextQ;
+function renderPost(ok,b,q){
+  var fb=document.getElementById("fb"); if(!fb)return;
+  var pts=window.__pts||0;
+  var OKI='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M7.8 12.3l2.8 2.8 5.6-5.6"/></svg>';
+  var NOI='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.6 8.6l6.8 6.8M15.4 8.6l-6.8 6.8"/></svg>';
+  var head=ok?{cls:"ok",ic:OKI,t:"إجابة صحيحة!"}:(b?{cls:"no",ic:NOI,t:"إجابة خاطئة"}:{cls:"no",ic:NOI,t:"انتهى الوقت"});
+  var expl=q.expl?'<p class="pa-txt">'+q.expl+'</p>':'<p class="pa-empty">الشرح والتعليل لسه مش متاح للسؤال ده — بيتضاف من فريق المحتوى.</p>';
+  fb.className="pa";
+  fb.innerHTML='<div class="pa-banner '+head.cls+'"><span class="pa-ic">'+head.ic+'</span><span class="pa-bt">'+head.t+'</span>'+(pts?'<span class="pa-pts">+'+arDigits(pts)+' نقاط</span>':'')+'</div>'
+   +'<div class="pa-card"><h3>التعليل والشرح</h3>'+expl+'</div>'
+   +'<div class="pa-azhari"><b>معلومة أزهرية</b><p class="pa-empty">لسه مفيش معلومة أزهرية مربوطة بالسؤال ده.</p></div>'
+   +'<div class="pa-actions"><button class="pa-video" hidden type="button">شرح فيديو</button><button class="pa-next" type="button" onclick="window.__nextQ()">السؤال التالي</button></div>';
 }
 function end(){
  if(R.bank)return endBank();
