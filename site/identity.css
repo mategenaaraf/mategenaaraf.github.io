@@ -21,3 +21,11 @@
 .tmw b.tval .tic{width:14px;height:14px;flex:none}
 .tmw b.tval .tunit{font-size:12px;font-weight:800;opacity:.8}
 .tmw.low b.tval{background:#C84540;color:#fff}
+
+/* هيدر السؤال: ٣ pill بفواصل خط رأسية (البنية نفسها في طبقة الهوية) */
+.jtop .qhead{flex-wrap:wrap}
+.jtop .qmeta{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:6px;flex:1 0 100%}
+.jtop .qmeta .mi{background:#065D69;border:1px solid #C09848;border-radius:999px;padding:2px 8px;font-weight:800;font-size:14px;color:#F2DFB4;white-space:nowrap;line-height:1.75}
+.jtop .qmeta .qic{font-style:normal;margin-inline-end:4px}
+.jtop .qsep{flex:none;width:1px;height:18px;background:#C09848;opacity:.75;border-radius:1px}
+@media(max-width:360px){.jtop .qmeta{gap:6px}.jtop .qmeta .qic{display:none}.jtop .qsep{display:none}.jtop .qmeta .mi{padding:2px 7px;font-size:13px}}

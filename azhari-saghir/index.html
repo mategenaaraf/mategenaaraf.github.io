@@ -661,6 +661,7 @@ function ltrMath(str){
     return "\u2066"+t+"\u2069"+pad;
   });
 }
+function arDigits(v){return String(v).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d]})}
 function TMVAL(v){return `<b class="tval"><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8.2"/><path d="M12 9.4V13l2.6 2"/><path d="M9.2 2.4h5.6"/></svg><span id="tmn">${arDigits(v)}</span><span class="tunit">ث</span></b>`}
 function charBox(stage){var k=String(stage||'primary');k=k.indexOf('pri')===0?'primary':(k.indexOf('prep')===0?'prep':'sec');return '<span class="charcard"><img src="/site/assets/identity/char-'+k+'.png" alt="" loading="lazy" decoding="async"></span>'}
 function nbPair(s){return String(s).replace(/([0-9\u0660-\u0669])[ \t]+([A-Za-z\u0621-\u064A])(?![A-Za-z\u0621-\u064A\u064B-\u0652])/g,"$1\u00A0$2")}
