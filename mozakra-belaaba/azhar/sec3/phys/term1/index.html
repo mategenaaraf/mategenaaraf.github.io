@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#065f46">
+<meta name="description" content="التيار والدوائر والمغناطيسية والحث الكهرومغناطيسي">
+<title>الفيزياء | الصف الثالث الثانوي الأزهري | الترم الأول | مذاكرة بلعبة</title>
+<style>
+:root{--g1:#064e3b;--g2:#047857;--g3:#10b981;--gold:#fbbf24;--bg:#065f46;--card:#fffdf5;--ink:#10231b;--bad:#dc2626;--ok:#15803d;--mut:#4b5563}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Noto Naskh Arabic","Noto Sans Arabic",Tahoma,system-ui,sans-serif;color:var(--ink);min-height:100vh;background-color:var(--bg);
+background-image:radial-gradient(circle at 20% 10%,#0f7a5a55 0,transparent 40%),radial-gradient(circle at 80% 90%,#0f7a5a55 0,transparent 40%)}
+.wrap{max-width:720px;margin:0 auto;padding:14px 14px 48px}
+.back{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.back a{color:#fde68a;font-weight:800;text-decoration:none;background:#ffffff22;border-radius:999px;padding:6px 12px;font-size:.9rem}
+h1{color:#fff;font-size:1.15rem;line-height:1.7;margin:6px 0 4px}
+.sub{color:#d1fae5;font-size:.92rem;margin:0 0 10px}
+.note{background:#fffbeb;border:2px solid #f59e0b;border-radius:14px;padding:9px 12px;font-weight:800;color:#7c2d12;font-size:.9rem;margin:0 0 12px}
+.src{color:#d1fae5;font-size:.78rem;line-height:1.7;margin:0 0 12px;overflow-wrap:anywhere;word-break:break-word}
+.card{background:var(--card);border-radius:20px;padding:16px;margin:12px 0;box-shadow:0 6px 0 #0003}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#fff;font-weight:800;font-size:.9rem}
+.pill{background:#ffffff22;border-radius:999px;padding:4px 12px}
+.prog{height:12px;background:#ffffff33;border-radius:99px;overflow:hidden;margin-top:8px}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--g3),var(--gold));transition:width .35s}
+.qtxt{font-size:1.1rem;line-height:2;font-weight:700;margin:0 0 14px}
+.opts{display:grid;gap:10px}
+.opt{font:inherit;text-align:right;width:100%;min-height:52px;background:#fff;border:3px solid #a7f3d0;border-radius:16px;padding:12px 14px;font-size:1rem;line-height:1.9;color:var(--ink);cursor:pointer;box-shadow:0 4px 0 #6ee7b7}
+.opt:active{transform:translateY(2px);box-shadow:0 2px 0 #6ee7b7}
+.opt:disabled{cursor:default;opacity:1}
+.opt.ok{border-color:var(--ok);background:#ecfdf5;box-shadow:0 4px 0 #86efac}
+.opt.bad{border-color:var(--bad);background:#fef2f2;box-shadow:0 4px 0 #fca5a5}
+.opt .mk{font-weight:800;margin-inline-end:6px}
+.res{margin-top:12px;border-radius:14px;padding:12px;background:#ecfdf5;border:2px solid #a7f3d0}
+.res.bad{background:#fef2f2;border-color:#fca5a5}
+.res .line{font-weight:800;margin:0 0 6px}
+.pg{display:inline-block;background:#065f46;color:#fff;border-radius:999px;padding:3px 12px;font-size:.85rem;font-weight:800;margin:2px 0 8px}
+details{border-top:1px dashed #cbd5e1;padding-top:8px;margin-top:4px}
+details summary{cursor:pointer;font-weight:800;color:var(--g1)}
+details .book{font-size:.95rem;line-height:2;margin:8px 0 0;color:#1f2937}
+.row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.btn{font:inherit;border:0;border-radius:16px;padding:13px 20px;font-weight:800;cursor:pointer;background:var(--gold);color:#3b2a00;box-shadow:0 5px 0 #b45309;font-size:1rem;flex:1;min-height:50px}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #b45309}
+.btn.sec{background:#fff;color:var(--g1);box-shadow:0 5px 0 #9ca3af}
+.big{font-size:1.6rem;font-weight:800;color:var(--g1);margin:0 0 6px;text-align:center}
+.center{text-align:center}
+.cards{display:grid;gap:12px;margin-top:10px}
+.flip{background:#fff;border:3px solid #a7f3d0;border-radius:18px;padding:14px;cursor:pointer;min-height:64px;box-shadow:0 4px 0 #6ee7b7}
+.flip .q{font-weight:800;line-height:1.9}
+.flip .a{display:none;margin-top:8px;padding-top:8px;border-top:1px dashed #cbd5e1;line-height:2;color:#065f46}
+.flip.open .a{display:block}
+.flip .hint{color:var(--mut);font-size:.8rem;margin-top:4px}
+.foot{color:#d1fae5;font-size:.78rem;text-align:center;margin-top:22px;line-height:1.8}
+.hide{display:none}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.tabs.hide{display:none}
+.tab.mixed{background:#fbbf24;color:#3b2a00;font-weight:800}.tab.mixed.on{box-shadow:0 0 0 3px #ffffff66}.tab.mixed::before{content:""}
+.tab{font:inherit;border:0;border-radius:999px;padding:9px 16px;font-weight:800;font-size:.9rem;cursor:pointer;background:#ffffff22;color:#fff;min-height:44px}
+.tab.on{background:var(--gold);color:#3b2a00}
+@media (max-width:420px){.qtxt{font-size:1.02rem}.wrap{padding:12px 10px 40px}.card{padding:14px}}
+.src a{color:#fef3c7;text-decoration:underline;text-underline-offset:3px}.opt{display:flex;align-items:baseline;gap:.65rem}.opt .mk{flex:none;margin-inline-end:0}.opt .answer{min-width:0;flex:1}</style>
+<script src="/site/ga.js" defer></script></head>
+<body>
+<div class="wrap">
+  <div class="back"><a href="../../index.html">← الصف الثالث الثانوي</a><a href="../../../index.html">تغيير الصف</a><a href="https://mategenaaraf.github.io/site/">← الرجوع للموقع</a></div>
+  <h1>الفيزياء | الصف الثالث الثانوي الأزهري | الترم الأول</h1>
+  <p class="sub">التيار والدوائر والمغناطيسية والحث الكهرومغناطيسي</p>
+  <div class="note">⚠ مراجعة معلم: تدريبات مؤلفة على المقرر. راجع الإجابات والمراجع قبل الاعتماد. رقم الصفحة يشير إلى بداية الدرس أو الفصل، مش بالضرورة سطر الإجابة. المستوى يتبع اسم الفصل أو الباب في الفهرس المطبوع.</div>
+
+  
+  <div class="tabs" id="tabs"></div>
+  
+  <p class="src">المصدر المتحقق: <a href="https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Physics_Arabic_Sec3.pdf" target="_blank" rel="noopener">كتاب «الفيزياء»</a> من مكتبة المقررات للعام الدراسي ٢٠٢٦/٢٠٢٧. المرجع بعد كل سؤال: اسم الدرس وأرقام صفحات بداية الدرس أو الفصل من فهرس الكتاب. نطاق الترم الأول من <a href="https://mtrl.azhar.gov.eg/education/curr-2026/%D9%85%D9%82%D8%B1%D8%B1%D8%A7%D8%AA%20%D8%AB%D8%A7%D9%86%D9%88%D9%8A%20%28%D8%AF%D9%81%D8%B9%D8%A9%20%D8%A3%D9%88%D9%84%D9%89%29.pdf" target="_blank" rel="noopener">خطة الأزهر الرسمية</a>، ص ٤٩ من ملف الخطة.</p>
+
+  <div class="bar"><span class="pill" id="counter">سؤال ١ من ٧</span><span class="pill" id="score">النقاط: ٠</span></div>
+  <div class="prog"><i id="progbar"></i></div>
+
+  <section id="quiz">
+    <div class="card">
+      <p class="qtxt" id="qtxt"></p>
+      <div class="opts" id="opts"></div>
+      <div id="feedback"></div>
+      <div class="row"><button class="btn" id="next" disabled>التالي</button></div>
+    </div>
+  </section>
+
+  <section id="result" class="hide">
+    <div class="card center">
+      <p class="big" id="scoreBig"></p>
+      <p id="scoreMsg" style="margin:0 0 4px"></p>
+      <div class="row"><button class="btn" id="again">أعد المحاولة من الأول</button></div>
+    </div>
+    <div class="card" id="revcard" style="display:none">
+      <p style="font-weight:800;margin:0 0 4px;color:#b91c1c">مراجعة الإجابات الغلط</p>
+      <div id="review"></div>
+    </div>
+    <div class="card">
+      <p style="font-weight:800;margin:0 0 4px;color:#065f46">بطاقات المراجعة</p>
+      <p style="margin:0 0 6px;font-size:.85rem;color:#4b5563">اضغط على البطاقة تشوف الإجابة.</p>
+      <div class="cards" id="cards"></div>
+    </div>
+  </section>
+
+  <p class="foot">الأسئلة تدريبات مؤلفة على المقرر، والصفحة للمراجعة الشخصية. لا تُغني عن المذاكرة من الكتاب.</p>
+</div>
+
+<script>
+const DATA = {"levels":[{"id":"l01","title":"التيار الكهربي وقانون أوم وقانونا كيرشوف","short":"التيار الكهربي وقانون أوم وقانونا كيرشوف","icon":"📘","term":1,"q":[{"t":"إذا مرت شحنة مقدارها ١٨ كولوم خلال ٦ ثوانٍ في مقطع سلك، فما متوسط شدة التيار؟","c":"٣ أمبير","w":["٦ أمبير","١٢ أمبير","١٠٨ أمبير"],"n":"الفيزياء، التيار الكهربي وقانون أوم وقانونا كيرشوف: شدة التيار تساوي مقدار الشحنة المارة خلال وحدة الزمن؛ ١٨ ÷ ٦ = ٣ أمبير.","p":"2"},{"t":"مقاومة أومية قيمتها ٤ أوم يمر بها تيار ٣ أمبير. ما فرق الجهد عليها؟","c":"١٢ فولت","w":["٧ فولت","٤ فولت","٠٫٧٥ فولت"],"n":"الفيزياء، التيار الكهربي وقانون أوم وقانونا كيرشوف: من قانون أوم V = IR، يكون فرق الجهد ٣ × ٤ = ١٢ فولت.","p":"2"},{"t":"إذا ضاعفنا طول سلك وزدنا مساحة مقطعه إلى الضعف، مع ثبات مادته ودرجة حرارته، فكيف تتغير مقاومته؟","c":"تبقى كما هي","w":["تنخفض للنصف","ترتفع للضعف","ترتفع لأربعة أمثالها"],"n":"الفيزياء، التيار الكهربي وقانون أوم وقانونا كيرشوف: المقاومة تتناسب مع نسبة الطول إلى مساحة المقطع. مضاعفة كليهما تُبقي النسبة ثابتة.","p":"2"},{"t":"ما المقاومة المكافئة لمقاومتين ٦ أوم و٣ أوم موصلتين على التوازي؟","c":"٢ أوم","w":["٣ أوم","٤٫٥ أوم","٩ أوم"],"n":"الفيزياء، التيار الكهربي وقانون أوم وقانونا كيرشوف: مقلوب المكافئة يساوي ١÷٦ + ١÷٣ = ١÷٢، فالمكافئة ٢ أوم.","p":"2"},{"t":"تتصل مقاومتان ٢ أوم و٤ أوم على التوالي ببطارية مثالية جهدها ١٢ فولت. ما فرق الجهد على المقاومة ٤ أوم؟","c":"٨ فولت","w":["٤ فولت","٦ فولت","١٢ فولت"],"n":"الفيزياء، التيار الكهربي وقانون أوم وقانونا كيرشوف: المقاومة الكلية ٦ أوم، فيمر تيار ٢ أمبير في كلتا المقاومتين. فرق الجهد المطلوب ٢ × ٤ = ٨ فولت.","p":"2"},{"t":"يدخل عقدة تياران شدتهما ٣ و٢ أمبير، ويخرج منها تيار ١ أمبير وتيار مجهول. ما مقدار التيار المجهول؟","c":"٤ أمبير","w":["٢ أمبير","٥ أمبير","٦ أمبير"],"n":"الفيزياء، التيار الكهربي وقانون أوم وقانونا كيرشوف: قانون كيرشوف للتيار يساوي مجموع الداخل بمجموع الخارج، فيكون التيار المجهول ٣ + ٢ − ١ = ٤ أمبير.","p":"2"},{"t":"ما المبدأ الذي يستند إليه كون مجموع تغيرات الجهد حول حلقة مغلقة يساوي صفرًا؟","c":"حفظ الطاقة","w":["حفظ الزخم","ثبات المقاومة","ثبات شدة التيار"],"n":"الفيزياء، التيار الكهربي وقانون أوم وقانونا كيرشوف: الشحنة العائدة إلى نقطة البداية في دائرة تيار مستمر لا تتغير طاقتها الكهربية الصافية عبر دورة كاملة.","p":"2"},{"t":"ما القدرة المستهلكة في مقاومة ٥ أوم يمر فيها تيار ٢ أمبير؟","c":"٢٠ وات","w":["١٠ وات","٢٫٥ وات","٢٥ وات"],"n":"الفيزياء، التيار الكهربي وقانون أوم وقانونا كيرشوف: القدرة في المقاومة تساوي I²R، أي ٢² × ٥ = ٢٠ وات.","p":"2"},{"t":"مصدر قوته الدافعة ١٢ فولت ومقاومته الداخلية ١ أوم، يمد الدائرة بتيار ٢ أمبير. ما فرق الجهد بين طرفيه؟","c":"١٠ فولت","w":["١٢ فولت","١٤ فولت","٦ فولت"],"n":"الفيزياء، التيار الكهربي وقانون أوم وقانونا كيرشوف: عند التفريغ نطرح الهبوط الداخلي من القوة الدافعة: ١٢ − ٢ × ١ = ١٠ فولت.","p":"2"},{"t":"أي عبارة تصف الهبوط في الجهد عبر مقاومة عند عبورها في اتجاه التيار الاصطلاحي؟","c":"الجهد ينخفض بقيمة IR","w":["الجهد يرتفع بقيمة IR","الجهد يرتفع بقيمة I/R","الجهد لا يتغير مطلقًا"],"n":"الفيزياء، التيار الكهربي وقانون أوم وقانونا كيرشوف: في اتجاه التيار عبر المقاومة يحدث هبوط في الجهد مقداره حاصل ضرب التيار في المقاومة.","p":"2"}]},{"id":"l02","title":"التأثير المغناطيسي للتيار الكهربي وأجهزة القياس الكهربي","short":"التأثير المغناطيسي للتيار الكهربي وأجهزة القياس الكهربي","icon":"📘","term":1,"q":[{"t":"كيف تتغير كثافة الفيض المغناطيسي عند مضاعفة البعد عن سلك مستقيم طويل يمر به تيار ثابت؟","c":"تصبح نصف قيمتها","w":["تصبح ربع قيمتها","تصبح ضعفي قيمتها","تبقى بالقيمة نفسها"],"n":"الفيزياء، التأثير المغناطيسي للتيار الكهربي وأجهزة القياس الكهربي: كثافة الفيض حول سلك مستقيم طويل تتناسب عكسيًا مع المسافة العمودية من السلك.","p":"25"},{"t":"أين يشير إبهام اليد اليمنى عند تحديد اتجاه خطوط المجال حول سلك مستقيم؟","c":"في اتجاه التيار الاصطلاحي","w":["في اتجاه حركة الإلكترونات","في اتجاه القوة على السلك","في اتجاه نصف قطر الخطوط"],"n":"الفيزياء، التأثير المغناطيسي للتيار الكهربي وأجهزة القياس الكهربي: يوجه الإبهام مع التيار الاصطلاحي، ويشير التفاف الأصابع إلى اتجاه خطوط المجال الدائرية حول السلك.","p":"25"},{"t":"ملف دائري زاد عدد لفاته إلى ثلاثة أمثاله، مع ثبات نصف القطر والتيار. كيف تتغير كثافة الفيض عند مركزه؟","c":"تصبح ثلاثة أمثالها","w":["تصبح ثلث قيمتها","تصبح تسعة أمثالها","تبقى بالقيمة نفسها"],"n":"الفيزياء، التأثير المغناطيسي للتيار الكهربي وأجهزة القياس الكهربي: كثافة الفيض عند المركز تتناسب طرديًا مع عدد اللفات عند ثبات التيار ونصف القطر.","p":"25"},{"t":"ملف لولبي طويل يمر به تيار ثابت. ما أثر زيادة عدد اللفات لكل متر إلى الضعف على المجال قرب مركزه؟","c":"يزداد إلى الضعف","w":["يقل إلى النصف","يزداد إلى أربعة أمثاله","لا يتغير"],"n":"الفيزياء، التأثير المغناطيسي للتيار الكهربي وأجهزة القياس الكهربي: المجال داخل ملف لولبي طويل يتناسب طرديًا مع عدد اللفات لكل وحدة طول ومع شدة التيار.","p":"25"},{"t":"سلك يحمل تيارًا موضوع في مجال مغناطيسي منتظم. متى تنعدم القوة المغناطيسية عليه؟","c":"حين يكون السلك موازيًا للمجال","w":["حين يكون السلك عموديًا على المجال","حين يصنع السلك زاوية ٣٠° مع المجال","حين يصنع السلك زاوية ٤٥° مع المجال"],"n":"الفيزياء، التأثير المغناطيسي للتيار الكهربي وأجهزة القياس الكهربي: القوة على السلك تساوي BIL sin θ. إذا كان التيار موازيًا للمجال أو معاكسًا له كان جيب الزاوية صفرًا.","p":"25"},{"t":"جزء طوله ٠٫٥ م من سلك يحمل تيارًا ٢ أمبير وعمودي على مجال قدره ٠٫٤ تسلا. ما مقدار القوة عليه؟","c":"٠٫٤ نيوتن","w":["٠٫٢ نيوتن","٠٫٨ نيوتن","١٫٦ نيوتن"],"n":"الفيزياء، التأثير المغناطيسي للتيار الكهربي وأجهزة القياس الكهربي: عند التعامد يكون جيب الزاوية واحدًا؛ القوة ٠٫٤ × ٢ × ٠٫٥ = ٠٫٤ نيوتن.","p":"25"},{"t":"متى يكون عزم الازدواج على ملف مستوٍ يحمل تيارًا في مجال منتظم أعظم ما يمكن؟","c":"عندما يكون مستوى الملف موازيًا للمجال","w":["عندما يكون مستوى الملف عموديًا على المجال","عندما يصنع العمود على المستوى زاوية ٣٠° مع المجال","عندما يصنع العمود على المستوى زاوية ٤٥° مع المجال"],"n":"الفيزياء، التأثير المغناطيسي للتيار الكهربي وأجهزة القياس الكهربي: العزم يتناسب مع جيب الزاوية بين العمود على الملف والمجال. في الوضع المطلوب تكون الزاوية ٩٠°.","p":"25"},{"t":"كيف يُحوَّل جلفانومتر حساس إلى أميتر له مدى أكبر؟","c":"توصَّل مقاومة صغيرة على التوازي","w":["توصَّل مقاومة كبيرة على التوازي","توصَّل مقاومة صغيرة على التوالي","توصَّل مقاومة كبيرة على التوالي"],"n":"الفيزياء، التأثير المغناطيسي للتيار الكهربي وأجهزة القياس الكهربي: مجزئ التيار ذو المقاومة الصغيرة يحمل معظم التيار على التوازي، فلا يتجاوز تيار ملف الجلفانومتر مداه.","p":"25"},{"t":"كيف يُحوَّل جلفانومتر إلى فولتميتر له مدى أكبر؟","c":"توصَّل مقاومة كبيرة على التوالي","w":["توصَّل مقاومة صغيرة على التوالي","توصَّل مقاومة كبيرة على التوازي","توصَّل مقاومة صغيرة على التوازي"],"n":"الفيزياء، التأثير المغناطيسي للتيار الكهربي وأجهزة القياس الكهربي: مضاعف الجهد على التوالي يزيد المقاومة الكلية ويسمح بقياس جهد أكبر عند تيار نهاية التدريج نفسه.","p":"25"},{"t":"في أوميتر بسيط موصل على التوالي ببطاريته، ماذا تمثل قراءة صفر تيار؟","c":"دائرة مفتوحة ومقاومة كبيرة جدًا","w":["طرفان متلامسان ومقاومة صفرية","مقاومة مساوية لمقاومة البطارية","مرور تيار نهاية التدريج"],"n":"الفيزياء، التأثير المغناطيسي للتيار الكهربي وأجهزة القياس الكهربي: في الدائرة المفتوحة لا يوجد مسار للتيار، وتوافق نهاية التدريج هذه مقاومة لا نهائية مثاليًا.","p":"25"}]},{"id":"l03","title":"الحث الكهرومغناطيسي","short":"الحث الكهرومغناطيسي","icon":"📘","term":1,"q":[{"t":"ماذا يحدث لقيمة القوة الدافعة المستحثة في ملف عندما يتضاعف معدل تغير الفيض خلال كل لفة دون تغيير عدد اللفات؟","c":"تتضاعف","w":["تنخفض للنصف","تظل ثابتة","تنعدم دائمًا"],"n":"الفيزياء، الحث الكهرومغناطيسي: قانون فاراداي: مقدار القوة الدافعة المستحثة يتناسب مع عدد اللفات ومعدل تغير الفيض لكل لفة.","p":"54"},{"t":"متى ينعدم الفيض خلال ملف مستوٍ موجود في مجال مغناطيسي منتظم وغير صفري؟","c":"عندما يكون المجال موازيًا لمستوى الملف","w":["عندما يكون المجال عموديًا على مستوى الملف","عند زاوية ٣٠° مع مستوى الملف","عند زاوية ٦٠° مع مستوى الملف"],"n":"الفيزياء، الحث الكهرومغناطيسي: الفيض BA cos θ، حيث θ الزاوية بين المجال والعمود على المستوى. عندما يوازي المجال المستوى تكون θ = ٩٠°.","p":"54"},{"t":"ملف من ١٠٠ لفة يتغير الفيض في كل واحدة منها من ٠ إلى ٠٫٠٢ ويبر خلال نصف ثانية. ما متوسط مقدار القوة الدافعة المستحثة؟","c":"٤ فولت","w":["٢ فولت","٠٫٤ فولت","٢٠ فولت"],"n":"الفيزياء، الحث الكهرومغناطيسي: المقدار المتوسط يساوي ١٠٠ × ٠٫٠٢ ÷ ٠٫٥ = ٤ فولت.","p":"54"},{"t":"أي عبارة تفسر اتجاه التيار المستحث في دائرة مغلقة عند تغير الفيض؟","c":"مجاله يعارض تغير الفيض المسبب","w":["مجاله يعزز تغير الفيض دائمًا","مجاله يعارض المجال الخارجي دائمًا","مجاله يساوي المجال الخارجي دائمًا"],"n":"الفيزياء، الحث الكهرومغناطيسي: ينص قانون لنز على معارضة التغير نفسه. إذا كان الفيض الخارجي يتناقص فقد يسهم المجال المستحث في الإبقاء عليه.","p":"54"},{"t":"لماذا لا تظهر قوة دافعة حث ذاتي مستمرة في ملف مثالي يمر به تيار ثابت؟","c":"الفيض الناتج عن تياره ثابت","w":["مقاومة الملف تصبح لانهائية","خطوط الفيض لا تمر بأي لفة","عدد اللفات يتناقص مع الزمن"],"n":"الفيزياء، الحث الكهرومغناطيسي: مع ثبات التيار والهندسة لا يتغير الفيض المرتبط بالملف، وقوة الحث الذاتي تتطلب تغيره.","p":"54"},{"t":"كيف تنشأ قوة دافعة في ملف ثانٍ قريب من ملف أول من دون وصله به كهربائيًا؟","c":"يتغير التيار في الملف الأول","w":["يثبت التيار في الملف الأول","تُفصل اللفات عن أي تغير في الفيض","يبقى المجال بين الملفين ثابتًا"],"n":"الفيزياء، الحث الكهرومغناطيسي: تغير تيار الملف الأول يغير الفيض المرتبط بالملف الثاني، وهذا هو الحث المتبادل.","p":"54"},{"t":"سلك مستقيم طوله الفعال ٠٫٤ م يتحرك بسرعة ٣ م/ث في مجال ٠٫٥ تسلا. الحركة عمودية على كل من السلك والمجال والسلك عمودي على المجال. ما القوة الدافعة بين طرفيه؟","c":"٠٫٦ فولت","w":["٠٫٢ فولت","١٫٢ فولت","٣٫٩ فولت"],"n":"الفيزياء، الحث الكهرومغناطيسي: عندما تتعامد الاتجاهات الثلاثة، تكون القوة الدافعة الحركية Bℓv = ٠٫٥ × ٠٫٤ × ٣ = ٠٫٦ فولت.","p":"54"},{"t":"لماذا يصنع قلب بعض المحولات من شرائح موصلة معزولة عن بعضها؟","c":"لتقليل التيارات الدوامية وفقد الحرارة","w":["لزيادة التيارات الدوامية وفقد الحرارة","لمنع المجال المغناطيسي داخل القلب","لزيادة مقاومة سلك الملف الثانوي"],"n":"الفيزياء، الحث الكهرومغناطيسي: عزل الشرائح يحد من المسارات الواسعة التي تسري فيها التيارات الدوامية، فيقل التسخين.","p":"54"},{"t":"محول مثالي به ٤٠٠ لفة في الابتدائي و١٠٠ في الثانوي. إذا كان دخل الابتدائي ٢٢٠ فولت مترددًا، فما جهد الثانوي؟","c":"٥٥ فولت","w":["١١٠ فولت","٤٤٠ فولت","٨٨٠ فولت"],"n":"الفيزياء، الحث الكهرومغناطيسي: نسبة الجهدين تساوي نسبة اللفات: ١٠٠ ÷ ٤٠٠ = ١÷٤، فيكون جهد الثانوي ٥٥ فولت.","p":"54"},{"t":"ما الفرق في تحول الطاقة بين الدينامو والمحرك؟","c":"الدينامو ينتج كهرباء والمحرك ينتج حركة","w":["كلاهما يحول الكهرباء إلى حركة فقط","كلاهما يحول الحركة إلى كهرباء فقط","المحرك ينتج كهرباء والدينامو ينتج حركة"],"n":"الفيزياء، الحث الكهرومغناطيسي: الدينامو يحول الشغل الميكانيكي إلى طاقة كهربية بالحث، والمحرك يحول الطاقة الكهربية إلى شغل ميكانيكي.","p":"54"}]}],"cards":[{"t":"إذا مرت شحنة مقدارها ١٨ كولوم خلال ٦ ثوانٍ في مقطع سلك، فما متوسط شدة التيار؟","a":"٣ أمبير"},{"t":"مقاومة أومية قيمتها ٤ أوم يمر بها تيار ٣ أمبير. ما فرق الجهد عليها؟","a":"١٢ فولت"},{"t":"إذا ضاعفنا طول سلك وزدنا مساحة مقطعه إلى الضعف، مع ثبات مادته ودرجة حرارته، فكيف تتغير مقاومته؟","a":"تبقى كما هي"},{"t":"ما المقاومة المكافئة لمقاومتين ٦ أوم و٣ أوم موصلتين على التوازي؟","a":"٢ أوم"},{"t":"تتصل مقاومتان ٢ أوم و٤ أوم على التوالي ببطارية مثالية جهدها ١٢ فولت. ما فرق الجهد على المقاومة ٤ أوم؟","a":"٨ فولت"},{"t":"يدخل عقدة تياران شدتهما ٣ و٢ أمبير، ويخرج منها تيار ١ أمبير وتيار مجهول. ما مقدار التيار المجهول؟","a":"٤ أمبير"},{"t":"ما المبدأ الذي يستند إليه كون مجموع تغيرات الجهد حول حلقة مغلقة يساوي صفرًا؟","a":"حفظ الطاقة"},{"t":"ما القدرة المستهلكة في مقاومة ٥ أوم يمر فيها تيار ٢ أمبير؟","a":"٢٠ وات"},{"t":"مصدر قوته الدافعة ١٢ فولت ومقاومته الداخلية ١ أوم، يمد الدائرة بتيار ٢ أمبير. ما فرق الجهد بين طرفيه؟","a":"١٠ فولت"},{"t":"أي عبارة تصف الهبوط في الجهد عبر مقاومة عند عبورها في اتجاه التيار الاصطلاحي؟","a":"الجهد ينخفض بقيمة IR"},{"t":"كيف تتغير كثافة الفيض المغناطيسي عند مضاعفة البعد عن سلك مستقيم طويل يمر به تيار ثابت؟","a":"تصبح نصف قيمتها"},{"t":"أين يشير إبهام اليد اليمنى عند تحديد اتجاه خطوط المجال حول سلك مستقيم؟","a":"في اتجاه التيار الاصطلاحي"},{"t":"ملف دائري زاد عدد لفاته إلى ثلاثة أمثاله، مع ثبات نصف القطر والتيار. كيف تتغير كثافة الفيض عند مركزه؟","a":"تصبح ثلاثة أمثالها"},{"t":"ملف لولبي طويل يمر به تيار ثابت. ما أثر زيادة عدد اللفات لكل متر إلى الضعف على المجال قرب مركزه؟","a":"يزداد إلى الضعف"},{"t":"سلك يحمل تيارًا موضوع في مجال مغناطيسي منتظم. متى تنعدم القوة المغناطيسية عليه؟","a":"حين يكون السلك موازيًا للمجال"},{"t":"جزء طوله ٠٫٥ م من سلك يحمل تيارًا ٢ أمبير وعمودي على مجال قدره ٠٫٤ تسلا. ما مقدار القوة عليه؟","a":"٠٫٤ نيوتن"},{"t":"متى يكون عزم الازدواج على ملف مستوٍ يحمل تيارًا في مجال منتظم أعظم ما يمكن؟","a":"عندما يكون مستوى الملف موازيًا للمجال"},{"t":"كيف يُحوَّل جلفانومتر حساس إلى أميتر له مدى أكبر؟","a":"توصَّل مقاومة صغيرة على التوازي"},{"t":"كيف يُحوَّل جلفانومتر إلى فولتميتر له مدى أكبر؟","a":"توصَّل مقاومة كبيرة على التوالي"},{"t":"في أوميتر بسيط موصل على التوالي ببطاريته، ماذا تمثل قراءة صفر تيار؟","a":"دائرة مفتوحة ومقاومة كبيرة جدًا"},{"t":"ماذا يحدث لقيمة القوة الدافعة المستحثة في ملف عندما يتضاعف معدل تغير الفيض خلال كل لفة دون تغيير عدد اللفات؟","a":"تتضاعف"},{"t":"متى ينعدم الفيض خلال ملف مستوٍ موجود في مجال مغناطيسي منتظم وغير صفري؟","a":"عندما يكون المجال موازيًا لمستوى الملف"},{"t":"ملف من ١٠٠ لفة يتغير الفيض في كل واحدة منها من ٠ إلى ٠٫٠٢ ويبر خلال نصف ثانية. ما متوسط مقدار القوة الدافعة المستحثة؟","a":"٤ فولت"},{"t":"أي عبارة تفسر اتجاه التيار المستحث في دائرة مغلقة عند تغير الفيض؟","a":"مجاله يعارض تغير الفيض المسبب"},{"t":"لماذا لا تظهر قوة دافعة حث ذاتي مستمرة في ملف مثالي يمر به تيار ثابت؟","a":"الفيض الناتج عن تياره ثابت"},{"t":"كيف تنشأ قوة دافعة في ملف ثانٍ قريب من ملف أول من دون وصله به كهربائيًا؟","a":"يتغير التيار في الملف الأول"},{"t":"سلك مستقيم طوله الفعال ٠٫٤ م يتحرك بسرعة ٣ م/ث في مجال ٠٫٥ تسلا. الحركة عمودية على كل من السلك والمجال والسلك عمودي على المجال. ما القوة الدافعة بين طرفيه؟","a":"٠٫٦ فولت"},{"t":"لماذا يصنع قلب بعض المحولات من شرائح موصلة معزولة عن بعضها؟","a":"لتقليل التيارات الدوامية وفقد الحرارة"},{"t":"محول مثالي به ٤٠٠ لفة في الابتدائي و١٠٠ في الثانوي. إذا كان دخل الابتدائي ٢٢٠ فولت مترددًا، فما جهد الثانوي؟","a":"٥٥ فولت"},{"t":"ما الفرق في تحول الطاقة بين الدينامو والمحرك؟","a":"الدينامو ينتج كهرباء والمحرك ينتج حركة"}],"total":30};
+const AR = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+function ar(n){return String(n).split('').map(c=>AR[+c]).join('');}
+function arText(s){return String(s).replace(/[0-9]/g,c=>AR[+c]);}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+let li = 0;
+let qs = DATA.levels[li].q;
+let N = qs.length;
+let idx = 0, score = 0, answered = false, opts = [];
+let mixed = false, log = [];
+const MIXED_N = 25;
+
+const $ = id => document.getElementById(id);
+
+function renderQuestion(){
+  answered = false;
+  const q = qs[idx];
+  $('counter').textContent = (mixed ? 'امتحان مجمّع - ' : '') + 'سؤال ' + ar(idx+1) + ' من ' + ar(N);
+  $('score').textContent = 'النقاط: ' + ar(score);
+  $('progbar').style.width = (idx/N*100) + '%';
+  $('qtxt').textContent = arText(q.t);
+  $('feedback').innerHTML = '';
+  $('next').disabled = true;
+  $('next').textContent = (idx === N-1) ? 'شوف النتيجة' : 'التالي';
+
+  // four options, fresh shuffle every time
+  opts = shuffle(q.w.map(t => ({t, ok:false})).concat([{t:q.c, ok:true}]));
+  const box = $('opts'); box.innerHTML = '';
+  opts.forEach((o,i) => {
+    const b = document.createElement('button');
+    b.className = 'opt';
+    b.type = 'button';
+    b.innerHTML = '<span class="mk">' + ar(i+1) + '.</span>' + '<span class="answer">' + escapeHtml(arText(o.t)) + '</span>';
+    b.addEventListener('click', () => answer(b, o, q));
+    box.appendChild(b);
+  });
+}
+
+function escapeHtml(s){return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])).replace(/\(([أبجد])\)/g,'<bdi>($1)</bdi>');}
+
+function answer(btn, o, q){
+  if (answered) return;
+  answered = true;
+  const buttons = [...$('opts').children];
+  buttons.forEach(b => b.disabled = true);
+  buttons.forEach((b,i) => {
+    if (opts[i].ok) b.classList.add('ok');
+  });
+  if (o.ok){
+    score++;
+    $('score').textContent = 'النقاط: ' + ar(score);
+  } else {
+    btn.classList.add('bad');
+  }
+  const fb = $('feedback');
+  fb.innerHTML =
+    '<div class="res' + (o.ok ? '' : ' bad') + '">' +
+      '<p class="line">' + (o.ok ? 'صح ✔' : 'الإجابة الصح: ' + escapeHtml(arText(q.c))) + '</p>' +
+      '<span class="pg">صفحة ' + arText(q.p) + '</span>' +
+      '<details><summary>ليه الإجابة دي؟</summary><p class="book">' + escapeHtml(arText(q.n)) + '</p></details>' +
+    '</div>';
+  log.push({q:q, chosen:(o.ok ? '' : o.t), ok:!!o.ok});
+  $('next').disabled = false;
+}
+
+$('next').addEventListener('click', () => {
+  if (!answered) return;
+  if (idx === N-1){ showResult(); return; }
+  idx++; renderQuestion();
+});
+
+function showResult(){
+  $('quiz').classList.add('hide');
+  $('result').classList.remove('hide');
+  $('progbar').style.width = '100%';
+  const pct = Math.round(score/N*100);
+  $('scoreBig').textContent = ar(score) + ' من ' + ar(N);
+  let msg = 'راجع البطاقات تحت وأعد المحاولة.';
+  if (pct >= 90) msg = 'ممتاز! راجع البطاقات للثبات.';
+  else if (pct >= 70) msg = 'كويس، باقي شوية مراجعة على البطاقات.';
+  else if (pct >= 50) msg = 'نص الطريق — البطاقات هتساعدك تثبّت.';
+  $('scoreMsg').textContent = 'النسبة ' + ar(pct) + '٪ — ' + msg;
+  const rc = $('revcard'), rv = $('review');
+  if (mixed && rc && rv){
+    const wrong = log.filter(x => !x.ok);
+    rc.style.display = '';
+    if (!wrong.length){
+      rv.innerHTML = '<p class="line">مفيش ولا إجابة غلط — كل الأسئلة صح 👏</p>';
+    } else {
+      rv.innerHTML = wrong.map((w, i) => {
+        const L0 = DATA.levels.filter(L => (L.q || []).indexOf(w.q) >= 0)[0] || {};
+        return '<div class="res bad">' +
+          '<p class="line">' + ar(i+1) + '. ' + escapeHtml(arText(w.q.t)) + '</p>' +
+          '<p class="line">إجابتك: ' + escapeHtml(arText(w.chosen || '—')) + '</p>' +
+          '<p class="line">الصح: ' + escapeHtml(arText(w.q.c)) + '</p>' +
+          (L0.short ? '<span class="pg">' + escapeHtml(L0.short) + '</span> ' : '') +
+          (w.q.p ? '<span class="pg">صفحة ' + arText(w.q.p) + '</span>' : '') +
+        '</div>';
+      }).join('');
+    }
+  } else if (rc){ rc.style.display = 'none'; }
+  if ($('again')) $('again').textContent = mixed ? 'امتحان جديد بأسئلة مختلفة' : 'أعد المحاولة من الأول';
+  buildCards();
+}
+
+function buildCards(){
+  const box = $('cards'); box.innerHTML = '';
+  shuffle(DATA.cards).forEach(c => {
+    const el = document.createElement('div');
+    el.className = 'flip';
+    el.innerHTML = '<div class="q">' + escapeHtml(arText(c.t)) + '</div><div class="a">' + escapeHtml(arText(c.a)) + '</div><div class="hint">اضغط للإجابة</div>';
+    el.addEventListener('click', () => { el.classList.toggle('open'); el.querySelector('.hint').textContent = el.classList.contains('open') ? 'اضغط تاني لتخفيها' : 'اضغط للإجابة'; });
+    box.appendChild(el);
+  });
+}
+
+$('again').addEventListener('click', () => {
+  if (mixed){ startMixed(); return; }
+  idx = 0; score = 0; log = [];
+  $('result').classList.add('hide');
+  $('quiz').classList.remove('hide');
+  renderQuestion();
+});
+
+function startMixed(){
+  const all = [];
+  DATA.levels.forEach(L => (L.q || []).forEach(q => all.push(q)));
+  const picked = [];
+  DATA.levels.forEach(L => {
+    const arr = L.q || [];
+    if (arr.length) picked.push(arr[Math.floor(Math.random() * arr.length)]);
+  });
+  const rest = shuffle(all.filter(q => picked.indexOf(q) < 0));
+  const want = Math.min(MIXED_N, all.length);
+  while (picked.length < want && rest.length) picked.push(rest.pop());
+  mixed = true;
+  qs = shuffle(picked).slice(0, want);
+  N = qs.length; idx = 0; score = 0; log = [];
+  $('result').classList.add('hide'); $('quiz').classList.remove('hide');
+  buildTabs(); renderQuestion();
+  try { $('quiz').scrollIntoView({block:'start'}); } catch(e){}
+}
+
+function buildTabs(){
+  const box = $('tabs');
+  box.classList.remove('hide');
+  box.innerHTML = '';
+  if (DATA.levels.length > 1){
+    DATA.levels.forEach((l, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tab' + (!mixed && i === li ? ' on' : '');
+      b.textContent = (l.icon ? l.icon + ' ' : '') + (l.short || l.title) + ' - ' + ar(l.q.length) + ' سؤال';
+      b.addEventListener('click', () => {
+        mixed = false;
+        li = i; qs = DATA.levels[li].q; N = qs.length;
+        idx = 0; score = 0; log = [];
+        $('result').classList.add('hide'); $('quiz').classList.remove('hide');
+        buildTabs(); renderQuestion();
+      });
+      box.appendChild(b);
+    });
+  }
+  const mb = document.createElement('button');
+  mb.type = 'button';
+  mb.className = 'tab mixed' + (mixed ? ' on' : '');
+  mb.textContent = 'امتحان مجمّع - ' + ar(MIXED_N) + ' سؤال';
+  mb.addEventListener('click', startMixed);
+  box.appendChild(mb);
+}
+buildTabs();
+renderQuestion();
+</script>
+
+<script>(function(){try{var A="٠١٢٣٤٥٦٧٨٩";function f(n){return String(n).replace(/[0-9]/g,function(d){return A[+d]})}var t=0;(DATA.levels||[]).forEach(function(l){t+=(l.q||[]).length});var c=(DATA.cards||[]).length;document.querySelectorAll("[data-mbn]").forEach(function(e){e.textContent=f(e.getAttribute("data-mbn")==="q"?t:c)})}catch(e){}})();</script><script src="/site/journey-progress.js" defer></script></body>
+</html>

@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#065f46">
+<meta name="description" content="العناصر الانتقالية والتحليل والاتزان الكيميائي">
+<title>الكيمياء | الصف الثالث الثانوي الأزهري | الترم الأول | مذاكرة بلعبة</title>
+<style>
+:root{--g1:#064e3b;--g2:#047857;--g3:#10b981;--gold:#fbbf24;--bg:#065f46;--card:#fffdf5;--ink:#10231b;--bad:#dc2626;--ok:#15803d;--mut:#4b5563}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Noto Naskh Arabic","Noto Sans Arabic",Tahoma,system-ui,sans-serif;color:var(--ink);min-height:100vh;background-color:var(--bg);
+background-image:radial-gradient(circle at 20% 10%,#0f7a5a55 0,transparent 40%),radial-gradient(circle at 80% 90%,#0f7a5a55 0,transparent 40%)}
+.wrap{max-width:720px;margin:0 auto;padding:14px 14px 48px}
+.back{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.back a{color:#fde68a;font-weight:800;text-decoration:none;background:#ffffff22;border-radius:999px;padding:6px 12px;font-size:.9rem}
+h1{color:#fff;font-size:1.15rem;line-height:1.7;margin:6px 0 4px}
+.sub{color:#d1fae5;font-size:.92rem;margin:0 0 10px}
+.note{background:#fffbeb;border:2px solid #f59e0b;border-radius:14px;padding:9px 12px;font-weight:800;color:#7c2d12;font-size:.9rem;margin:0 0 12px}
+.src{color:#d1fae5;font-size:.78rem;line-height:1.7;margin:0 0 12px;overflow-wrap:anywhere;word-break:break-word}
+.card{background:var(--card);border-radius:20px;padding:16px;margin:12px 0;box-shadow:0 6px 0 #0003}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#fff;font-weight:800;font-size:.9rem}
+.pill{background:#ffffff22;border-radius:999px;padding:4px 12px}
+.prog{height:12px;background:#ffffff33;border-radius:99px;overflow:hidden;margin-top:8px}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--g3),var(--gold));transition:width .35s}
+.qtxt{font-size:1.1rem;line-height:2;font-weight:700;margin:0 0 14px}
+.opts{display:grid;gap:10px}
+.opt{font:inherit;text-align:right;width:100%;min-height:52px;background:#fff;border:3px solid #a7f3d0;border-radius:16px;padding:12px 14px;font-size:1rem;line-height:1.9;color:var(--ink);cursor:pointer;box-shadow:0 4px 0 #6ee7b7}
+.opt:active{transform:translateY(2px);box-shadow:0 2px 0 #6ee7b7}
+.opt:disabled{cursor:default;opacity:1}
+.opt.ok{border-color:var(--ok);background:#ecfdf5;box-shadow:0 4px 0 #86efac}
+.opt.bad{border-color:var(--bad);background:#fef2f2;box-shadow:0 4px 0 #fca5a5}
+.opt .mk{font-weight:800;margin-inline-end:6px}
+.res{margin-top:12px;border-radius:14px;padding:12px;background:#ecfdf5;border:2px solid #a7f3d0}
+.res.bad{background:#fef2f2;border-color:#fca5a5}
+.res .line{font-weight:800;margin:0 0 6px}
+.pg{display:inline-block;background:#065f46;color:#fff;border-radius:999px;padding:3px 12px;font-size:.85rem;font-weight:800;margin:2px 0 8px}
+details{border-top:1px dashed #cbd5e1;padding-top:8px;margin-top:4px}
+details summary{cursor:pointer;font-weight:800;color:var(--g1)}
+details .book{font-size:.95rem;line-height:2;margin:8px 0 0;color:#1f2937}
+.row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.btn{font:inherit;border:0;border-radius:16px;padding:13px 20px;font-weight:800;cursor:pointer;background:var(--gold);color:#3b2a00;box-shadow:0 5px 0 #b45309;font-size:1rem;flex:1;min-height:50px}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #b45309}
+.btn.sec{background:#fff;color:var(--g1);box-shadow:0 5px 0 #9ca3af}
+.big{font-size:1.6rem;font-weight:800;color:var(--g1);margin:0 0 6px;text-align:center}
+.center{text-align:center}
+.cards{display:grid;gap:12px;margin-top:10px}
+.flip{background:#fff;border:3px solid #a7f3d0;border-radius:18px;padding:14px;cursor:pointer;min-height:64px;box-shadow:0 4px 0 #6ee7b7}
+.flip .q{font-weight:800;line-height:1.9}
+.flip .a{display:none;margin-top:8px;padding-top:8px;border-top:1px dashed #cbd5e1;line-height:2;color:#065f46}
+.flip.open .a{display:block}
+.flip .hint{color:var(--mut);font-size:.8rem;margin-top:4px}
+.foot{color:#d1fae5;font-size:.78rem;text-align:center;margin-top:22px;line-height:1.8}
+.hide{display:none}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.tabs.hide{display:none}
+.tab.mixed{background:#fbbf24;color:#3b2a00;font-weight:800}.tab.mixed.on{box-shadow:0 0 0 3px #ffffff66}.tab.mixed::before{content:""}
+.tab{font:inherit;border:0;border-radius:999px;padding:9px 16px;font-weight:800;font-size:.9rem;cursor:pointer;background:#ffffff22;color:#fff;min-height:44px}
+.tab.on{background:var(--gold);color:#3b2a00}
+@media (max-width:420px){.qtxt{font-size:1.02rem}.wrap{padding:12px 10px 40px}.card{padding:14px}}
+.src a{color:#fef3c7;text-decoration:underline;text-underline-offset:3px}.opt{display:flex;align-items:baseline;gap:.65rem}.opt .mk{flex:none;margin-inline-end:0}.opt .answer{min-width:0;flex:1}</style>
+<script src="/site/ga.js" defer></script></head>
+<body>
+<div class="wrap">
+  <div class="back"><a href="../../index.html">← الصف الثالث الثانوي</a><a href="../../../index.html">تغيير الصف</a><a href="https://mategenaaraf.github.io/site/">← الرجوع للموقع</a></div>
+  <h1>الكيمياء | الصف الثالث الثانوي الأزهري | الترم الأول</h1>
+  <p class="sub">العناصر الانتقالية والتحليل والاتزان الكيميائي</p>
+  <div class="note">⚠ مراجعة معلم: تدريبات مؤلفة على المقرر. راجع الإجابات والمراجع قبل الاعتماد. رقم الصفحة يشير إلى بداية الدرس أو الفصل، مش بالضرورة سطر الإجابة. المستوى يتبع اسم الفصل أو الباب في الفهرس المطبوع.</div>
+
+  
+  <div class="tabs" id="tabs"></div>
+  
+  <p class="src">المصدر المتحقق: <a href="https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Chemistry_Arabic_Sec3.pdf" target="_blank" rel="noopener">كتاب «الكيمياء»</a> من مكتبة المقررات للعام الدراسي ٢٠٢٦/٢٠٢٧. المرجع بعد كل سؤال: اسم الدرس وأرقام صفحات بداية الدرس أو الفصل من فهرس الكتاب. نطاق الترم الأول من <a href="https://mtrl.azhar.gov.eg/education/curr-2026/%D9%85%D9%82%D8%B1%D8%B1%D8%A7%D8%AA%20%D8%AB%D8%A7%D9%86%D9%88%D9%8A%20%28%D8%AF%D9%81%D8%B9%D8%A9%20%D8%A3%D9%88%D9%84%D9%89%29.pdf" target="_blank" rel="noopener">خطة الأزهر الرسمية</a>، ص ٤٦ من ملف الخطة.</p>
+
+  <div class="bar"><span class="pill" id="counter">سؤال ١ من ٧</span><span class="pill" id="score">النقاط: ٠</span></div>
+  <div class="prog"><i id="progbar"></i></div>
+
+  <section id="quiz">
+    <div class="card">
+      <p class="qtxt" id="qtxt"></p>
+      <div class="opts" id="opts"></div>
+      <div id="feedback"></div>
+      <div class="row"><button class="btn" id="next" disabled>التالي</button></div>
+    </div>
+  </section>
+
+  <section id="result" class="hide">
+    <div class="card center">
+      <p class="big" id="scoreBig"></p>
+      <p id="scoreMsg" style="margin:0 0 4px"></p>
+      <div class="row"><button class="btn" id="again">أعد المحاولة من الأول</button></div>
+    </div>
+    <div class="card" id="revcard" style="display:none">
+      <p style="font-weight:800;margin:0 0 4px;color:#b91c1c">مراجعة الإجابات الغلط</p>
+      <div id="review"></div>
+    </div>
+    <div class="card">
+      <p style="font-weight:800;margin:0 0 4px;color:#065f46">بطاقات المراجعة</p>
+      <p style="margin:0 0 6px;font-size:.85rem;color:#4b5563">اضغط على البطاقة تشوف الإجابة.</p>
+      <div class="cards" id="cards"></div>
+    </div>
+  </section>
+
+  <p class="foot">الأسئلة تدريبات مؤلفة على المقرر، والصفحة للمراجعة الشخصية. لا تُغني عن المذاكرة من الكتاب.</p>
+</div>
+
+<script>
+const DATA = {"levels":[{"id":"l01","title":"العناصر الانتقالية","short":"العناصر الانتقالية","icon":"📘","term":1,"q":[{"t":"ما الوصف الأدق للعنصر الانتقالي؟","c":"ذرته أو أحد أيوناته له مستوى d غير مكتمل","w":["ذرته وأيوناته جميعها لها مستوى d ممتلئ","له مستوى p غير ممتلئ ولا يكون أيونات","عنصر يعطي أيونًا مستقرًا بشحنة واحدة فقط"],"n":"الكيمياء، العناصر الانتقالية: يكون العنصر انتقاليًا إذا وجد مستوى فرعي d غير مكتمل في ذرته أو في أحد أيوناته.","p":"1"},{"t":"أي التوزيعات يفسر عدم تصنيف الزنك عنصرًا انتقاليًا وفق التعريف الدراسي؟","c":"المستوى 3d ممتلئ في Zn وفي Zn²⁺","w":["المستوى 3d نصف ممتلئ في Zn وفي Zn²⁺","يفقد Zn²⁺ إلكترونًا واحدًا من 3d","يحتوي Zn²⁺ على إلكترون منفرد في 3d"],"n":"الكيمياء، العناصر الانتقالية: يفقد الزنك إلكتروني 4s ليكوّن Zn²⁺، ويظل المستوى 3d¹⁰ كاملًا في الذرة والأيون.","p":"1"},{"t":"عند تكوين Fe²⁺ من ذرة الحديد المتعادلة، من أي مستوى فرعي يُنزع الإلكترونان أولًا؟","c":"4s","w":["3d","3p","4p"],"n":"الكيمياء، العناصر الانتقالية: التوزيع في الذرة هو [Ar] 3d⁶ 4s². في التأين ينزع إلكترونا 4s أولًا، ويبقى 3d⁶.","p":"1"},{"t":"ما عدد تأكسد المنجنيز في برمنجنات البوتاسيوم KMnO₄؟","c":"+7","w":["+6","+4","+2"],"n":"الكيمياء، العناصر الانتقالية: البوتاسيوم +١ والأكسجين −٢ لكل ذرة. لكي يكون المركب متعادلًا: ١ + عدد المنجنيز − ٨ = ٠.","p":"1"},{"t":"لماذا تظهر الفلزات الانتقالية كثيرًا بأكثر من عدد تأكسد؟","c":"تقارب طاقات إلكترونات ns و(n−1)d","w":["تساوي طاقات جميع إلكترونات الذرة","انعدام إلكترونات d في كل أيوناتها","وجود إلكترونات التكافؤ في المستوى p فقط"],"n":"الكيمياء، العناصر الانتقالية: تقارب طاقات إلكترونات المستويين الفرعيين يتيح فقد أو اشتراك أعداد مختلفة منها في تكوين المركبات.","p":"1"},{"t":"ما الخامة التي يغلب عليها أكسيد الحديد الثلاثي Fe₂O₃؟","c":"الهيماتيت","w":["الماجنيتيت","السيدريت","البيريت"],"n":"الكيمياء، العناصر الانتقالية: الهيماتيت هو أكسيد الحديد الثلاثي. الماجنيتيت Fe₃O₄ والسيدريت FeCO₃ والبيريت FeS₂.","p":"1"},{"t":"ما دور أول أكسيد الكربون في استخلاص الحديد من أكسيده في الفرن العالي؟","c":"يختزل أكسيد الحديد","w":["يؤكسد الحديد الناتج","يحوّل الحديد إلى خام كربوناتي","يترسب بدلًا من الحديد"],"n":"الكيمياء، العناصر الانتقالية: ينتزع أول أكسيد الكربون الأكسجين من أكسيد الحديد، ويتحول إلى ثاني أكسيد الكربون.","p":"1"},{"t":"ما الصيغة التي تحتوي على الحديد في حالتي +٢ و+٣ معًا؟","c":"Fe₃O₄","w":["Fe₂O₃","FeO","FeCl₃"],"n":"الكيمياء، العناصر الانتقالية: يمكن التعبير عن Fe₃O₄ بصيغة FeO·Fe₂O₃، وفيه حديد ثنائي وحديد ثلاثي.","p":"1"},{"t":"ما عدد تأكسد الحديد في FeO؟","c":"+2","w":["+1","+3","+4"],"n":"الكيمياء، العناصر الانتقالية: عدد تأكسد الأكسجين −٢ في الأكسيد. ولأن FeO متعادل، يكون الحديد +٢.","p":"1"},{"t":"ما التغير على الحديد عند تحوّل Fe²⁺ إلى Fe³⁺؟","c":"أكسدة بفقد إلكترون","w":["اختزال باكتساب إلكترون","أكسدة باكتساب إلكترون","اختزال بفقد إلكترون"],"n":"الكيمياء، العناصر الانتقالية: ارتفاع عدد التأكسد من +٢ إلى +٣ يعني فقد إلكترون واحد.","p":"1"}]},{"id":"l02","title":"التحليل الكيميائي","short":"التحليل الكيميائي","icon":"📘","term":1,"q":[{"t":"ما السؤال الذي يجيب عنه التحليل الكيفي لعينة ملح؟","c":"ما الأيونات الموجودة؟","w":["كم جرامًا من العينة استُخدم؟","ما النسبة المئوية لكل أيون؟","ما التركيز المولاري لكل أيون؟"],"n":"الكيمياء، التحليل الكيميائي: التحليل الكيفي يحدد الهوية. تحديد الكمية أو النسبة أو التركيز يدخل في التحليل الكمي.","p":"24"},{"t":"في اختبار لأيون كلوريد، ما الراسب الأبيض الناتج من إضافة نترات الفضة إلى المحلول المناسب المحمّض بحمض النيتريك المخفف؟","c":"كلوريد الفضة","w":["نترات الأمونيوم","كبريتات الباريوم","كربونات الكالسيوم"],"n":"الكيمياء، التحليل الكيميائي: تتحد أيونات Ag⁺ وCl⁻ لتعطي الراسب الأبيض AgCl.","p":"24"},{"t":"غاز ناتج من تفاعل كربونات مع حمض مخفف يعكر ماء الجير. ما الغاز؟","c":"ثاني أكسيد الكربون","w":["الأكسجين","النيتروجين","الهيدروجين"],"n":"الكيمياء، التحليل الكيميائي: يتصاعد CO₂ من الكربونات مع الحمض، ويعكر ماء الجير بتكوين راسب كربونات الكالسيوم.","p":"24"},{"t":"أي أيون يعطي راسبًا أبيض من BaSO₄ في اختبار الباريوم في الوسط الحمضي المناسب؟","c":"أيون الكبريتات","w":["أيون الكلوريد","أيون النترات","أيون الصوديوم"],"n":"الكيمياء، التحليل الكيميائي: تتحد أيونات الباريوم مع الكبريتات مكونة كبريتات الباريوم قليلة الذوبان.","p":"24"},{"t":"كم مولًا من NaOH يوجد في ٢٥ مل من محلول تركيزه ٠٫٢٠ مول/لتر؟","c":"٠٫٠٠٥ مول","w":["٠٫٠٥٠ مول","٠٫٠٢٥ مول","٠٫٢٠٠ مول"],"n":"الكيمياء، التحليل الكيميائي: نحوّل ٢٥ مل إلى ٠٫٠٢٥ لتر. كمية المادة = التركيز × الحجم = ٠٫٢٠ × ٠٫٠٢٥ = ٠٫٠٠٥ مول.","p":"24"},{"t":"ما حجم حمض HCl تركيزه ٠٫١٠ مول/لتر اللازم للتعادل مع ٢٠ مل من NaOH تركيزه ٠٫٢٠ مول/لتر؟","c":"٤٠ مل","w":["٢٠ مل","١٠ مل","٨٠ مل"],"n":"الكيمياء، التحليل الكيميائي: التعادل بنسبة ١ إلى ١، لذلك الحجم الحمضي = (٢٠ × ٠٫٢٠) ÷ ٠٫١٠ = ٤٠ مل.","p":"24"},{"t":"ماذا تسمى النقطة التي تتساوى فيها مقادير المتفاعلين وفق النسب المولية في المعادلة؟","c":"نقطة التكافؤ","w":["نقطة الذوبان","نقطة التخفيف","نقطة الترشيح"],"n":"الكيمياء، التحليل الكيميائي: عند التكافؤ تكون كمية المعايِر المضافة هي المطلوبة حسب معادلة التفاعل. تغير الدليل يُستخدم لتقديرها.","p":"24"},{"t":"ما الذي يميز طريقة الترسيب الوزني عن المعايرة الحجمية؟","c":"قياس كتلة راسب معلوم التركيب","w":["قياس حجم محلول معياري مستهلك","تصنيف العينة حسب لون المحلول","حساب تركيزها من حجمها وحده"],"n":"الكيمياء، التحليل الكيميائي: يفصل راسب معلوم الصيغة ويجفف أو يهيأ حسب الطريقة، ثم تربط كتلته بكمية الأيون المطلوب.","p":"24"},{"t":"في ترسيب كمي تحوّل كل Cl⁻ في العينة إلى راسب AgCl. إذا كان مقدار AgCl يساوي ٠٫٠١ مول، فما مقدار Cl⁻ الأصلي؟","c":"٠٫٠١ مول","w":["٠٫٠٢ مول","٠٫٠٥ مول","٠٫١٠ مول"],"n":"الكيمياء، التحليل الكيميائي: كل وحدة صيغة من AgCl تضم أيون كلوريد واحدًا؛ النسبة المولية ١ إلى ١.","p":"24"},{"t":"إذا خففنا ٢٥ مل من محلول مائي إلى حجم نهائي ١٠٠ مل بإضافة الماء فقط، ما تركيزه الجديد مقارنة بالأصلي؟","c":"ربع التركيز الأصلي","w":["نصف التركيز الأصلي","ضعف التركيز الأصلي","أربعة أمثال التركيز الأصلي"],"n":"الكيمياء، التحليل الكيميائي: عدد مولات المذاب ثابت، والحجم تضاعف أربع مرات، فينخفض التركيز إلى الربع.","p":"24"}]},{"id":"l03","title":"الاتزان الكيميائي","short":"الاتزان الكيميائي","icon":"📘","term":1,"q":[{"t":"ما الذي يبقى مستمرًا عند الاتزان الديناميكي في تفاعل انعكاسي؟","c":"التفاعلان الأمامي والعكسي بسرعتين متساويتين","w":["التفاعلان الأمامي والعكسي بسرعتين مختلفتين","التفاعل الأمامي وحده بسرعة ثابتة","التفاعل العكسي وحده بسرعة ثابتة"],"n":"الكيمياء، الاتزان الكيميائي: تثبت التراكيز العيانية لأن سرعتي الذهاب والعودة متساويتان، لا لأن التفاعلين توقفا.","p":"44"},{"t":"ما تعبير Kc للتفاعل الغازي N₂ + 3H₂ ⇌ 2NH₃؟","c":"[NH₃]² ÷ ([N₂][H₂]³)","w":["[N₂][H₂]³ ÷ [NH₃]²","[NH₃] ÷ ([N₂][H₂])","[NH₃]³ ÷ ([N₂]²[H₂])"],"n":"الكيمياء، الاتزان الكيميائي: توضع تراكيز النواتج في البسط والمتفاعلات في المقام، وترفع التراكيز إلى المعاملات الموزونة.","p":"44"},{"t":"في اتزان تفكك كربونات الكالسيوم الصلبة إلى أكسيد كالسيوم صلب وثاني أكسيد الكربون غازي، ما المكوّن الذي يظهر في تعبير Kc؟","c":"ثاني أكسيد الكربون","w":["كربونات الكالسيوم","أكسيد الكالسيوم","كربونات الكالسيوم وأكسيدها"],"n":"الكيمياء، الاتزان الكيميائي: المواد الصلبة النقية لا تظهر في تعبير ثابت الاتزان، ويبقى تركيز الغاز فقط.","p":"44"},{"t":"ما أثر الحفاز في نظام يمكنه الوصول إلى اتزان؟","c":"يُسرّع الوصول إلى الاتزان ولا يغير موضعه","w":["يُسرّع الوصول إليه ويزيد النواتج دائمًا","يبطئ الوصول إليه ويزيد المتفاعلات دائمًا","يمنع الوصول إليه ويوقف أحد الاتجاهين"],"n":"الكيمياء، الاتزان الكيميائي: الحفاز يسرع التفاعلين الأمامي والعكسي ولا يغير قيمة K أو تركيب الاتزان.","p":"44"},{"t":"في اتزان N₂O₄(g) ⇌ 2NO₂(g)، في أي اتجاه يتحرك الاتزان إذا قل حجم الوعاء عند ثبات درجة الحرارة؟","c":"نحو تكوين N₂O₄","w":["نحو تكوين NO₂","لا يتحرك لأي اتجاه","يتوقف التفاعل في الاتجاهين"],"n":"الكيمياء، الاتزان الكيميائي: انخفاض الحجم يرفع الضغط، فيفضل الاتزان الاتجاه المؤدي لعدد أقل من مولات الغاز، أي اتجاه N₂O₄.","p":"44"},{"t":"إذا كان التفاعل الأمامي طاردًا للحرارة، ماذا يحدث لموضع الاتزان عند رفع درجة الحرارة؟","c":"يتجه نحو المتفاعلات","w":["يتجه نحو النواتج","يبقى ثابتًا بالضرورة","يتحول كله إلى نواتج"],"n":"الكيمياء، الاتزان الكيميائي: الاتجاه العكسي ماص للحرارة، فيفضله النظام عند إضافة حرارة.","p":"44"},{"t":"إذا كان حاصل التفاعل Qc أقل من Kc عند درجة حرارة ثابتة، فما اتجاه التغير الصافي؟","c":"نحو النواتج","w":["نحو المتفاعلات","لا يحدث تغير صافي","تتوقف السرعتان مباشرة"],"n":"الكيمياء، الاتزان الكيميائي: للوصول إلى Kc ترتفع نسبة تراكيز النواتج إلى المتفاعلات، فيغلب الاتجاه الأمامي.","p":"44"},{"t":"ما قيمة pH لمحلول مائي تركيز أيونات H₃O⁺ فيه ١٠⁻³ مول/لتر في التقريب الدراسي؟","c":"٣","w":["−٣","١٠","١١"],"n":"الكيمياء، الاتزان الكيميائي: pH = −log₁₀[H₃O⁺]، فتكون القيمة ٣.","p":"44"},{"t":"ما تعبير حاصل الإذابة لملح AgCl في توازنه مع محلول مشبع؟","c":"[Ag⁺][Cl⁻]","w":["[Ag⁺] ÷ [Cl⁻]","[Ag⁺]²[Cl⁻]","[Cl⁻] ÷ [Ag⁺]"],"n":"الكيمياء، الاتزان الكيميائي: التفكك يعطي مولًا من كل أيون لكل مول ملح مذاب، فيظهر كل تركيز بأس واحد. لا يدخل الصلب في التعبير.","p":"44"},{"t":"في التقريب الدراسي، ما أثر إضافة NaCl إلى محلول مشبع من AgCl عند درجة حرارة ثابتة؟","c":"تقل ذوبانية AgCl بسبب الأيون المشترك","w":["تزداد ذوبانية AgCl بسبب الأيون المشترك","يتغير Ksp بسبب زيادة كتلة المحلول","يختفي Cl⁻ من المحلول تمامًا"],"n":"الكيمياء، الاتزان الكيميائي: ارتفاع تركيز Cl⁻ يدفع اتزان AgCl نحو ترسيب المزيد منه، بينما يبقى Ksp ثابتًا عند درجة الحرارة نفسها.","p":"44"}]}],"cards":[{"t":"ما الوصف الأدق للعنصر الانتقالي؟","a":"ذرته أو أحد أيوناته له مستوى d غير مكتمل"},{"t":"أي التوزيعات يفسر عدم تصنيف الزنك عنصرًا انتقاليًا وفق التعريف الدراسي؟","a":"المستوى 3d ممتلئ في Zn وفي Zn²⁺"},{"t":"عند تكوين Fe²⁺ من ذرة الحديد المتعادلة، من أي مستوى فرعي يُنزع الإلكترونان أولًا؟","a":"4s"},{"t":"ما عدد تأكسد المنجنيز في برمنجنات البوتاسيوم KMnO₄؟","a":"+7"},{"t":"لماذا تظهر الفلزات الانتقالية كثيرًا بأكثر من عدد تأكسد؟","a":"تقارب طاقات إلكترونات ns و(n−1)d"},{"t":"ما الخامة التي يغلب عليها أكسيد الحديد الثلاثي Fe₂O₃؟","a":"الهيماتيت"},{"t":"ما دور أول أكسيد الكربون في استخلاص الحديد من أكسيده في الفرن العالي؟","a":"يختزل أكسيد الحديد"},{"t":"ما الصيغة التي تحتوي على الحديد في حالتي +٢ و+٣ معًا؟","a":"Fe₃O₄"},{"t":"ما عدد تأكسد الحديد في FeO؟","a":"+2"},{"t":"ما التغير على الحديد عند تحوّل Fe²⁺ إلى Fe³⁺؟","a":"أكسدة بفقد إلكترون"},{"t":"ما السؤال الذي يجيب عنه التحليل الكيفي لعينة ملح؟","a":"ما الأيونات الموجودة؟"},{"t":"في اختبار لأيون كلوريد، ما الراسب الأبيض الناتج من إضافة نترات الفضة إلى المحلول المناسب المحمّض بحمض النيتريك المخفف؟","a":"كلوريد الفضة"},{"t":"غاز ناتج من تفاعل كربونات مع حمض مخفف يعكر ماء الجير. ما الغاز؟","a":"ثاني أكسيد الكربون"},{"t":"أي أيون يعطي راسبًا أبيض من BaSO₄ في اختبار الباريوم في الوسط الحمضي المناسب؟","a":"أيون الكبريتات"},{"t":"كم مولًا من NaOH يوجد في ٢٥ مل من محلول تركيزه ٠٫٢٠ مول/لتر؟","a":"٠٫٠٠٥ مول"},{"t":"ما حجم حمض HCl تركيزه ٠٫١٠ مول/لتر اللازم للتعادل مع ٢٠ مل من NaOH تركيزه ٠٫٢٠ مول/لتر؟","a":"٤٠ مل"},{"t":"ماذا تسمى النقطة التي تتساوى فيها مقادير المتفاعلين وفق النسب المولية في المعادلة؟","a":"نقطة التكافؤ"},{"t":"ما الذي يميز طريقة الترسيب الوزني عن المعايرة الحجمية؟","a":"قياس كتلة راسب معلوم التركيب"},{"t":"في ترسيب كمي تحوّل كل Cl⁻ في العينة إلى راسب AgCl. إذا كان مقدار AgCl يساوي ٠٫٠١ مول، فما مقدار Cl⁻ الأصلي؟","a":"٠٫٠١ مول"},{"t":"إذا خففنا ٢٥ مل من محلول مائي إلى حجم نهائي ١٠٠ مل بإضافة الماء فقط، ما تركيزه الجديد مقارنة بالأصلي؟","a":"ربع التركيز الأصلي"},{"t":"ما الذي يبقى مستمرًا عند الاتزان الديناميكي في تفاعل انعكاسي؟","a":"التفاعلان الأمامي والعكسي بسرعتين متساويتين"},{"t":"ما تعبير Kc للتفاعل الغازي N₂ + 3H₂ ⇌ 2NH₃؟","a":"[NH₃]² ÷ ([N₂][H₂]³)"},{"t":"في اتزان تفكك كربونات الكالسيوم الصلبة إلى أكسيد كالسيوم صلب وثاني أكسيد الكربون غازي، ما المكوّن الذي يظهر في تعبير Kc؟","a":"ثاني أكسيد الكربون"},{"t":"ما أثر الحفاز في نظام يمكنه الوصول إلى اتزان؟","a":"يُسرّع الوصول إلى الاتزان ولا يغير موضعه"},{"t":"في اتزان N₂O₄(g) ⇌ 2NO₂(g)، في أي اتجاه يتحرك الاتزان إذا قل حجم الوعاء عند ثبات درجة الحرارة؟","a":"نحو تكوين N₂O₄"},{"t":"إذا كان التفاعل الأمامي طاردًا للحرارة، ماذا يحدث لموضع الاتزان عند رفع درجة الحرارة؟","a":"يتجه نحو المتفاعلات"},{"t":"إذا كان حاصل التفاعل Qc أقل من Kc عند درجة حرارة ثابتة، فما اتجاه التغير الصافي؟","a":"نحو النواتج"},{"t":"ما قيمة pH لمحلول مائي تركيز أيونات H₃O⁺ فيه ١٠⁻³ مول/لتر في التقريب الدراسي؟","a":"٣"},{"t":"ما تعبير حاصل الإذابة لملح AgCl في توازنه مع محلول مشبع؟","a":"[Ag⁺][Cl⁻]"},{"t":"في التقريب الدراسي، ما أثر إضافة NaCl إلى محلول مشبع من AgCl عند درجة حرارة ثابتة؟","a":"تقل ذوبانية AgCl بسبب الأيون المشترك"}],"total":30};
+const AR = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+function ar(n){return String(n).split('').map(c=>AR[+c]).join('');}
+function arText(s){return String(s).replace(/[0-9]/g,c=>AR[+c]);}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+let li = 0;
+let qs = DATA.levels[li].q;
+let N = qs.length;
+let idx = 0, score = 0, answered = false, opts = [];
+let mixed = false, log = [];
+const MIXED_N = 25;
+
+const $ = id => document.getElementById(id);
+
+function renderQuestion(){
+  answered = false;
+  const q = qs[idx];
+  $('counter').textContent = (mixed ? 'امتحان مجمّع - ' : '') + 'سؤال ' + ar(idx+1) + ' من ' + ar(N);
+  $('score').textContent = 'النقاط: ' + ar(score);
+  $('progbar').style.width = (idx/N*100) + '%';
+  $('qtxt').textContent = arText(q.t);
+  $('feedback').innerHTML = '';
+  $('next').disabled = true;
+  $('next').textContent = (idx === N-1) ? 'شوف النتيجة' : 'التالي';
+
+  // four options, fresh shuffle every time
+  opts = shuffle(q.w.map(t => ({t, ok:false})).concat([{t:q.c, ok:true}]));
+  const box = $('opts'); box.innerHTML = '';
+  opts.forEach((o,i) => {
+    const b = document.createElement('button');
+    b.className = 'opt';
+    b.type = 'button';
+    b.innerHTML = '<span class="mk">' + ar(i+1) + '.</span>' + '<span class="answer">' + escapeHtml(arText(o.t)) + '</span>';
+    b.addEventListener('click', () => answer(b, o, q));
+    box.appendChild(b);
+  });
+}
+
+function escapeHtml(s){return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])).replace(/\(([أبجد])\)/g,'<bdi>($1)</bdi>');}
+
+function answer(btn, o, q){
+  if (answered) return;
+  answered = true;
+  const buttons = [...$('opts').children];
+  buttons.forEach(b => b.disabled = true);
+  buttons.forEach((b,i) => {
+    if (opts[i].ok) b.classList.add('ok');
+  });
+  if (o.ok){
+    score++;
+    $('score').textContent = 'النقاط: ' + ar(score);
+  } else {
+    btn.classList.add('bad');
+  }
+  const fb = $('feedback');
+  fb.innerHTML =
+    '<div class="res' + (o.ok ? '' : ' bad') + '">' +
+      '<p class="line">' + (o.ok ? 'صح ✔' : 'الإجابة الصح: ' + escapeHtml(arText(q.c))) + '</p>' +
+      '<span class="pg">صفحة ' + arText(q.p) + '</span>' +
+      '<details><summary>ليه الإجابة دي؟</summary><p class="book">' + escapeHtml(arText(q.n)) + '</p></details>' +
+    '</div>';
+  log.push({q:q, chosen:(o.ok ? '' : o.t), ok:!!o.ok});
+  $('next').disabled = false;
+}
+
+$('next').addEventListener('click', () => {
+  if (!answered) return;
+  if (idx === N-1){ showResult(); return; }
+  idx++; renderQuestion();
+});
+
+function showResult(){
+  $('quiz').classList.add('hide');
+  $('result').classList.remove('hide');
+  $('progbar').style.width = '100%';
+  const pct = Math.round(score/N*100);
+  $('scoreBig').textContent = ar(score) + ' من ' + ar(N);
+  let msg = 'راجع البطاقات تحت وأعد المحاولة.';
+  if (pct >= 90) msg = 'ممتاز! راجع البطاقات للثبات.';
+  else if (pct >= 70) msg = 'كويس، باقي شوية مراجعة على البطاقات.';
+  else if (pct >= 50) msg = 'نص الطريق — البطاقات هتساعدك تثبّت.';
+  $('scoreMsg').textContent = 'النسبة ' + ar(pct) + '٪ — ' + msg;
+  const rc = $('revcard'), rv = $('review');
+  if (mixed && rc && rv){
+    const wrong = log.filter(x => !x.ok);
+    rc.style.display = '';
+    if (!wrong.length){
+      rv.innerHTML = '<p class="line">مفيش ولا إجابة غلط — كل الأسئلة صح 👏</p>';
+    } else {
+      rv.innerHTML = wrong.map((w, i) => {
+        const L0 = DATA.levels.filter(L => (L.q || []).indexOf(w.q) >= 0)[0] || {};
+        return '<div class="res bad">' +
+          '<p class="line">' + ar(i+1) + '. ' + escapeHtml(arText(w.q.t)) + '</p>' +
+          '<p class="line">إجابتك: ' + escapeHtml(arText(w.chosen || '—')) + '</p>' +
+          '<p class="line">الصح: ' + escapeHtml(arText(w.q.c)) + '</p>' +
+          (L0.short ? '<span class="pg">' + escapeHtml(L0.short) + '</span> ' : '') +
+          (w.q.p ? '<span class="pg">صفحة ' + arText(w.q.p) + '</span>' : '') +
+        '</div>';
+      }).join('');
+    }
+  } else if (rc){ rc.style.display = 'none'; }
+  if ($('again')) $('again').textContent = mixed ? 'امتحان جديد بأسئلة مختلفة' : 'أعد المحاولة من الأول';
+  buildCards();
+}
+
+function buildCards(){
+  const box = $('cards'); box.innerHTML = '';
+  shuffle(DATA.cards).forEach(c => {
+    const el = document.createElement('div');
+    el.className = 'flip';
+    el.innerHTML = '<div class="q">' + escapeHtml(arText(c.t)) + '</div><div class="a">' + escapeHtml(arText(c.a)) + '</div><div class="hint">اضغط للإجابة</div>';
+    el.addEventListener('click', () => { el.classList.toggle('open'); el.querySelector('.hint').textContent = el.classList.contains('open') ? 'اضغط تاني لتخفيها' : 'اضغط للإجابة'; });
+    box.appendChild(el);
+  });
+}
+
+$('again').addEventListener('click', () => {
+  if (mixed){ startMixed(); return; }
+  idx = 0; score = 0; log = [];
+  $('result').classList.add('hide');
+  $('quiz').classList.remove('hide');
+  renderQuestion();
+});
+
+function startMixed(){
+  const all = [];
+  DATA.levels.forEach(L => (L.q || []).forEach(q => all.push(q)));
+  const picked = [];
+  DATA.levels.forEach(L => {
+    const arr = L.q || [];
+    if (arr.length) picked.push(arr[Math.floor(Math.random() * arr.length)]);
+  });
+  const rest = shuffle(all.filter(q => picked.indexOf(q) < 0));
+  const want = Math.min(MIXED_N, all.length);
+  while (picked.length < want && rest.length) picked.push(rest.pop());
+  mixed = true;
+  qs = shuffle(picked).slice(0, want);
+  N = qs.length; idx = 0; score = 0; log = [];
+  $('result').classList.add('hide'); $('quiz').classList.remove('hide');
+  buildTabs(); renderQuestion();
+  try { $('quiz').scrollIntoView({block:'start'}); } catch(e){}
+}
+
+function buildTabs(){
+  const box = $('tabs');
+  box.classList.remove('hide');
+  box.innerHTML = '';
+  if (DATA.levels.length > 1){
+    DATA.levels.forEach((l, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tab' + (!mixed && i === li ? ' on' : '');
+      b.textContent = (l.icon ? l.icon + ' ' : '') + (l.short || l.title) + ' - ' + ar(l.q.length) + ' سؤال';
+      b.addEventListener('click', () => {
+        mixed = false;
+        li = i; qs = DATA.levels[li].q; N = qs.length;
+        idx = 0; score = 0; log = [];
+        $('result').classList.add('hide'); $('quiz').classList.remove('hide');
+        buildTabs(); renderQuestion();
+      });
+      box.appendChild(b);
+    });
+  }
+  const mb = document.createElement('button');
+  mb.type = 'button';
+  mb.className = 'tab mixed' + (mixed ? ' on' : '');
+  mb.textContent = 'امتحان مجمّع - ' + ar(MIXED_N) + ' سؤال';
+  mb.addEventListener('click', startMixed);
+  box.appendChild(mb);
+}
+buildTabs();
+renderQuestion();
+</script>
+
+<script>(function(){try{var A="٠١٢٣٤٥٦٧٨٩";function f(n){return String(n).replace(/[0-9]/g,function(d){return A[+d]})}var t=0;(DATA.levels||[]).forEach(function(l){t+=(l.q||[]).length});var c=(DATA.cards||[]).length;document.querySelectorAll("[data-mbn]").forEach(function(e){e.textContent=f(e.getAttribute("data-mbn")==="q"?t:c)})}catch(e){}})();</script><script src="/site/journey-progress.js" defer></script></body>
+</html>
