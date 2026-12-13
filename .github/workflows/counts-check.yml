@@ -1,0 +1,33 @@
+name: counts tripwire
+
+# شبكة أمان: لو حد نسي يشغّل site/publish-counts.sh قبل الدفع،
+# الفحص ده بيفشل ويقول له إن counts-data.js قديم.
+# مش بيعمل كوميت ومش محتاج أي توكن.
+
+on:
+  push:
+      branches: [main]
+        pull_request:
+            branches: [main]
+
+            jobs:
+              counts-in-sync:
+                  runs-on: ubuntu-latest
+                      steps:
+                            - uses: actions/checkout@v4
+
+                                  - uses: actions/setup-python@v5
+                                          with:
+                                                    python-version: '3.x'
+
+                                                          - name: Regenerate counts (python3 site/_gen-counts.py)
+                                                                  run: python3 site/_gen-counts.py
+
+                                                                        - name: Fail if counts-data.js is stale
+                                                                                run: |
+                                                                                          if ! git diff --quiet -- site/counts-data.js; then
+                                                                                                      echo "::error::counts-data.js قديم — شغّل site/publish-counts.sh (أو python3 site/_gen-counts.py) وارفع الناتج مع الدفعة."
+                                                                                                                  git --no-pager diff -- site/counts-data.js
+                                                                                                                              exit 1
+                                                                                                                                        fi
+                                                                                                                                                  echo "counts-data.js مطابق للمولّد — تمام"
