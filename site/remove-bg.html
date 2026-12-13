@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>إزالة خلفية الصورة | ماتيجي نعرف</title>
+<meta name="theme-color" content="#082d24">
+<meta name="description" content="أزل خلفية صورتك الشخصية على جهازك نفسه، واختر خلفية شفافة أو بيضاء أو ملونة، ونزّل النتيجة PNG — صورتك لا تغادر جهازك">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ماتيجي نعرف">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="إزالة خلفية الصورة | ماتيجي نعرف">
+<meta property="og:description" content="إزالة خلفية الصور الشخصية داخل متصفحك، بدون رفع الصورة لأي خادم">
+<link rel="manifest" href="/site/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="/site/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/site/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0d4a3a;--g2:#082d24;--gold:#f2c14e;--cream:#f7f0e4;--card:#fffdf8;--ink:#16302a;--muted:#5b6f68;--line:#e9dfc8}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Cairo","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;color:var(--ink);line-height:1.7;background:var(--cream)}
+header{padding:22px 18px 30px;color:#fff;background:radial-gradient(120% 90% at 50% -10%,#17805f 0,transparent 62%),linear-gradient(168deg,#0d4a3a 0%,#082d24 100%)}
+header .wrap,main{max-width:620px;margin:0 auto}
+header h1{margin:0 0 6px;font-size:27px;font-weight:800;color:var(--gold)}
+header p{margin:0;font-size:14px;color:#dbe8e2}
+main{padding:16px 12px 34px}
+.card{background:var(--card);border:1px solid #efe6d2;border-radius:20px;box-shadow:0 12px 30px #082d241c;padding:16px;margin-bottom:14px}
+.drop{border:2px dashed #c9b98a;border-radius:16px;padding:26px 14px;text-align:center;background:#fff;cursor:pointer}
+.drop.over{border-color:var(--g);background:#eef6f1}
+.drop b{color:var(--g);font-size:17px}
+.drop small{display:block;color:var(--muted);font-size:12.5px;margin-top:4px}
+input[type=file]{display:none}
+.privacy{display:flex;gap:8px;align-items:flex-start;background:#eef6f1;border:1px solid #cfe3d8;border-radius:14px;padding:10px 12px;font-size:13px;color:var(--g);margin-top:12px}
+button{font:inherit;font-weight:800;border:0;border-radius:999px;padding:11px 22px;cursor:pointer}
+.primary{background:var(--g);color:#fff;width:100%;margin-top:12px;font-size:16px}
+.primary:disabled{opacity:.45;cursor:not-allowed}
+.dl{background:var(--gold);color:#4a3503;width:100%;margin-top:12px;font-size:16px}
+.dl:disabled{opacity:.45;cursor:not-allowed}
+#status{font-size:13.5px;color:var(--muted);margin-top:10px;min-height:1.7em}
+.bar{height:8px;background:#eee3c8;border-radius:99px;overflow:hidden;display:none;margin-top:6px}
+.bar i{display:block;height:100%;width:0;background:var(--g);transition:width .25s}
+.prev{display:none;text-align:center}
+.prev canvas{max-width:100%;height:auto;border-radius:14px;border:1px solid var(--line);
+background:repeating-conic-gradient(#e8e2d2 0% 25%,#fffdf8 0% 50%) 0 0/22px 22px}
+.bgrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.bgrow span{font-weight:800;color:var(--g);font-size:14px}
+.chip{background:#fff;border:1.5px solid var(--line);color:var(--ink);padding:7px 16px;font-size:14px}
+.chip.on{border-color:var(--g);background:#eef6f1;color:var(--g)}
+input[type=color]{width:44px;height:38px;border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:3px;cursor:pointer}
+h2{font-size:17px;color:var(--g);margin:0 0 8px}
+.card p,.card li{font-size:13.5px;color:#33473f}
+ul{margin:6px 0;padding-inline-start:20px}
+.note{font-size:12px;color:var(--muted)}
+a{color:#1a6b54;font-weight:700}
+.back{display:inline-block;margin-top:4px;font-weight:800;color:var(--g)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>إزالة خلفية الصورة</h1>
+<p>ارفع صورتك الشخصية، وسيقصّ النموذج الخلفية داخل متصفحك، ثم اختر خلفية شفافة أو بيضاء أو ملونة ونزّل النتيجة PNG.</p>
+</div></header>
+<main>
+<section class="card">
+<label class="drop" id="drop" for="file">
+<b>اختر صورة أو اسحبها هنا</b>
+<small>JPG أو PNG أو WebP — الأفضل صورة شخصية واضحة فيها شخص واحد</small>
+</label>
+<input type="file" id="file" accept="image/*">
+<div class="privacy"><span aria-hidden="true">🔒</span><span><b>صورتك لا تغادر جهازك.</b> المعالجة كلها تتم داخل متصفحك؛ لا تُرفع الصورة إلى أي خادم ولا تُحفظ عندنا. ما يُنزَّل أول مرة فقط هو ملف النموذج نفسه.</span></div>
+<button class="primary" id="run" disabled>إزالة الخلفية</button>
+<div id="status" role="status" aria-live="polite"></div>
+<div class="bar" id="barwrap"><i id="bar"></i></div>
+</section>
+
+<section class="card prev" id="prevcard">
+<h2>النتيجة</h2>
+<canvas id="out"></canvas>
+<div class="bgrow">
+<span>الخلفية:</span>
+<button class="chip on" data-bg="transparent">شفافة</button>
+<button class="chip" data-bg="white">بيضاء</button>
+<button class="chip" data-bg="color">ملونة</button>
+<input type="color" id="color" value="#0d4a3a" aria-label="اختيار لون الخلفية">
+</div>
+<button class="dl" id="download" disabled>تنزيل PNG</button>
+</section>
+
+<section class="card">
+<h2>قبل ما تبدأ — الحجم والحدود بصراحة</h2>
+<ul>
+<li><b>أول مرة فقط:</b> يُنزَّل نموذج MODNet المُكمَّم بحجم نحو <b>6.6 ميغابايت</b>، إضافة إلى مكتبة التشغيل (بضعة ميغابايتات)، ثم يُحفظ في ذاكرة المتصفح فلا يُنزَّل من جديد. يُفضَّل أول تشغيل على واي فاي.</li>
+<li><b>النموذج متخصص في الأشخاص:</b> مصمم لقصّ البورتريه والصور الشخصية. المنتجات والأشياء والمباني قد تخرج ناقصة أو فارغة — هذه حدوده، وليست عطلاً.</li>
+<li><b>الجودة:</b> حواف الشعر المتطاير والزجاج والملابس الشفافة قد لا تكون دقيقة، والخلفيات المزدحمة أو المشابهة للون الملابس تُضعف القصّ.</li>
+<li><b>الهواتف:</b> المعالجة على جهازك، فقد تستغرق ثوانيَ إلى دقيقة على الهواتف الضعيفة، وقد يفشل المتصفح مع الصور الضخمة؛ لذلك نُصغّر الصورة تلقائياً إلى 2048 بكسل كحد أقصى للضلع الأطول، والنتيجة بنفس هذا الحجم.</li>
+<li><b>بدون إنترنت بعد أول مرة:</b> بعد تنزيل النموذج وحفظه في المتصفح، تعمل الأداة دون اتصال ما لم يمسح المتصفح ذاكرته.</li>
+</ul>
+<p class="note">التقنية: نموذج <a href="https://huggingface.co/Xenova/modnet" rel="noopener">MODNet</a> (ترخيص Apache-2.0) يعمل بمكتبة <a href="https://huggingface.co/docs/transformers.js" rel="noopener">Transformers.js</a> (ترخيص Apache-2.0) داخل المتصفح.</p>
+<a class="back" href="/site/cards/tools.html">← كل الأدوات المجانية</a>
+</section>
+</main>
+
+<script type="module">
+// MODNet (Apache-2.0) via Transformers.js (Apache-2.0), quantized q8 weights
+// (~6.6 MB) downloaded once from Hugging Face and cached by the browser.
+// The user's image is processed locally and never uploaded.
+const $ = id => document.getElementById(id);
+const fileEl = $('file'), drop = $('drop'), runBtn = $('run'), status = $('status');
+const barWrap = $('barwrap'), bar = $('bar'), out = $('out'), dlBtn = $('download');
+
+let chosenFile = null;      // File picked by the user
+let cutout = null;          // canvas holding the RGBA cutout (transparent bg)
+let segmenterPromise = null;
+let bgMode = 'transparent';
+
+function setStatus(t){ status.textContent = t; }
+
+function pick(f){
+  if(!f) return;
+  if(!f.type.startsWith('image/')){ setStatus('الملف ده مش صورة. اختر صورة JPG أو PNG أو WebP.'); return; }
+  chosenFile = f;
+  runBtn.disabled = false;
+  setStatus('تم اختيار: ' + f.name + ' — اضغط «إزالة الخلفية».');
+}
+fileEl.addEventListener('change', () => pick(fileEl.files[0]));
+['dragover','dragenter'].forEach(e => drop.addEventListener(e, ev => { ev.preventDefault(); drop.classList.add('over'); }));
+['dragleave','drop'].forEach(e => drop.addEventListener(e, ev => { ev.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', ev => pick(ev.dataTransfer.files[0]));
+
+// Decode + cap the long side at 2048px so weak phones do not run out of memory.
+async function loadCapped(file){
+  const bmp = await createImageBitmap(file);
+  const scale = Math.min(1, 2048 / Math.max(bmp.width, bmp.height));
+  const c = document.createElement('canvas');
+  c.width = Math.round(bmp.width * scale);
+  c.height = Math.round(bmp.height * scale);
+  c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+  bmp.close && bmp.close();
+  return c;
+}
+
+async function getSegmenter(){
+  if(!segmenterPromise){
+    segmenterPromise = (async () => {
+      const { pipeline, env } = await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1');
+      env.allowLocalModels = false;
+      return pipeline('background-removal', 'Xenova/modnet', {
+        dtype: 'q8',
+        progress_callback: p => {
+          if(p.status === 'progress' && p.total){
+            barWrap.style.display = 'block';
+            bar.style.width = Math.round(p.loaded / p.total * 100) + '%';
+            setStatus('بننزّل النموذج أول مرة بس… ' + Math.round(p.loaded / 1048576 * 10) / 10 + ' من ' + Math.round(p.total / 1048576 * 10) / 10 + ' ميغابايت');
+          }
+        }
+      });
+    })();
+  }
+  return segmenterPromise;
+}
+
+// Turn the pipeline output into an RGBA cutout canvas. The background-removal
+// pipeline returns a 4-channel RawImage; if a 1-channel mask ever comes back,
+// combine it with the source image instead.
+function toCutout(result, sourceCanvas){
+  const img = Array.isArray(result) ? result[0] : result;
+  const c = document.createElement('canvas');
+  c.width = img.width; c.height = img.height;
+  const ctx = c.getContext('2d');
+  if(img.channels === 4){
+    ctx.putImageData(new ImageData(new Uint8ClampedArray(img.data), img.width, img.height), 0, 0);
+  } else {
+    ctx.drawImage(sourceCanvas, 0, 0, img.width, img.height);
+    const px = ctx.getImageData(0, 0, img.width, img.height);
+    for(let i = 0; i < img.width * img.height; i++) px.data[i * 4 + 3] = img.data[i];
+    ctx.putImageData(px, 0, 0);
+  }
+  return c;
+}
+
+function render(){
+  if(!cutout) return;
+  out.width = cutout.width; out.height = cutout.height;
+  const ctx = out.getContext('2d');
+  ctx.clearRect(0, 0, out.width, out.height);
+  if(bgMode === 'white'){ ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, out.width, out.height); }
+  if(bgMode === 'color'){ ctx.fillStyle = $('color').value; ctx.fillRect(0, 0, out.width, out.height); }
+  ctx.drawImage(cutout, 0, 0);
+}
+
+document.querySelectorAll('.chip').forEach(ch => ch.addEventListener('click', () => {
+  document.querySelectorAll('.chip').forEach(x => x.classList.remove('on'));
+  ch.classList.add('on');
+  bgMode = ch.dataset.bg;
+  render();
+}));
+$('color').addEventListener('input', () => { if(bgMode === 'color') render(); });
+
+runBtn.addEventListener('click', async () => {
+  if(!chosenFile) return;
+  runBtn.disabled = true; dlBtn.disabled = true;
+  try{
+    setStatus('بنجهّز الصورة…');
+    const source = await loadCapped(chosenFile);
+    setStatus('بنحمّل النموذج (أول مرة بيتنزّل ~6.6 ميغابايت ويتحفظ في المتصفح)…');
+    const segmenter = await getSegmenter();
+    barWrap.style.display = 'none';
+    setStatus('بنقصّ الخلفية على جهازك… ممكن تاخد ثوانيَ، وعلى الهواتف الضعيفة لحد دقيقة.');
+    // Let the status paint before the heavy inference blocks the main thread.
+    await new Promise(r => setTimeout(r, 50));
+    const result = await segmenter(source);
+    cutout = toCutout(result, source);
+    $('prevcard').style.display = 'block';
+    render();
+    dlBtn.disabled = false;
+    setStatus('تمام! اختر الخلفية ونزّل PNG. لو النتيجة فاضية أو ناقصة، جرّب صورة شخصية أوضح — النموذج متخصص في الأشخاص.');
+    $('prevcard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }catch(err){
+    console.error(err);
+    segmenterPromise = null; // allow retry after a failed download
+    setStatus('حصلت مشكلة أثناء المعالجة. تأكد من الاتصال أول مرة (لتنزيل النموذج)، وجرّب صورة أصغر، ثم حاول تاني.');
+  }finally{
+    runBtn.disabled = false;
+    barWrap.style.display = 'none';
+  }
+});
+
+dlBtn.addEventListener('click', () => {
+  out.toBlob(blob => {
+    if(!blob){ setStatus('تعذّر تجهيز ملف PNG. جرّب تاني.'); return; }
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'mategi-remove-bg.png';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  }, 'image/png');
+});
+</script>
+</body>
+</html>
