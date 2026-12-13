@@ -66,3 +66,7 @@
 
 /* مساحة تحت المحتوى عشان الشريط السفلي مايغطيش آخر الكروت */
 #app{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+
+/* كروت المواد: شكل واحد تيل للاتنين، والفرق في لافتة مش في اللون */
+.seccard.gen{background:#065D69!important;color:#F8F0E0!important;border:1.5px solid #C09848!important}
+.seccard.gen .meta{background:rgba(248,240,224,.16)!important;color:#F2DFB4!important}
