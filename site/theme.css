@@ -89,3 +89,6 @@ html[data-theme="dark"] .foot .rights{color:#a9c2b8}
 #mbThemeBtn.mb-fab{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom,0px));inset-inline-end:14px;z-index:60;width:44px;height:44px;font-size:19px;background:#082d24e6;box-shadow:0 10px 24px #0006}
 #mbThemeBtn:focus-visible{outline:2px solid #f2c14e;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){html[data-theme="dark"] .tile,html[data-theme="dark"] .prayer,html[data-theme="dark"] .vid,html[data-theme="dark"] .list,html[data-theme="dark"] .foot,html[data-theme="dark"] .row,#mbThemeBtn{transition:none}html[data-theme="dark"] .tile:hover{transform:none}}
+
+/* طبقة الزخرفة في الهيرو للعرض بس — مش تلتقط أي لمس (كانت بتمنع زر التثبيت) */
+.hero .pat{pointer-events:none}
