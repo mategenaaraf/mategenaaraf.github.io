@@ -130,10 +130,11 @@
      الصفحات تحمل const DATA = {levels:[{q:[{t,c,w,n,p}]}]} فنحلّل JSON فقط. */
   function extractDataObject(html) {
     if (typeof html !== "string") return null;
-    var marker = "const DATA = ", at = html.indexOf(marker);
-    if (at < 0) { marker = "const DATA="; at = html.indexOf(marker); }
-    if (at < 0) return null;
-    var start = html.indexOf("{", at + marker.length);
+    /* الصفحات مش متوحّدة في المسافات: فيه منها "const DATA = {" وفيه منها
+       "const DATA ={". بنقبل أي مسافات حوالين = بدل البحث الحرفي. */
+    var m = /const\s+DATA\s*=\s*\{/.exec(html);
+    if (!m) return null;
+    var start = html.indexOf("{", m.index);
     if (start < 0) return null;
     var depth = 0, inStr = false, esc = false;
     for (var i = start; i < html.length; i++) {
