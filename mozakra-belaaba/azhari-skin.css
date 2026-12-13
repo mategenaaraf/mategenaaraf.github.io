@@ -1,0 +1,98 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
+/* ===== المرحلة ١: هوية رحلة الأزهري على مذاكرة بلعبة =====
+   خلفية أرابيسك كريمي + خط Cairo + حاشية ذهبية مزدوجة + دواير حروف ذهبية.
+   الملف مستقل عشان يتضاف لأي صفحة بـ<link> واحد. */
+
+body{
+  font-family:Cairo,system-ui,sans-serif !important;
+  color:#12312a !important;
+  background-color:#F5EFE0 !important;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23C09848' stroke-opacity='.20' stroke-width='1'%3E%3Cpath d='M36 6l7.5 15.5L59 14l-7.5 15.5L67 36l-15.5 7.5L59 59l-15.5-7.5L36 67l-7.5-15.5L13 59l7.5-15.5L5 36l15.5-7.5L13 13l15.5 7.5z'/%3E%3Ccircle cx='36' cy='36' r='7'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(circle at 12% 8%,#EFE3C8 0 150px,transparent 151px),
+    radial-gradient(circle at 92% 90%,#EFE3C8 0 170px,transparent 171px) !important;
+  background-repeat:repeat,no-repeat,no-repeat !important;
+}
+.wrap{max-width:760px}
+/* الشريط العلوي كان أبيض على أخضر — بقى تيل غامق على كريمي */
+.top{background:#065D69 !important;color:#F8F0E0 !important;padding:10px 12px;border-radius:16px;
+  box-shadow:0 3px 0 #04444d;margin-bottom:8px}
+.top .stat,.top .pill{color:#F8F0E0 !important}
+.top .pill{background:#ffffff22 !important;border-color:#C09848}
+.top .btn.ghost{background:#ffffff1a !important;color:#F8F0E0 !important;border-color:#C09848 !important;box-shadow:none !important}
+.stat{color:#0d4a3a !important}
+.top h1{color:#FBF3DF !important;font-weight:900}
+.top h1 svg path{fill:#F3D98A !important}
+.pill{background:#0d4a3a12 !important;color:#0d4a3a !important;border:1px solid #C09848;font-weight:800}
+/* الأزرار: تيل مليان أو كريمي بحاشية ذهبية */
+.btn{background:#065D69 !important;color:#F8F0E0 !important;border:1.5px solid #065D69;box-shadow:0 4px 0 #04444d !important;font-weight:900}
+.btn.sec,.btn.ghost{background:#FDF8EC !important;color:#0d4a3a !important;border:1.5px solid #C09848 !important;box-shadow:0 3px 0 #E4D6B4 !important}
+/* الكروت: حاشية ذهبية مزدوجة (خارجية ٢px + فراغ كريمي + داخلية ١.٥px) */
+.card{background:#FDF8EC !important;border:2px solid #C09848 !important;border-radius:18px !important;
+  box-shadow:inset 0 0 0 4px #FDF8EC, inset 0 0 0 5.5px #C09848, 0 6px 18px #8a6d2f22 !important;
+  padding:20px 18px !important}
+.q{font-weight:900;color:#0d4a3a !important;font-size:1.3rem}
+.chip{background:#F7EBCF !important;color:#0d4a3a !important;border:1px solid #C09848;font-weight:800}
+.bubble{background:#F7EBCF !important;color:#0d4a3a !important;border:1px solid #E4D6B4}
+.note{background:#FBF4E4 !important;border:1.5px solid #C09848 !important;color:#6b4f12 !important}
+.hint{background:#FBF4E4 !important;border:1.5px dashed #C09848 !important;color:#6b4f12 !important}
+.good{background:#E7F5EC !important;border:1.5px solid #2F8F5B !important}
+/* الاختيارات + دواير الحروف الذهبية على اليمين */
+.opt{background:#FDF8EC !important;border:1.5px solid #D9C48A !important;color:#12312a !important;
+  box-shadow:0 3px 0 #E4D6B4 !important;border-radius:16px !important;font-weight:800;
+  padding:12px 58px 12px 14px !important;position:relative}
+.opt:hover{border-color:#C09848 !important}
+.opt.ok{background:#E7F5EC !important;border-color:#2F8F5B !important;box-shadow:0 3px 0 #b9dcc7 !important}
+.opt.no{background:#FBEAE7 !important;border-color:#B4482F !important;box-shadow:0 3px 0 #ecd0c8 !important}
+.opt .lt{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;
+  background:#F7EBCF;border:1.5px solid #C09848;color:#8a6a1f;display:flex;align-items:center;justify-content:center;
+  font:900 16px/1 Cairo,system-ui,sans-serif}
+.opt .tx{display:block}
+/* التقدّم والنجوم */
+.xp{background:#EADFC6 !important}.xp i{background:linear-gradient(90deg,#065D69,#C09848) !important}
+.bar{background:#E4D6B4 !important}.bar i{background:#C09848 !important}
+.lv{background:#FDF8EC !important;border:2px solid #C09848 !important;box-shadow:0 4px 0 #E4D6B4 !important}
+.lv.done{border-color:#C09848 !important;box-shadow:0 4px 0 #E9D9AE !important}
+.lv.boss{background:linear-gradient(135deg,#F7EBCF,#EFDFBB) !important}
+.lv .st{color:#DCD2BB !important}.lv .st .on,.big-stars .on{color:#C09848 !important}
+.big-stars span{color:#DCD2BB !important}
+.toast{background:#065D69 !important;color:#F8F0E0 !important}
+.foot{color:#6f6a5c !important}.foot a{color:#065D69 !important}
+.mascot .bubble{font-weight:800}
+/* ===== تكميل: هيدر صفحة اللاندنج (كان أبيض على كريمي) ===== */
+h1{color:#0d4a3a !important}
+.sub{color:#4f5f56 !important}
+.back a{color:#0d4a3a !important;background:#FDF8EC !important;border:1.5px solid #C09848 !important;
+  border-radius:999px;padding:6px 14px;text-decoration:none;font-weight:800;display:inline-block;margin:0 0 4px}
+.trk{color:#0d4a3a !important}
+.trkbtn{background:#FDF8EC !important;color:#0d4a3a !important;border:1.5px solid #C09848 !important;
+  border-radius:999px;padding:5px 12px;font-weight:800;font-family:Cairo,system-ui,sans-serif}
+.card small{color:#5c6a60 !important;font-weight:700}
+.card b{color:#0d4a3a !important}
+/* نص الاختيار يتسطّر يمين جنب الدايرة */
+.opt .tx{display:block;text-align:right !important;line-height:1.6}
+.trk b{color:#065D69 !important}
+/* ===== المرحلة ٢: شخصيات SVG ===== */
+.mascot .fox img.ch-av{width:64px;height:64px;display:block;margin-top:2px}
+.fox img.ch-av{width:64px;height:64px;display:block}
+.ch-hero{display:flex;justify-content:center;margin:2px 0 8px}
+.ch-hero img{width:132px;height:auto;filter:drop-shadow(0 6px 12px #8a6d2f22)}
+/* شريط الروابط العلوي في بنك الأسئلة (كان فاتح على كريمي) */
+.brandbar{background:transparent !important}
+.brandbar a{color:#0d4a3a !important;font-weight:800;text-decoration:none;
+  border-bottom:1.5px solid #C0984855;padding-bottom:1px}
+
+/* ===== دفعة ١٣ ديسمبر — ملاحظات مستر أحمد على شاشة الاختبار ===== */
+/* ١) صورة الولد أكبر على الموبايل (كانت ٤٦px دايرة صغيرة) */
+@media (max-width:520px){
+  .charcard{width:88px!important;height:88px!important;border-radius:50%!important;
+    box-shadow:inset 0 0 0 3px #FCF6E6,0 6px 14px rgba(35,39,33,.18)!important}
+  .charcard img{object-position:50% 12%!important}
+}
+/* ٢) الشريط السفلي مايغطّيش آخر اختيار — مساحة تحته بحجمه + فراغ */
+body{padding-bottom:calc(64px + 46px)!important;scroll-padding-bottom:120px}
+/* ٤) المحتوى مايعدّيش تحت شريط التنقّل العلوي */
+html{scroll-padding-top:var(--mgn-top,148px)}
+.mute{top:calc(var(--mgn-top,148px) + 8px)!important}
+/* ٥) الـbreadcrumb: خط أكبر عشان نقطة «ذ» في «ذاكر» تبان (النص نفسه سليم) */
+.mgn-bar .mgn-crumb{font-size:13px!important;line-height:1.7!important}
