@@ -217,6 +217,12 @@ body:has(.bottomnav)::after{content:"";position:fixed;left:0;right:0;bottom:0;he
 .exb{background:#fffaf0;border-color:#d9c79a;color:#173b3f}.exb .rt{color:#006d77}
 .mgn-end,.mgn-rel{background:#fffaf0;border-color:#e3d3ae;color:#173b3f}.mgn-rel h3{color:#006d77}
 @media(max-width:380px){.welcome .jc{width:92px!important}.welcome h2{font-size:21px}.sj b{font-size:17px}}
+
+@media (max-width:520px){
+  .mgn-bar .mgn-gs{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;-ms-overflow-style:none}
+  .mgn-bar .mgn-gs::-webkit-scrollbar{display:none}
+  .mgn-bar .mgn-g{flex:0 0 auto;font-size:13px;padding:5px 10px;min-height:34px;gap:5px;letter-spacing:0}
+}
 </style><style id="fix13dec">
 /* ملاحظات مستر أحمد ١٣ ديسمبر — شاشة الاختبار على الموبايل */
 @media (max-width:520px){
@@ -815,7 +821,7 @@ function start(sec){sfx("start");const qs=pick(sec,10);if(!qs.length)return;R={q
 function show(){
  const q=R.qs[R.i];let body="",opts=[];
  const ICON=`<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-1.6v13c3-.4 6 .1 8 1.6 2-1.5 5-2 8-1.6v-13C17 4 14 4.5 12 6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 6v13" stroke="currentColor" stroke-width="1.8"/></svg>`;
- const bookHTML=q.book?`<div class="bk2"><span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px" aria-hidden="true"><path d="M12 6.5C10.5 5 8.5 4.6 4 4.6v13.2c4.5 0 6.5.4 8 1.9 1.5-1.5 3.5-1.9 8-1.9V4.6c-4.5 0-6.5.4-8 1.9z"/><path d="M12 6.5v13.2"/></svg> من الكتاب${q.book.pg?` <b class="pg">ص <span class="pgn">${arDigits(q.book.pg)}</span></b>`:""}</span><span class="mt">${q.book.sub} · ${q.book.unit}</span></div>`:"";
+ const bookHTML=q.book?`<div class="bk2"><span><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px" aria-hidden="true"><path d="M12 6.5C10.5 5 8.5 4.6 4 4.6v13.2c4.5 0 6.5.4 8 1.9 1.5-1.5 3.5-1.9 8-1.9V4.6c-4.5 0-6.5.4-8 1.9z"/><path d="M12 6.5v13.2"/></svg> من الكتاب${q.book.pg?` <b class="pg">ص <span class="pgn">${arDigits(q.book.pg)}</span></b>`:""}</span><span class="mt">${q.book.sub} · ${q.book.unit}</span></div>`:"";
  const bk=q.gr?`<span class="bk">📘 من مقرر التربية الإسلامية، الصف ${GN[q.gr]} الابتدائي (الأزهر)</span><br>`:"";
  const tagHTML=(q.tag?`<div class="hdr ${q.tag.length>34?"long":""}">${ICON}<span>${q.tag.replace(/من سورة ([^؟]+)/,'من <b class="sn">سورة $1</b>')}</span></div>`:"");
  if(q.kind==="blank"){body=`<div class="q ayah">${q.pre} <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;</span> ${q.post}</div>`;opts=[q.ans,...q.pool];}
@@ -826,7 +832,7 @@ function show(){
  else{body=`<div class="q">${bk}${bookHTML}${q.q}</div>`;opts=q.opts.slice();}
  const isText=["blank","verse","half"].includes(q.kind);
  const order=q.kind==="tf"?opts.map((o,i)=>i):shuf(opts.map((o,i)=>i));
- const srcHTML=`<div class="src ${q.off?"":"unoff"}">${q.off?"✔ رسمي":((q.src||"").indexOf("من الكتاب")===0?"📖":"⚠ غير رسمي")} · ${(q.src||"").replace(/ص (\d+(?:-\d+)?)/g,function(m,p1){return 'ص <span class="pgn">'+arDigits(p1)+'</span>'})}</div>`;
+ const srcHTML=`<div class="src ${q.off?"":"unoff"}">${q.off?"✔ رسمي":((q.src||"").indexOf("من الكتاب")===0?"<svg viewBox='0 0 24 24' width='15' height='15' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' style='vertical-align:-2px'><path d='M3.6 4.6v13.2c4.5 0 6.5.4 8 1.9 1.5-1.5 3.5-1.9 8-1.9V4.6c-4.5 0-6.5.4-8 1.9z'/><path d='M12 6.5v13.2'/></svg>":"⚠ غير رسمي")} · ${(q.src||"").replace(/ص (\d+(?:-\d+)?)/g,function(m,p1){return 'ص <span class="pgn">'+arDigits(p1)+'</span>'})}</div>`;
  app.innerHTML=`<div class="jtop solo"><button class="back2" onclick="subjects()" aria-label="رجوع للمواد">‹</button><div class="qhead">${charBox(JourneyCore.stageOf(bankGrade()))}<div><h1>اختبار</h1><small class="qmeta"><span class="mi">السؤال <bdi dir="ltr">${arDigits(R.i+1)}</bdi> من <bdi dir="ltr">${arDigits(R.qs.length)}</bdi></span><i class="qsep" aria-hidden="true"></i><span class="mi"><i class="qic">★</i>صحيح <bdi dir="ltr">${arDigits(R.ok)}</bdi></span><i class="qsep" aria-hidden="true"></i><span class="mi"><i class="qic"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.4c3.1 3.3 5 5.7 5 8.3a5 5 0 0 1-10 0c0-2.6 1.9-5 5-8.3z"/></svg></i>متتالية <bdi dir="ltr">${arDigits(R.streak)}</bdi></span></small></div></div></div>${R.ex?exBar():(R.timer?`<div class="tmw" id="tmw"><div class="tb"><i id="tbi"></i></div>${TMVAL(R.timer)}</div>`:"")}${tagHTML}<div class="card qcard"><span class="qbadge">السؤال ${R.i+1}</span><div class="bar"><i style="width:${(R.i+1)/R.qs.length*100}%"></i></div>${body}
  <div id="opts">${order.map((i,k)=>`<button class="opt ${isText?"ayah":""}" data-i="${i}"><span class="arb">${"أبجد"[k]||""}</span><span>${opts[i]}</span></button>`).join("")}</div><button class="cfm" id="cfm" disabled onclick="confirmOpt()">تأكيد الإجابة</button><div class="fb" id="fb"></div>${srcHTML}</div>${NAVHTML}`;
  fixMath();
