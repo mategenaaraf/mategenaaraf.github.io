@@ -661,6 +661,27 @@ function ltrMath(str){
     return "\u2066"+t+"\u2069"+pad;
   });
 }
+
+/* أرقام عربية-هندية في كل الشاشات — تحويل واحد مركزي (كل رقم يعدي على arDigits) */
+(function(){
+  var AR="\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669";
+  function conv(n){
+    if(!n||n.nodeType!==3||!n.nodeValue||!/[0-9]/.test(n.nodeValue))return;
+    var p=n.parentElement;if(!p)return;
+    if(p.closest('[dir="ltr"],bdi,script,style,svg,textarea,input,.ltr'))return;
+    n.nodeValue=arDigits(n.nodeValue);
+  }
+  function scan(root){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode())conv(n)}
+  function boot(){
+    var app=document.getElementById("app")||document.body;
+    scan(app);
+    new MutationObserver(function(ms){ms.forEach(function(m){
+      if(m.type==="characterData"){conv(m.target);return}
+      for(var i=0;i<m.addedNodes.length;i++){var a=m.addedNodes[i];if(a.nodeType===3)conv(a);else if(a.nodeType===1)scan(a)}
+    })}).observe(app,{subtree:true,childList:true,characterData:true});
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
+})();
 function arDigits(v){return String(v).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d]})}
 function TMVAL(v){return `<b class="tval"><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8.2"/><path d="M12 9.4V13l2.6 2"/><path d="M9.2 2.4h5.6"/></svg><span id="tmn">${arDigits(v)}</span><span class="tunit">ث</span></b>`}
 function charBox(stage){var k=String(stage||'primary');k=k.indexOf('pri')===0?'primary':(k.indexOf('prep')===0?'prep':'sec');return '<span class="charcard"><img src="/site/assets/identity/char-'+k+'.png" alt="" loading="lazy" decoding="async"></span>'}
