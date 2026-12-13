@@ -7,11 +7,18 @@
   function conv(s) { return s.replace(/[0-9]/g, function (d) { return AR[+d]; }); }
   /* صيغة واحدة للأرقام: فاصل الآلاف العربي ٬ للأعداد من ٥ خانات وأكثر،
      والأعداد ذات ٤ خانات تفضل زي ما هي (السنوات وأرقام الصفحات). */
+  function grp(d) {
+    if (d.length < 5) return d;
+    var out = "";
+    for (var i = d.length; i > 0; i -= 3) {
+      var st = Math.max(0, i - 3);
+      out = d.slice(st, i) + (out ? "\u066C" + out : "");
+    }
+    return out;
+  }
   function group(s) {
     return s.replace(/[0-9\u0660-\u0669][0-9\u0660-\u0669,٬]*/g, function (m) {
-      var digits = m.replace(/[,٬]/g, "").replace(/[0-9]/g, function (d) { return AR[+d]; });
-      if (digits.length < 5) return digits;
-      return digits.replace(/\B(?=(?:.{3})+$)/g, "\u066C");
+      return grp(m.replace(/[,٬]/g, "").replace(/[0-9]/g, function (d) { return AR[+d]; }));
     });
   }
   function process(el) {
