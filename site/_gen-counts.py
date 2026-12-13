@@ -3,7 +3,7 @@
 """Regenerate site/counts-data.js from the real site data.
 Run after adding a tool, a story, or a question bank:  python3 site/_gen-counts.py
 """
-import re, os, json, subprocess, tempfile
+import re, os, sys, json, subprocess, tempfile
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(ROOT)
@@ -15,8 +15,26 @@ def tools_count():
 
 
 def stories_count():
-    s = open(os.path.join(ROOT, 'stories/index.html'), encoding='utf-8').read()
-    return len(re.findall(r'<article class="ep"', s))
+    """Total stories = video episodes + standalone audio stories that have a page.
+
+    Single source of truth:
+      - episodes:   the <article class="ep"> blocks in stories/index.html
+      - standalone: site/stories/<slug>.html pages linked from site/cards/stories.html
+    The cards page is used as the index of what is published; every #epN card must
+    match an episode block, otherwise a warning is printed (the blocks still win).
+    """
+    stories_html = open(os.path.join(ROOT, 'stories/index.html'), encoding='utf-8').read()
+    episodes = len(re.findall(r'<article class="ep"', stories_html))
+    cards_html = open(os.path.join(ROOT, 'cards/stories.html'), encoding='utf-8').read()
+    ep_links = set(int(n) for n in re.findall(r'href="/site/stories/index\.html#ep(\d+)"', cards_html))
+    if ep_links and ep_links != set(range(1, episodes + 1)):
+        print('warning: cards episodes %s != story blocks 1..%d' % (sorted(ep_links), episodes),
+              file=sys.stderr)
+    standalone = set()
+    for slug in re.findall(r'href="/site/stories/([a-z0-9][a-z0-9\-]*)\.html"', cards_html):
+        if slug != 'index' and os.path.exists(os.path.join(ROOT, 'stories', slug + '.html')):
+            standalone.add(slug)
+    return episodes + len(standalone)
 
 
 def lesson_banks_count():
