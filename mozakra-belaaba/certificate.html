@@ -16,8 +16,8 @@ h1{font-size:1.5rem;margin:6px 0 4px;color:#065D69;font-weight:900}
 .cert .kicker{display:inline-block;background:#065D69;color:#F3D98A;border:2px solid #C09848;border-radius:999px;padding:4px 14px;font-weight:900;font-size:.82rem;letter-spacing:.3px}
 .cert h2{margin:12px 0 2px;font-size:1.45rem;color:#065D69;font-weight:900}
 .cert .for{color:#4b6b63;font-size:.9rem;margin:0 0 14px}
-.cert .name{font-size:1.15rem;font-weight:900;color:#173b3f;border-bottom:2px dashed #C09848;display:inline-block;padding:0 14px 4px;min-width:180px}
-.cert .name input{border:0;background:none;font-family:inherit;font-size:1.15rem;font-weight:900;color:#173b3f;text-align:center;width:180px;outline:none}
+.cert .name{font-size:1.15rem;font-weight:900;color:#173b3f;border-bottom:2px dashed #C09848;display:inline-block;padding:0 8px 4px;min-width:200px;max-width:92%}
+.cert .name input{border:0;background:none;font-family:inherit;font-size:1.1rem;font-weight:900;color:#173b3f;text-align:center;width:14ch;max-width:100%;outline:none;padding:0}
 .cert .name input::placeholder{color:#b9ae94;font-weight:700}
 .seal{width:84px;height:84px;margin:16px auto 6px;border-radius:50%;background:#065D69;border:3px solid #C09848;display:grid;place-items:center;color:#F3D98A;font-weight:900;font-size:1.5rem;box-shadow:0 4px 0 #E4D6B4}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 6px}
@@ -38,10 +38,10 @@ h1{font-size:1.5rem;margin:6px 0 4px;color:#065D69;font-weight:900}
 @media print{
  @page{size:A4;margin:10mm}
  .name input::placeholder{color:transparent}
- body{background:#fff;background-image:none}
+ html body{background:#fff;background-image:none;min-height:0!important;padding:0!important}
  .back,h1,.sub,.printbtn,.foot,.mb-bottomnav{display:none!important}
  .w{padding:0;max-width:none;width:100%}
- .cert{min-height:238mm;display:flex!important;flex-direction:column;justify-content:center;align-items:center;gap:3mm;
+ .cert{min-height:276mm;display:flex!important;flex-direction:column;justify-content:center;align-items:center;gap:3mm;
    padding:16mm 12mm;border-width:4px;border-radius:6mm;box-shadow:none}
  .cert:before{inset:6mm;border-width:3px;border-radius:4mm}
  .cert .kicker{font-size:1rem;padding:2mm 6mm;border-width:3px}
@@ -124,10 +124,16 @@ h1{font-size:1.5rem;margin:6px 0 4px;color:#065D69;font-weight:900}
     }catch(e){ document.getElementById("dateLine").textContent = ar(now.getDate())+"/"+ar(now.getMonth()+1)+"/"+ar(now.getFullYear()); }
     var nm=document.getElementById("nm");
     try{ nm.value=localStorage.getItem("mgn_cert_name")||""; }catch(e){}
+    if(window.__fitName) window.__fitName();
   }
   document.addEventListener("DOMContentLoaded",render);
   var nm=document.getElementById("nm");
-  if(nm) nm.addEventListener("input",function(){ try{ localStorage.setItem("mgn_cert_name",nm.value.slice(0,28)); }catch(e){} });
+  window.__fitName=function(){ if(!nm) return; var n=(nm.value||"").length; nm.style.width=Math.min(Math.max(10,n+2),26)+"ch"; }
+  function fitName(){ window.__fitName(); }
+  if(nm){
+    nm.addEventListener("input",function(){ try{ localStorage.setItem("mgn_cert_name",nm.value.slice(0,28)); }catch(e){} fitName(); });
+    fitName();
+  }
   var pb=document.getElementById("print");
   if(pb) pb.addEventListener("click",function(){ window.print(); });
 })();
