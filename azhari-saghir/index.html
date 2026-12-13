@@ -226,13 +226,22 @@ body:has(.bottomnav)::after{content:"";position:fixed;left:0;right:0;bottom:0;he
 </style><style id="fix13dec">
 /* ملاحظات مستر أحمد ١٣ ديسمبر — شاشة الاختبار على الموبايل */
 @media (max-width:520px){
-  .charcard{width:88px!important;height:88px!important;border-radius:50%!important;box-shadow:inset 0 0 0 3px #FCF6E6,0 6px 14px rgba(35,39,33,.18)!important}
+  .charcard{width:88px!important;height:116px!important;border-radius:50%!important;box-shadow:inset 0 0 0 3px #FCF6E6,0 6px 14px rgba(35,39,33,.18)!important}
   .charcard img{object-position:50% 12%!important}
 }
 body{padding-bottom:calc(64px + 46px)!important;scroll-padding-bottom:120px}
 html{scroll-padding-top:var(--mgn-top,148px)}
 .mute{top:calc(var(--mgn-top,148px) + 8px)!important}
 .mgn-bar .mgn-crumb{font-size:13px!important;line-height:1.7!important}
+</style>
+
+<style id="charfree">
+/* الشخصية واقفة لوحدها: مفيش دايرة ولا إطار ولا خلفية */
+.charcard,.charcard img{border:0!important;background:none!important;box-shadow:none!important;border-radius:0!important}
+.charcard{width:auto!important;height:auto!important;overflow:visible!important;display:flex!important;align-items:flex-end!important;justify-content:center!important}
+.charcard img{width:auto!important;height:124px!important;object-fit:contain!important;object-position:bottom center!important;
+  filter:drop-shadow(0 6px 10px rgba(35,39,33,.18))!important}
+@media (max-width:420px){.charcard img{height:116px!important}}
 </style>
 </head><body>
 <div id="gw"><span aria-label="القسم الحالي: ابتدائي">🎓 ابتدائي (٤–٦)</span><a id="prepBtn" href="#subjects&g=prep1&s=all">🎒 إعدادي أزهر</a><a id="dinBtn" href="sec.html">🕌 ثانوي أزهر</a><a id="mbBtn" href="https://mategenaaraf.github.io/mozakra-belaaba/">📚 باقي المواد</a></div><a id="siteBtn" href="https://mategenaaraf.github.io/site/" aria-label="العودة إلى موقع ماتيجي نعرف">🏠 الموقع</a>
@@ -735,7 +744,7 @@ function arDigits(v){return String(v).replace(/[0-9]/g,function(d){return "٠١�
 const NAVHTML=`<nav class="bottomnav"><button class="" onclick="home()"><span class="ic2"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6.5 10v9h11v-9"/></svg></span>الرئيسية</button><button class="on" onclick="subjects()"><span class="ic2"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.5 5 8.5 4.6 4 4.6v13.2c4.5 0 6.5.4 8 1.9 1.5-1.5 3.5-1.9 8-1.9V4.6c-4.5 0-6.5.4-8 1.9z"/><path d="M12 6.5v13.2"/></svg></span>التعلم</button><button class="" onclick="location.href='/site/cards/games.html'"><span class="ic2"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5h17v9a2 2 0 0 1-2 2H5.5a2 2 0 0 1-2-2z"/><path d="M8 8.5V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2.5"/></svg></span>الأنشطة</button><button class="" onclick="location.href='/site/cards/books.html'"><span class="ic2"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h6.5a2 2 0 0 1 2 2v11a1.6 1.6 0 0 0-1.6-1.6H4z"/><path d="M20 5.5h-6.5a2 2 0 0 0-2 2v11a1.6 1.6 0 0 1 1.6-1.6H20z"/></svg></span>الكتب</button><button class="" onclick="location.href='/site/cards/tools.html'"><span class="ic2"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.5 3.6a5.2 5.2 0 0 0-4.2 8.1L4 19l1 1 7.3-7.3a5.2 5.2 0 0 0 8.1-4.2l-3 3-3-3 3-3z"/></svg></span>الأدوات</button></nav>`;
 function BNAV(){var n=document.querySelector("#app .bottomnav");return n?n.outerHTML:NAVHTML}
 function TMVAL(v){return `<b class="tval"><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8.2"/><path d="M12 9.4V13l2.6 2"/><path d="M9.2 2.4h5.6"/></svg><span id="tmn">${arDigits(v)}</span><span class="tunit">ث</span></b>`}
-function charBox(stage){var k=String(stage||'primary');k=k.indexOf('pri')===0?'primary':(k.indexOf('prep')===0?'prep':'sec');return '<span class="charcard"><img src="/site/assets/identity/char-'+k+'.png" alt="" loading="lazy" decoding="async"></span>'}
+function charBox(stage){var k=String(stage||'primary');k=k.indexOf('pri')===0?'primary':(k.indexOf('prep')===0?'prep':'sec');var u=k==='primary'?'/site/assets/identity/char-primary-cut.png':'/site/assets/identity/char-'+k+'.png';return '<span class="charcard"><img src="'+u+'" alt="" loading="lazy" decoding="async"></span>'}
 function nbPair(s){return String(s).replace(/([0-9\u0660-\u0669])[ \t]+([A-Za-z\u0621-\u064A])(?![A-Za-z\u0621-\u064A\u064B-\u0652])/g,"$1\u00A0$2")}
 function fixMath(){
   document.querySelectorAll(".q,.opt,.src,#mdl").forEach(function(root){
