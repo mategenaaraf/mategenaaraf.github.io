@@ -136,17 +136,26 @@ body.flashbad{animation:flb .45s}@keyframes flb{30%{box-shadow:inset 0 0 90px 30
 .mgn-rel{background:#06361f;border:1px solid #ffffff26;border-radius:16px;padding:14px 12px;margin:26px auto 14px}
 .mgn-rel h3{color:#dff3e7}
 .mgn-rel .r a{background:#0b5d3b;border-color:#ffffff2e;color:#eaf7f0}
+.jhero{background:linear-gradient(140deg,#0a4f34,#11815a 60%,#14a06e);border:2px solid #f2c14e88;border-radius:22px;padding:14px;margin:0 0 12px;color:#fff;box-shadow:0 10px 22px rgba(0,0,0,.28)}
+.jhero h1{margin:2px 0}.jbar{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.jbar span{background:rgba(0,0,0,.28);border:1px solid #ffffff33;border-radius:999px;padding:4px 11px;font-weight:800;font-size:13.5px}
+.sj .pbar{height:10px;border-radius:6px;background:#e3eee6;overflow:hidden;margin-top:8px}
+.sj .pbar i{display:block;height:100%;background:linear-gradient(90deg,#14a06e,#f2c14e);border-radius:6px}
+.sj .pmeta{display:flex;justify-content:space-between;font-size:11.5px;color:#4a6b5c;font-weight:800;margin-top:4px}
+.sj .units button.exam{background:linear-gradient(135deg,#7a1fa2,#c2185b);color:#fff;border-color:#fff3}
+.expl{margin-top:8px;background:#1fae6233;border:2px solid #7dffb0;border-radius:14px;padding:10px 12px;font-size:16.5px;line-height:1.8;text-align:right}
 .mgn-end{background:#06361f;border:1px solid #ffffff26;border-radius:16px;padding:10px;margin:0 auto 26px}
 .mgn-end .navend{margin-top:0}
 </style></head><body>
 <div id="gw"><span aria-label="القسم الحالي: ابتدائي">🎓 ابتدائي (٤–٦)</span><a id="dinBtn" href="sec.html">🕌 ثانوي أزهر</a><a id="mbBtn" href="https://mategenaaraf.github.io/mozakra-belaaba/">📚 باقي المواد</a></div><a id="siteBtn" href="https://mategenaaraf.github.io/site/" aria-label="العودة إلى موقع ماتيجي نعرف">🏠 الموقع</a>
 <div class="crescent"></div><div class="land" id="land"></div><div class="stars"></div><canvas id="cv"></canvas><canvas id="bg" style="position:fixed;inset:0;pointer-events:none;z-index:0"></canvas>
 <main id="app"></main>
-<script src="data.js"></script><script src="rel.js"></script><script src="nz.js"></script><script src="banklist.js"></script>
+<script src="data.js"></script><script src="rel.js"></script><script src="nz.js"></script><script src="journey-core.js"></script><script src="banklist.js"></script>
 <script>
 const $=s=>document.querySelector(s),app=$("#app");
 const S=JSON.parse(localStorage.getItem("az4")||"null")||{seen:{},stars:0,streak:0,best:0,played:0,rounds:0};S.grade=S.grade||4;S.mute=!!S.mute;
 const save=()=>localStorage.setItem("az4",JSON.stringify(S));
+S.bp=S.bp||{};try{if(window.JourneyCore&&JourneyCore.migrateLegacy(localStorage,S).migrated)save();}catch(e){}
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const WAQF=/^[ۖۗۚۛۘۙۜ]+$/;
 const words=t=>t.split(" ").reduce((r,w)=>{WAQF.test(w)&&r.length?r[r.length-1]+=" "+w:r.push(w);return r},[]);
@@ -336,7 +345,7 @@ function home(){
  <button class="big" onclick="start('q1')">📖 القرآن، الترم الأول</button><button class="big" onclick="start('q2')">📖 القرآن، الترم الثاني</button><button class="big" onclick="start('quran')">📖 القرآن، المقرر كله</button><div class="warn" style="margin:6px 0">حسب شهور المنهج الرسمي 2026/2027</div>${P.map(p=>`<button class="big" onclick="start('${p.id}')">🗓️ ${p.t}</button>`).join("")}
  ${isn?`<button class="big" onclick="start('islamic')">🕌 التربية الإسلامية</button><button class="big" onclick="start('mix')">🎲 جولة مشكلة</button>`:`<div class="warn">التربية الإسلامية لهذا الصف قيد الإعداد.</div>`}
  ${nzn?`<button class="big" onclick="start('nz')">🏛️ نماذج الأزهر الاسترشادية (${nzn})</button>`:""}
- <button class="big" onclick="openMaterials()">📚 مواد المذاكرة (رياضيات، علوم، دراسات، فقه…)</button><button class="big" onclick="exams()">📝 الامتحانات الشهرية</button>
+ <button class="big" onclick="openMaterials()">📚 كل المواد في رحلتي (عربي، رياضيات، علوم، دراسات، إنجليزي…)</button><button class="big" onclick="exams()">📝 الامتحانات الشهرية</button>
  <button class="big" id="inst" onclick="deferred&&deferred.prompt()">📲 ثبّت اللعبة على الموبايل</button>
  <div class="warn"><b>نسخة تجريبية صدقة جارية، وتحتاج إلى مراجعة معلم.</b> تطبيق تعليمي غير رسمي للتدريب، وليس فتوى ولا بديلا عن كتابك ومعلمك. بنك القرآن للصف ${GN[g]}: ${qn} سؤال من مقرر الأزهر الرسمي 2026/2027 (نص الآيات من api.quran.com). أسئلة التربية الدينية (${isn}) من كتاب التربية الدينية المدرسي، ومصدر كل سؤال مكتوب تحته ${isOff?"(بعضها من نموذج رسمي)":"(من الكتاب: الدرس والصفحات)"}. تحقق من المصدر دائما، وأخبرنا بأي ملاحظة.${nzn?` ومعها ${nzn} سؤالًا من نماذج الأزهر الاسترشادية الرسمية 2026/2027 (شهري أكتوبر ونوفمبر والفصل الأول).`:""}</div>
  <div class="ref">أسئلتك لا تتكرر حتى ينتهي البنك. الأسئلة والاختيارات بترتيب عشوائي.</div>`;
@@ -361,7 +370,7 @@ const EXI=e=>EX().find(x=>x.id===e);
 const rating=p=>p>=90?"ممتاز":p>=80?"جيد جدا":p>=65?"جيد":p>=50?"مقبول":"يحتاج مراجعة";
 const starsOf=p=>p>=90?3:p>=75?2:p>=50?1:0;
 function exBar(){const ex=EXI(R.exid);return `<div class="exh">📝 ${ex.t}</div><div class="tmw" id="tmw"><div class="tb"><i id="tbi"></i></div><b id="tmn">${exLimit(S.grade)}</b></div>`}
-function startTimer(onEnd){const L=exLimit(S.grade)*1000,t0=Date.now();R.tv=setInterval(()=>{const left=Math.max(0,L-(Date.now()-t0)),i=$("#tbi"),n=$("#tmn"),w=$("#tmw");if(!i){clearInterval(R.tv);return}i.style.width=left/L*100+"%";n.textContent=Math.ceil(left/1000);const low=left<=10000;w.classList.toggle("low",low);if(left<=0){clearInterval(R.tv);R.tv=0;onEnd()}},100)}
+function startTimer(onEnd,lim){const L=(lim||exLimit(S.grade))*1000,t0=Date.now();R.tv=setInterval(()=>{const left=Math.max(0,L-(Date.now()-t0)),i=$("#tbi"),n=$("#tmn"),w=$("#tmw");if(!i){clearInterval(R.tv);return}i.style.width=left/L*100+"%";n.textContent=Math.ceil(left/1000);const low=left<=10000;w.classList.toggle("low",low);if(left<=0){clearInterval(R.tv);R.tv=0;onEnd()}},100)}
 function exams(){
  const g=S.grade;theme();
  app.innerHTML=`<h1>📝 الامتحانات الشهرية</h1><div class="sub">الصف ${GN[g]} الابتدائي · ${NQ} سؤالا من منهج الشهر فقط · ${exLimit(g)} ثانية لكل سؤال</div>
@@ -400,7 +409,8 @@ function progress(){
  const done=EX().map(ex=>exStats(g,ex)).filter(Boolean);
  const avg=done.length?Math.round(done.reduce((a,b)=>a+b.best/b.n*100,0)/done.length):0;
  app.innerHTML=`<h1>📈 تقدمي</h1><div class="sub">الصف ${GN[g]} الابتدائي · أفضل نتيجة في كل امتحان</div><div class="card">${rows}<div style="text-align:center;margin-top:10px"><span class="chip">امتحانات مجرَّبة ${done.length}/${EXAMS.length}</span><span class="chip">المتوسط ${avg}% · ${done.length?rating(avg):"-"}</span></div></div>
- <div class="row"><button class="big m2" onclick="exams()">الامتحانات</button><button class="big" onclick="home()">الرئيسية</button></div>`;
+ <div class="row"><button class="big m2" onclick="exams()">الامتحانات</button><button class="big" onclick="home()">الرئيسية</button></div>
+ ${bankProgressHTML()}`;
  muteBtn();setTimeout(()=>document.querySelectorAll(".pg .b i[data-w]").forEach(i=>i.style.width=i.dataset.w+"%"),80)
 }
 function certCanvas(ex,st){
@@ -425,6 +435,12 @@ function certificate(id){
  const draw=()=>{const u=certCanvas(ex,st).toDataURL("image/png");$("#ci").src=u;$("#cdl").href=u};
  app.innerHTML=`<h1>🎓 الشهادة</h1><input class="nm" id="nm" placeholder="اكتب اسم الطالب" value="${(S.name||"").replace(/"/g,"")}"><img class="cert" id="ci" alt="الشهادة"><div class="row"><a class="big m3" id="cdl" download="شهادة.png" style="text-decoration:none;text-align:center">💾 حفظ الصورة</a><button class="big" onclick="exams()">رجوع</button></div><div class="ref">اضغط مطولا على الصورة لحفظها أو مشاركتها</div>`;
  draw();$("#nm").oninput=e=>{S.name=e.target.value.slice(0,40);save();draw()};boom(120);sfx("win");muteBtn();
+}
+function bankProgressHTML(){
+ const rows=(window.MGN||[]).filter(m=>S.bp[m.id]&&(S.bp[m.id].played||Object.keys(S.bp[m.id].seen||{}).length)).map(m=>{
+  const pr=JourneyCore.bankProgress(S.bp[m.id],m.n);
+  return `<div class="pg"><span class="n">${m.subject} · ${m.unit}</span><span class="b"><i data-w="${pr.pct}"></i></span><span class="v">${pr.pct}%${pr.stars?" "+"★".repeat(pr.stars):""}</span></div>`}).join("");
+ return rows?`<h1 style="font-size:22px">📚 تقدّمي في المواد</h1><div class="card">${rows}</div><button class="big" onclick="openMaterials()">📚 كل المواد</button>`:"";
 }
 function setGrade(x){S.grade=x;save();home()}
 let R;
@@ -455,10 +471,10 @@ function setBankGrade(g){ S.bg=g; save(); subjects(); }
 const SHAR=["القرآن","التفسير","الحديث","التوحيد","الفقه","الميراث","النحو","الصرف","البلاغة","المنطق"];
 const SIC={"القرآن":"📖","التربية الدينية":"🕌","نماذج الأزهر":"🏛️","التفسير":"📚","الحديث":"📜","التوحيد":"☝️","الفقه":"⚖️","الميراث":"🧮","النحو":"✒️","الصرف":"📝","البلاغة":"🎨","المنطق":"🧠","الرياضيات":"➗","العلوم":"🔬","الدراسات الاجتماعية":"🗺️","اللغة العربية":"🗣️","اللغة الإنجليزية":"🌐","الأدب":"📕","القراءة":"📗"};
 const isShar=sub=>SHAR.indexOf(sub)>-1;
-function bankSec(){return S.bsec==="gen"?"gen":(S.bsec==="shar"?"shar":null);}
+function bankSec(){return S.bsec==="gen"?"gen":(S.bsec==="shar"?"shar":(S.bsec==="all"?"all":null));}
 function setBankSec(t){S.bsec=t;save();subjects();}
 function backToSec(){S.bsec=null;save();subjects();}
-function openMaterials(){S.bsec=null;save();subjects();}
+function openMaterials(){S.bsec='all';save();subjects();}
 function bankStats(sec){
   const xs=(window.MGN||[]).filter(m=>sec==="shar"?isShar(m.subject):!isShar(m.subject));
   const subs=new Set(xs.map(m=>m.subject)); let q=xs.reduce((a,m)=>a+(m.n||0),0);
@@ -484,10 +500,10 @@ function subjects(){
   theme();
   const sec=bankSec();
   if(!sec){return sections();}
-  const secAll=(window.MGN||[]).filter(m=>sec==="shar"?isShar(m.subject):!isShar(m.subject));
-  const natAll={}; if(sec==="shar")NATGRADES.forEach(function(gk){natAll[gk[0]]=natUnits(gk[0])});
+  const secAll=(window.MGN||[]).filter(m=>sec==="all"?true:(sec==="shar"?isShar(m.subject):!isShar(m.subject)));
+  const natAll={}; if(sec==="shar"||sec==="all")NATGRADES.forEach(function(gk){natAll[gk[0]]=natUnits(gk[0])});
   const avail=ORDERG.filter(function(gk){
-    if(sec==="shar"&&natAll[gk[0]]&&natAll[gk[0]].length)return true;
+    if((sec==="shar"||sec==="all")&&natAll[gk[0]]&&natAll[gk[0]].length)return true;
     return secAll.some(function(m){return String(m.grade)===String(gk[0])});
   });
   let g=bankGrade();
@@ -502,16 +518,22 @@ function subjects(){
     const two=arr.some(x=>x.scope==="azhar")&&arr.some(x=>x.scope==="ministry");
     const sc=arr.length?(arr.some(x=>x.scope==="shared")?"shared":(two?"both":arr[0].scope)):"azhar";
     const nu=nats.map(x=>`<button onclick="startNative('${x.sec}','${g}')"><span>${x.t}</span><i>${x.n} سؤال</i></button>`).join("");
-    const units=nu+arr.map(m=>`<button onclick="openBank('${m.id}')"><span>${m.unit}</span><i>${m.n} سؤال${two?(" · "+(m.scope==="azhar"?"أزهرى":"وزارة")):""}</i></button>`).join("");
-    return `<div class="sj"><b><span class="sic">${SIC[sub]||"📘"}</span>${sub}</b><div class="units">${units}</div><span class="tag ${sc}">${sc==="shared"?"مشتركة":sc==="both"?"مسارين":sc==="azhar"?"أزهرى":"وزارة"}</span></div>`;
+    const units=nu+arr.map(m=>{const pr=JourneyCore.bankProgress(S.bp[m.id],m.n);
+      return `<button onclick="openBank('${m.id}')"><span>▶ ${m.unit}</span><i>${m.n} سؤال${two?(" · "+(m.scope==="azhar"?"أزهرى":"وزارة")):""}${pr.stars?" · "+"★".repeat(pr.stars):""}</i></button>`
+      +`<button class="exam" onclick="openBankExam('${m.id}')"><span>📝 امتحان ${m.unit} (٢٠ سؤالًا)</span><i>${pr.examBest!=null?"أفضل "+pr.examBest+"%":"بمؤقّت وشهادة"}</i></button>`;}).join("");
+    const tot=arr.reduce((a,m)=>a+m.n,0), seen=arr.reduce((a,m)=>a+JourneyCore.bankProgress(S.bp[m.id],m.n).seen,0);
+    const pct=tot?Math.min(100,Math.round(seen/tot*100)):0;
+    const st=arr.reduce((a,m)=>a+((S.bp[m.id]||{}).stars||0),0);
+    return `<div class="sj"><b><span class="sic">${SIC[sub]||"📘"}</span>${sub}</b><div class="units">${units}</div>${tot?`<div class="pbar"><i style="width:${pct}%"></i></div><div class="pmeta"><span>تقدّمك ${pct}%</span><span>${st?"★".repeat(Math.min(st,5))+" ":""}${seen}/${tot} سؤال</span></div>`:""}<span class="tag ${sc}">${sc==="shared"?"مشتركة":sc==="both"?"مسارين":sc==="azhar"?"أزهرى":"وزارة"}</span></div>`;
   }).join("");
-  const nm=sec==="shar"?"رحلة الأزهري الصغير":"مذاكرة بلعبة";
+  const nm=sec==="gen"?"مذاكرة بلعبة":"رحلة الأزهري الصغير";
   const empty=sec==="shar"
     ? '<div class="warn">مفيش محتوى شرعي لده الصف.</div>'
     : '<div class="warn">مفيش مواد عامة لده الصف.</div>';
-  app.innerHTML=`<button class="back" onclick="backToSec()">› ${nm}</button><h1>${sec==="shar"?"📖":"🎯"} ${nm}</h1><div class="sub">اختار صفك، وبعدها مادتك. كل مادة بنفس شكل الجولة والنقاط.</div>
+  app.innerHTML=`<div class="jhero"><h1>🌙 رحلة الأزهري الصغير</h1><div class="sub" style="color:#dff3e7">كل موادك في رحلة واحدة: جولات وامتحانات وشهادات</div><div class="jbar"><span>⭐ ${S.stars} نجمة</span><span>🏆 ${S.xp||0} نقطة · ${lvl(S.xp||0)}</span><span>🔥 أفضل سلسلة ${S.best}</span><span>${S.rounds} جولة</span></div></div>
+   <div class="sub">اختار صفك، وبعدها مادتك. كل مادة بنفس شكل الجولة والنقاط.</div>
    <div class="bgsel">${avail.map(([k,l])=>`<button class="${String(k)===String(g)?"on":""}" onclick="setBankGrade('${k}')">${l}</button>`).join("")}</div>
-   <div class="subjgrid one">${cards||empty}</div>
+   <div class="subjgrid">${cards||empty}</div>
    <div class="warn">نسخة تجريبية — الأسئلة تحتاج مراجعة معلم أو شيخ قبل الاستخدام. راجع دائمًا كتابك.</div>
    <button class="big" onclick="home()">🏠 الرئيسية</button>`;
 }
@@ -545,17 +567,81 @@ function fixMath(){
     nodes.forEach(function(n){var t=ltrMath(n.nodeValue);if(t!==n.nodeValue)n.nodeValue=t;});
   });
 }
+function bankRec(id){return S.bp[id]=S.bp[id]||{seen:{},stars:0,best:0,played:0}}
+function drawBank(id,n){
+  const b=(window.MGNB||{})[id];if(!b)return null;
+  const rec=bankRec(id);
+  const idx=JourneyCore.pickUnseen(b.levels,rec,n,shuf);
+  const qs=idx.map(i=>{const q=JourneyCore.adaptQuestion(b.levels[i],b,shuf);if(q)q.bidx=i;return q}).filter(Boolean);
+  return {b:b,rec:rec,qs:qs};
+}
 function startBank(id){
-  const b=(window.MGNB||{})[id];
-  if(!b){app.innerHTML='<div class="warn">البنك مش موجود.</div>';return;}
-  const qs=shuf(b.levels).slice(0,10).map(q=>{
-    const opts=shuf([q.c].concat(q.w));
-    return {q:q.q,opts:opts,ans:opts.indexOf(q.c),kind:"mcq",off:false,
-            src:cleanSrc(q.n),
-            book:{sub:b.subject,unit:b.unit,pg:q.p||""}};
-  });
-  R={qs:qs,i:0,ok:0,streak:0,sec:"bank:"+id};
+  const d=drawBank(id,10);
+  if(!d){app.innerHTML='<div class="warn">البنك مش موجود.</div>';return;}
+  R={qs:d.qs,i:0,ok:0,streak:0,sec:"bank:"+id,bank:id,timer:45,t0:Date.now()};
   sfx("start"); show();
+}
+function openBankExam(id){
+  if((window.MGNB||{})[id]) return startBankExam(id);
+  app.innerHTML='<div class="warn">بيتحمّل…</div>';
+  const sc=document.createElement("script");
+  sc.src="../banks/"+id+".js";
+  sc.onload=()=>startBankExam(id);
+  sc.onerror=()=>{app.innerHTML='<div class="warn">تعذّر تحميل المادة. جرّب تاني.</div><button class="big" onclick="subjects()">رجوع</button>'};
+  document.head.appendChild(sc);
+}
+function startBankExam(id){
+  const d=drawBank(id,20);
+  if(!d||d.qs.length<10){app.innerHTML='<div class="warn">البنك قليل.</div><button class="big" onclick="subjects()">رجوع</button>';return;}
+  R={qs:d.qs,i:0,ok:0,streak:0,sec:"bankexam:"+id,bank:id,bexam:1,timer:45,t0:Date.now(),res:[]};
+  let n=3;app.innerHTML=`<h1>📝 امتحان ${d.b.subject}</h1><div class="sub">${d.b.unit} · ${d.qs.length} سؤالًا · ٤٥ ثانية لكل سؤال</div><div class="cd" id="cd">3</div>`;sfx("start");
+  const iv=setInterval(()=>{n--;const c=$("#cd");if(!c){clearInterval(iv);return}if(n<=0){clearInterval(iv);boom(80);show();return}c.textContent=n;c.style.animation="none";void c.offsetWidth;c.style.animation="";sfx("good")},900);
+}
+function endBank(){
+  const id=R.bank,rec=bankRec(id),n=R.qs.length,sc=R.ok,p=Math.round(sc/n*100),st=JourneyCore.starsOfPct(p);
+  R.qs.forEach(q=>{if(q.bidx!=null)rec.seen[q.bidx]=1});
+  rec.played++;rec.best=Math.max(rec.best,sc);
+  if(R.bexam){
+    const prev=rec.exam,newBest=!prev||sc>prev.best;
+    rec.exam={best:Math.max(prev?prev.best:0,sc),n:n,h:((prev&&prev.h)||[]).concat([{d:Date.now(),s:sc,n:n,p:p}]).slice(-20)};
+    rec.stars=Math.max(rec.stars,st);S.stars+=st;S.rounds++;S.xp=(S.xp||0)+sc*5;save();
+    if(st>=2){boom(280);banner(st===3?"🏆 مبروك!":"👏 أحسنت!")}sfx(st===3?"win":st>=1?"okend":"tryagain");
+    const b=(window.MGNB||{})[id]||{};
+    app.innerHTML=`<h1>📝 امتحان ${b.subject||""}</h1><div class="sub">${b.unit||""}</div><div class="card"><div class="rate">${rating(p)}</div><div class="stars3">${[1,2,3].map(i=>`<span style="animation-delay:${i*.3}s">${i<=st?"★":"☆"}</span>`).join("")}</div><div class="cnt shine" dir="ltr">${sc} / ${n}</div><div style="text-align:center">${newBest&&prev?`<span class="newrec">🎉 رقم قياسي جديد</span><br>`:""}<span class="chip">أفضل نتيجة ${Math.round(rec.exam.best/n*100)}%</span><span class="chip">محاولات ${rec.exam.h.length}</span></div></div>
+    <div class="row">${p>=50?`<button class="big m3" onclick="bankCertificate('${id}')">🎓 الشهادة</button>`:""}<button class="big m1" onclick="startBankExam('${id}')">🔁 امتحان بأسئلة جديدة</button></div>
+    <button class="big share" onclick="shareAZ('e',${sc},${n})">شارك نتيجتك</button>
+    <div class="row"><button class="big m2" onclick="subjects()">📚 المواد</button><button class="big" onclick="home()">الرئيسية</button></div>`;
+    return;
+  }
+  rec.stars=Math.max(rec.stars,st);S.stars+=st;S.rounds++;save();
+  if(st>=2){boom(260);banner(st===3?"🏆 بطل!":"👏 أحسنت!")}sfx(st===3?"win":st>=1?"okend":"tryagain");
+  app.innerHTML=`<h1>${st===3?"🏆 ممتاز!":st?"👏 أحسنت!":"💪 كمّل وهتتحسن"}</h1><div class="card"><div class="stars3">${[1,2,3].map(i=>`<span style="animation-delay:${i*.3}s">${i<=st?"★":"☆"}</span>`).join("")}</div><div class="cnt shine" dir="ltr">${sc} / ${n}</div></div><div class="lvl">${lvl(S.xp||0)} · ${S.xp||0} نقطة</div>
+  <button class="big share" onclick="shareAZ('r',${sc},${n})">شارك نتيجتك</button>
+  <div class="row"><button class="big" onclick="startBank('${id}')">جولة جديدة</button><button class="big" onclick="subjects()">📚 المواد</button></div>`;
+}
+function bankCertificate(id){
+  const b=(window.MGNB||{})[id],rec=bankRec(id);if(!b||!rec.exam)return;theme();
+  const draw=()=>{
+    const c=document.createElement("canvas");c.width=900;c.height=640;const x=c.getContext("2d");
+    const p=Math.round(rec.exam.best/rec.exam.n*100),last=rec.exam.h[rec.exam.h.length-1];
+    const gr=x.createLinearGradient(0,0,900,640);gr.addColorStop(0,"#fffaf0");gr.addColorStop(1,"#f3e6c4");x.fillStyle=gr;x.fillRect(0,0,900,640);
+    x.strokeStyle="#b8860b";x.lineWidth=10;x.strokeRect(18,18,864,604);x.strokeStyle="#0b5d3b";x.lineWidth=3;x.strokeRect(34,34,832,572);
+    x.direction="rtl";x.textAlign="center";const F=n=>`${n}px "Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif`;
+    x.fillStyle="#0b5d3b";x.font="bold "+F(26);x.fillText("رحلة الأزهري الصغير",450,90);
+    x.fillStyle="#b8860b";x.font="bold "+F(58);x.fillText("شهادة تقدير",450,170);
+    x.fillStyle="#333";x.font=F(26);x.fillText("تُمنح هذه الشهادة للطالب / الطالبة",450,230);
+    x.fillStyle="#0b5d3b";x.font="bold "+F(48);x.fillText(S.name||"..............................",450,300);
+    x.fillStyle="#333";x.font=F(26);x.fillText(`لاجتيازه امتحان ${b.subject} — ${b.unit}`,450,360);
+    x.fillText(`الصف ${GN[Number(b.grade)]||b.grade} الابتدائي`,450,400);
+    x.fillStyle="#b8860b";x.font="bold "+F(34);x.fillText(`النتيجة ${rec.exam.best} / ${rec.exam.n} (${p}%) · تقدير ${rating(p)}`,450,460);
+    const star=(cx,cy,r,on)=>{x.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;x.lineTo(cx+rr*Math.cos(a),cy+rr*Math.sin(a))}x.closePath();x.fillStyle=on?"#f2b705":"#ddd";x.fill();x.strokeStyle="#b8860b";x.lineWidth=2;x.stroke()};
+    const ns=JourneyCore.starsOfPct(p);[0,1,2].forEach(i=>star(390+i*60,505,24,i<ns));
+    x.fillStyle="#555";x.font=F(20);const d=new Date(last.d);x.fillText(`${d.getDate()} ${MN[d.getMonth()]} ${d.getFullYear()}`,450,566);
+    x.fillStyle="#888";x.font=F(15);x.fillText("شهادة تدريبية من تطبيق تعليمي، وليست وثيقة رسمية",450,598);
+    const u=c.toDataURL("image/png");$("#ci").src=u;$("#cdl").href=u;
+  };
+  app.innerHTML=`<h1>🎓 الشهادة</h1><input class="nm" id="nm" placeholder="اكتب اسم الطالب" value="${(S.name||"").replace(/"/g,"")}"><img class="cert" id="ci" alt="الشهادة"><div class="row"><a class="big m3" id="cdl" download="شهادة.png" style="text-decoration:none;text-align:center">💾 حفظ الصورة</a><button class="big" onclick="subjects()">رجوع</button></div><div class="ref">اضغط مطولا على الصورة لحفظها أو مشاركتها</div>`;
+  draw();$("#nm").oninput=e=>{S.name=e.target.value.slice(0,40);save();draw()};boom(120);sfx("win");muteBtn();
 }
 
 function start(sec){sfx("start");const qs=pick(sec,10);if(!qs.length)return;R={qs,i:0,ok:0,streak:0,sec};show()}
@@ -574,7 +660,7 @@ function show(){
  const isText=["blank","verse","half"].includes(q.kind);
  const order=q.kind==="tf"?opts.map((o,i)=>i):shuf(opts.map((o,i)=>i));
  const srcHTML=`<div class="src ${q.off?"":"unoff"}">${q.off?"✔ رسمي":((q.src||"").indexOf("من الكتاب")===0?"📖":"⚠ غير رسمي")} · ${(q.src||"").replace(/ص (\d+(?:-\d+)?)/g,'ص <bdi dir="ltr">$1</bdi>')}</div>`;
- app.innerHTML=`${R.ex?exBar():""}${tagHTML}<div class="card"><div class="stat"><div>سؤال ${R.i+1}/${R.qs.length}</div><div>${R.streak>=3?`<span class="fire">🔥</span>`:"🔥"} ${R.streak}</div><div>⭐ ${R.ok}</div></div><div class="bar"><i style="width:${R.i/R.qs.length*100}%"></i></div>${body}
+ app.innerHTML=`${R.ex?exBar():(R.timer?`<div class="tmw" id="tmw"><div class="tb"><i id="tbi"></i></div><b id="tmn">${R.timer}</b></div>`:"")}${tagHTML}<div class="card"><div class="stat"><div>سؤال ${R.i+1}/${R.qs.length}</div><div>${R.streak>=3?`<span class="fire">🔥</span>`:"🔥"} ${R.streak}</div><div>⭐ ${R.ok}</div></div><div class="bar"><i style="width:${R.i/R.qs.length*100}%"></i></div>${body}
  <div id="opts">${order.map(i=>`<button class="opt ${isText?"ayah":""}" data-i="${i}">${opts[i]}</button>`).join("")}</div><div class="fb" id="fb"></div>${srcHTML}</div>`;
  fixMath();
  (()=>{const q0=document.querySelector(".q"),len=q0.textContent.length;q0.style.fontSize=(len<50?34:len<90?30:len<140?26:len<200?23:20)+"px";
@@ -589,11 +675,12 @@ function show(){
   if(!ok&&q.kind!=="open")document.querySelector(`.opt[data-i="${correct}"]`).classList.add("ok");
   const rc=(b||document.querySelector(`.opt[data-i="${correct}"]`)).getBoundingClientRect();if(b)flash(ok);if(ok){const pts=10+Math.min(R.streak,5)*2;S.xp=(S.xp||0)+pts;floatTxt("+"+pts,rc.left+rc.width/2-20,rc.top);burstAt(rc.left+rc.width/2,rc.top+rc.height/2,70);R.ok++;R.streak++;S.streak=R.streak;S.best=Math.max(S.best,R.streak);(R.streak%3===0?(sfx("streak"),vib(30)):good());if(R.streak%3===0){boom(160);banner(`🔥 سلسلة ${R.streak}`);$("#fb").textContent=PRAISE[R.streak%5]}else $("#fb").textContent="✅ "+PRAISE[R.ok%5]}
   else{R.streak=0;bad();$("#fb").textContent=b?"❌ حاول مرة تانية في الجولة الجاية. الصح باللون الأخضر.":"⏰ انتهى الوقت. الصح باللون الأخضر."}
-  setTimeout(()=>{R.i++;R.i<R.qs.length?show():end()},1500);
+  if(q.expl)$("#fb").insertAdjacentHTML("afterend",`<div class="expl">💡 ${q.expl}</div>`);
+  setTimeout(()=>{R.i++;R.i<R.qs.length?show():end()},q.expl?3200:1500);
  };
  if(q.kind==="open"){const ob=document.querySelector(".opt");ob.onclick=()=>{$("#mdl").style.display="block";$("#opts").innerHTML=`<button class="opt" data-i="0">✅ عرفتها</button><button class="opt" data-i="1">❌ لم أعرفها</button>`;document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(b,+b.dataset.i))}}
  else document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(b,+b.dataset.i));
- if(R.ex){startTimer(()=>answer(null,-1))}
+ if(R.ex||R.timer){startTimer(()=>answer(null,-1),R.timer)}
 }
 /* مشاركة النتيجة: اسم اللعبة والرابط فقط */
 function shareAZ(k,a,b){
@@ -603,6 +690,7 @@ function shareAZ(k,a,b){
   else{window.open('https://wa.me/?text='+encodeURIComponent(msg+' '+url),'_blank','noopener')}
 }
 function end(){
+ if(R.bank)return endBank();
  if(R.ex)return endExam();
  const n=R.qs.length,r=R.ok/n,st=r>=.9?3:r>=.6?2:r>=.3?1:0;S.stars+=st;S.rounds++;save();if(st>=2){boom(260);banner(st===3?"🏆 بطل!":"👏 أحسنت!")}sfx(st===3?"win":st>=1?"okend":"tryagain");
  setTimeout(()=>{const c=$("#cn");c&&countUp(c,R.ok)},0);app.innerHTML=`<h1>${st===3?"🏆 ممتاز!":st?"👏 أحسنت!":"💪 كمّل وهتتحسن"}</h1><div class="card"><div class="stars3">${[1,2,3].map(i=>`<span style="animation-delay:${i*.3}s">${i<=st?"★":"☆"}</span>`).join("")}</div><div class="cnt shine" dir="ltr"><span id="cn">0</span> / ${n}</div></div><div class="lvl">${lvl(S.xp||0)} · ${S.xp||0} نقطة</div>
