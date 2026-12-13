@@ -56,3 +56,6 @@ html[data-theme="dark"] .list .row .ic{color:var(--pm-gold2)}
 .pm-nav a.pm-on{color:var(--pm-teal);background:rgba(217,164,65,.18);font-weight:700}
 html[data-theme="dark"] .pm-nav a.pm-on{color:var(--pm-gold2)}
 @media(prefers-reduced-motion:reduce){.tile,.list .row,.pm-search .pm-go,.pm-nav a{transition:none}}
+/* إصلاح إعادة مراجعة ريبو: مسافة علوية إضافية ~56px فلا يغطي زر الوضع عنوان الهيرو (390/320) */
+@media(max-width:480px){.hero{padding-top:90px!important}#mbThemeBtn.mb-hero{top:12px!important;left:12px!important}}
+@media(max-width:340px){.hero{padding-top:90px!important}#mbThemeBtn.mb-hero{width:34px;height:34px}}
