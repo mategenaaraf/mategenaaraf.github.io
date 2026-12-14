@@ -304,3 +304,11 @@
 
 /* صفحات المواد: شخصية رحلة الأزهري حسب العمر في كل صفحة ومادة */
 (function(){var p=location.pathname;if(/^\/(mozakra-belaaba|azhari-saghir|sec3)\//.test(p)){var s=document.createElement('script');s.src='/site/journey-subjects.js?v=3';s.defer=true;document.head.appendChild(s);}})();
+
+/* اكتشاف ومشاركة: canonical وOpen Graph وزر مشاركة لكل صفحة */
+(function(){try{var u=location.origin+location.pathname;function meta(a,b,c){if(document.querySelector('meta['+a+'="'+b+'"]'))return;var m=document.createElement('meta');m.setAttribute(a,b);m.content=c;document.head.appendChild(m)}
+if(!document.querySelector('link[rel="canonical"]')){var l=document.createElement('link');l.rel='canonical';l.href=u;document.head.appendChild(l)}
+var d=(document.querySelector('meta[name="description"]')||{}).content||'ماتيجي نعرف — منصة تعليمية مجانية';
+meta('property','og:url',u);meta('property','og:title',document.title);meta('property','og:description',d);meta('property','og:image','https://mategenaaraf.github.io/site/og.png');meta('name','twitter:card','summary_large_image');
+if(location.pathname!=='/site/'&&!document.querySelector('.mgn-share')){var b=document.createElement('button');b.className='mgn-share';b.type='button';b.textContent='شارك';b.setAttribute('aria-label','مشاركة هذه الصفحة');b.style.cssText='position:fixed;top:calc(10px + env(safe-area-inset-top,0px));inset-inline-end:10px;z-index:99991;background:#fffaf0;color:#065d69;border:1.5px solid #d9c48f;border-radius:999px;padding:7px 13px;font-family:Cairo,system-ui,sans-serif;font-size:13px;font-weight:900;cursor:pointer;box-shadow:0 8px 20px rgba(4,63,73,.22)';
+b.onclick=function(){var data={title:document.title,text:d,url:u};if(navigator.share)navigator.share(data).catch(function(){});else if(navigator.clipboard){navigator.clipboard.writeText(u);b.textContent='اتنسخ الرابط';setTimeout(function(){b.textContent='شارك'},1800)}};document.body.appendChild(b)}}catch(e){}})();

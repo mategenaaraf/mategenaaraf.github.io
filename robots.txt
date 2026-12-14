@@ -1,3 +1,8 @@
 User-agent: *
 Allow: /
+Disallow: /continue-preview/
+Disallow: /install-preview/
+Disallow: /four-houses-preview/
+Disallow: /site/preview/
+
 Sitemap: https://mategenaaraf.github.io/sitemap.xml
