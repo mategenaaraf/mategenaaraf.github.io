@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>جواز سفر المعرفة | ماتيجي نعرف</title>
+<link rel="stylesheet" href="/site/theme.css">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{font-family:Cairo,sans-serif;background:#f7f0e4;color:#17352c;margin:0;padding:16px}
+.wrap{max-width:760px;margin:auto}.hero{background:linear-gradient(135deg,#0d4a3a,#082d24);color:#fff;border-radius:24px;padding:26px;text-align:center}
+.hero h1{color:#f2c14e;margin:0 0 8px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:16px 0}
+.stamp{background:#fff;border:2px dashed #c9a227;border-radius:20px;padding:18px;text-align:center;box-shadow:0 4px 14px #0001}
+.stamp .ic{font-size:2.2rem}.stamp b{display:block;font-size:1.1rem;margin:6px 0}.bar{height:9px;background:#eadfc8;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#0d7a5f,#f2c14e)}
+a{color:#0d6b52;font-weight:800}input,button{font:inherit;border-radius:12px;padding:10px 14px}input{border:2px solid #c9a227;width:min(320px,90%)}
+button{background:#0d4a3a;color:#fff;border:0;font-weight:800;cursor:pointer}
+.cert{background:#fffdf4;border:6px double #c9a227;border-radius:8px;padding:30px;text-align:center;margin:18px 0}
+.cert h2{color:#0d4a3a}.note{font-size:.88rem;color:#5b6b64;text-align:center}
+@media print{body{background:#fff}.noprint{display:none}.cert{margin:0}}
+</style></head><body><div class="wrap">
+<header class="hero"><h1>🛂 جواز سفر المعرفة</h1><p>أختام تقدمك في الكتب والألعاب والقصص والمواد — محفوظة على جهازك فقط، دون تسجيل.</p></header>
+<main id="stamps" class="grid" aria-live="polite"></main>
+<section class="cert" id="cert"><h2>🏆 شهادة تقدير</h2>
+<p>تشهد ماتيجي نعرف أن البطل/ة</p><p><b id="certName">………………</b></p>
+<p id="certText">واصل رحلته في طلب العلم وجمع أختام المعرفة.</p><p id="certDate"></p></section>
+<p class="noprint" style="text-align:center"><input id="name" placeholder="اكتب اسمك للشهادة" aria-label="اسمك للشهادة">
+<button id="print" type="button">اطبع الشهادة</button></p>
+<p class="note">الجواز يقرأ تقدمك الحالي فقط ولا يغيّره. إن لم يظهر ختم، ابدأ من قسمه وسيظهر هنا.</p>
+<p style="text-align:center"><a href="/site/">رجوع للموقع</a></p></div>
+<script>
+(function(){'use strict';
+function get(k){try{var r=localStorage.getItem(k);return r?JSON.parse(r):null}catch(e){return null}}
+function ar(n){return String(n).replace(/[0-9]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'[+c]})}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+var stamps=[];
+var naw=get('nawawi_done');var nawN=Array.isArray(naw)?naw.length:0;
+stamps.push({ic:'📖',t:'الأربعون النووية',d:'حفظت '+ar(nawN)+' من ٤٢ حديثاً',pct:nawN/42*100,href:'/site/nawawi.html',go:'أكمل الحفظ'});
+var az=get('az4')||{};
+stamps.push({ic:'🌟',t:'رحلة الأزهري الصغير',d:ar(az.stars||0)+' نجمة · أفضل سلسلة '+ar(az.best||0)+' · '+ar(az.rounds||0)+' جولة',pct:Math.min(100,(az.stars||0)),href:'/azhari-saghir/',go:'العب الرحلة'});
+var daily=get('mbdaily:v1')||{};
+stamps.push({ic:'❓',t:'سؤال اليوم',d:'سلسلة '+ar(daily.streak||0)+' يوم',pct:Math.min(100,(daily.streak||0)*10),href:'/site/',go:'سؤال اليوم'});
+var subjQ=0,subjN=0,levels=0,jan=0;
+try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(!k)continue;
+ if(k.indexOf('mbjp:v1:')===0){var s=get(k);if(s&&s.h){subjQ+=s.h.length;subjN+=s.n||0}}
+ else if(k.indexOf('mbj:v1')===0){var j=get(k);if(j&&j.a)jan+=j.a.filter(function(x){return x!=null}).length}
+ else if(k.indexOf('mb-')===0){var m=get(k);if(m&&m.done)levels+=Object.keys(m.done).filter(function(x){return x!=='boss'}).length}
+}}catch(e){}
+stamps.push({ic:'🎮',t:'مذاكرة بلعبة والمواد',d:ar(subjQ)+' سؤالاً مجاباً'+(subjN?' من '+ar(subjN):'')+' · '+ar(levels)+' مستوى منجز',pct:subjN?subjQ/subjN*100:Math.min(100,levels*5),href:'/site/cards/study.html',go:'ذاكر بلعبة'});
+stamps.push({ic:'🗓️',t:'مراجعة يناير',d:ar(jan)+' سؤالاً في المراجعات',pct:Math.min(100,jan),href:'/site/cards/study.html',go:'راجع'});
+stamps.push({ic:'📚',t:'القصص والكتب',d:nawN?'بدأت ختم الكتب بحفظ النووي':'ابدأ قصة أو كتاباً ليظهر ختمك',pct:nawN?50:0,href:'/site/cards/stories.html',go:'اقرأ قصة'});
+document.getElementById('stamps').innerHTML=stamps.map(function(s){
+ return '<article class="stamp"><div class="ic">'+s.ic+'</div><b>'+esc(s.t)+'</b><p>'+esc(s.d)+'</p><div class="bar"><i style="width:'+Math.max(0,Math.min(100,s.pct))+'%"></i></div><p><a href="'+s.href+'">'+esc(s.go)+'</a></p></article>'}).join('');
+var nameEl=document.getElementById('name');
+try{nameEl.value=localStorage.getItem('mbpassport:name')||''}catch(e){}
+function sync(){document.getElementById('certName').textContent=nameEl.value.trim()||'………………';
+ try{localStorage.setItem('mbpassport:name',nameEl.value.trim())}catch(e){}}
+nameEl.addEventListener('input',sync);sync();
+document.getElementById('certText').textContent='جمع '+ar(stamps.filter(function(s){return s.pct>0}).length)+' أختام معرفة، منها '+ar(az.stars||0)+' نجمة في رحلة الأزهري وحفظ '+ar(nawN)+' من الأربعين النووية. بارك الله فيه ونفع به.';
+document.getElementById('certDate').textContent=new Intl.DateTimeFormat('ar-EG',{dateStyle:'long'}).format(new Date());
+document.getElementById('print').addEventListener('click',function(){window.print()});
+})();
+</script>
+<script src="/site/install.js" defer data-app="ماتيجي نعرف"></script><script src="/site/nav.js" defer></script>
+</body></html>

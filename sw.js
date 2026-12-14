@@ -5,7 +5,7 @@
    - الأصول الثابتة (js/css/صور/خطوط): من الكاش فورًا مع تحديث في الخلفية
    - مفيش تخزين للفيديو/الصوت (range) ولا لمصادر خارجية
    لو غيّرت الملف ده، غيّر رقم النسخة في CACHE. */
-const CACHE = 'mgn-v20';
+const CACHE = 'mgn-v21';
 const OFFLINE = '/offline.html';
 
 const SHELL = [
@@ -32,7 +32,17 @@ const SHELL = [
   /* صفحات دخول المذاكرة — أهم حاجة بعد الرئيسية */
   '/mozakra-belaaba/index.html',
   '/mozakra-belaaba/azhar-prep/index.html',
-  '/mozakra-belaaba/azhar/index.html'
+  '/mozakra-belaaba/azhar/index.html',
+  '/site/cards/tools.html',
+  '/site/cards/study.html',
+  '/site/cards/games.html',
+  '/site/cards/books.html',
+  '/site/cards/episodes.html',
+  '/site/remove-bg.html',
+  '/site/id-photo.html',
+  '/site/passport.html',
+  '/site/flashcards.html',
+  '/azhari-saghir/index.html'
 ];
 
 const NAV_TIMEOUT = 3500;

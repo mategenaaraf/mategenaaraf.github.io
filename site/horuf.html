@@ -141,7 +141,6 @@ var STAR='<svg class="star" viewBox="0 0 24 24" fill="#f2c14e"><path d="M12 2l2.
 function toast(t){var e=document.getElementById('toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(function(){e.style.display='none'},3200)}
 /* one mp3 per letter per voice: <base><voice>/<i>.mp3  (charon = الشيخ, teacher = نسخة المدرس) */
 var AB='https://mategi-audio.pages.dev/horuf/';
-var AB_LOCAL='audio/horuf/';
 var voice=localStorage.getItem('kids-voice')||'charon';
 if(voice!=='charon'&&voice!=='teacher')voice='charon';
 function paintVoice(){var bs=document.querySelectorAll('.vchip');for(var i=0;i<bs.length;i++)bs[i].classList.toggle('on',bs[i].dataset.v===voice)}
@@ -168,9 +167,7 @@ function play(i){
   au.onerror=function(){
     if(au._fb)return;
     au._fb=1;
-    var b=new Audio(audioSrc(i,AB_LOCAL));curAudio=b;
-    b.onerror=function(){note('تعذر تشغيل الصوت الآن.')};
-    b.play().catch(function(){});
+    note('تعذر تشغيل الصوت الآن.');
   };
   au.play().catch(function(){});
 }

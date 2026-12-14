@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صانع الصور الشخصية الرسمية | ما تيجي نعرف</title>
+<meta name="description" content="اصنع صورتك الشخصية الرسمية من هاتفك: قصّ وتكبير داخل إطار بالمقاسات الشائعة (4×6 سم، 35×45 مم، 2×2 بوصة) بأبعاد طباعة 300dpi، وخلفية بيضاء بسيطة، وورقة طباعة فيها نسخ مكررة. الصورة لا تغادر جهازك.">
+<meta property="og:title" content="صانع الصور الشخصية الرسمية | ما تيجي نعرف">
+<meta property="og:description" content="قصّ صورتك بالمقاسات الرسمية الشائعة واطبع نسخًا مكررة على ورقة واحدة — كل ذلك داخل متصفحك، دون رفع الصورة لأي خادم.">
+<meta property="og:type" content="website">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--green:#0d4a3a;--green2:#082d24;--gold:#f2c14e;--cream:#f7f0e4;--ink:#1c2b26;--muted:#5a6b63;--card:#fffdf8;--line:#e3d9c6;--warn-bg:#fdf3d8;--warn-line:#e8cf8a}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.7}
+header{background:linear-gradient(160deg,var(--green),var(--green2));color:#fff;padding:28px 16px 22px;text-align:center}
+header h1{margin:0 0 6px;font-size:1.7rem;font-weight:800}
+header p{margin:0;color:#d9e8e0;font-size:.98rem}
+header .gold{color:var(--gold)}
+main{max-width:860px;margin:0 auto;padding:18px 14px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 2px 10px rgba(8,45,36,.06)}
+.card h2{margin:0 0 10px;font-size:1.15rem;color:var(--green)}
+.notice{border:1px solid var(--warn-line);background:var(--warn-bg);border-radius:12px;padding:12px 14px;font-size:.95rem}
+.notice strong{color:#7a5b00}
+.privacy{border-color:#bcd8cb;background:#eaf4ee}
+.privacy strong{color:var(--green)}
+.sizes{display:flex;flex-wrap:wrap;gap:8px}
+.sizes button{font-family:inherit;cursor:pointer;border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px 12px;text-align:right;font-size:.92rem;color:var(--ink)}
+.sizes button small{display:block;color:var(--muted);font-size:.8rem}
+.sizes button[aria-pressed="true"]{border-color:var(--green);background:#eaf4ee;font-weight:700}
+.stage{display:flex;flex-direction:column;align-items:center;gap:12px}
+.frame-wrap{position:relative;max-width:340px;width:100%;background:#ddd repeating-conic-gradient(#e8e8e8 0% 25%,#f4f4f4 0% 50%) 0 0/20px 20px;border:2px solid var(--green);border-radius:8px;overflow:hidden;touch-action:none}
+.frame-wrap canvas{display:block;width:100%;height:auto;cursor:grab}
+.frame-wrap canvas:active{cursor:grabbing}
+.guide{position:absolute;inset:0;pointer-events:none}
+.guide .oval{position:absolute;left:22%;right:22%;top:8%;height:62%;border:2px dashed rgba(242,193,78,.95);border-radius:50%}
+.guide .eyes{position:absolute;left:10%;right:10%;top:38%;border-top:2px dashed rgba(242,193,78,.8)}
+.empty{padding:44px 16px;text-align:center;color:var(--muted)}
+.controls{display:grid;gap:12px;margin-top:6px}
+.controls label{font-weight:600;font-size:.95rem;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.controls input[type=range]{flex:1;min-width:160px;accent-color:var(--green)}
+.check{display:flex;gap:8px;align-items:flex-start;font-weight:600;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--green);margin-top:4px}
+.hint{color:var(--muted);font-size:.88rem;margin:4px 0 0}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+button.action,a.action{font-family:inherit;cursor:pointer;border:none;border-radius:12px;padding:11px 18px;font-size:1rem;font-weight:700;background:var(--green);color:#fff;text-decoration:none;display:inline-block}
+button.action.gold{background:var(--gold);color:var(--green2)}
+button.action.ghost{background:#fff;color:var(--green);border:2px solid var(--green)}
+button.action:disabled{opacity:.45;cursor:not-allowed}
+select{font-family:inherit;font-size:1rem;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:#fff;color:var(--ink)}
+input[type=file]{font-family:inherit;font-size:.95rem}
+.status{font-size:.92rem;color:var(--muted);min-height:1.4em}
+footer{text-align:center;color:var(--muted);font-size:.88rem;padding:0 16px 30px}
+@media (max-width:520px){header h1{font-size:1.4rem}.card{padding:14px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>صانع الصور الشخصية <span class="gold">الرسمية</span></h1>
+  <p>قصّ صورتك بالمقاس المطلوب، وخلّي الخلفية بيضاء، واطبع نسخًا مكررة على ورقة واحدة.</p>
+</header>
+<main>
+  <div class="card notice" role="note">
+    <strong>تنبيه مهم:</strong> قبول الصورة قرار الجهة الرسمية وحدها (الأحوال المدنية، الجوازات، السفارة…). هذه الأداة تساعدك في القص والمقاس فقط ولا تضمن القبول؛ راجع شروط الجهة قبل التقديم: مقاس الصورة، لون الخلفية، حداثة الصورة، وضوح الوجه، وعدم ارتداء نظارة شمسية أو غطاء يحجب الملامح إلا لسبب ديني أو طبي تقبله الجهة.
+  </div>
+  <div class="card notice privacy" role="note">
+    <strong>خصوصيتك محفوظة:</strong> الصورة لا تغادر جهازك أبدًا. كل المعالجة (القص وإزالة الخلفية والتكرار) تتم داخل متصفحك، ولا تُرفع الصورة إلى أي خادم.
+  </div>
+
+  <section class="card" aria-labelledby="h-size">
+    <h2 id="h-size">١) اختر مقاس الصورة</h2>
+    <div class="sizes" id="sizes" role="group" aria-label="مقاسات الصورة"></div>
+    <p class="hint" id="size-hint"></p>
+  </section>
+
+  <section class="card" aria-labelledby="h-photo">
+    <h2 id="h-photo">٢) ارفع صورتك واضبطها داخل الإطار</h2>
+    <p><input type="file" id="file" accept="image/*" aria-label="اختر صورة من جهازك"></p>
+    <div class="stage">
+      <div class="frame-wrap" id="frame-wrap">
+        <div class="empty" id="empty">ستظهر صورتك هنا داخل إطار المقاس المختار.<br>اختر صورة واضحة، وجهك فيها مقابل للكاميرا وإضاءتها جيدة.</div>
+        <canvas id="preview" hidden></canvas>
+        <div class="guide" id="guide" hidden aria-hidden="true"><div class="oval"></div><div class="eyes"></div></div>
+      </div>
+      <p class="hint">اسحب الصورة لتحريكها داخل الإطار. الإطار الذهبي المتقطع دليل تقريبي لمكان الوجه والعينين، ولا يظهر في الصورة النهائية.</p>
+    </div>
+    <div class="controls">
+      <label>التكبير <input type="range" id="zoom" min="1" max="4" step="0.01" value="1" disabled></label>
+      <label class="check"><input type="checkbox" id="show-guide" checked> إظهار دليل الوجه</label>
+      <label class="check"><input type="checkbox" id="bg-on"> جعل الخلفية بيضاء (إزالة خلفية بسيطة)</label>
+      <label>قوة إزالة الخلفية <input type="range" id="bg-tol" min="10" max="120" step="1" value="45" disabled></label>
+      <p class="hint">إزالة الخلفية هنا بسيطة: تستبدل بالبياض لونَ الخلفية المتصل بحواف الصورة. تنجح أفضل عندما تكون الخلفية الأصلية سادة وبلون واحد مختلف عن ملابسك وشعرك، وقد تأكل أجزاء فاتحة اللون قريبة من الحواف. جرّب قوى مختلفة، وإن لم تعجبك النتيجة أوقفها واعتمد القص فقط على خلفية بيضاء أصلية — وهو الأضمن رسميًا.</p>
+      <p class="status" id="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="h-out">
+    <h2 id="h-out">٣) نزّل الصورة أو ورقة الطباعة</h2>
+    <div class="btns">
+      <button class="action" id="dl-single" disabled>تنزيل الصورة وحدها (JPG)</button>
+    </div>
+    <div class="controls">
+      <label>مقاس ورقة الطباعة
+        <select id="sheet">
+          <option value="a4">A4 ‏(21×29.7 سم)</option>
+          <option value="10x15">10×15 سم (مقاس معامل الصور)</option>
+        </select>
+      </label>
+      <p class="hint" id="sheet-hint"></p>
+    </div>
+    <div class="btns">
+      <button class="action gold" id="dl-sheet" disabled>تنزيل ورقة النسخ المكررة (JPG)</button>
+      <button class="action ghost" id="reset" disabled>إعادة ضبط القص</button>
+    </div>
+    <p class="hint">الملفات بأبعاد بكسل محسوبة للطباعة بدقة 300dpi، ومكتوب في ملف JPG أنها 300dpi. عند الطباعة اختر الحجم الفعلي 100% دون «ملاءمة للصفحة»، ثم قصّ على الخطوط الرمادية الخفيفة.</p>
+  </section>
+</main>
+<footer>أداة مجانية من «ما تيجي نعرف» — صورتك تبقى على جهازك، وقبولها بيد الجهة الرسمية.</footer>
+<script>
+'use strict';
+/*PURE-START*/
+/* منطق نقي بلا DOM — يُختبر في Node باستخراجه من هذه الصفحة */
+var DPI = 300;
+function mmToPx(mm) { return Math.round(mm / 25.4 * DPI); }
+var SIZES = [
+  { id: 'eg46',    label: '4×6 سم',        wmm: 40,   hmm: 60,   note: 'الأشهر في مصر: بطاقة الرقم القومي وجواز السفر غالبًا' },
+  { id: 'id3545',  label: '35×45 مم',      wmm: 35,   hmm: 45,   note: 'بطاقات وجوازات دول كثيرة (منها دول الاتحاد الأوروبي)' },
+  { id: 'pass2in', label: '2×2 بوصة',      wmm: 50.8, hmm: 50.8, note: 'جواز السفر الأمريكي وغيره (51×51 مم تقريبًا)' },
+  { id: 'cm34',    label: '3×4 سم',        wmm: 30,   hmm: 40,   note: 'بعض الاستمارات والبطاقات الجامعية والمهنية' }
+];
+var SHEETS = [
+  { id: 'a4',    label: 'A4',      wmm: 210, hmm: 297 },
+  { id: '10x15', label: '10×15 سم', wmm: 100, hmm: 150 }
+];
+function sizePx(size) { return { w: mmToPx(size.wmm), h: mmToPx(size.hmm) }; }
+/* أصغر مقياس يجعل الصورة تغطي الإطار كله (cover) */
+function coverScale(iw, ih, fw, fh) { return Math.max(fw / iw, fh / ih); }
+/* حصر إزاحة الصورة بحيث لا تظهر فراغات داخل الإطار */
+function clampOffset(o, imgLen, frameLen) {
+  var min = frameLen - imgLen;
+  if (min >= 0) return min / 2;
+  return Math.min(0, Math.max(min, o));
+}
+/* توزيع نسخ الصورة على ورقة الطباعة مع هامش وفاصل، وتجربة التدوير ٩٠° */
+function layoutSheet(sheetWmm, sheetHmm, photoWmm, photoHmm, marginMm, gapMm) {
+  function fit(pw, ph) {
+    var cols = Math.floor((sheetWmm - 2 * marginMm + gapMm) / (pw + gapMm));
+    var rows = Math.floor((sheetHmm - 2 * marginMm + gapMm) / (ph + gapMm));
+    return { cols: Math.max(0, cols), rows: Math.max(0, rows) };
+  }
+  var normal = fit(photoWmm, photoHmm);
+  var rotated = fit(photoHmm, photoWmm);
+  var useRotated = rotated.cols * rotated.rows > normal.cols * normal.rows;
+  var best = useRotated ? rotated : normal;
+  return { cols: best.cols, rows: best.rows, count: best.cols * best.rows, rotated: useRotated };
+}
+/* كتابة كثافة 300dpi في ترويسة JFIF داخل ملف JPEG حتى يطبع بالمقاس الصحيح */
+function patchJpegDpi(bytes, dpi) {
+  if (bytes.length < 20 || bytes[0] !== 0xFF || bytes[1] !== 0xD8) return false;
+  for (var i = 2; i + 16 < bytes.length; i++) {
+    if (bytes[i] !== 0xFF) continue;
+    var marker = bytes[i + 1];
+    if (marker === 0xE0 && bytes[i + 4] === 0x4A && bytes[i + 5] === 0x46 &&
+        bytes[i + 6] === 0x49 && bytes[i + 7] === 0x46 && bytes[i + 8] === 0x00) {
+      bytes[i + 11] = 1; /* الوحدة: بوصة */
+      bytes[i + 12] = (dpi >> 8) & 0xFF; bytes[i + 13] = dpi & 0xFF;
+      bytes[i + 14] = (dpi >> 8) & 0xFF; bytes[i + 15] = dpi & 0xFF;
+      return true;
+    }
+    if (marker === 0xDA) break; /* بداية بيانات الصورة */
+  }
+  return false;
+}
+/* إزالة خلفية بسيطة: ملء فيضي من الحواف يستبدل بالبياض ما اتصل بالحواف
+   وكان لونه قريبًا من متوسط ألوان الأركان ضمن حدّ التسامح.
+   يعدّل data في مكانها ويرجع عدد البكسلات المستبدلة. */
+function removeBackground(data, w, h, tolerance) {
+  function idx(x, y) { return (y * w + x) * 4; }
+  var corners = [[0, 0], [w - 1, 0], [0, h - 1], [w - 1, h - 1]];
+  var ref = [0, 0, 0];
+  corners.forEach(function (c) {
+    var i = idx(c[0], c[1]);
+    ref[0] += data[i] / 4; ref[1] += data[i + 1] / 4; ref[2] += data[i + 2] / 4;
+  });
+  function dist(i) {
+    var dr = data[i] - ref[0], dg = data[i + 1] - ref[1], db = data[i + 2] - ref[2];
+    return Math.sqrt(dr * dr + dg * dg + db * db);
+  }
+  var visited = new Uint8Array(w * h);
+  var stack = [];
+  var x, y, p;
+  for (x = 0; x < w; x++) { stack.push(x); stack.push((h - 1) * w + x); }
+  for (y = 0; y < h; y++) { stack.push(y * w); stack.push(y * w + w - 1); }
+  var replaced = 0;
+  while (stack.length) {
+    p = stack.pop();
+    if (visited[p]) continue;
+    visited[p] = 1;
+    var i = p * 4;
+    var d = dist(i);
+    if (d > tolerance) continue;
+    /* تدرّج عند الحافة: كلما اقترب اللون من حدّ التسامح قلّ الاستبدال */
+    var t = tolerance > 0 ? Math.min(1, Math.max(0, 1 - d / tolerance)) : 1;
+    var mix = 0.35 + 0.65 * t;
+    data[i]     = Math.round(data[i]     + (255 - data[i])     * mix);
+    data[i + 1] = Math.round(data[i + 1] + (255 - data[i + 1]) * mix);
+    data[i + 2] = Math.round(data[i + 2] + (255 - data[i + 2]) * mix);
+    replaced++;
+    x = p % w; y = (p - x) / w;
+    if (x > 0) stack.push(p - 1);
+    if (x < w - 1) stack.push(p + 1);
+    if (y > 0) stack.push(p - w);
+    if (y < h - 1) stack.push(p + w);
+  }
+  return replaced;
+}
+/*PURE-END*/
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var sizesEl = $('sizes'), sizeHint = $('size-hint'), fileEl = $('file'),
+      emptyEl = $('empty'), canvas = $('preview'), guideEl = $('guide'),
+      zoomEl = $('zoom'), bgOnEl = $('bg-on'), bgTolEl = $('bg-tol'),
+      statusEl = $('status'), sheetEl = $('sheet'), sheetHint = $('sheet-hint'),
+      dlSingle = $('dl-single'), dlSheet = $('dl-sheet'), resetEl = $('reset'),
+      showGuideEl = $('show-guide');
+  var ctx = canvas.getContext('2d');
+  var state = { size: SIZES[0], img: null, iw: 0, ih: 0, zoom: 1, ox: 0, oy: 0 };
+
+  SIZES.forEach(function (s) {
+    var px = sizePx(s);
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-pressed', s === state.size ? 'true' : 'false');
+    b.innerHTML = s.label + '<small>' + px.w + '×' + px.h + ' بكسل · 300dpi</small>';
+    b.addEventListener('click', function () {
+      state.size = s;
+      Array.prototype.forEach.call(sizesEl.children, function (c) { c.setAttribute('aria-pressed', 'false'); });
+      b.setAttribute('aria-pressed', 'true');
+      resetCrop(); render();
+    });
+    sizesEl.appendChild(b);
+  });
+
+  function framePx() { return sizePx(state.size); }
+  function scale() {
+    var f = framePx();
+    return coverScale(state.iw, state.ih, f.w, f.h) * state.zoom;
+  }
+  function clampAll() {
+    var f = framePx(), s = scale();
+    state.ox = clampOffset(state.ox, state.iw * s, f.w);
+    state.oy = clampOffset(state.oy, state.ih * s, f.h);
+  }
+  function resetCrop() {
+    state.zoom = 1; zoomEl.value = '1';
+    if (!state.img) { updateHints(); return; }
+    var f = framePx(), s = scale();
+    state.ox = (f.w - state.iw * s) / 2;
+    state.oy = (f.h - state.ih * s) / 2;
+    clampAll(); updateHints();
+  }
+  function currentSheet() {
+    return SHEETS.filter(function (s) { return s.id === sheetEl.value; })[0] || SHEETS[0];
+  }
+  function updateHints() {
+    var px = framePx();
+    sizeHint.textContent = state.size.note + ' — أبعاد الطباعة: ' + px.w + '×' + px.h + ' بكسل عند 300dpi.';
+    var sh = currentSheet();
+    var lay = layoutSheet(sh.wmm, sh.hmm, state.size.wmm, state.size.hmm, 5, 3);
+    sheetHint.textContent = 'ورقة ' + sh.label + ' (' + mmToPx(sh.wmm) + '×' + mmToPx(sh.hmm) + ' بكسل) تستوعب ' +
+      lay.count + ' نسخة (' + lay.cols + '×' + lay.rows + (lay.rotated ? '، والصورة مدوّرة ٩٠°' : '') + ') بهامش ٥ مم وفاصل ٣ مم بين النسخ.';
+  }
+
+  function render() {
+    updateHints();
+    if (!state.img) return;
+    var f = framePx();
+    canvas.width = f.w; canvas.height = f.h;
+    clampAll();
+    var s = scale();
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, f.w, f.h);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(state.img, state.ox, state.oy, state.iw * s, state.ih * s);
+    if (bgOnEl.checked) {
+      var imgData = ctx.getImageData(0, 0, f.w, f.h);
+      var replaced = removeBackground(imgData.data, f.w, f.h, Number(bgTolEl.value));
+      ctx.putImageData(imgData, 0, 0);
+      var pct = Math.round(replaced / (f.w * f.h) * 100);
+      statusEl.textContent = 'استُبدل بالبياض نحو ' + pct + '% من مساحة الصورة.' +
+        (pct > 85 ? ' هذه نسبة كبيرة؛ تأكد أن الإزالة لم تأكل أجزاء منك، وجرّب قوة أقل.' : '');
+    } else {
+      statusEl.textContent = '';
+    }
+  }
+
+  fileEl.addEventListener('change', function () {
+    var file = fileEl.files && fileEl.files[0];
+    if (!file) return;
+    var url = URL.createObjectURL(file);
+    var done = function (img, w, h) {
+      state.img = img; state.iw = w; state.ih = h;
+      emptyEl.hidden = true; canvas.hidden = false;
+      guideEl.hidden = !showGuideEl.checked;
+      zoomEl.disabled = false; dlSingle.disabled = false;
+      dlSheet.disabled = false; resetEl.disabled = false;
+      resetCrop(); render();
+      statusEl.textContent = 'حُمّلت الصورة (' + w + '×' + h + ' بكسل) على جهازك فقط. اسحبها وكبّرها حتى يملأ وجهك الإطار الذهبي تقريبًا.';
+    };
+    if (window.createImageBitmap) {
+      createImageBitmap(file, { imageOrientation: 'from-image' }).then(function (bmp) {
+        done(bmp, bmp.width, bmp.height);
+      }).catch(function () { loadViaImg(); });
+    } else { loadViaImg(); }
+    function loadViaImg() {
+      var img = new Image();
+      img.onload = function () { done(img, img.naturalWidth, img.naturalHeight); };
+      img.onerror = function () { statusEl.textContent = 'تعذّر قراءة هذه الصورة؛ جرّب ملف JPG أو PNG آخر.'; };
+      img.src = url;
+    }
+  });
+
+  var drag = null;
+  canvas.addEventListener('pointerdown', function (e) {
+    if (!state.img) return;
+    drag = { x: e.clientX, y: e.clientY, ox: state.ox, oy: state.oy };
+    canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener('pointermove', function (e) {
+    if (!drag) return;
+    var rect = canvas.getBoundingClientRect();
+    var k = framePx().w / rect.width;
+    state.ox = drag.ox + (e.clientX - drag.x) * k;
+    state.oy = drag.oy + (e.clientY - drag.y) * k;
+    render();
+  });
+  ['pointerup', 'pointercancel'].forEach(function (ev) {
+    canvas.addEventListener(ev, function () { drag = null; });
+  });
+  canvas.addEventListener('wheel', function (e) {
+    if (!state.img) return;
+    e.preventDefault();
+    setZoom(state.zoom * (e.deltaY < 0 ? 1.05 : 0.95));
+  }, { passive: false });
+
+  function setZoom(z) {
+    var f = framePx(), old = scale();
+    state.zoom = Math.min(4, Math.max(1, z));
+    zoomEl.value = String(state.zoom);
+    var s = scale(), cx = f.w / 2, cy = f.h / 2;
+    state.ox = cx - (cx - state.ox) * (s / old);
+    state.oy = cy - (cy - state.oy) * (s / old);
+    render();
+  }
+  zoomEl.addEventListener('input', function () { setZoom(Number(zoomEl.value)); });
+  bgOnEl.addEventListener('change', function () {
+    bgTolEl.disabled = !bgOnEl.checked; render();
+  });
+  bgTolEl.addEventListener('change', render);
+  showGuideEl.addEventListener('change', function () {
+    guideEl.hidden = !showGuideEl.checked || !state.img;
+  });
+  sheetEl.addEventListener('change', updateHints);
+  resetEl.addEventListener('click', function () { resetCrop(); render(); });
+
+  function downloadCanvas(cv, filename) {
+    cv.toBlob(function (blob) {
+      if (!blob) { statusEl.textContent = 'تعذّر إنشاء الملف؛ جرّب متصفحًا آخر.'; return; }
+      blob.arrayBuffer().then(function (buf) {
+        var bytes = new Uint8Array(buf);
+        patchJpegDpi(bytes, DPI);
+        var out = new Blob([bytes], { type: 'image/jpeg' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(out);
+        a.download = filename;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+      });
+    }, 'image/jpeg', 0.92);
+  }
+  dlSingle.addEventListener('click', function () {
+    render();
+    downloadCanvas(canvas, 'id-photo-' + state.size.id + '.jpg');
+  });
+  dlSheet.addEventListener('click', function () {
+    render();
+    var sh = currentSheet();
+    var lay = layoutSheet(sh.wmm, sh.hmm, state.size.wmm, state.size.hmm, 5, 3);
+    var cv = document.createElement('canvas');
+    cv.width = mmToPx(sh.wmm); cv.height = mmToPx(sh.hmm);
+    var c = cv.getContext('2d');
+    c.fillStyle = '#ffffff'; c.fillRect(0, 0, cv.width, cv.height);
+    var pw = mmToPx(lay.rotated ? state.size.hmm : state.size.wmm);
+    var ph = mmToPx(lay.rotated ? state.size.wmm : state.size.hmm);
+    var margin = mmToPx(5), gap = mmToPx(3);
+    var totalW = lay.cols * pw + (lay.cols - 1) * gap;
+    var totalH = lay.rows * ph + (lay.rows - 1) * gap;
+    var startX = Math.round((cv.width - totalW) / 2);
+    var startY = Math.round((cv.height - totalH) / 2);
+    for (var r = 0; r < lay.rows; r++) {
+      for (var col = 0; col < lay.cols; col++) {
+        var x = startX + col * (pw + gap), y = startY + r * (ph + gap);
+        if (lay.rotated) {
+          c.save();
+          c.translate(x + pw / 2, y + ph / 2);
+          c.rotate(Math.PI / 2);
+          c.drawImage(canvas, -ph / 2, -pw / 2, ph, pw);
+          c.restore();
+        } else {
+          c.drawImage(canvas, x, y, pw, ph);
+        }
+        c.strokeStyle = '#cccccc'; c.lineWidth = 2;
+        c.strokeRect(x + 1, y + 1, pw - 2, ph - 2);
+      }
+    }
+    downloadCanvas(cv, 'id-photo-sheet-' + sh.id + '-' + state.size.id + '.jpg');
+    statusEl.textContent = 'نُزّلت ورقة ' + sh.label + ' فيها ' + lay.count + ' نسخة. اطبعها بالحجم الفعلي 100%.';
+  });
+
+  updateHints();
+})();
+</script>
+<script src="ga.js" defer></script>
+<script src="install.js" defer></script>
+<script src="nav.js" defer></script>
+</body>
+</html>
