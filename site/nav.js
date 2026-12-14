@@ -285,7 +285,7 @@
     return '<a href="' + it[2] + '"' + (it[0] === act ? ' class="on" aria-current="page"' : '') + '><span class="uic"><svg viewBox="0 0 24 24" aria-hidden="true">' + it[3] + "</svg></span>" + it[1] + "</a>";
   }).join("");
   document.body.appendChild(nav);
-  if (!document.querySelector(".mgn-back")) {
+  if (p !== "/site/" && p !== "/" && !document.querySelector(".mgn-back")) {
     var b = document.createElement("button"); b.className = "mgn-back"; b.type = "button";
     b.setAttribute("aria-label", "رجوع");
     b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15"/><path d="M13 5l7 7-7 7"/></svg>رجوع';
@@ -293,3 +293,6 @@
     document.body.appendChild(b);
   }
 })();
+
+/* صفحات المواد: شخصية رحلة الأزهري حسب العمر في كل صفحة ومادة */
+(function(){var p=location.pathname;if(/^\/(mozakra-belaaba|azhari-saghir|sec3)\//.test(p)){var s=document.createElement('script');s.src='/site/journey-subjects.js?v=1';s.defer=true;document.head.appendChild(s);}})();
