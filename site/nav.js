@@ -243,3 +243,53 @@
     }
   } catch (e) {}
 })();
+
+/* ===== الشريط السفلي الموحّد + زر الرجوع + زخرفة إسلامية (صور مستر أحمد 14 ديسمبر) ===== */
+(function () {
+  if (window.__mgnUnified) return; window.__mgnUnified = 1;
+  var p = location.pathname.replace(/\/index\.html$/, "/");
+  var items = [
+    ["quran", "القرآن والأذكار", "/site/cards/quran.html", '<path d="M12 5.5C10.4 4.2 8.2 3.8 4.5 3.8v14.4c3.7 0 5.9.4 7.5 1.7 1.6-1.3 3.8-1.7 7.5-1.7V3.8c-3.7 0-5.9.4-7.5 1.7z"/><path d="M12 5.5v14.4"/><path d="M16.8 7.2a2.6 2.6 0 1 0 1.8 4.4 3.4 3.4 0 0 1-1.8-4.4z" fill="currentColor" stroke="none"/>'],
+    ["study", "المذاكرة", "/site/cards/study.html", '<path d="M2.5 9.5L12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5v4.2c0 1.7 2.5 3 5.5 3s5.5-1.3 5.5-3v-4.2"/><path d="M21.5 9.5V15"/>'],
+    ["tools", "الأدوات", "/site/cards/tools.html", '<path d="M4 8.5h16v10H4z"/><path d="M9 8.5V6a3 3 0 0 1 6 0v2.5"/><path d="M4 13h16"/><path d="M10.5 13v2h3v-2"/>'],
+    ["episodes", "الحلقات", "/site/cards/episodes.html", '<path d="M5 20V10a7 7 0 0 1 14 0v10"/><path d="M3.5 20h17"/><path d="M10 9.8l5 2.9-5 2.9z" fill="currentColor" stroke="none"/>'],
+    ["stories", "الحكايات", "/site/cards/stories.html", '<path d="M5 4.5h13.5v15H5z"/><path d="M5 4.5c2-1.2 4.5-1.2 6.5 0v15c-2-1.2-4.5-1.2-6.5 0"/><path d="M15.6 8.2a2.4 2.4 0 1 0 1.6 4 3.1 3.1 0 0 1-1.6-4z" fill="currentColor" stroke="none"/>']
+  ];
+  function active() {
+    if (/cards\/quran|quran\.html|adhkar|prayer|worship|khatma|hifz|juz|tafsir|hajj|siyam|zakat-ahkam|imsakiya|sila/.test(p)) return "quran";
+    if (/cards\/study|azhari-saghir|mozakra|knowledge-ladder|four-houses|cards\/games|horuf|tuhfa|worksheets|flashcards|passport/.test(p)) return "study";
+    if (/cards\/tools|pdf-tools|remove-bg|id-photo|image-tools|ocr\.html|qr\.html|salary|invoice|debt|gold|hijri|mirath|spell|cv|utilities|offers|total-percent|meds|pregnancy|english-work|interview|skills|study-planner|zakat\.html/.test(p)) return "tools";
+    if (/cards\/episodes|episodes\.html|search\.html/.test(p)) return "episodes";
+    if (/cards\/stories|stories\//.test(p)) return "stories";
+    return "";
+  }
+  var act = active();
+  var pat = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23c09848' stroke-width='1.4'%3E%3Cpath d='M48 8l9 22 22-9-9 22 22 9-22 9 9 22-22-9-9 22-9-22-22 9 9-22-22-9 22-9-9-22 22 9z'/%3E%3Ccircle cx='48' cy='48' r='13'/%3E%3C/g%3E%3C/svg%3E";
+  var css = ".pm-nav,.bottomnav{display:none!important}"
+    + "body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background-image:url(\"" + pat + "\");background-size:96px 96px;opacity:.055}"
+    + "body{padding-bottom:calc(118px + env(safe-area-inset-bottom,0px))!important}"
+    + ".mgn-unav{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom,0px));inset-inline:10px;max-width:640px;margin:0 auto;z-index:99990;display:flex;gap:2px;background:linear-gradient(165deg,#fffaf0,#f7ecd2);border:1.5px solid #d9c48f;border-radius:26px;box-shadow:0 16px 38px rgba(4,63,73,.28);padding:7px 6px;font-family:Cairo,system-ui,sans-serif}"
+    + ".mgn-unav a{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;color:#065d69;font-size:11px;font-weight:800;line-height:1.15;padding:6px 1px 5px;border-radius:19px;white-space:nowrap}"
+    + ".mgn-unav .uic{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#065d69;color:#f2c14e;border:1.5px solid #d9a441;box-shadow:0 4px 10px rgba(4,63,73,.25)}"
+    + ".mgn-unav svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}"
+    + ".mgn-unav a.on{background:#065d69;color:#fdf6e0}"
+    + ".mgn-unav a.on .uic{background:#f2c14e;color:#065d69;border-color:#fff3d6}"
+    + ".mgn-back{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));inset-inline-start:10px;z-index:99991;display:inline-flex;align-items:center;gap:5px;background:#fffaf0;color:#065d69;border:1.5px solid #d9c48f;border-radius:999px;padding:7px 13px;font-family:Cairo,system-ui,sans-serif;font-size:13px;font-weight:900;cursor:pointer;box-shadow:0 8px 20px rgba(4,63,73,.22)}"
+    + ".mgn-back svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}"
+    + "body:has(.mgn-bar) .mgn-back{top:calc(8px + env(safe-area-inset-top,0px))}body:has(.mgn-bar) .mgn-b{margin-inline-start:88px}.hero,.chead{padding-inline-start:96px!important}@media(max-width:640px){.hero,.chead{padding-inline-start:88px!important}}"
+    + "@media(max-width:360px){.mgn-unav a{font-size:9.5px}.mgn-unav .uic{width:33px;height:33px}.mgn-unav svg{width:20px;height:20px}}"
+    + "@media print{.mgn-unav,.mgn-back{display:none!important}body{padding-bottom:0!important}}";
+  var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
+  var nav = document.createElement("nav"); nav.className = "mgn-unav"; nav.setAttribute("aria-label", "الأقسام الرئيسية");
+  nav.innerHTML = items.map(function (it) {
+    return '<a href="' + it[2] + '"' + (it[0] === act ? ' class="on" aria-current="page"' : '') + '><span class="uic"><svg viewBox="0 0 24 24" aria-hidden="true">' + it[3] + "</svg></span>" + it[1] + "</a>";
+  }).join("");
+  document.body.appendChild(nav);
+  if (!document.querySelector(".mgn-back")) {
+    var b = document.createElement("button"); b.className = "mgn-back"; b.type = "button";
+    b.setAttribute("aria-label", "رجوع");
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15"/><path d="M13 5l7 7-7 7"/></svg>رجوع';
+    b.addEventListener("click", function () { if (history.length > 1) history.back(); else location.href = "/site/"; });
+    document.body.appendChild(b);
+  }
+})();
