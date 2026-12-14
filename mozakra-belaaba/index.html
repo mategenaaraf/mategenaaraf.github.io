@@ -20,26 +20,23 @@
 .sdial .sval{font-size:.7rem;font-weight:900;color:#0d4a3a;background:#F5EFE0;border:1px solid #E4D6B4;border-radius:999px;padding:2px 8px;text-align:center;line-height:1.5;max-width:100%;box-sizing:border-box}
 .sdial .sfr{font-size:.62rem;font-weight:700;color:#6b7a75;line-height:1.3}
 .snote{color:#d1fae5;font-size:.78rem;line-height:1.8;text-align:center;margin:6px 0 12px}
+
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.steps span{background:#ffffff22;color:#fff;border:1px solid #C09848;border-radius:999px;padding:4px 12px;font-weight:800;font-size:.85rem}.steps span.on{background:#C09848;color:#063f3a}
+.stagecard{display:flex;gap:14px;align-items:center;background:#FDF8EC;border:2px solid #C09848;border-radius:22px;padding:12px 16px;margin:12px 0;text-decoration:none;color:#0d4a3a;box-shadow:0 6px 0 #E4D6B4;font-family:Cairo,system-ui,sans-serif}
+.stagecard img{width:92px;height:118px;object-fit:cover;object-position:top;border-radius:16px;border:2px solid #C09848;flex:none;background:#f7ecd2}
+.stagecard b{font-size:1.45rem;display:block}.stagecard small{display:block;color:#4b6b63;margin-top:4px;line-height:1.8;font-weight:700}
+.stagecard .go{margin-inline-start:auto;font-size:1.6rem;color:#C09848;font-weight:900}
+.herochar{display:flex;gap:14px;align-items:center}.herochar img{width:104px;height:134px;object-fit:cover;object-position:top;border-radius:18px;border:2px solid #C09848;background:#f7ecd2}
+@media(max-width:420px){.stagecard img{width:74px;height:96px}.stagecard b{font-size:1.25rem}}
 </style><script src="/site/ga.js" defer></script></head><body><div class="w">
 <div class="back"><a href="https://mategenaaraf.github.io/site/">← الرجوع للموقع</a></div>
 <h1>مذاكرة بلعبة</h1>
-<p class="sub">مراجعة واختبارات بالألعاب، مجانًا وبدون إعلانات. اختر المرحلة:</p>
+<p class="sub">مراجعة واختبارات بالألعاب، مجانًا وبدون إعلانات.</p><div class="steps"><span class="on">١ · اختر المرحلة</span><span>٢ · اختر الصف</span><span>٣ · اختر المادة</span></div><div id="continuecard"></div>
 <div class="note">نسخة تجريبية: الأسئلة تحتاج مراجعة معلم قبل الاستخدام، وتقسيم الشهور اقتراحنا وليس رسميًا.</div>
-<a class="card hl" href="https://mategenaaraf.github.io/azhari-saghir/"><b><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;color:#065D69"><path d="M4 20v-7a8 8 0 0 1 16 0v7"/><path d="M12 5V3.2"/><path d="M12 3.2c1.4.6 2.2 1.7 2.2 3"/><path d="M2.5 20h19"/><path d="M9.6 20v-3.4a2.4 2.4 0 0 1 4.8 0V20"/></svg> الدين والقرآن ← الأزهري الصغير</b><small>القرآن والتفسير والحديث والفقه والتوحيد والسيرة مكانها هناك. هنا باقي المواد: عربي، إنجليزي، رياضة، علوم، دراسات.</small></a><div class="sdials">
- <a class="sdial" data-stage="p" href="primary/index.html" onclick="mbSet('p','4')">
-  <span class="sring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="sbg" cx="60" cy="60" r="50"/><circle class="sfg" data-stage="p" cx="60" cy="60" r="50" transform="rotate(-90 60 60)"/></svg><b>الابتدائي</b></span>
-  <span class="slab">رابع · خامس · سادس</span><span class="sval" data-val="p">مفيش تقدّم</span><span class="sfr" data-fr="p"></span>
- </a>
- <a class="sdial" data-stage="e" href="azhar-prep/index.html">
-  <span class="sring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="sbg" cx="60" cy="60" r="50"/><circle class="sfg" data-stage="e" cx="60" cy="60" r="50" transform="rotate(-90 60 60)"/></svg><b>إعدادي أزهر</b></span>
-  <span class="slab">أولى · ثانية · ثالثة</span><span class="sval" data-val="e">مفيش تقدّم</span><span class="sfr" data-fr="e"></span>
- </a>
- <a class="sdial" data-stage="a" href="azhar/index.html" onclick="mbSet('a','2')">
-  <span class="sring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="sbg" cx="60" cy="60" r="50"/><circle class="sfg" data-stage="a" cx="60" cy="60" r="50" transform="rotate(-90 60 60)"/></svg><b>أزهر ثانوي</b></span>
-  <span class="slab">أولى · ثانية · ثالثة</span><span class="sval" data-val="a">مفيش تقدّم</span><span class="sfr" data-fr="a"></span>
- </a>
-</div>
-<p class="snote">الدواير بتتحرك من إجاباتك انت — النسبة = الإجابات الصحيحة من إجمالي اللي جاوبته في المرحلة.</p>
+<a class="stagecard" data-stage="p" href="primary/index.html"><img src="/site/assets/identity/char-primary.png" alt="طالب الابتدائي"><span><b>الابتدائي</b><small>الصف الرابع · الخامس · السادس</small><small class="sval" data-val="p">مفيش تقدّم</small></span><span class="go">‹</span></a>
+<a class="stagecard" data-stage="e" href="azhar-prep/index.html"><img src="/site/assets/identity/char-prep.png" alt="طالب الإعدادي الأزهري"><span><b>الإعدادي الأزهري</b><small>الصف الأول · الثاني · الثالث</small><small class="sval" data-val="e">مفيش تقدّم</small></span><span class="go">‹</span></a>
+<a class="stagecard" data-stage="a" href="azhar/index.html"><img src="/site/assets/identity/char-sec.png" alt="طالب الثانوي الأزهري"><span><b>الثانوي الأزهري</b><small>الصف الأول · الثاني · الثالث</small><small class="sval" data-val="a">مفيش تقدّم</small></span><span class="go">‹</span></a>
+<a class="card hl" href="https://mategenaaraf.github.io/azhari-saghir/"><b><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;color:#065D69"><path d="M4 20v-7a8 8 0 0 1 16 0v7"/><path d="M12 5V3.2"/><path d="M12 3.2c1.4.6 2.2 1.7 2.2 3"/><path d="M2.5 20h19"/><path d="M9.6 20v-3.4a2.4 2.4 0 0 1 4.8 0V20"/></svg> الدين والقرآن ← الأزهري الصغير</b><small>القرآن والتفسير والحديث والفقه والتوحيد والسيرة مكانها هناك. هنا باقي المواد: عربي، إنجليزي، رياضة، علوم، دراسات.</small></a>
 <a class="card rev" id="revcard" href="review.html" style="display:none;align-items:center;gap:10px"><span style="flex:none;display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:12px;background:#F1E7CC;border:2px solid #C09848"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#065D69" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 4.8h15v14.4h-15z"/><path d="M8 9h8M8 12.6h8M8 16.2h5"/></svg></span><span style="flex:1"><b style="display:block;font-size:1.05rem;color:#065D69">راجع غلطاتك</b><small id="revsub" style="display:block;color:#4b6b63;font-size:.88rem;margin-top:2px">الأسئلة اللي غلطت فيها والإجابة الصح</small></span><span id="revcount" style="flex:none;background:#065D69;color:#F3D98A;border:2px solid #C09848;border-radius:999px;padding:2px 11px;font-weight:900;font-size:.85rem"></span></a><style>.card.rev{display:flex;background:#FDF8EC;border:2px solid #C09848;border-radius:18px;padding:12px 14px;margin:10px 0 6px;text-decoration:none;color:inherit;box-shadow:0 5px 0 #E4D6B4;font-family:Cairo,system-ui,sans-serif}</style><a class="card cert" href="certificate.html" style="display:flex;align-items:center;gap:10px"><span style="flex:none;display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:12px;background:#F1E7CC;border:2px solid #C09848"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#065D69" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5.2"/><path d="M8.6 13.4L7 21l5-2.6L17 21l-1.6-7.6"/></svg></span><span style="flex:1"><b style="display:block;font-size:1.05rem;color:#065D69">شهادة إنجاز</b><small style="display:block;color:#4b6b63;font-size:.88rem;margin-top:2px">تطلع من إجاباتك — تكتب اسمك وتحفظها PDF</small></span><span style="flex:none;color:#C09848;font-weight:900">‹</span></a><style>.card.cert{background:#FDF8EC;border:2px solid #C09848;border-radius:18px;padding:12px 14px;margin:10px 0 6px;text-decoration:none;color:inherit;box-shadow:0 5px 0 #E4D6B4;font-family:Cairo,system-ui,sans-serif}</style><div class="foot">لا نجمع أي بيانات عن التلميذ.</div>
 <script src="mozakra-progress.js"></script>
 <script src="/mozakra-belaaba/mb-review.js" defer></script>
@@ -68,8 +65,8 @@
   });
 }catch(e){}})();</script>
 </div><script>function mbSet(s,g){try{localStorage.setItem('mbStage',s);localStorage.setItem('mbGrade',g);}catch(e){}}
-(function(){try{var p=location.search.indexOf('pick=1')>=0;var s=localStorage.getItem('mbStage'),g=localStorage.getItem('mbGrade');
-if(p){localStorage.removeItem('mbGrade');return;}
-if(s==='p'&&/^[456]$/.test(g||''))location.replace('primary/grade'+g+'/index.html');
-if(s==='a'&&/^[123]$/.test(g||''))location.replace('azhar/sec'+g+'/index.html');
-if(s==='e'&&/^[123]$/.test(g||''))location.replace('azhar-prep/prep'+g+'/index.html');}catch(e){}})();</script><script src="/mozakra-belaaba/mb-nav.js" defer></script></body></html>
+(function(){try{var s=localStorage.getItem('mbStage'),g=localStorage.getItem('mbGrade'),u=null,n='';
+if(s==='p'&&/^[456]$/.test(g||'')){u='primary/grade'+g+'/index.html';n='الصف '+({4:'الرابع',5:'الخامس',6:'السادس'})[g]+' الابتدائي';}
+if(s==='e'&&/^[123]$/.test(g||'')){u='azhar-prep/prep'+g+'/index.html';n='الصف '+({1:'الأول',2:'الثاني',3:'الثالث'})[g]+' الإعدادي الأزهري';}
+if(s==='a'&&/^[123]$/.test(g||'')){u='azhar/sec'+g+'/index.html';n='الصف '+({1:'الأول',2:'الثاني',3:'الثالث'})[g]+' الثانوي الأزهري';}
+if(u)document.getElementById('continuecard').innerHTML='<a class="card" href="'+u+'"><b>كمّل من آخر صف: '+n+' ‹</b><small>أو اختر مرحلة تانية من تحت.</small></a>';}catch(e){}})();</script><script src="/mozakra-belaaba/mb-nav.js" defer></script></body></html>
