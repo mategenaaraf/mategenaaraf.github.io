@@ -6,23 +6,24 @@
 (function () {
   if (window.__mbNav) return;
   window.__mbNav = 1;
+  /* الشريط الموحّد: نفس الأقسام الخمسة الرئيسية في كل صفحات الموقع (صور مستر أحمد) */
   var ITEMS = [
-    { t: "الرئيسية", href: "/site/", ic: '<path d="M4 11l8-7 8 7"/><path d="M6.5 10v9h11v-9"/>' },
-    { t: "التعلم", href: "/mozakra-belaaba/", on: 1, ic: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v16.5H6.5A2.5 2.5 0 0 0 4 22z"/><path d="M4 5.5v16.5"/>' },
-    { t: "الأنشطة", href: "/site/cards/games.html", ic: '<path d="M4 9h16v9a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z"/><path d="M8 3v4M16 3v4M9 14h6"/>' },
-    { t: "الكتب", href: "/site/cards/books.html", ic: '<path d="M3.6 4.6v13.2c4.5 0 6.5.4 8 1.9 1.5-1.5 3.5-1.9 8-1.9V4.6c-4.5 0-6.5.4-8 1.9z"/><path d="M12 6.5v13.2"/>' },
-    { t: "الأدوات", href: "/site/cards/tools.html", ic: '<path d="M14.5 6.5a4 4 0 1 0 3 6.6l3 3-2.4 2.4-3-3a4 4 0 0 1-6.6-3z"/><path d="M9 9l-5 5 3 3 5-5"/>' }
+    { t: "القرآن والأذكار", href: "/site/cards/quran.html", ic: '<path d="M12 5.5C10.4 4.2 8.2 3.8 4.5 3.8v14.4c3.7 0 5.9.4 7.5 1.7 1.6-1.3 3.8-1.7 7.5-1.7V3.8c-3.7 0-5.9.4-7.5 1.7z"/><path d="M12 5.5v14.4"/><path d="M16.8 7.2a2.6 2.6 0 1 0 1.8 4.4 3.4 3.4 0 0 1-1.8-4.4z" fill="currentColor" stroke="none"/>' },
+    { t: "المذاكرة", href: "/site/cards/study.html", on: 1, ic: '<path d="M2.5 9.5L12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5v4.2c0 1.7 2.5 3 5.5 3s5.5-1.3 5.5-3v-4.2"/><path d="M21.5 9.5V15"/>' },
+    { t: "الأدوات", href: "/site/cards/tools.html", ic: '<path d="M14.7 6.3a4.2 4.2 0 0 0-5.6 5.6L3 18l3 3 6.1-6.1a4.2 4.2 0 0 0 5.6-5.6l-2.8 2.8-2.4-.7-.7-2.4z"/>' },
+    { t: "الحلقات", href: "/site/cards/episodes.html", ic: '<path d="M5 20V10a7 7 0 0 1 14 0v10"/><path d="M3.5 20h17"/><path d="M10 9.8l5 2.9-5 2.9z" fill="currentColor" stroke="none"/>' },
+    { t: "الحكايات", href: "/site/cards/stories.html", ic: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/><path d="M15.5 7.5l.9 1.9 2.1.3-1.5 1.5.4 2.1-1.9-1-1.9 1 .4-2.1-1.5-1.5 2.1-.3z" fill="currentColor" stroke="none"/>' }
   ];
   var CSS = ''
     + '.mb-bottomnav{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;width:min(520px,94vw);'
     + 'background:#FDF8EC;border:2px solid #C09848;border-radius:22px;box-shadow:0 12px 30px #8a6d2f33;'
-    + 'display:flex;justify-content:space-around;align-items:stretch;padding:5px 6px;height:66px;z-index:2147483000;box-sizing:border-box;'
+    + 'display:flex;justify-content:space-around;align-items:stretch;padding:5px 6px;height:74px;z-index:2147483000;box-sizing:border-box;'
     + 'font-family:Cairo,system-ui,sans-serif;direction:rtl}'
-    + '.mb-bottomnav a{background:none;border:0;color:#3d5a54;font-weight:800;font-size:13px;text-decoration:none;'
+    + '.mb-bottomnav a{background:none;border:0;color:#3d5a54;font-weight:800;font-size:11px;text-decoration:none;'
     + 'display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;flex:1 1 0;min-width:0;min-height:0;'
     + 'padding:4px 2px;border-radius:14px;line-height:1.05;box-sizing:border-box}'
-    + '.mb-bottomnav a .mbic{display:flex;align-items:center;justify-content:center;height:24px;color:#065D69}'
-    + '.mb-bottomnav a svg{width:24px;height:24px;flex:none}'
+    + '.mb-bottomnav a .mbic{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#065D69;color:#f2c14e;border:1.5px solid #d9a441}'+'.mb-bottomnav a.on{background:#065D69;color:#fdf6e0}'+'.mb-bottomnav a.on .mbic{background:#f2c14e;color:#065D69}'
+    + '.mb-bottomnav a svg{width:20px;height:20px;flex:none}'
     + '.mb-bottomnav a.on{background:#F1E7CC;color:#065D69}'
     + 'body{padding-bottom:calc(64px + 40px + env(safe-area-inset-bottom,0px))!important}';
   function quizOpen() {
@@ -85,6 +86,17 @@
     setTimeout(liftFixed, 500);
     setTimeout(liftFixed, 1500);
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build);
-  else build();
+  /* شخصية رحلة الأزهري حسب العمر + شكل الرحلة في كل صفحة مادة */
+  try { var js = document.createElement("script"); js.src = "/site/journey-subjects.js?v=2"; js.defer = true; document.head.appendChild(js); } catch (e) {}
+  function backBtn() {
+    if (document.querySelector(".back,.mgn-back,.js-back")) return;
+    var b = document.createElement("button"); b.className = "js-back"; b.type = "button";
+    b.setAttribute("aria-label", "رجوع");
+    b.textContent = "→ رجوع";
+    b.style.cssText = "position:fixed;top:calc(10px + env(safe-area-inset-top,0px));inset-inline-start:10px;z-index:2147483001;background:#fffaf0;color:#065d69;border:1.5px solid #d9c48f;border-radius:999px;padding:7px 13px;font-family:Cairo,system-ui,sans-serif;font-size:13px;font-weight:900;cursor:pointer;box-shadow:0 8px 20px rgba(4,63,73,.22)";
+    b.addEventListener("click", function () { if (history.length > 1) history.back(); else location.href = "/site/cards/study.html"; });
+    document.body.appendChild(b);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { build(); backBtn(); });
+  else { build(); backBtn(); }
 })();
