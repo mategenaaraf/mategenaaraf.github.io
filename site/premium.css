@@ -125,3 +125,16 @@ main{margin-top:14px!important}
 .tile .chip{font-size:14px;padding:4px 13px}
 @media(max-width:480px){.hero{padding:28px 18px 32px!important}.hero .brand{gap:14px!important;padding-left:38px!important}.hero .emblem-svg{width:92px;height:80px}.hero .wm b{font-size:clamp(34px,9.5vw,42px)!important}.hero .wm span{font-size:13px!important}.tile h3{font-size:25px!important}.sec h2,.pm-sections{font-size:27px!important}}
 @media(max-width:360px){.hero .emblem-svg{width:76px;height:66px}.hero .wm b{font-size:31px!important}.hero .wm span{font-size:11.5px!important}.tile h3{font-size:23px!important}}
+
+/* بطاقات الأقسام عمودين كالصورة + فصل الوضع الليلي عن المشاركة (14 ديسمبر) */
+.tiles{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
+.tile{min-width:0;align-items:center;text-align:center}
+.tile .tx{text-align:center!important;width:100%}
+.tile .go{justify-content:center}
+.tile:last-child:nth-child(odd){grid-column:1/-1}
+.hero .share{top:10px!important;left:10px!important;width:38px!important;height:38px!important;z-index:7}
+#mbThemeBtn.mb-hero{position:absolute!important;top:10px!important;left:56px!important;width:38px!important;height:38px!important;z-index:7}
+.hero .brand{padding-left:96px!important}
+@media(max-width:560px){.tiles{gap:11px!important}.tile{padding:20px 10px!important;gap:9px}.tile .ic{width:60px;height:60px;border-radius:17px}.tile .ic svg{width:31px;height:31px}.tile h3{font-size:22px!important}.tile p{font-size:13px!important;line-height:1.65}.tile .chip{font-size:12px;padding:3px 9px}.hero .brand{padding-left:88px!important}}
+@media(max-width:380px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}.tile{padding:17px 8px!important}.tile .ic{width:54px;height:54px}.tile h3{font-size:20px!important}.tile p{font-size:12px!important}.hero .share{left:8px!important;width:34px!important;height:34px!important}#mbThemeBtn.mb-hero{left:50px!important;width:34px!important;height:34px!important}.hero .brand{padding-left:82px!important}}
+@media(max-width:340px){.tile h3{font-size:18px!important}.tile p{font-size:11.5px!important}.hero .brand{padding-left:78px!important}}
