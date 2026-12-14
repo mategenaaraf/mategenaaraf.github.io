@@ -38,11 +38,8 @@
     } else if (sb && sb.parentNode) {
       b.className = 'mb-hero';
       sb.parentNode.appendChild(b);
-      var pr = sb.parentNode.getBoundingClientRect(), sr = sb.getBoundingClientRect();
-      if (pr.width) {
-        b.style.top = Math.round(sr.top - pr.top) + 'px';
-        b.style.left = Math.round(sr.right - pr.left + 8) + 'px';
-      }
+      /* الموضع من CSS فقط (صف واحد جنب زر المشاركة) — حساب الموضع بالجافاسكربت
+         كان بيحط الزر تحت المشاركة لو التخطيط اتغيّر بعد القياس */
     } else {
       b.className = 'mb-fab';
       document.body.appendChild(b);
