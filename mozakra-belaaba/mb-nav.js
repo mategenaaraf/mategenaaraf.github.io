@@ -87,7 +87,7 @@
     setTimeout(liftFixed, 1500);
   }
   /* شخصية رحلة الأزهري حسب العمر + شكل الرحلة في كل صفحة مادة */
-  try { var js = document.createElement("script"); js.src = "/site/journey-subjects.js?v=2"; js.defer = true; document.head.appendChild(js); } catch (e) {}
+  try { var js = document.createElement("script"); js.src = "/site/journey-subjects.js?v=3"; js.defer = true; document.head.appendChild(js); } catch (e) {}
   function backBtn() {
     if (document.querySelector(".back,.mgn-back,.js-back")) return;
     var b = document.createElement("button"); b.className = "js-back"; b.type = "button";

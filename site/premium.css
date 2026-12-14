@@ -101,3 +101,10 @@ main{margin-top:14px!important}
 .pm-welcome{border-radius:24px!important}
 @media(max-width:420px){.hero{padding:24px 16px 28px!important}.hero .brand{gap:12px!important}.hero .logo.emblem{width:72px!important;height:72px!important}.hero .wm b{font-size:36px!important}.hero .wm span{font-size:12.5px!important}}
 @media(max-width:340px){.hero .logo.emblem{width:60px!important;height:60px!important}.hero .wm b{font-size:30px!important}.hero .wm span{font-size:11px!important}}
+
+/* إصلاح قصّ اسم الموقع على الهاتف (14 ديسمبر): لا حشوة رجوع على الرئيسية + عنوان مرن */
+.hero .brand{display:flex;min-width:0;max-width:100%}
+.hero .wm{min-width:0;flex:1 1 auto}
+.hero .wm b,.hero .wm span{display:block;max-width:100%;overflow:visible;text-overflow:clip}
+@media(max-width:480px){.hero{padding-inline:18px!important}.hero .brand{gap:12px!important}.hero .logo.emblem{width:68px!important;height:68px!important;flex:none}.hero .wm b{font-size:clamp(28px,8.6vw,36px)!important}.hero .wm span{font-size:12px!important;white-space:normal;line-height:1.6}}
+@media(max-width:360px){.hero{padding-inline:14px!important}.hero .brand{gap:9px!important}.hero .logo.emblem{width:56px!important;height:56px!important}.hero .wm b{font-size:27px!important}.hero .wm span{font-size:11px!important}}
