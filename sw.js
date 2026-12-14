@@ -5,7 +5,7 @@
    - الأصول الثابتة (js/css/صور/خطوط): من الكاش فورًا مع تحديث في الخلفية
    - مفيش تخزين للفيديو/الصوت (range) ولا لمصادر خارجية
    لو غيّرت الملف ده، غيّر رقم النسخة في CACHE. */
-const CACHE = 'mgn-v29';
+const CACHE = 'mgn-v30';
 const OFFLINE = '/offline.html';
 
 const SHELL = [
@@ -27,6 +27,9 @@ const SHELL = [
   '/site/manifest.webmanifest',
   '/site/icons/icon-192.png',
   '/site/icons/icon-512.png',
+  '/site/icons/icon.svg',
+  '/site/icons/icon-maskable.svg',
+  '/site/icons/favicon.svg',
   '/site/icons/sila-192.png',
   '/site/icons/sila-512.png',
   /* صفحات دخول المذاكرة — أهم حاجة بعد الرئيسية */
