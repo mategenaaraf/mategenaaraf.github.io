@@ -221,6 +221,11 @@ body{padding-top:max(0px,env(safe-area-inset-top))}
 <div class="wrap" id="app"></div>
 <script src="../four-houses/data.js"></script>
 <script src="../four-houses/extra.js"></script>
+<script src="../four-houses/batch02.js"></script>
+<script src="../four-houses/batch04.js"></script>
+<script src="../four-houses/batch05.js"></script>
+<script src="../four-houses/batch06.js"></script>
+<script src="../four-houses/batch07.js"></script>
 <script>
 const NABAWI=`<svg viewBox="0 0 64 64" width="42" height="42" role="img" aria-label="المسجد النبوي"><rect x="8" y="38" width="48" height="18" rx="2" fill="#e8dfc9"/><path d="M32 12c8 4 12 9 12 16v10H20V28c0-7 4-12 12-16z" fill="#2f7d5b"/><ellipse cx="32" cy="11" rx="1.7" ry="2.6" fill="#d4a017"/><rect x="50" y="14" width="6" height="24" fill="#f3ede0"/><rect x="49" y="11" width="8" height="4" rx="1" fill="#2f7d5b"/><circle cx="53" cy="8" r="2.4" fill="#d4a017"/><path d="M28 56v-8a4 4 0 0 1 8 0v8z" fill="#8a7d6b"/><rect x="13" y="44" width="5" height="6" rx="2.5" fill="#b9ac90"/><rect x="44" y="44" width="5" height="6" rx="2.5" fill="#b9ac90"/></svg>`;
 const houseIcon=k=>k==='sira'?NABAWI:HOUSES[k].icon;
@@ -280,16 +285,18 @@ function seenSet(o){try{localStorage.setItem('kl_seen',JSON.stringify(o))}catch(
 function markSeen(q){const o=seenGet(),key=mode.id+'_'+house;const a=o[key]||[];const id=qid(q);if(!a.includes(id)){a.push(id);o[key]=a;seenSet(o)}}
 function pickRound(pool,n,flag){
   const o=seenGet(),key=mode.id+'_'+house;const seen=new Set(o[key]||[]);
+  const last=new Set(o[key+'_last']||[]); /* أسئلة الجولة اللي فاتت: ما تتكررش في الدخول الجديد */
   const order=l=>[...shuffle(l.filter(q=>q[flag])),...shuffle(l.filter(q=>!q[flag]))];
-  let fresh=pool.filter(q=>!seen.has(qid(q)));
+  let fresh=pool.filter(q=>!seen.has(qid(q))&&!last.has(qid(q)));
   let chosen=order(fresh).slice(0,n);
-  if(chosen.length<n){ /* bank finished for this level+house: start a new cycle */
+  if(chosen.length<n){ /* البنك خلص لهذا المستوى والبيت: دورة جديدة، وبرضه من غير أسئلة الجولة اللي فاتت لو ينفع */
     const ids=new Set(chosen.map(qid));
-    const rest=pool.filter(q=>!ids.has(qid(q)));
+    let rest=pool.filter(q=>!ids.has(qid(q))&&!last.has(qid(q)));
+    if(chosen.length+rest.length<n)rest=pool.filter(q=>!ids.has(qid(q)));
     chosen=chosen.concat(order(rest).slice(0,n-chosen.length));
-    o[key]=chosen.map(qid);seenSet(o); /* new cycle: only the last-picked carry over, marked on answer below */
-    o[key]=chosen.slice(0,0).map(qid);seenSet(o);
+    o[key]=[];
   }
+  o[key+'_last']=chosen.map(qid);seenSet(o);
   return shuffle(chosen);
 }
 const AR=n=>String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
@@ -380,10 +387,10 @@ function pickHouse(k){
 let LF={fifty:1,swap:1,fam:1},gone=[],famT=null,swapPool=[];
 function ladderRound(pool){
   const o=seenGet(),key='ladder_'+house;const seen=new Set(o[key]||[]);
-  const take=(lv,n,used)=>{let c=shuffle(pool.filter(q=>q.lvl===lv&&!used.has(q.q)));const f=c.filter(q=>!seen.has(qid(q))),r=c.filter(q=>seen.has(qid(q)));return [...f,...r].slice(0,n)};
+  const lastL=new Set((seenGet()['ladder_'+house+'_last'])||[]);const take=(lv,n,used)=>{let c=shuffle(pool.filter(q=>q.lvl===lv&&!used.has(q.q)));const f=c.filter(q=>!seen.has(qid(q))&&!lastL.has(qid(q))),m=c.filter(q=>seen.has(qid(q))&&!lastL.has(qid(q))),r=c.filter(q=>lastL.has(qid(q)));return [...f,...m,...r].slice(0,n)};
   const used=new Set(),out=[];
   [[1,5],[2,5],[3,5]].forEach(([lv,n],i)=>{let g=take(lv,n,used);if(g.length<n){const more=shuffle(pool.filter(q=>!used.has(q.q)&&!g.includes(q)&&Math.abs(q.lvl-lv)<=1)).slice(0,n-g.length);g=g.concat(more)}g.forEach(q=>used.add(q.q));out.push(...g)});
-  swapPool=shuffle(pool.filter(q=>!used.has(q.q)));
+  swapPool=shuffle(pool.filter(q=>!used.has(q.q)));{const o=seenGet();o['ladder_'+house+'_last']=out.map(qid);seenSet(o)}
   return out.map(q=>({...q,order:shuffle(q.o.map((_,i)=>i))}));
 }
 function ladderHTML(){return `<div class="ladder">${LADDER.map((p,i)=>`<div class="rung ${SAFE.includes(i)?'safe':''} ${i<idx?'done':''} ${i===idx?'cur':''}"><span>${AR(i+1)}${SAFE.includes(i)?' 🛡':''}</span><span>${AR(p.toLocaleString('en-US'))}</span></div>`).join('')}</div>`}
