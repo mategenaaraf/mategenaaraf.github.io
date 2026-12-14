@@ -138,3 +138,11 @@ main{margin-top:14px!important}
 @media(max-width:560px){.tiles{gap:11px!important}.tile{padding:20px 10px!important;gap:9px}.tile .ic{width:60px;height:60px;border-radius:17px}.tile .ic svg{width:31px;height:31px}.tile h3{font-size:22px!important}.tile p{font-size:13px!important;line-height:1.65}.tile .chip{font-size:12px;padding:3px 9px}.hero .brand{padding-left:88px!important}}
 @media(max-width:380px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}.tile{padding:17px 8px!important}.tile .ic{width:54px;height:54px}.tile h3{font-size:20px!important}.tile p{font-size:12px!important}.hero .share{left:8px!important;width:34px!important;height:34px!important}#mbThemeBtn.mb-hero{left:50px!important;width:34px!important;height:34px!important}.hero .brand{padding-left:82px!important}}
 @media(max-width:340px){.tile h3{font-size:18px!important}.tile p{font-size:11.5px!important}.hero .brand{padding-left:78px!important}}
+
+/* تثبيت أخير: المشاركة والوضع المظلم في صف واحد + زر التثبيت ظاهر (14 ديسمبر) */
+.hero .share{top:10px!important;left:10px!important;width:38px!important;height:38px!important;z-index:8!important}
+#mbThemeBtn.mb-hero{position:absolute!important;top:10px!important;left:56px!important;width:38px!important;height:38px!important;z-index:8!important}
+.hero .brand{padding-left:96px!important}
+.hero-inst{position:relative;z-index:8;display:block;margin-top:14px}
+.hero-inst #mnib{margin:0!important}
+@media(max-width:380px){.hero .share{left:8px!important;width:34px!important;height:34px!important}#mbThemeBtn.mb-hero{left:50px!important;width:34px!important;height:34px!important}.hero .brand{padding-left:82px!important}}

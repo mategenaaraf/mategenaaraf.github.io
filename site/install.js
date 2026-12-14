@@ -278,7 +278,7 @@
 
   function start() {
     tidyTool();
-    if (isStandalone() || installedBefore()) return;
+    if (isStandalone()) return; /* الزر يظهر دائمًا في المتصفح حتى لو اتثبت قبل كده — بيختفي جوه التطبيق نفسه بس */
     build();
   }
   if (document.body) start();
