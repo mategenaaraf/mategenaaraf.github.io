@@ -40,6 +40,8 @@
 ["/site/stories/fil.html","stories","حكاية الفيل","حكاية مصورة للأطفال عن الرحمة"],
 ["/azhari-saghir/","study","رحلة الأزهري الصغير",""],
 ["/knowledge-ladder/","games","رحلة المعرفة",""],
+["/site/crossword.html","games","كلمات متقاطعة إسلامية","لعبة كلمات متقاطعة في ١٠ مستويات: الصحابة والغزوات والأماكن والعبادات والشهور الفاضلة، مع تلميحات ونجوم وحفظ للتقدم."],
+
 ["/mozakra-belaaba/","study","مذاكرة بلعبة",""],["/mozakra-belaaba/?pick=1","study","مذاكرة بلعبة",""],
 ["/site/cv/","tools","السيرة الذاتية","اكتب سيرتك الذاتية عربي أو إنجليزي وحمّلها PDF"],
 ["/site/debt.html","tools","مدير الديون والأقساط والجمعيات — مجانًا","سجّل فلوسك عند الناس وعليك، وأقساطك المتبقية والجمعيات، في مكان واحد. بياناتك محفوظة على ج"],
@@ -257,7 +259,7 @@
   ];
   function active() {
     if (/cards\/quran|quran\.html|adhkar|prayer|worship|khatma|hifz|juz|tafsir|hajj|siyam|zakat-ahkam|imsakiya|sila/.test(p)) return "quran";
-    if (/cards\/study|azhari-saghir|mozakra|knowledge-ladder|four-houses|cards\/games|horuf|tuhfa|worksheets|flashcards|passport/.test(p)) return "study";
+    if (/cards\/study|azhari-saghir|mozakra|knowledge-ladder|four-houses|cards\/games|crossword|horuf|tuhfa|worksheets|flashcards|passport/.test(p)) return "study";
     if (/cards\/tools|pdf-tools|remove-bg|id-photo|image-tools|ocr\.html|qr\.html|salary|invoice|debt|gold|hijri|mirath|spell|cv|utilities|offers|total-percent|meds|pregnancy|english-work|interview|skills|study-planner|zakat\.html/.test(p)) return "tools";
     if (/cards\/episodes|episodes\.html|search\.html/.test(p)) return "episodes";
     if (/cards\/stories|stories\//.test(p)) return "stories";

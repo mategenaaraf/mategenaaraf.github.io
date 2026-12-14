@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-mgn="search">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>كلمات متقاطعة إسلامية | ماتيجي نعرف</title>
+<meta name="description" content="لعبة كلمات متقاطعة إسلامية مجانية في ١٠ مستويات: الصحابة والغزوات والأماكن والعبادات والشهور الفاضلة، مع تلميحات ونجوم وحفظ للتقدم.">
+<meta name="theme-color" content="#082d24">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ماتيجي نعرف"><meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="كلمات متقاطعة إسلامية | ماتيجي نعرف"><meta property="og:description" content="١٠ مستويات في الصحابة والغزوات والأماكن والعبادات والشهور الفاضلة.">
+<meta property="og:image" content="https://mategenaaraf.github.io/site/og.png"><meta property="og:url" content="https://mategenaaraf.github.io/site/crossword.html">
+<link rel="canonical" href="https://mategenaaraf.github.io/site/crossword.html">
+<link rel="manifest" href="/site/manifest.webmanifest"><link rel="icon" type="image/png" sizes="32x32" href="/site/icons/favicon-32.png"><link rel="apple-touch-icon" href="/site/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site/theme.css">
+<style>
+:root{--g:#0d4a3a;--g2:#082d24;--teal:#065d69;--gold:#f2c14e;--gold2:#c9962e;--cream:#f7f0e4;--card:#fffdf8;--ink:#16302a;--muted:#5b6f68;--line:#e9dfc8}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Cairo","Noto Sans Arabic",Tahoma,sans-serif;color:var(--ink);line-height:1.6;background:var(--cream) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'><g fill='none' stroke='%23c09848' stroke-opacity='.13' stroke-width='1.3'><path d='M48 8l9 22 22-9-9 22 22 9-22 9 9 22-22-9-9 22-9-22-22 9 9-22-22-9 22-9-9-22 22 9z'/><circle cx='48' cy='48' r='13'/></g></svg>")}
+.bar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:6px;padding:8px 10px;background:#082d24f2;color:#fff}
+.bar .ttl{flex:1;text-align:center;font-size:14px;font-weight:900;color:var(--gold)}
+.nb{display:inline-flex;align-items:center;gap:4px;border:1px solid #ffffff2e;background:#ffffff14;color:#fff;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:800;font-family:inherit;cursor:pointer;text-decoration:none}
+.hero{position:relative;overflow:hidden;color:#fff;text-align:center;padding:24px 16px 26px;background:radial-gradient(120% 90% at 50% -10%,#17805f,transparent 62%),linear-gradient(160deg,#0d4a3a,#082d24)}
+.hero:before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'><g fill='none' stroke='%23f2c14e' stroke-opacity='.16' stroke-width='1.3'><path d='M48 8l9 22 22-9-9 22 22 9-22 9 9 22-22-9-9 22-9-22-22 9 9-22-22-9 22-9-9-22 22 9z'/><circle cx='48' cy='48' r='13'/></g></svg>")}
+.hero>*{position:relative}.hero .ic{width:58px;height:58px;margin:0 auto 8px;border-radius:18px;background:#ffffff1c;border:1.5px solid #f2c14e88;color:var(--gold);display:grid;place-items:center}
+.hero h1{margin:0;font-size:30px;font-weight:900;color:var(--gold);line-height:1.3}
+.hero p{margin:6px auto 0;max-width:560px;font-size:13.5px;color:#e6f0ea}
+.hero .chip{display:inline-block;margin-top:11px;background:var(--gold);color:#082d24;border-radius:999px;padding:4px 14px;font-size:12px;font-weight:900}
+.wrap{max-width:920px;margin:0 auto;padding:16px 12px 34px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 10px 28px #082d2418;padding:16px}
+.lvls{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.lvl{border:1.5px solid var(--line);background:#fffaf0;border-radius:16px;padding:10px 4px;font-family:inherit;cursor:pointer;color:var(--g);text-align:center;transition:.15s}
+.lvl b{display:block;font-size:17px;line-height:1.2}.lvl small{display:block;font-size:10.5px;color:var(--muted);font-weight:700;line-height:1.35;min-height:28px}
+.lvl .st{display:block;font-size:12px;color:var(--gold2);letter-spacing:1px;min-height:18px}
+.lvl.on{background:var(--g);color:#fff;border-color:var(--g)}.lvl.on small{color:#d7ecdf}.lvl.done{border-color:var(--gold2)}
+.head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 2px 10px}
+.head h2{margin:0;font-size:21px;color:var(--g);font-weight:900}
+.head .theme{background:#0d4a3a12;color:var(--g);border-radius:999px;padding:3px 12px;font-size:12px;font-weight:800}
+.head .prog{margin-inline-start:auto;font-size:12.5px;font-weight:800;color:#7a6531}
+.bar2{height:10px;background:#eee3cb;border-radius:999px;overflow:hidden;margin-bottom:14px}
+.bar2 i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold2),var(--gold));border-radius:999px;transition:width .3s}
+.boardwrap{display:flex;justify-content:center}
+.board{direction:ltr;display:grid;gap:3px;width:min(94vw,540px);background:#0b3f32;padding:8px;border-radius:18px;box-shadow:0 14px 32px #082d2430}
+.cell{position:relative;aspect-ratio:1;border-radius:6px}
+.cell.block{background:#0d4a3a66}
+.cell input{width:100%;height:100%;border:0;border-radius:6px;background:#fffdf8;text-align:center;font-family:inherit;font-weight:900;color:var(--g);font-size:clamp(15px,4.6vw,24px);padding:0;outline:none;caret-color:var(--gold2)}
+.cell input:focus{box-shadow:inset 0 0 0 2.5px var(--gold)}
+.cell.hl input{background:#fdf0cd}
+.cell.cur input{background:var(--gold);color:#082d24}
+.cell.ok input{background:#d9efdd;color:#14532d}
+.cell.bad input{background:#fbe3e0;color:#8c2b1d}
+.cell .num{position:absolute;top:1px;right:3px;font-size:9px;font-weight:900;color:#8a7a45;pointer-events:none;z-index:2;line-height:1.2}
+.tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:16px 0 4px}
+.btn{border:1.5px solid var(--gold2);background:var(--gold);color:#082d24;border-radius:999px;padding:9px 20px;font-family:inherit;font-size:14px;font-weight:900;cursor:pointer}
+.btn.alt{background:#fffaf0;color:var(--g);border-color:var(--line)}
+.btn:active{transform:scale(.97)}
+.msg{text-align:center;min-height:28px;font-weight:800;color:var(--g);margin:8px 0 0}
+.clues{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.clues h3{margin:0 0 8px;color:var(--g);font-size:16px}
+.clue{display:flex;gap:9px;width:100%;text-align:right;border:1px solid var(--line);background:#fffaf0;border-radius:14px;padding:10px 12px;margin-bottom:8px;font-family:inherit;font-size:13.5px;color:var(--ink);cursor:pointer;line-height:1.55}
+.clue .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--g);color:var(--gold);display:grid;place-items:center;font-weight:900;font-size:13px}
+.clue.on{border-color:var(--gold2);background:#fdf0cd}
+.clue.done{opacity:.65}.clue.done .n{background:#2e7d4f;color:#fff}
+.note{font-size:12px;color:#7a6531;text-align:center;margin:18px auto 0;max-width:640px;line-height:1.8}
+.win{display:none;text-align:center;background:linear-gradient(160deg,#0d4a3a,#082d24);color:#fff;border-radius:22px;padding:22px 16px;margin-top:16px}
+.win.show{display:block}.win .big{font-size:26px;font-weight:900;color:var(--gold)}
+.win .stars{font-size:30px;color:var(--gold);letter-spacing:4px}
+@media(max-width:640px){.clues{grid-template-columns:1fr}.lvls{grid-template-columns:repeat(5,1fr);gap:6px}.lvl small{font-size:9.5px}.hero h1{font-size:25px}.board{gap:2px;padding:6px}}
+</style>
+</head>
+<body>
+<div class="bar">
+  <button class="nb" onclick="mgnBack()">› رجوع</button>
+  <span class="ttl">كلمات متقاطعة</span>
+  <a class="nb" href="/site/cards/games.html">الألعاب</a>
+</div>
+<header class="hero">
+  <span class="ic"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/><path d="M3 3h6v6H3zM15 9h6v6h-6zM9 15h6v6H9z" fill="currentColor" stroke="none" opacity=".55"/></svg></span>
+  <h1>كلمات متقاطعة إسلامية</h1>
+  <p>صحابة وغزوات وأماكن وعبادات وشهور فاضلة — املأ الشبكة من التلميحات، واجمع النجوم مستوى بعد مستوى.</p>
+  <span class="chip">١٠ مستويات • ٧٠ كلمة</span>
+</header>
+<main class="wrap">
+  <section class="card" aria-label="اختر المستوى"><div class="lvls" id="lvls"></div></section>
+  <div class="head"><h2 id="ltitle"></h2><span class="theme" id="ltheme"></span><span class="prog" id="prog"></span></div>
+  <div class="bar2"><i id="barfill"></i></div>
+  <section class="card">
+    <div class="boardwrap"><div class="board" id="board" role="grid" aria-label="شبكة الكلمات المتقاطعة"></div></div>
+    <div class="tools">
+      <button class="btn" id="check">تحقق من إجابتي</button>
+      <button class="btn alt" id="hint">تلميح: اكشف حرفًا</button>
+      <button class="btn alt" id="reveal">اكشف الكلمة المختارة</button>
+      <button class="btn alt" id="clear">ابدأ المستوى من جديد</button>
+    </div>
+    <p class="msg" id="msg" aria-live="polite"></p>
+    <div class="win" id="win"><div class="big">أحسنت! أكملت المستوى</div><div class="stars" id="winstars"></div><p id="wintext"></p><button class="btn" id="next">المستوى التالي</button></div>
+    <div class="clues">
+      <div><h3>أفقي ←</h3><div id="ch"></div></div>
+      <div><h3>رأسي ↓</h3><div id="cv"></div></div>
+    </div>
+  </section>
+  <p class="note">التلميحات من المعلومات المشهورة الموثقة في كتب السيرة والتاريخ والعبادات. تُقبل صور الحروف المختلفة مثل (أ/ا) و(ة/ه) و(ى/ي). تقدمك ونجومك محفوظة على جهازك فقط.</p>
+</main>
+<script>
+var LEVELS=[{"t": "الصحابة الكرام", "theme": "أسماء الصحابة", "rows": 7, "cols": 10, "words": [{"a": "حمزة", "clue": "عم النبي ﷺ، الملقب بسيد الشهداء", "r": 0, "c": 2, "d": "v", "n": 1}, {"a": "عثمان", "clue": "ثالث الخلفاء الراشدين، الملقب بذي النورين", "r": 1, "c": 4, "d": "h", "n": 2}, {"a": "عمر", "clue": "ثاني الخلفاء الراشدين، الملقب بالفاروق", "r": 1, "c": 4, "d": "v", "n": 2}, {"a": "خالد", "clue": "قائد مسلم لُقّب بسيف الله المسلول، وهو ابن الوليد", "r": 2, "c": 9, "d": "v", "n": 3}, {"a": "أبوبكر", "clue": "أول الخلفاء الراشدين ورفيق النبي ﷺ في الهجرة", "r": 3, "c": 9, "d": "h", "n": 4}, {"a": "بلال", "clue": "مؤذن النبي ﷺ، وهو بلال بن رباح", "r": 3, "c": 6, "d": "v", "n": 5}, {"a": "علي", "clue": "رابع الخلفاء الراشدين وابن عم النبي ﷺ", "r": 6, "c": 7, "d": "h", "n": 6}]}, {"t": "العبادات اليومية", "theme": "عبادات", "rows": 7, "cols": 10, "words": [{"a": "زكاة", "clue": "حق معلوم في المال يُعطى لمستحقيه", "r": 0, "c": 1, "d": "v", "n": 1}, {"a": "ذكر", "clue": "تسبيح وتحميد وتكبير وتهليل", "r": 1, "c": 2, "d": "h", "n": 2}, {"a": "دعاء", "clue": "طلب العبد حاجته من الله", "r": 3, "c": 6, "d": "v", "n": 3}, {"a": "صلاة", "clue": "عبادة خمس مرات في اليوم والليلة", "r": 3, "c": 4, "d": "h", "n": 4}, {"a": "صيام", "clue": "الإمساك عن المفطرات من الفجر إلى المغرب بنية العبادة", "r": 3, "c": 4, "d": "v", "n": 4}, {"a": "أذان", "clue": "نداء يُعلن دخول وقت الصلاة", "r": 5, "c": 6, "d": "h", "n": 5}, {"a": "وضوء", "clue": "طهارة بالماء قبل الصلاة", "r": 6, "c": 9, "d": "h", "n": 6}]}, {"t": "الشهور الهجرية", "theme": "شهور فاضلة", "rows": 8, "cols": 8, "words": [{"a": "صفر", "clue": "الشهر الثاني من السنة الهجرية", "r": 0, "c": 5, "d": "h", "n": 1}, {"a": "رمضان", "clue": "شهر الصيام الذي أُنزل فيه القرآن", "r": 0, "c": 3, "d": "v", "n": 2}, {"a": "محرم", "clue": "أول شهور السنة الهجرية، وهو من الأشهر الحرم", "r": 1, "c": 3, "d": "h", "n": 3}, {"a": "شوال", "clue": "الشهر الذي يبدأ بعيد الفطر", "r": 3, "c": 5, "d": "h", "n": 4}, {"a": "شعبان", "clue": "الشهر الذي يسبق رمضان", "r": 3, "c": 5, "d": "v", "n": 4}, {"a": "رجب", "clue": "شهر حرام يسبق شعبان", "r": 5, "c": 2, "d": "v", "n": 5}, {"a": "ذوالحجة", "clue": "شهر الحج وعيد الأضحى", "r": 6, "c": 7, "d": "h", "n": 6}]}, {"t": "غزوات النبي ﷺ", "theme": "غزوات", "rows": 9, "cols": 7, "words": [{"a": "الفتح", "clue": "دخول النبي ﷺ مكة في السنة الثامنة للهجرة", "r": 0, "c": 6, "d": "h", "n": 1}, {"a": "أحد", "clue": "غزوة وقعت عند جبل أحد في السنة الثالثة للهجرة", "r": 0, "c": 6, "d": "v", "n": 1}, {"a": "حنين", "clue": "غزوة وقعت بعد فتح مكة في السنة الثامنة للهجرة", "r": 0, "c": 2, "d": "v", "n": 2}, {"a": "الخندق", "clue": "غزوة حُفر فيها خندق حول المدينة في السنة الخامسة للهجرة", "r": 3, "c": 5, "d": "h", "n": 3}, {"a": "خيبر", "clue": "غزوة فُتحت فيها حصون خيبر في السنة السابعة للهجرة", "r": 3, "c": 3, "d": "v", "n": 4}, {"a": "تبوك", "clue": "آخر غزوات النبي ﷺ، في السنة التاسعة للهجرة", "r": 5, "c": 5, "d": "v", "n": 5}, {"a": "بدر", "clue": "أول غزوة كبرى في السنة الثانية للهجرة", "r": 6, "c": 5, "d": "h", "n": 6}]}, {"t": "أماكن مباركة", "theme": "أماكن", "rows": 7, "cols": 12, "words": [{"a": "قباء", "clue": "فيها أول مسجد أُسس على التقوى", "r": 0, "c": 5, "d": "h", "n": 1}, {"a": "القدس", "clue": "المدينة التي فيها المسجد الأقصى", "r": 0, "c": 3, "d": "v", "n": 2}, {"a": "عرفات", "clue": "المكان الذي يقف فيه الحجاج يوم التاسع من ذي الحجة", "r": 2, "c": 11, "d": "v", "n": 3}, {"a": "منى", "clue": "مكان رمي الجمرات والمبيت أيام التشريق", "r": 3, "c": 7, "d": "v", "n": 4}, {"a": "مزدلفة", "clue": "المكان الذي يبيت فيه الحجاج ليلة النحر", "r": 3, "c": 5, "d": "h", "n": 5}, {"a": "مكة", "clue": "المدينة التي فيها الكعبة المشرفة", "r": 3, "c": 5, "d": "v", "n": 5}, {"a": "المدينة", "clue": "المدينة التي هاجر إليها النبي ﷺ وفيها مسجده", "r": 5, "c": 11, "d": "h", "n": 6}]}, {"t": "صحابة آخرون", "theme": "أسماء الصحابة", "rows": 8, "cols": 12, "words": [{"a": "الزبير", "clue": "صحابي لُقّب بحواري النبي ﷺ، وهو ابن العوام", "r": 0, "c": 2, "d": "v", "n": 1}, {"a": "طلحة", "clue": "صحابي من العشرة المبشرين بالجنة، وهو ابن عبيد الله", "r": 2, "c": 4, "d": "v", "n": 2}, {"a": "سعيد", "clue": "صحابي من العشرة المبشرين بالجنة، وهو ابن زيد", "r": 3, "c": 6, "d": "v", "n": 3}, {"a": "معاذ", "clue": "صحابي بعثه النبي ﷺ إلى اليمن، وهو ابن جبل", "r": 4, "c": 8, "d": "v", "n": 4}, {"a": "حذيفة", "clue": "صحابي عُرف بصاحب سر النبي ﷺ، وهو ابن اليمان", "r": 4, "c": 4, "d": "h", "n": 5}, {"a": "أبوعبيدة", "clue": "صحابي لُقّب بأمين الأمة، وهو ابن الجراح", "r": 5, "c": 11, "d": "h", "n": 6}, {"a": "أنس", "clue": "صحابي خدم النبي ﷺ عشر سنين، وهو ابن مالك", "r": 5, "c": 11, "d": "v", "n": 6}]}, {"t": "عبادات ومناسك", "theme": "عبادات", "rows": 8, "cols": 12, "words": [{"a": "سعي", "clue": "المشي بين الصفا والمروة سبعة أشواط", "r": 0, "c": 10, "d": "v", "n": 1}, {"a": "اعتكاف", "clue": "لزوم المسجد للعبادة، خاصة في العشر الأواخر من رمضان", "r": 1, "c": 11, "d": "h", "n": 2}, {"a": "إحرام", "clue": "نية الدخول في نسك الحج أو العمرة", "r": 1, "c": 7, "d": "v", "n": 3}, {"a": "طواف", "clue": "الدوران حول الكعبة سبعة أشواط", "r": 3, "c": 2, "d": "v", "n": 4}, {"a": "تراويح", "clue": "صلاة الليل جماعة في رمضان", "r": 4, "c": 5, "d": "h", "n": 5}, {"a": "تهجد", "clue": "صلاة الليل بعد الاستيقاظ من النوم", "r": 4, "c": 5, "d": "v", "n": 5}, {"a": "عمرة", "clue": "نسك فيه طواف بالبيت وسعي بين الصفا والمروة", "r": 5, "c": 8, "d": "h", "n": 6}]}, {"t": "معارك وأماكن تاريخية", "theme": "غزوات وأماكن", "rows": 12, "cols": 9, "words": [{"a": "حطين", "clue": "معركة انتصر فيها صلاح الدين الأيوبي على الصليبيين", "r": 0, "c": 2, "d": "v", "n": 1}, {"a": "القادسية", "clue": "معركة بقيادة سعد بن أبي وقاص ضد الفرس", "r": 2, "c": 8, "d": "h", "n": 2}, {"a": "اليرموك", "clue": "معركة انتصر فيها المسلمون على الروم في عهد عمر بن الخطاب", "r": 2, "c": 8, "d": "v", "n": 2}, {"a": "قرطبة", "clue": "عاصمة الأندلس في عهد بني أمية", "r": 2, "c": 6, "d": "v", "n": 3}, {"a": "بغداد", "clue": "عاصمة الدولة العباسية", "r": 5, "c": 6, "d": "h", "n": 4}, {"a": "الأندلس", "clue": "بلاد في شبه جزيرة أيبيريا فتحها المسلمون بقيادة طارق بن زياد", "r": 5, "c": 3, "d": "v", "n": 5}, {"a": "دمشق", "clue": "عاصمة الدولة الأموية", "r": 9, "c": 3, "d": "h", "n": 6}]}, {"t": "أيام وشهور فاضلة", "theme": "شهور فاضلة", "rows": 12, "cols": 10, "words": [{"a": "محرم", "clue": "شهر حرام فيه يوم عاشوراء", "r": 0, "c": 2, "d": "v", "n": 1}, {"a": "عاشوراء", "clue": "اليوم العاشر من محرم، ويُستحب صيامه", "r": 2, "c": 6, "d": "h", "n": 2}, {"a": "الفطر", "clue": "عيد يأتي في أول شوال بعد رمضان", "r": 2, "c": 5, "d": "v", "n": 3}, {"a": "عرفة", "clue": "اليوم التاسع من ذي الحجة، وصيامه لغير الحاج يكفّر سنتين", "r": 4, "c": 7, "d": "h", "n": 4}, {"a": "التشريق", "clue": "أيام الحادي عشر والثاني عشر والثالث عشر من ذي الحجة", "r": 6, "c": 9, "d": "h", "n": 5}, {"a": "الأضحى", "clue": "عيد يأتي في العاشر من ذي الحجة", "r": 6, "c": 9, "d": "v", "n": 5}, {"a": "القدر", "clue": "ليلة في رمضان هي خير من ألف شهر", "r": 8, "c": 9, "d": "h", "n": 6}]}, {"t": "ألقاب الصحابة", "theme": "تحدي الألقاب", "rows": 10, "cols": 11, "words": [{"a": "حواري", "clue": "لقب الزبير بن العوام رضي الله عنه", "r": 0, "c": 7, "d": "h", "n": 1}, {"a": "الأمين", "clue": "لقب أبي عبيدة بن الجراح، أمين الأمة", "r": 0, "c": 5, "d": "v", "n": 2}, {"a": "الفاروق", "clue": "لقب عمر بن الخطاب رضي الله عنه", "r": 2, "c": 8, "d": "h", "n": 3}, {"a": "ترجمان", "clue": "لقب عبد الله بن عباس، ترجمان القرآن", "r": 4, "c": 8, "d": "v", "n": 4}, {"a": "سيفالله", "clue": "لقب خالد بن الوليد رضي الله عنه", "r": 4, "c": 6, "d": "h", "n": 5}, {"a": "الصديق", "clue": "لقب أبي بكر رضي الله عنه", "r": 4, "c": 3, "d": "v", "n": 6}, {"a": "ذوالنورين", "clue": "لقب عثمان بن عفان رضي الله عنه", "r": 8, "c": 10, "d": "h", "n": 7}]}];
+function mgnBack(){if(history.length>1)history.back();else location.href='/site/cards/games.html';}
+(function(){
+"use strict";
+var KEY='mgn-crossword:v1',state={done:{},stars:{},level:0};
+try{var s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.done)state=s;}catch(e){}
+var cur=Math.min(9,Math.max(0,state.level||0)),hints=0,sel=null,cells={},inputs={};
+function save(){state.level=cur;try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+function norm(ch){return (ch||'').replace(/[ً-ٰٟـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي');}
+function ar(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];});}
+function wordCells(w){var a=[],L=norm(w.a).length,i;for(i=0;i<L;i++)a.push([w.r+(w.d==='v'?i:0),w.c+(w.d==='h'?-i:0)]);return a;}
+function $(id){return document.getElementById(id);}
+function renderLevels(){
+ $('lvls').innerHTML=LEVELS.map(function(l,i){
+  var st=state.stars[i]||0,stars='★★★'.slice(0,st)+'☆☆☆'.slice(0,3-st);
+  return '<button class="lvl'+(i===cur?' on':'')+(state.done[i]?' done':'')+'" data-i="'+i+'"><b>'+ar(i+1)+'</b><small>'+l.t+'</small><span class="st">'+(state.done[i]?stars:'')+'</span></button>';
+ }).join('');
+ [].forEach.call(document.querySelectorAll('.lvl'),function(b){b.onclick=function(){cur=+b.dataset.i;save();render();};});
+}
+function render(){
+ hints=0;sel=null;cells={};inputs={};
+ var l=LEVELS[cur];
+ $('ltitle').textContent='المستوى '+ar(cur+1)+': '+l.t;$('ltheme').textContent=l.theme;$('msg').textContent='';$('win').className='win';
+ renderLevels();
+ l.words.forEach(function(w,wi){wordCells(w).forEach(function(rc,i){var k=rc[0]+','+rc[1];cells[k]={sol:norm(w.a)[i],words:(cells[k]?cells[k].words:[]).concat(wi)};});});
+ var nums={};l.words.forEach(function(w){nums[w.r+','+w.c]=w.n;});
+ var b=$('board');b.style.gridTemplateColumns='repeat('+l.cols+',1fr)';b.innerHTML='';
+ for(var r=0;r<l.rows;r++)for(var c=0;c<l.cols;c++){
+  var k=r+','+c,d=document.createElement('div');
+  if(!cells[k]){d.className='cell block';b.appendChild(d);continue;}
+  d.className='cell';d.dataset.k=k;
+  if(nums[k]){var n=document.createElement('span');n.className='num';n.textContent=ar(nums[k]);d.appendChild(n);}
+  var inp=document.createElement('input');inp.maxLength=1;inp.autocomplete='off';inp.setAttribute('aria-label','حرف في الصف '+(r+1)+' العمود '+(c+1));inp.dataset.k=k;
+  d.appendChild(inp);b.appendChild(d);inputs[k]=inp;
+  (function(inp,k){inp.addEventListener('focus',function(){focusCell(k,false);});
+   inp.addEventListener('click',function(){focusCell(k,true);});
+   inp.addEventListener('input',function(){onInput(inp,k);});
+   inp.addEventListener('keydown',function(e){onKey(e,k);});})(inp,k);
+ }
+ renderClues();updateProg();
+ var first=l.words[0];selectWord(0,false);
+}
+function renderClues(){
+ var l=LEVELS[cur];
+ ['h','v'].forEach(function(dir){
+  $('c'+dir).innerHTML=l.words.map(function(w,i){
+   if(w.d!==dir)return '';
+   var done=wordCells(w).every(function(rc){var inp=inputs[rc[0]+','+rc[1]];return inp&&norm(inp.value)===cells[rc[0]+','+rc[1]].sol;});
+   return '<button class="clue'+(sel===i?' on':'')+(done?' done':'')+'" data-i="'+i+'"><span class="n">'+ar(w.n)+'</span><span>'+w.clue+' <small>('+ar(norm(w.a).length)+' حروف)</small></span></button>';
+  }).join('');
+ });
+ [].forEach.call(document.querySelectorAll('.clue'),function(b){b.onclick=function(){selectWord(+b.dataset.i,true);};});
+}
+function selectWord(i,focus){
+ sel=i;var l=LEVELS[cur],w=l.words[i];
+ [].forEach.call(document.querySelectorAll('.cell'),function(d){d.classList.remove('hl','cur');});
+ wordCells(w).forEach(function(rc){var d=document.querySelector('.cell[data-k="'+rc[0]+','+rc[1]+'"]');if(d)d.classList.add('hl');});
+ renderClues();
+ if(focus){var empty=wordCells(w).filter(function(rc){return !inputs[rc[0]+','+rc[1]].value;})[0]||wordCells(w)[0];var inp=inputs[empty[0]+','+empty[1]];inp.focus();inp.select();}
+}
+function focusCell(k,toggle){
+ var ws=cells[k].words;
+ if(toggle&&sel!==null&&ws.length>1&&ws.indexOf(sel)>-1){selectWord(ws[(ws.indexOf(sel)+1)%ws.length],false);}
+ else if(sel===null||ws.indexOf(sel)===-1){selectWord(ws[0],false);}
+ [].forEach.call(document.querySelectorAll('.cell'),function(d){d.classList.toggle('cur',d.dataset.k===k);});
+}
+function step(k,dir,back){
+ if(sel===null)return null;var cs=wordCells(LEVELS[cur].words[sel]),idx=-1;
+ cs.forEach(function(rc,i){if(rc[0]+','+rc[1]===k)idx=i;});
+ var j=idx+(back?-1:1);return (j>=0&&j<cs.length)?cs[j][0]+','+cs[j][1]:null;
+}
+function onInput(inp,k){
+ var v=norm(inp.value).replace(/[^ء-ي]/g,'');inp.value=v.slice(-1);
+ inp.parentNode.classList.remove('ok','bad');
+ if(inp.value){var nx=step(k,1,false);if(nx){inputs[nx].focus();inputs[nx].select();}}
+ updateProg();renderClues();maybeWin(false);
+}
+function onKey(e,k){
+ if(e.key==='Backspace'&&!inputs[k].value){var pv=step(k,1,true);if(pv){inputs[pv].focus();inputs[pv].select();e.preventDefault();}}
+ if(e.key==='Enter'){e.preventDefault();check();}
+}
+function filled(){return Object.keys(cells).filter(function(k){return inputs[k].value;}).length;}
+function updateProg(){var t=Object.keys(cells).length,f=filled();$('prog').textContent=ar(f)+' من '+ar(t)+' حرفًا';$('barfill').style.width=(t?Math.round(f*100/t):0)+'%';}
+function check(){
+ var bad=0,empty=0;
+ Object.keys(cells).forEach(function(k){var inp=inputs[k],d=inp.parentNode;d.classList.remove('ok','bad');
+  if(!inp.value){empty++;return;}
+  if(norm(inp.value)===cells[k].sol)d.classList.add('ok');else{d.classList.add('bad');bad++;}});
+ $('msg').textContent=bad?('فيه '+ar(bad)+' حرف محتاج مراجعة — اللي بالأخضر صح.'):(empty?('كل اللي كتبته صح! باقي '+ar(empty)+' حرف.'):'');
+ maybeWin(true);
+}
+function maybeWin(fromCheck){
+ var all=Object.keys(cells).every(function(k){return norm(inputs[k].value)===cells[k].sol;});
+ if(!all)return false;
+ var stars=hints<=2?3:(hints<=5?2:1);
+ state.done[cur]=true;state.stars[cur]=Math.max(state.stars[cur]||0,stars);save();renderLevels();renderClues();updateProg();
+ $('winstars').textContent='★★★'.slice(0,stars)+'☆☆☆'.slice(0,3-stars);
+ $('wintext').textContent=cur<9?'تقدر تكمل للمستوى اللي بعده.':'مبارك! خلصت المستويات العشرة كلها.';
+ $('next').style.display=cur<9?'':'none';$('win').className='win show';$('msg').textContent='';
+ return true;
+}
+$('check').onclick=check;
+$('hint').onclick=function(){
+ var ks=Object.keys(cells).filter(function(k){return norm(inputs[k].value)!==cells[k].sol;});
+ if(!ks.length){maybeWin(true);return;}
+ var k=ks[Math.floor(Math.random()*ks.length)];inputs[k].value=cells[k].sol;hints++;
+ inputs[k].parentNode.classList.add('ok');inputs[k].focus();
+ $('msg').textContent='كشفنا لك حرفًا. التلميحات المستخدمة: '+ar(hints);
+ updateProg();renderClues();maybeWin(false);
+};
+$('reveal').onclick=function(){
+ if(sel===null)return;var w=LEVELS[cur].words[sel];
+ wordCells(w).forEach(function(rc,i){var k=rc[0]+','+rc[1];if(norm(inputs[k].value)!==cells[k].sol){inputs[k].value=cells[k].sol;hints++;}inputs[k].parentNode.classList.add('ok');});
+ $('msg').textContent='الكلمة هي: '+w.a;updateProg();renderClues();maybeWin(false);
+};
+$('clear').onclick=function(){render();$('msg').textContent='بدأنا المستوى من جديد.';};
+$('next').onclick=function(){if(cur<9){cur++;save();render();window.scrollTo({top:0,behavior:'smooth'});}};
+render();
+})();
+</script>
+<script src="/site/nav.js" defer></script>
+</body>
+</html>
