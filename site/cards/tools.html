@@ -195,7 +195,30 @@ main{position:relative;max-width:620px;margin:-48px auto 0;padding:0 12px 26px}
 <script src="/site/theme.js"></script>
 <link rel="stylesheet" href="/site/premium.css">
 <link rel="stylesheet" href="/site/premium-sections.css">
-<style>.list .row .ic{width:76px!important;height:76px!important;border-radius:22px!important;background:linear-gradient(150deg,#fff8e6,#f2e3ba)!important;border:1.5px solid #d9b45c!important;color:#0d4a3a!important;box-shadow:0 6px 16px #0b3a2e1f,inset 0 0 0 3px #fffdf8!important}.list .row .ic svg{width:42px;height:42px}@media(max-width:480px){.list .row .ic{width:66px!important;height:66px!important;border-radius:19px!important}.list .row .ic svg{width:37px;height:37px}}</style>
+<style>.list .row .ic{width:76px!important;height:76px!important;border-radius:22px!important;background:linear-gradient(150deg,#fff8e6,#f2e3ba)!important;border:1.5px solid #d9b45c!important;color:#0d4a3a!important;box-shadow:0 6px 16px #0b3a2e1f,inset 0 0 0 3px #fffdf8!important}.list .row .ic svg{width:42px;height:42px}@media(max-width:480px){.list .row .ic{width:66px!important;height:66px!important;border-radius:19px!important}.list .row .ic svg{width:37px;height:37px}}
+/* أدوات: مربعات متساوية عمودين دائمًا، لا تكديس على الهاتف */
+.list{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;align-items:stretch}
+.list .row{height:100%;min-height:196px;box-sizing:border-box;justify-content:flex-start;padding:16px 12px!important;gap:7px}
+.list .row .tx{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%}
+.list .row b{font-size:16px;line-height:1.45;text-align:center}
+.list .row small{font-size:12px;line-height:1.6;text-align:center;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:480px){
+ .list{gap:10px!important}
+ .list .row{min-height:182px;padding:14px 8px!important;border-radius:18px!important}
+ .list .row .ic{width:56px!important;height:56px!important;border-radius:17px!important}
+ .list .row .ic svg{width:32px;height:32px}
+ .list .row b{font-size:14.5px}
+ .list .row small{font-size:11px;line-height:1.55}
+}
+@media(max-width:340px){
+ .list .row{min-height:172px;padding:12px 6px!important}
+ .list .row .ic{width:50px!important;height:50px!important}
+ .list .row .ic svg{width:29px;height:29px}
+ .list .row b{font-size:13.5px}
+ .list .row small{font-size:10.5px}
+}
+@media(min-width:1180px){.list{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+</style>
 </head>
 <body>
 <div class="bar">
