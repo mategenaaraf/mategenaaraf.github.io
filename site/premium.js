@@ -41,15 +41,32 @@
 
   /* التنقل السفلي */
   var links = [
-    ['الرئيسية', '⌂', base + 'index.html', !isTools],
-    ['الأقسام', '✦', base + 'index.html#tools', false],
-    ['الأدوات', '⚒', isTools ? 'tools.html' : 'cards/tools.html', isTools],
-    ['الحلقات', '▶', base + 'cards/episodes.html', false],
-    ['المصادر', '❦', base + 'sources.html', false]
+    ['الرئيسية', '⌂', '/site/', !isTools],
+    ['الأقسام', '✦', '/site/#tools', false],
+    ['الأدوات', '⚒', '/site/cards/tools.html', isTools],
+    ['الحلقات', '▶', '/site/cards/episodes.html', false],
+    ['المصادر', '❦', '/site/sources.html', false]
   ];
   var nav = el('<nav class="pm-nav" aria-label="التنقل الرئيسي">' + links.map(function (l) {
     return '<a href="' + l[2] + '"' + (l[3] ? ' class="pm-on" aria-current="page"' : '') +
       '><span class="pm-ic" aria-hidden="true">' + l[1] + '</span>' + l[0] + '</a>';
   }).join('') + '</nav>');
   document.body.appendChild(nav);
+
+  /* من غير إعادة تحميل: «الأقسام» تمرير سلس لـ#tools، و«الرئيسية» تطلع لأول الصفحة */
+  var sec = nav.querySelector('a[href$="#tools"]');
+  if (sec) sec.addEventListener('click', function (e) {
+    var t = document.getElementById('tools');
+    if (!t) return;
+    e.preventDefault();
+    var y = t.getBoundingClientRect().top + window.pageYOffset - 96;
+    try { window.scrollTo({ top: y, behavior: 'smooth' }); } catch (err) { window.scrollTo(0, y); }
+    if (history.replaceState) history.replaceState(null, '', '/site/#tools');
+  });
+  var home = nav.querySelector('a.pm-on[href="/site/"]');
+  if (home) home.addEventListener('click', function (e) {
+    e.preventDefault();
+    try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (err) { window.scrollTo(0, 0); }
+    if (history.replaceState) history.replaceState(null, '', '/site/');
+  });
 })();
