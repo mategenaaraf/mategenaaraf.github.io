@@ -116,7 +116,7 @@ function stars(n){return '<span class="'+(n>=1?'on':'')+'">'+STARI+'</span><span
 function header(){const l=lvl(),nx=LV[l+1]||LV[l],pv=LV[l],p=nx==pv?100:(S.xp-pv)/(nx-pv)*100;
 return `<div class="brandbar"><a href="../../../../primary/grade6/index.html">← الصف السادس</a> <a href="../../../../primary/index.html">تغيير الصف</a> <a href="https://mategenaaraf.github.io/site/">← الرجوع للموقع</a></div><div class="top"><h1>🌙 رحلة ديسمبر: علوم سادسة</h1><div><button class="pill btn ghost" data-oc="S.mute=!S.mute;save();home()">${S.mute?'🔇':'🔊'}</button></div></div>
 <div class="note" style="margin-top:6px">نموذج تجريبي، يحتاج مراجعة معلم قبل الاستخدام. تقسيم الشهر اقتراحنا وليس رسميًا. المرجع: كتاب العلوم للصف السادس، الترم الأول، وزارة التربية والتعليم.</div>`}
-function foot(){return `<div class="foot">بدون إعلانات. لا نجمع أي بيانات عن التلميذ ولا نطلب اسمًا. التقدم محفوظ على هذا الجهاز فقط. <a href="#" data-oc="return rst(this)">ابدأ من جديد</a></div>`}
+function foot(){return `<div class="foot">بدون إعلانات. لا نجمع أي بيانات عن التلميذ ولا نطلب اسمًا. التقدم محفوظ على هذا الجهاز فقط. <a href="#" data-oc="rst(this)">ابدأ من جديد</a></div>`}
 var RS=0;function rst(e){if(!RS){RS=1;e.textContent='اضغط مرة أخرى لمسح التقدم';setTimeout(function(){RS=0},4000);return false}RS=0;S={done:{},xp:0,mute:S.mute,best:0};save();home();return false}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const AVS=['🦊','🦁','🐯','🦅','🐻','🦋','🐞','🌙'];
@@ -216,7 +216,7 @@ function fxNode(n){const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT,{acc
 L.forEach(t=>{ER.lastIndex=0;if(!ER.test(t.data))return;ER.lastIndex=0;const s=document.createElement('span');s.innerHTML=t.data.replace(/[&<]/g,c=>c=='&'?'&amp;':'&lt;').replace(ER,m=>ICS[m.replace('\uFE0F','')]||'');t.replaceWith(...s.childNodes)})}
 try{if(window.MutationObserver&&document.createTreeWalker){new MutationObserver(function(){try{fxNode(document.body)}catch(e){}}).observe(document.body,{childList:true,subtree:true,characterData:true});fxNode(document.body)}}catch(e){}
 var _fin0=fin;fin=function(){var had=S.badge;_fin0();starFx((S.done.boss||{}).stars||1,99);if(S.badge&&!had)setTimeout(badgeFx,1300)};
-var FN={mut:mut,play:play,pick:pick,home:home,lens:lens,book:book,next:next,replay:replay,rv:rv,cards:cards,setAv:setAv,setNick:setNick,rst:rst,toast:toast,boss:boss};
+var FN={mut:mut,play:play,pick:pick,home:home,lens:lens,book:book,next:next,replay:replay,rv:rv,cards:cards,setAv:setAv,setNick:setNick,rst:rst,save:save,toast:toast,boss:boss};
 function parseArg(a,el){a=a.trim();if(a=='this')return el;if(a=='this.value')return el.value;if(a=='G.v.q')return G.v.q;var m=a.match(/^(['"])(.*)\1$/);if(m)return m[2];return Number(a)}
 function splitArgs(t){var o=[],d='',q='';for(var i=0;i<t.length;i++){var c=t.charAt(i);if(q){d+=c;if(c==q)q=''}else if(c=="'"||c=='"'){q=c;d+=c}else if(c==','){o.push(d);d=''}else d+=c}if(d.trim()!=='')o.push(d);return o}
 function runOC(code,el){var r;code.split(';').forEach(function(st){st=st.trim();if(!st)return;var m;
