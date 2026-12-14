@@ -1,0 +1,70 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>البطاقات التعليمية | ماتيجي نعرف</title>
+<link rel="stylesheet" href="/site/theme.css">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{font-family:Cairo,sans-serif;background:#f7f0e4;color:#17352c;margin:0;padding:16px}.wrap{max-width:720px;margin:auto}
+.hero{background:linear-gradient(135deg,#0d4a3a,#082d24);color:#fff;border-radius:24px;padding:24px;text-align:center}.hero h1{color:#f2c14e;margin:0 0 8px}
+select,button{font:inherit;border-radius:12px;padding:11px 14px}select{border:2px solid #c9a227;max-width:100%}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:16px 0}
+button{background:#0d4a3a;color:#fff;border:0;font-weight:800;cursor:pointer}button.alt{background:#fff;color:#0d4a3a;border:2px solid #0d4a3a}
+.card{background:#fff;border:3px solid #c9a227;border-radius:24px;min-height:240px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;cursor:pointer;box-shadow:0 8px 24px #0002}
+.card .q{font-size:1.35rem;font-weight:800;line-height:1.8}.card .a{font-size:1.2rem;color:#0d6b52;font-weight:800;line-height:1.8}
+.hint,.note{color:#5b6b64;text-align:center}.bar{height:9px;background:#eadfc8;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#0d7a5f,#f2c14e)}
+a{color:#0d6b52;font-weight:800}
+</style></head><body><div class="wrap">
+<header class="hero"><h1>🃏 البطاقات التعليمية</h1><p>راجع أسئلة بنوك الموقع ببطاقات تنقلب: فكّر، اقلب، وعلّم «عرفتها» أو «لسه».</p></header>
+<div class="row"><label>البنك: <select id="bank" aria-label="اختر بنك الأسئلة"></select></label>
+<button id="start" type="button">ابدأ جولة ٢٠ بطاقة</button></div>
+<p class="hint" id="status">اختر بنكاً واضغط ابدأ. تقدمك محفوظ على جهازك.</p>
+<div class="bar" aria-hidden="true"><i id="prog" style="width:0%"></i></div>
+<main class="card" id="card" tabindex="0" role="button" aria-label="بطاقة، اضغط لقلبها"><p class="q">بطاقتك ستظهر هنا</p><p class="hint">اضغط البطاقة لقلبها وإظهار الإجابة</p></main>
+<div class="row"><button id="known" type="button">✓ عرفتها</button><button id="unknown" class="alt" type="button">↻ لسه، كررها</button></div>
+<p class="note">الأسئلة من بنوك الموقع الحالية وتحتاج مراجعة معلم كأصلها. لا حساب ولا رفع لأي خادم.</p>
+<p style="text-align:center"><a href="/site/cards/tools.html">كل الأدوات</a> · <a href="/site/">رجوع للموقع</a></p></div>
+<script src="../azhari-saghir/banklist.js"></script>
+<script>
+(function(){'use strict';
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function ar(n){return String(n).replace(/[0-9]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'[+c]})}
+var catalog=Array.isArray(window.MGN)?window.MGN:[];
+$('bank').innerHTML=catalog.map(function(b){return '<option value="'+esc(b.id)+'">الصف '+ar(b.grade)+' · '+esc(b.subject)+' · '+esc(b.unit)+' ('+ar(b.n)+' سؤالاً)</option>'}).join('');
+var deck=[],pos=0,flipped=false,bankId='';
+function flatten(bank){var out=[];(bank.levels||[]).forEach(function(l){if(l&&Array.isArray(l.q))l.q.forEach(function(q){out.push(q)});else if(l&&l.q)out.push(l)});return out}
+function loadBank(id){return new Promise(function(res,rej){
+ if(window.MGNB&&window.MGNB[id])return res(window.MGNB[id]);
+ var sc=document.createElement('script');sc.src='../banks/'+encodeURIComponent(id)+'.js';
+ sc.onload=function(){window.MGNB&&window.MGNB[id]?res(window.MGNB[id]):rej(new Error('missing'))};
+ sc.onerror=function(){rej(new Error('load'))};document.head.appendChild(sc)})}
+function progKey(){return 'mbflash:v1:'+bankId}
+function getProg(){try{return JSON.parse(localStorage.getItem(progKey())||'{"known":[]}')}catch(e){return{known:[]}}}
+function setProg(p){try{localStorage.setItem(progKey(),JSON.stringify(p))}catch(e){}}
+function show(){var item=deck[pos];flipped=false;
+ if(!item){$('card').innerHTML='<p class="q">🎉 خلصت الجولة!</p><p class="hint">ابدأ جولة جديدة أو غيّر البنك.</p>';$('status').textContent='انتهت الجولة.';$('prog').style.width='100%';return}
+ $('card').innerHTML='<p class="q" dir="auto">'+esc(item.q.q)+'</p><p class="hint">بطاقة '+ar(pos+1)+' من '+ar(deck.length)+' — اضغط لقلبها</p>';
+ $('prog').style.width=(pos/deck.length*100)+'%'}
+function flip(){var item=deck[pos];if(!item||flipped)return;flipped=true;
+ $('card').innerHTML='<p class="a" dir="auto">'+esc(item.q.c)+'</p>'+(item.q.n?'<p dir="auto">'+esc(item.q.n)+'</p>':'')+'<p class="hint">عرفتها ولا لسه؟</p>'}
+$('card').addEventListener('click',flip);
+$('card').addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}});
+function answer(known){var item=deck[pos];if(!item)return;var p=getProg();
+ if(known&&p.known.indexOf(item.i)<0)p.known.push(item.i);
+ if(!known)p.known=p.known.filter(function(x){return x!==item.i});
+ setProg(p);pos++;show();
+ $('status').textContent='المعروف في هذا البنك: '+ar(p.known.length)+' بطاقة.'}
+$('known').addEventListener('click',function(){answer(true)});
+$('unknown').addEventListener('click',function(){answer(false)});
+$('start').addEventListener('click',function(){bankId=$('bank').value;$('status').textContent='جارٍ تحميل البنك…';
+ loadBank(bankId).then(function(bank){var qs=flatten(bank).map(function(q,i){return{q:q,i:i}});
+  var known=getProg().known;var fresh=qs.filter(function(x){return known.indexOf(x.i)<0});
+  var pool=(fresh.length>=5?fresh:qs).slice();
+  for(var i=pool.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=pool[i];pool[i]=pool[j];pool[j]=t}
+  deck=pool.slice(0,20);pos=0;show();
+  $('status').textContent='المعروف في هذا البنك: '+ar(known.length)+' من '+ar(qs.length)+' بطاقة.'}
+ ).catch(function(){$('status').textContent='تعذر تحميل البنك، جرّب بنكاً آخر.'})});
+})();
+</script>
+<script src="/site/install.js" defer data-app="ماتيجي نعرف"></script><script src="/site/nav.js" defer></script>
+</body></html>

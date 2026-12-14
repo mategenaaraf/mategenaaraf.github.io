@@ -219,7 +219,7 @@ function fxNode(n){const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT,{acc
 L.forEach(t=>{ER.lastIndex=0;if(!ER.test(t.data))return;ER.lastIndex=0;const s=document.createElement('span');s.innerHTML=t.data.replace(/[&<]/g,c=>c=='&'?'&amp;':'&lt;').replace(ER,m=>ICS[m.replace('\uFE0F','')]||'');t.replaceWith(...s.childNodes)})}
 try{if(window.MutationObserver&&document.createTreeWalker){new MutationObserver(function(){try{fxNode(document.body)}catch(e){}}).observe(document.body,{childList:true,subtree:true,characterData:true});fxNode(document.body)}}catch(e){}
 var _fin0=fin;fin=function(){var had=S.badge;_fin0();starFx((S.done.boss||{}).stars||1,99);if(S.badge&&!had)setTimeout(badgeFx,1300)};
-var FN={mut:mut,play:play,pick:pick,home:home,lens:lens,book:book,next:next,replay:replay,rv:rv,cards:cards,setAv:setAv,setNick:setNick,rst:rst,toast:toast,boss:boss};
+var FN={mut:mut,play:play,pick:pick,home:home,lens:lens,book:book,next:next,replay:replay,rv:rv,cards:cards,setAv:setAv,setNick:setNick,rst:rst,save:save,toast:toast,boss:boss};
 function parseArg(a,el){a=a.trim();if(a=='this')return el;if(a=='this.value')return el.value;if(a=='G.v.q')return G.v.q;var m=a.match(/^(['"])(.*)\1$/);if(m)return m[2];return Number(a)}
 function splitArgs(t){var o=[],d='',q='';for(var i=0;i<t.length;i++){var c=t.charAt(i);if(q){d+=c;if(c==q)q=''}else if(c=="'"||c=='"'){q=c;d+=c}else if(c==','){o.push(d);d=''}else d+=c}if(d.trim()!=='')o.push(d);return o}
 function runOC(code,el){var r;code.split(';').forEach(function(st){st=st.trim();if(!st)return;var m;

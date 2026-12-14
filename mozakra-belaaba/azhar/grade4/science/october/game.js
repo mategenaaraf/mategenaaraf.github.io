@@ -39,7 +39,7 @@ function stars(n){return '<span class="'+(n>=1?'on':'')+'">'+STARI+'</span><span
 function header(){const l=lvl(),nx=LV[l+1]||LV[l],pv=LV[l],p=nx==pv?100:(S.xp-pv)/(nx-pv)*100;
 return `<div class="brandbar"><a href="../../../../index.html">← مذاكرة بلعبة</a> <a href="../../../index.html">طلبة الأزهر</a> <a href="https://mategenaaraf.github.io/site/">← الرجوع للموقع</a></div><div class="top"><h1>🌙 رحلة أكتوبر: علوم رابعة</h1><div><button class="pill btn ghost" data-oc="S.mute=!S.mute;save();home()">${S.mute?'🔇':'🔊'}</button></div></div>
 <div class="note" style="margin-top:6px">نموذج تجريبي، يحتاج مراجعة معلم قبل الاستخدام. تقسيم الشهر اقتراحنا وليس رسميًا. المرجع: كتاب العلوم للصف الرابع، الترم الأول، وزارة التربية والتعليم.</div>`}
-function foot(){return `<div class="foot">بدون إعلانات. لا نجمع أي بيانات عن التلميذ ولا نطلب اسمًا. التقدم محفوظ على هذا الجهاز فقط. <a href="#" data-oc="return rst(this)">ابدأ من جديد</a></div>`}
+function foot(){return `<div class="foot">بدون إعلانات. لا نجمع أي بيانات عن التلميذ ولا نطلب اسمًا. التقدم محفوظ على هذا الجهاز فقط. <a href="#" data-oc="rst(this)">ابدأ من جديد</a></div>`}
 var RS=0;function rst(e){if(!RS){RS=1;e.textContent='اضغط مرة أخرى لمسح التقدم';setTimeout(function(){RS=0},4000);return false}RS=0;S={done:{},xp:0,mute:S.mute,best:0};save();home();return false}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const AVS=['🦊','🦋','🐞','🪲','🌟','🌙'];
