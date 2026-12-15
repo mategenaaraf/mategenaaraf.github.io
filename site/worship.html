@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>سجل العبادات | ماتيجي نعرف</title>
+<title>سجل العبادات وتحدي ٧ أيام | ماتيجي نعرف</title>
 <meta name="twitter:image" content="https://mategenaaraf.github.io/site/og.png">
 
 <link rel="canonical" href="https://mategenaaraf.github.io/site/worship.html">
-<meta name="description" content="تابع صلاتك وأذكارك وورد القرآن كل يوم في سجل واحد على جهازك.">
+<meta name="description" content="تحدي ٧ أيام: تابع صلاتك وأذكارك وورد القرآن وصيام الاثنين والخميس وصلة الرحم، وشارك شهادتك كبطاقة صورة — على جهازك فقط.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="ماتيجي نعرف"><meta property="og:locale" content="ar_AR">
 <meta property="og:image" content="https://mategenaaraf.github.io/site/og.png"><meta property="og:title" content="سجل العبادات اليومي | ماتيجي نعرف"><meta property="og:description" content="تابع صلاتك وأذكارك وورد القرآن كل يوم في سجل واحد على جهازك."><meta property="og:url" content="https://mategenaaraf.github.io/site/worship.html">
 <meta name="twitter:card" content="summary"><meta name="twitter:title" content="سجل العبادات اليومي | ماتيجي نعرف"><meta name="twitter:description" content="تابع صلاتك وأذكارك وورد القرآن كل يوم في سجل واحد على جهازك.">
@@ -103,15 +103,20 @@ select{padding:.5rem .6rem;border-radius:10px;border:1px solid #d9d2bd;font-fami
 <script defer src="/site/ga.js"></script></head>
 <body>
 <div class="topbar"><a class="siteback" href="https://mategenaaraf.github.io/site/">→ الرجوع للموقع</a></div>
-<header><h1>سجل العبادات اليومي</h1><p>علّم الصلوات والورد والأذكار والصيام، وتابع تحدي الأسبوع.</p></header>
+<header><h1>سجل العبادات وتحدي ٧ أيام</h1><p>علّم الصلوات والورد والأذكار والصيام وصلة الرحم، وحافظ على سلسلة أيامك أسبوعًا كاملًا.</p></header>
 <main>
 <section class="card"><div class="sub" id="dateLine"></div>
 <div class="big" style="font-size:1.1rem;font-weight:700;color:var(--green-1)">عبادات اليوم</div>
 <div class="list" id="today"></div></section>
-<section class="card"><div class="big" style="font-size:1.1rem;font-weight:700;color:var(--green-1)">تحدي الأسبوع</div>
+<section class="card"><div class="big" style="font-size:1.1rem;font-weight:700;color:var(--green-1)">تحدي ٧ أيام 🌙</div>
 <div class="sub" id="chal"></div><div class="bar"><i id="barfill"></i></div>
 <div class="week" id="week"></div>
-<div class="sub" id="streak" style="margin-top:.6rem"></div></section>
+<div class="sub" id="streak" style="margin-top:.6rem"></div>
+<div style="margin-top:.8rem;display:flex;gap:.5rem;flex-wrap:wrap">
+<button type="button" class="btn gold" id="certBtn">🏅 شارك شهادة التحدي كبطاقة صورة + QR</button>
+<a class="btn alt" href="/site/sila.html">مذكّر صلة الرحم</a>
+<a class="btn alt" href="/site/my.html">مفضلتي وكمّل</a>
+</div></section>
 <section class="card"><div class="sub">الصفحة دي بتاعة المتابعة الشخصية بس، وكل البيانات على جهازك. ورد القرآن والأذكار بيتعلّموا لوحدهم لو خلّصتهم من صفحة <a href="https://mategenaaraf.github.io/site/khatma.html" style="color:var(--green-2)">ورد الختمة</a> وصفحة <a href="https://mategenaaraf.github.io/site/adhkar.html" style="color:var(--green-2)">الأذكار</a> في نفس الجهاز.</div></section>
 </main>
 <style>.shr{max-width:640px;margin:22px auto;padding:14px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;background:#fffdf8;border:1px solid #e6dcc3;border-radius:16px;font-family:inherit;direction:rtl}.shr span{font-weight:700;color:#0d4a3a}.shr a,.shr button{font:inherit;font-weight:700;border:0;border-radius:24px;padding:8px 18px;color:#fff;cursor:pointer;text-decoration:none;line-height:1.5}.shr .w{background:#1aa34f}.shr .f{background:#1877F2}.shr .c{background:#0d4a3a;color:#f2c14e}</style>
@@ -124,6 +129,7 @@ const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const KEY='worship_v1';
 const ITEMS=[['p0','الفجر'],['p1','الظهر'],['p2','العصر'],['p3','المغرب'],['p4','العشاء'],['wird','ورد القرآن'],['mo','أذكار الصباح'],['ev','أذكار المساء']];
 const BONUS=['sawm','صيام (تطوع أو فرض)'];
+const BONUS2=['sila','صلة رحم (مكالمة أو زيارة أو رسالة)'];
 const DN=['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 function key(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||{days:{}}}catch(e){return{days:{}}}}
@@ -143,9 +149,10 @@ function render(){
   const now=new Date(),k=key(now);const t=s.days[k]||{};
   $('dateLine').textContent=DN[now.getDay()]+' '+AR(now.getDate())+'/'+AR(now.getMonth()+1)+'/'+AR(now.getFullYear());
   $('today').innerHTML='';
-  ITEMS.concat([BONUS]).forEach(([id,nm])=>{
+  ITEMS.concat([BONUS,BONUS2]).forEach(([id,nm])=>{
+    if(id==='sawm'&&(now.getDay()===1||now.getDay()===4))nm='صيام النهارده ('+DN[now.getDay()]+' — سنة)';
     const l=document.createElement('label');l.className='day'+(t[id]?' done':'');
-    l.innerHTML='<input type="checkbox" '+(t[id]?'checked':'')+'><span class="dr" style="font-size:1rem">'+nm+(id===BONUS[0]?' (إضافة)':'')+'</span>';
+    l.innerHTML='<input type="checkbox" '+(t[id]?'checked':'')+'><span class="dr" style="font-size:1rem">'+nm+((id===BONUS[0]||id===BONUS2[0])?' (إضافة)':'')+'</span>';
     l.querySelector('input').onchange=e=>{const z=load();z.days[k]=z.days[k]||{};z.days[k][id]=e.target.checked;save(z);render();};
     $('today').appendChild(l);
   });
@@ -156,10 +163,25 @@ function render(){
   $('barfill').style.width=(tot*100/(7*ITEMS.length))+'%';
   $('chal').textContent='التحدي: تحافظ على الصلوات الخمس '+AR(7)+' أيام في الأسبوع. أنجزت '+AR(full)+' من '+AR(7)+' أيام، ومجموع عباداتك في آخر ٧ أيام '+AR(tot)+' من '+AR(7*ITEMS.length)+'.';
   let st=0;for(let i=0;;i++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-i);if(prayers(s.days[key(d)]))st++;else if(i===0)continue;else break;if(i>400)break;}
+  window.__worshipStats={full:full,tot:tot,streak:st};
   $('streak').textContent=st>0?'سلسلة المحافظة على الصلوات: '+AR(st)+' يوم متتالي.':'ابدأ سلسلتك النهارده بعلامات الصلوات الخمس.';
 }
 render();
 </script>
+<script>
+document.getElementById('certBtn').addEventListener('click',function(){
+  var st=window.__worshipStats||{full:0,tot:0,streak:0};
+  var ARn=function(n){return String(n).replace(/\d/g,function(d){return'٠١٢٣٤٥٦٧٨٩'[d]})};
+  if(window.mgnShareCard)mgnShareCard({
+    badge:'تحدي ٧ أيام 🌙',
+    title:st.full>=7?'أكملت تحدي ٧ أيام!':('أنجزت '+ARn(st.full)+' من ٧ أيام في التحدي'),
+    sub:'سلسلة الصلوات '+ARn(st.streak)+' يوم • عبادات آخر ٧ أيام '+ARn(st.tot)+' • جرّب التحدي معايا',
+    url:'https://mategenaaraf.github.io/site/worship.html'
+  });
+});
+</script>
+<script src="/site/qr-lib.js" defer></script>
+<script src="/site/share-card.js" defer></script>
 <script src="/site/nav.js" defer></script>
 </body>
 </html>

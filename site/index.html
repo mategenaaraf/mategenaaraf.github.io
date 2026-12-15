@@ -175,6 +175,22 @@ border:1.5px solid #c9962e88;box-shadow:0 14px 34px #082d2438}
   <span class="ttx"><b>يومك في ماتيجي نعرف</b><small>سؤال اليوم • تذكير النهارده • كنز اليوم • لعبة اليوم • كمّل مذاكرتك</small></span>
   <span class="tgo">افتح يومك ←</span>
 </a>
+<style id="mgn-quick-links">
+.mgn-quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0 2px}
+.mgn-quick a{display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;text-decoration:none;background:#fffdf8;border:1.5px solid #e9dfc8;border-radius:16px;padding:11px 4px;color:#0d4a3a;box-shadow:0 3px 10px rgba(22,48,42,.06)}
+.mgn-quick .qi{font-size:20px;line-height:1.2}
+.mgn-quick b{font-size:12px;font-weight:800;line-height:1.45}
+.mgn-quick small{font-size:10px;color:#5b6f68;line-height:1.4}
+html[data-theme=dark] .mgn-quick a{background:#0b2f26;border-color:#1d4a3d;color:#a7f3d0}
+html[data-theme=dark] .mgn-quick small{color:#a9c2b8}
+@media(max-width:380px){.mgn-quick b{font-size:11px}.mgn-quick small{display:none}}
+</style>
+<nav class="mgn-quick" aria-label="روابط سريعة">
+<a href="worship.html"><span class="qi">🌙</span><b>تحدي ٧ أيام</b><small>صلاة وأذكار وصلة رحم</small></a>
+<a href="find.html"><span class="qi">🔎</span><b>بحث موحد</b><small>في الموقع كله</small></a>
+<a href="my.html"><span class="qi">⭐</span><b>مفضلتي وكمّل</b><small>من حيث وقفت</small></a>
+<a href="mawqif.html"><span class="qi">💬</span><b>مواقف من حياتنا</b><small>حلقات بمصدرها</small></a>
+</nav>
   <div id="mbContinue"></div>
   <div id="mbDaily"></div>
   <div class="prayer">
