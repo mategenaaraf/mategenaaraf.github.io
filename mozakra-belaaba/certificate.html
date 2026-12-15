@@ -94,8 +94,45 @@ h1{font-size:1.5rem;margin:6px 0 4px;color:#065D69;font-weight:900}
   var LBL={p:"الابتدائي",a:"الأزهر الثانوي",e:"إعدادي أزهر"};
   var NEED=30;
   function prog(){try{return JSON.parse(localStorage.getItem("mgn_mb_progress_v1")||"null")}catch(e){return null}}
+  /* نتيجة كل امتحان بتتحفظ في مفتاح mbj:res:<اسم المادة> — بنضمّها لعدّاد المرحلة بتاعها،
+     عشان الشهادة تطلع من إجابات الطالب الفعلية. المرحلة بتتحدد من اسم المادة نفسه. */
+  function stageOfKey(k){
+    if(/^prep[123]-/.test(k)) return "e";
+    if(/^sec[123]-/.test(k)) return "a";
+    if(/^g[3-6]-/.test(k)) return "p";
+    if(/ministry/.test(k)) return "p";
+    return null;
+  }
+  function examResults(){
+    var out={p:{c:0,w:0},a:{c:0,w:0},e:{c:0,w:0}}, seen=0;
+    try{
+      for(var i=0;i<localStorage.length;i++){
+        var k=localStorage.key(i);
+        if(!k||k.indexOf("mbj:res:")!==0) continue;
+        var st=stageOfKey(k.slice(8));
+        if(!st) continue;
+        var r=null; try{r=JSON.parse(localStorage.getItem(k)||"null")}catch(e){r=null}
+        if(!r) continue;
+        var n=+r.n||0, sc=+r.score||0;
+        if(!(n>0)) continue;
+        sc=Math.max(0,Math.min(sc,n));
+        out[st].c+=sc; out[st].w+=(n-sc); seen++;
+      }
+    }catch(e){}
+    return seen?out:null;
+  }
+  function mergedProg(){
+    var d=prog()||{}, s=(d&&d.s)||{}, ex=examResults();
+    var o={p:{c:0,w:0},a:{c:0,w:0},e:{c:0,w:0}};
+    ["p","a","e"].forEach(function(k){
+      var x=s[k]||{};
+      o[k]={c:Math.max(0,+x.c||0),w:Math.max(0,+x.w||0)};
+      if(ex){o[k].c+=ex[k].c;o[k].w+=ex[k].w;}
+    });
+    return {s:o};
+  }
   function render(){
-    var d=prog(), s=(d&&d.s)||{};
+    var d=mergedProg(), s=(d&&d.s)||{};
     var wrongs=(window.MBWrong?MBWrong.list():[]);
     var rows=["p","a","e"].map(function(k){
       var x=s[k]||{}, tot=(x.c||0)+(x.w||0);
@@ -104,6 +141,15 @@ h1{font-size:1.5rem;margin:6px 0 4px;color:#065D69;font-weight:900}
     });
     var best=rows[0];
     rows.forEach(function(r){ if(r.tot>best.tot) best=r; });
+    /* لو الطالب واقف في مرحلة معيّنة وعندها العدد الكافي، الشهادة تطلع لها هي،
+       مش للمرحلة اللي فيها إجابات أكتر. */
+    try{
+      var cur=localStorage.getItem("mbStage")||"";
+      if(cur==="p"||cur==="a"||cur==="e"){
+        var cr=rows.filter(function(r){return r.k===cur})[0];
+        if(cr && cr.tot>=NEED) best=cr;
+      }
+    }catch(e){}
     var locked=document.getElementById("locked"), cert=document.getElementById("cert");
     if(best.tot<NEED){
       locked.style.display="block"; cert.style.display="none";
