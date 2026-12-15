@@ -7,14 +7,14 @@
   // 1) تسجيل الـservice worker (تثبيت + فتح بدون نت)
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('/sw.js').catch(function () {});
+      navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).catch(function () {});
     });
   }
 
   var standalone =
     (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
     window.navigator.standalone === true;
-  if (standalone) return; // متثبت خلاص
+  if(navigator.storage&&navigator.storage.persist){navigator.storage.persist().catch(function(){});} if(standalone)return;
 
   var ua = navigator.userAgent || '';
   var isIOS = /iPad|iPhone|iPod/.test(ua) ||
@@ -123,7 +123,7 @@
         '<p>أيقونة على الشاشة الرئيسية تفتح الموقع بلمسة واحدة وبشكل تطبيق كامل، من غير متجر ومن غير تحميل.</p>' +
         stepsHtml() +
         (inApp ? '<a class="mn-open" href="' + openInBrowserHref() + '">افتح في المتصفح وثبّت</a>' : '') +
-        '<p class="mn-note">مجانًا · بدون تسجيل · الصفحات اللي فتحتها بتشتغل حتى لو النت ضعف</p>' +
+        '<p class="mn-note">مجانًا · بدون تسجيل · <a href="/site/offline.html">حمّل حزم المذاكرة والألعاب والأدوات للعمل دون إنترنت</a></p>' +
         '</div>';
       document.body.appendChild(sheet);
       sheet.addEventListener('click', function (e) {
