@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#065f46">
+<meta name="description" content="الحمض النووي DNA والأحماض النووية وتخليق البروتين والأحياء وعلوم الأرض">
+<title>الأحياء | الصف الثالث الثانوي الأزهري | الترم الثاني | مذاكرة بلعبة</title>
+<style>
+:root{--g1:#064e3b;--g2:#047857;--g3:#10b981;--gold:#fbbf24;--bg:#065f46;--card:#fffdf5;--ink:#10231b;--bad:#dc2626;--ok:#15803d;--mut:#4b5563}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Noto Naskh Arabic","Noto Sans Arabic",Tahoma,system-ui,sans-serif;color:var(--ink);min-height:100vh;background-color:var(--bg);
+background-image:radial-gradient(circle at 20% 10%,#0f7a5a55 0,transparent 40%),radial-gradient(circle at 80% 90%,#0f7a5a55 0,transparent 40%)}
+.wrap{max-width:720px;margin:0 auto;padding:14px 14px 48px}
+.back{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.back a{color:#fde68a;font-weight:800;text-decoration:none;background:#ffffff22;border-radius:999px;padding:6px 12px;font-size:.9rem}
+h1{color:#fff;font-size:1.15rem;line-height:1.7;margin:6px 0 4px}
+.sub{color:#d1fae5;font-size:.92rem;margin:0 0 10px}
+.note{background:#fffbeb;border:2px solid #f59e0b;border-radius:14px;padding:9px 12px;font-weight:800;color:#7c2d12;font-size:.9rem;margin:0 0 12px}
+.src{color:#d1fae5;font-size:.78rem;line-height:1.7;margin:0 0 12px;overflow-wrap:anywhere;word-break:break-word}
+.card{background:var(--card);border-radius:20px;padding:16px;margin:12px 0;box-shadow:0 6px 0 #0003}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#fff;font-weight:800;font-size:.9rem}
+.pill{background:#ffffff22;border-radius:999px;padding:4px 12px}
+.prog{height:12px;background:#ffffff33;border-radius:99px;overflow:hidden;margin-top:8px}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--g3),var(--gold));transition:width .35s}
+.qtxt{font-size:1.1rem;line-height:2;font-weight:700;margin:0 0 14px}
+.opts{display:grid;gap:10px}
+.opt{font:inherit;text-align:right;width:100%;min-height:52px;background:#fff;border:3px solid #a7f3d0;border-radius:16px;padding:12px 14px;font-size:1rem;line-height:1.9;color:var(--ink);cursor:pointer;box-shadow:0 4px 0 #6ee7b7}
+.opt:active{transform:translateY(2px);box-shadow:0 2px 0 #6ee7b7}
+.opt:disabled{cursor:default;opacity:1}
+.opt.ok{border-color:var(--ok);background:#ecfdf5;box-shadow:0 4px 0 #86efac}
+.opt.bad{border-color:var(--bad);background:#fef2f2;box-shadow:0 4px 0 #fca5a5}
+.opt .mk{font-weight:800;margin-inline-end:6px}
+.res{margin-top:12px;border-radius:14px;padding:12px;background:#ecfdf5;border:2px solid #a7f3d0}
+.res.bad{background:#fef2f2;border-color:#fca5a5}
+.res .line{font-weight:800;margin:0 0 6px}
+.pg{display:inline-block;background:#065f46;color:#fff;border-radius:999px;padding:3px 12px;font-size:.85rem;font-weight:800;margin:2px 0 8px}
+details{border-top:1px dashed #cbd5e1;padding-top:8px;margin-top:4px}
+details summary{cursor:pointer;font-weight:800;color:var(--g1)}
+details .book{font-size:.95rem;line-height:2;margin:8px 0 0;color:#1f2937}
+.row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.btn{font:inherit;border:0;border-radius:16px;padding:13px 20px;font-weight:800;cursor:pointer;background:var(--gold);color:#3b2a00;box-shadow:0 5px 0 #b45309;font-size:1rem;flex:1;min-height:50px}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #b45309}
+.btn.sec{background:#fff;color:var(--g1);box-shadow:0 5px 0 #9ca3af}
+.big{font-size:1.6rem;font-weight:800;color:var(--g1);margin:0 0 6px;text-align:center}
+.center{text-align:center}
+.cards{display:grid;gap:12px;margin-top:10px}
+.flip{background:#fff;border:3px solid #a7f3d0;border-radius:18px;padding:14px;cursor:pointer;min-height:64px;box-shadow:0 4px 0 #6ee7b7}
+.flip .q{font-weight:800;line-height:1.9}
+.flip .a{display:none;margin-top:8px;padding-top:8px;border-top:1px dashed #cbd5e1;line-height:2;color:#065f46}
+.flip.open .a{display:block}
+.flip .hint{color:var(--mut);font-size:.8rem;margin-top:4px}
+.foot{color:#d1fae5;font-size:.78rem;text-align:center;margin-top:22px;line-height:1.8}
+.hide{display:none}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.tabs.hide{display:none}
+.tab.mixed{background:#fbbf24;color:#3b2a00;font-weight:800}.tab.mixed.on{box-shadow:0 0 0 3px #ffffff66}.tab.mixed::before{content:""}
+.tab{font:inherit;border:0;border-radius:999px;padding:9px 16px;font-weight:800;font-size:.9rem;cursor:pointer;background:#ffffff22;color:#fff;min-height:44px}
+.tab.on{background:var(--gold);color:#3b2a00}
+@media (max-width:420px){.qtxt{font-size:1.02rem}.wrap{padding:12px 10px 40px}.card{padding:14px}}
+.src a{color:#fef3c7;text-decoration:underline;text-underline-offset:3px}.opt{display:flex;align-items:baseline;gap:.65rem}.opt .mk{flex:none;margin-inline-end:0}.opt .answer{min-width:0;flex:1}</style>
+<script src="/site/ga.js" defer></script></head>
+<body>
+<div class="wrap">
+  <div class="back"><a href="../../index.html">← الصف الثالث الثانوي</a><a href="../../../index.html">تغيير الصف</a><a href="https://mategenaaraf.github.io/site/">← الرجوع للموقع</a></div>
+  <h1>الأحياء | الصف الثالث الثانوي الأزهري | الترم الثاني</h1>
+  <p class="sub">الحمض النووي DNA والأحماض النووية وتخليق البروتين والأحياء وعلوم الأرض</p>
+    <div data-january="sec3-bio-term2-azhar"></div>
+  <div class="note">⚠ مراجعة معلم: تدريبات مؤلفة على المقرر. راجع الإجابات والمراجع قبل الاعتماد. رقم الصفحة يشير إلى بداية الدرس أو الفصل، مش بالضرورة سطر الإجابة. المستوى يتبع اسم الفصل أو الباب في الفهرس المطبوع.</div>
+
+  
+  <div class="tabs" id="tabs"></div>
+  
+  <p class="src" data-src="https://mtrl.azhar.gov.eg/education/curr-2026/%D9%85%D9%82%D8%B1%D8%B1%D8%A7%D8%AA%20%D8%AB%D8%A7%D9%86%D9%88%D9%8A%20%28%D8%AF%D9%81%D8%B9%D8%A9%20%D8%A3%D9%88%D9%84%D9%89%29.pdf"">المصدر المتحقق: <a href="https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Biology_ARABIC_Sec3.pdf" target="_blank" rel="noopener">كتاب «الأحياء»</a> من مكتبة المقررات للعام الدراسي ٢٠٢٦/٢٠٢٧. المرجع بعد كل سؤال: اسم الدرس وأرقام صفحات بداية الدرس أو الفصل من فهرس الكتاب. نطاق الترم الثاني من <a href=" target="_blank" rel="noopener">خطة الأزهر الرسمية</a>، ص ٥٠ من ملف الخطة.</p>
+
+  <div class="bar"><span class="pill" id="counter">سؤال ١ من ٧</span><span class="pill" id="score">النقاط: ٠</span></div>
+  <div class="prog"><i id="progbar"></i></div>
+
+  <section id="quiz">
+    <div class="card">
+      <p class="qtxt" id="qtxt"></p>
+      <div class="opts" id="opts"></div>
+      <div id="feedback"></div>
+      <div class="row"><button class="btn" id="next" disabled>التالي</button></div>
+    </div>
+  </section>
+
+  <section id="result" class="hide">
+    <div class="card center">
+      <p class="big" id="scoreBig"></p>
+      <p id="scoreMsg" style="margin:0 0 4px"></p>
+      <div class="row"><button class="btn" id="again">أعد المحاولة من الأول</button></div>
+    </div>
+    <div class="card" id="revcard" style="display:none">
+      <p style="font-weight:800;margin:0 0 4px;color:#b91c1c">مراجعة الإجابات الغلط</p>
+      <div id="review"></div>
+    </div>
+    <div class="card">
+      <p style="font-weight:800;margin:0 0 4px;color:#065f46">بطاقات المراجعة</p>
+      <p style="margin:0 0 6px;font-size:.85rem;color:#4b5563">اضغط على البطاقة تشوف الإجابة.</p>
+      <div class="cards" id="cards"></div>
+    </div>
+  </section>
+
+  <p class="foot">الأسئلة تدريبات مؤلفة على المقرر، والصفحة للمراجعة الشخصية. لا تُغني عن المذاكرة من الكتاب.</p>
+</div>
+
+<script>
+const DATA = {"levels":[{"id":"l01","title":"الحمض النووي DNA","short":"الحمض النووي DNA","icon":"📘","term":2,"q":[{"t":"ما الوحدة البنائية لجزيء DNA؟","c":"النيوكليوتيد","w":["الحمض الأميني","الجلوكوز","الحمض الدهني"],"n":"الأحياء، الحمض النووي DNA: يتكون DNA من سلسلة من النيوكليوتيدات.","p":"103"},{"t":"أي سكر يدخل في تركيب نيوكليوتيدات DNA؟","c":"الديؤكسي ريبوز","w":["الريبوز","الجلوكوز","السكروز"],"n":"الأحياء، الحمض النووي DNA: سكر DNA خمسي خالٍ من ذرة أكسجين، وهو الديؤكسي ريبوز.","p":"103"},{"t":"مع أي قاعدة نيتروجينية يرتبط الأدينين في شريط DNA المزدوج؟","c":"الثيمين","w":["الجوانين","السيتوزين","اليوراسيل"],"n":"الأحياء، الحمض النووي DNA: الاقتران في DNA بين الأدينين والثيمين والجوانين والسيتوزين.","p":"103"},{"t":"مع أي قاعدة نيتروجينية يرتبط الجوانين في DNA؟","c":"السيتوزين","w":["الثيمين","الأدينين","اليوراسيل"],"n":"الأحياء، الحمض النووي DNA: الجوانين يقترن بالسيتوزين بروابط هيدروجينية.","p":"103"},{"t":"ما نوع الرابطة التي تربط القاعدتين المتقابلتين في DNA؟","c":"رابطة هيدروجينية","w":["رابطة ببتيدية","رابطة أيونية","رابطة تساهمية"],"n":"الأحياء، الحمض النووي DNA: القاعدتان المتقابلتان تترابطان بروابط هيدروجينية تنفصل عند التضاعف.","p":"103"},{"t":"من العالمان اللذان وصلا إلى نموذج اللولب المزدوج لـ DNA عام ١٩٥٣؟","c":"واطسون وكريك","w":["مندل ومورجان","باستير وكوخ","دارون ولامارك"],"n":"الأحياء، الحمض النووي DNA: نموذج اللولب المزدوج نُشر عام ١٩٥٣ على يد واطسون وكريك.","p":"103"},{"t":"كيف يوصف تركيب جزيء DNA؟","c":"شريطان حلزونيان متقابلان","w":["شريط واحد مستقيم","ثلاثة شرائط متوازية","سلسلة من الأحماض الأمينية"],"n":"الأحياء، الحمض النووي DNA: الشريطان يلتفان في صورة لولب مزدوج حول محور واحد.","p":"103"},{"t":"ماذا يحدث في عملية تضاعف DNA؟","c":"ينفصل الشريطان ويُبنى لكل منهما شريط مكمل","w":["يُبنى جزيء جديد من الأحماض الأمينية","يتحول DNA كله إلى RNA","يتفتت الجزيء إلى قواعد منفصلة"],"n":"الأحياء، الحمض النووي DNA: الانفصال ثم بناء الشريط المكمل هو جوهر التضاعف.","p":"103"},{"t":"لماذا يوصف تضاعف DNA بأنه نصف محافظ؟","c":"لأن كل جزيء ناتج يحتفظ بشريط قديم وآخر جديد","w":["لأن نصف القواعد يتغير في كل مرة","لأن نصف الجزيء يتحلل بعد التضاعف","لأن التضاعف يحدث في نصف الخلايا"],"n":"الأحياء، الحمض النووي DNA: حفظ شريط أصلي في كل جزيء ناتج هو معنى نصف محافظ.","p":"103"},{"t":"أي إنزيم يربط النيوكليوتيدات الجديدة أثناء تضاعف DNA؟","c":"إنزيم البلمرة","w":["إنزيم الليباز","إنزيم الأميليز","إنزيم البروتييز"],"n":"الأحياء، الحمض النووي DNA: إنزيم البلمرة يضيف النيوكليوتيدات المكملة على الشريط القالب.","p":"103"},{"t":"أين يوجد معظم DNA في الخلية حقيقية النواة؟","c":"في النواة","w":["في الميتوكوندريا وحدها","في الغشاء البلازمي","في الريبوسومات"],"n":"الأحياء، الحمض النووي DNA: المادة الوراثية الرئيسية محفوظة داخل نواة الخلية.","p":"103"},{"t":"ما الطفرة الوراثية؟","c":"تغير في تسلسل القواعد النيتروجينية","w":["زيادة عدد الكروموسومات وحدها","تغير في شكل الخلية فقط","نقص في عدد الميتوكوندريا"],"n":"الأحياء، الحمض النووي DNA: الطفرة تغير ترتيب القواعد أو نوعها في الجين.","p":"103"},{"t":"أي مما يلي يُعد من مسببات الطفرات؟","c":"الأشعة والمواد الكيميائية المطفرة","w":["الماء النقي","فيتامين ج","الهواء النقي"],"n":"الأحياء، الحمض النووي DNA: الأشعة وبعض الكيماويات تزيد معدل حدوث الطفرات.","p":"103"}]},{"id":"l02","title":"الأحماض النووية وتخليق البروتين","short":"الأحماض النووية وتخليق البروتين","icon":"📘","term":2,"q":[{"t":"ما أنواع RNA الثلاثة العاملة في الخلية؟","c":"الرسول والناقل والريبوسومي","w":["الرسول والناقل والبلازمي","الريبوسومي والبلازمي والدهني","الناقل والبلازمي والهضمي"],"n":"الأحياء، الأحماض النووية وتخليق البروتين: أنواع RNA هي الرسول والناقل والريبوسومي.","p":"121"},{"t":"ما وظيفة RNA الرسول؟","c":"ينقل الشفرة الوراثية من النواة إلى الريبوسوم","w":["ينقل الأحماض الأمينية إلى الريبوسوم","يكوّن جسم الريبوسوم","ينقل الأكسجين إلى الخلايا"],"n":"الأحياء، الأحماض النووية وتخليق البروتين: الرسول يحمل نسخة الشفرة إلى موقع التخليق.","p":"121"},{"t":"ما وظيفة RNA الناقل؟","c":"ينقل الأحماض الأمينية إلى الريبوسوم","w":["يحمل الشفرة من النواة","يكوّن جسم الريبوسوم","يفكك البروتين بعد تصنيعه"],"n":"الأحياء، الأحماض النووية وتخليق البروتين: كل ناقل يحمل حمضًا أمينيًا محددًا إلى الريبوسوم.","p":"121"},{"t":"من أي نوع من RNA يتكون جسم الريبوسوم؟","c":"RNA الريبوسومي","w":["RNA الرسول","RNA الناقل","الأنواع الثلاثة بالتساوي"],"n":"الأحياء، الأحماض النووية وتخليق البروتين: الريبوسومي مع بروتينات يكونان الريبوسوم.","p":"121"},{"t":"ما الكودون؟","c":"ثلاث قواعد نيتروجينية متتالية في RNA الرسول","w":["حمض أميني واحد","جين كامل","نوع من الإنزيمات"],"n":"الأحياء، الأحماض النووية وتخليق البروتين: كل ثلاث قواعد تشفر حمضًا أمينيًا واحدًا.","p":"121"},{"t":"كم قاعدة نيتروجينية تشفر حمضًا أمينيًا واحدًا في الشفرة الوراثية؟","c":"ثلاث قواعد","w":["قاعدتان","أربع قواعد","قاعدة واحدة"],"n":"الأحياء، الأحماض النووية وتخليق البروتين: الشفرة ثلاثية، كل ثلاث قواعد لوحدة شفرة واحدة.","p":"121"},{"t":"ما اسم عملية انتقال المعلومات الوراثية من DNA إلى RNA؟","c":"النسخ","w":["الترجمة","التضاعف","البلعمة"],"n":"الأحياء، الأحماض النووية وتخليق البروتين: النسخ يبني RNA على قالب DNA.","p":"121"},{"t":"ما اسم عملية تخليق البروتين على الريبوسوم؟","c":"الترجمة","w":["النسخ","التضاعف","البلعمة"],"n":"الأحياء، الأحماض النووية وتخليق البروتين: الترجمة تحول الشفرة إلى سلسلة أحماض أمينية.","p":"121"},{"t":"أي جزيء يوفر الطاقة اللازمة لتخليق البروتين؟","c":"ATP","w":["DNA","الهرمونات","الدهون"],"n":"الأحياء، الأحماض النووية وتخليق البروتين: خطوات التخليق تحتاج طاقة توفرها جزيئات ATP.","p":"121"},{"t":"ما المقصود بالشفرة الوراثية؟","c":"نظام يحدد ترتيب الأحماض الأمينية من ترتيب القواعد","w":["ترتيب الأحماض الأمينية في الماء","قواعد تنظيم انقسام الخلية","أنواع الطفرات الممكنة"],"n":"الأحياء، الأحماض النووية وتخليق البروتين: الشفرة تربط كل ثلاث قواعد بحمض أميني.","p":"121"},{"t":"ما الجين؟","c":"قطعة من DNA تحمل تعليمات بناء بروتين","w":["جزيء RNA ناقل","نوع من أنواع الخلايا","إنزيم يبني القواعد"],"n":"الأحياء، الأحماض النووية وتخليق البروتين: الجين وحدة وراثية تحدد صفة عبر بروتين.","p":"121"},{"t":"ما فائدة معرفة الجينوم البشري في مجال الصيدلة؟","c":"تطوير عقاقير تناسب الاختلافات الوراثية","w":["زيادة عدد الكروموسومات","إلغاء الحاجة إلى الأنسولين","منع الطفرات نهائيًا"],"n":"الأحياء، الأحماض النووية وتخليق البروتين: معرفة الجينوم تتيح علاجًا يناسب كل فرد.","p":"121"},{"t":"ما أثر الطفرة إذا حدثت في خلية جنسية؟","c":"تنتقل إلى الأبناء","w":["تختفي فورًا","تقتصر على الفرد نفسه فقط","لا تؤثر في الأبناء أبدًا"],"n":"الأحياء، الأحماض النووية وتخليق البروتين: طفرة الأمشاج تنتقل إلى الجيل التالي.","p":"121"}]},{"id":"l03","title":"الأحياء وعلوم الأرض","short":"الأحياء وعلوم الأرض","icon":"📘","term":2,"q":[{"t":"ما العلم الذي يدرس طبقات الأرض وتكوينها؟","c":"الجيولوجيا","w":["البيولوجيا","الكيمياء العضوية","الفيزياء الحيوية"],"n":"الأحياء، الأحياء وعلوم الأرض: الجيولوجيا تدرس الأرض ومكوناتها وعملياتها.","p":"143"},{"t":"ما اسم الطبقة السطحية الرقيقة من الأرض؟","c":"القشرة الأرضية","w":["الوشاح","اللب الخارجي","اللب الداخلي"],"n":"الأحياء، الأحياء وعلوم الأرض: القشرة هي الغلاف الصخري الخارجي الرقيق.","p":"143"},{"t":"أي طبقة تقع بين القشرة واللب؟","c":"الوشاح","w":["الغلاف الجوي","النواة الداخلية","القشرة الثانية"],"n":"الأحياء، الأحياء وعلوم الأرض: ترتيب الطبقات من الخارج: قشرة ثم وشاح ثم لب.","p":"143"},{"t":"أي أنواع الصخور ينشأ من تبريد الصهير؟","c":"الصخور النارية","w":["الصخور الرسوبية","الصخور المتحولة","الصخور الجيرية"],"n":"الأحياء، الأحياء وعلوم الأرض: تبريد الماجما أو اللافا ينتج صخورًا نارية.","p":"143"},{"t":"أي أنواع الصخور يتكون من تراكم الرواسب وتماسكها؟","c":"الرسوبية","w":["النارية","المتحولة","البركانية"],"n":"الأحياء، الأحياء وعلوم الأرض: ترسيب الرواسب فوق بعضها ثم تماسكها يكوّن الصخور الرسوبية.","p":"143"},{"t":"كيف تتكون الصخور المتحولة؟","c":"بتأثر صخور موجودة بالحرارة والضغط","w":["بتبريد الصهير عند السطح","بترسيب الأملاح في البحار","بتفتت الصخور بفعل الجليد"],"n":"الأحياء، الأحياء وعلوم الأرض: الحرارة والضغط يغيران نسيج الصخر الأصلي فيتحول.","p":"143"},{"t":"ما الفرق بين الصخور النارية الجوفية والسطحية؟","c":"الجوفية تبرد ببطء تحت السطح والسطحية تبرد سريعًا","w":["الجوفية أحدث دائمًا من السطحية","السطحية تتكون من رواسب والجوفية من صهير","لا فرق بينهما في حجم البلورات"],"n":"الأحياء، الأحياء وعلوم الأرض: بطء التبريد في العمق يسمح ببلورات كبيرة.","p":"143"},{"t":"ما تعريف المعدن؟","c":"مادة صلبة غير عضوية لها تركيب كيميائي وتركيب بلوري","w":["مادة عضوية ناتجة من الكائنات","سائل يملأ شقوق القشرة","خليط من الصخور بلا تركيب ثابت"],"n":"الأحياء، الأحياء وعلوم الأرض: المعدن مادة طبيعية غير عضوية ذات تركيب كيميائي وبلوري.","p":"143"},{"t":"ما المقصود بعدم التوافق بين الطبقات؟","c":"فجوة زمنية في الترسيب بين طبقتين","w":["انحناء الطبقات دون انقطاع","تساوي عمر الطبقتين","ترسيب متصل بلا توقف"],"n":"الأحياء، الأحياء وعلوم الأرض: عدم التوافق يدل على فترة توقف ثم استئناف الترسيب.","p":"143"},{"t":"أي الخواص الفيزيائية تساعد في تمييز المعادن؟","c":"الصلابة واللون والشفافية","w":["اللون وحده","الوزن وحده","الطعم والرائحة"],"n":"الأحياء، الأحياء وعلوم الأرض: مجموعة الخواص الفيزيائية هي أساس التعرف على المعدن.","p":"143"},{"t":"ما أهمية الصخور والمعادن في حياة الإنسان؟","c":"مصدر لمواد البناء والصناعة والطاقة","w":["مصدر للبروتين الحيواني","وسيلة للتنفس في الماء","بديل عن الماء في الزراعة"],"n":"الأحياء، الأحياء وعلوم الأرض: تدخل الصخور والمعادن في البناء والصناعة واستخراج الطاقة.","p":"143"},{"t":"ما دورة الصخور؟","c":"تحول مستمر بين أنواع الصخور الثلاثة بعمليات جيولوجية","w":["تكرار نوع واحد من الترسيب","انتقال الصخور من مكان لآخر فقط","نمو الصخور كما تنمو الكائنات"],"n":"الأحياء، الأحياء وعلوم الأرض: الصخور تتحول من نوع إلى آخر عبر التبريد والترسيب والتحول.","p":"143"},{"t":"كيف توجد الصخور النارية المتداخلة داخل طبقات الأرض؟","c":"في أشكال مثل القبة والجيب","w":["في طبقات أفقية منتظمة فقط","كشرائط رقيقة على السطح فقط","ككرات منفصلة في الماء"],"n":"الأحياء، الأحياء وعلوم الأرض: الصهير المتداخل يتخذ أشكالًا كالقبة والجيب والعرق.","p":"143"}]}],"cards":[{"t":"ما الوحدة البنائية لجزيء DNA؟","a":"النيوكليوتيد"},{"t":"أي سكر يدخل في تركيب نيوكليوتيدات DNA؟","a":"الديؤكسي ريبوز"},{"t":"مع أي قاعدة نيتروجينية يرتبط الأدينين في شريط DNA المزدوج؟","a":"الثيمين"},{"t":"مع أي قاعدة نيتروجينية يرتبط الجوانين في DNA؟","a":"السيتوزين"},{"t":"ما نوع الرابطة التي تربط القاعدتين المتقابلتين في DNA؟","a":"رابطة هيدروجينية"},{"t":"من العالمان اللذان وصلا إلى نموذج اللولب المزدوج لـ DNA عام ١٩٥٣؟","a":"واطسون وكريك"},{"t":"كيف يوصف تركيب جزيء DNA؟","a":"شريطان حلزونيان متقابلان"},{"t":"ماذا يحدث في عملية تضاعف DNA؟","a":"ينفصل الشريطان ويُبنى لكل منهما شريط مكمل"},{"t":"لماذا يوصف تضاعف DNA بأنه نصف محافظ؟","a":"لأن كل جزيء ناتج يحتفظ بشريط قديم وآخر جديد"},{"t":"أي إنزيم يربط النيوكليوتيدات الجديدة أثناء تضاعف DNA؟","a":"إنزيم البلمرة"},{"t":"أين يوجد معظم DNA في الخلية حقيقية النواة؟","a":"في النواة"},{"t":"ما الطفرة الوراثية؟","a":"تغير في تسلسل القواعد النيتروجينية"},{"t":"أي مما يلي يُعد من مسببات الطفرات؟","a":"الأشعة والمواد الكيميائية المطفرة"},{"t":"ما أنواع RNA الثلاثة العاملة في الخلية؟","a":"الرسول والناقل والريبوسومي"},{"t":"ما وظيفة RNA الرسول؟","a":"ينقل الشفرة الوراثية من النواة إلى الريبوسوم"},{"t":"ما وظيفة RNA الناقل؟","a":"ينقل الأحماض الأمينية إلى الريبوسوم"},{"t":"من أي نوع من RNA يتكون جسم الريبوسوم؟","a":"RNA الريبوسومي"},{"t":"ما الكودون؟","a":"ثلاث قواعد نيتروجينية متتالية في RNA الرسول"},{"t":"كم قاعدة نيتروجينية تشفر حمضًا أمينيًا واحدًا في الشفرة الوراثية؟","a":"ثلاث قواعد"},{"t":"ما اسم عملية انتقال المعلومات الوراثية من DNA إلى RNA؟","a":"النسخ"},{"t":"ما اسم عملية تخليق البروتين على الريبوسوم؟","a":"الترجمة"},{"t":"أي جزيء يوفر الطاقة اللازمة لتخليق البروتين؟","a":"ATP"},{"t":"ما المقصود بالشفرة الوراثية؟","a":"نظام يحدد ترتيب الأحماض الأمينية من ترتيب القواعد"},{"t":"ما الجين؟","a":"قطعة من DNA تحمل تعليمات بناء بروتين"},{"t":"ما فائدة معرفة الجينوم البشري في مجال الصيدلة؟","a":"تطوير عقاقير تناسب الاختلافات الوراثية"},{"t":"ما أثر الطفرة إذا حدثت في خلية جنسية؟","a":"تنتقل إلى الأبناء"},{"t":"ما العلم الذي يدرس طبقات الأرض وتكوينها؟","a":"الجيولوجيا"},{"t":"ما اسم الطبقة السطحية الرقيقة من الأرض؟","a":"القشرة الأرضية"},{"t":"أي طبقة تقع بين القشرة واللب؟","a":"الوشاح"},{"t":"أي أنواع الصخور ينشأ من تبريد الصهير؟","a":"الصخور النارية"},{"t":"أي أنواع الصخور يتكون من تراكم الرواسب وتماسكها؟","a":"الرسوبية"},{"t":"كيف تتكون الصخور المتحولة؟","a":"بتأثر صخور موجودة بالحرارة والضغط"},{"t":"ما الفرق بين الصخور النارية الجوفية والسطحية؟","a":"الجوفية تبرد ببطء تحت السطح والسطحية تبرد سريعًا"},{"t":"ما تعريف المعدن؟","a":"مادة صلبة غير عضوية لها تركيب كيميائي وتركيب بلوري"},{"t":"ما المقصود بعدم التوافق بين الطبقات؟","a":"فجوة زمنية في الترسيب بين طبقتين"},{"t":"أي الخواص الفيزيائية تساعد في تمييز المعادن؟","a":"الصلابة واللون والشفافية"},{"t":"ما أهمية الصخور والمعادن في حياة الإنسان؟","a":"مصدر لمواد البناء والصناعة والطاقة"},{"t":"ما دورة الصخور؟","a":"تحول مستمر بين أنواع الصخور الثلاثة بعمليات جيولوجية"},{"t":"كيف توجد الصخور النارية المتداخلة داخل طبقات الأرض؟","a":"في أشكال مثل القبة والجيب"}],"total":39};
+const AR = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+function ar(n){return String(n).split('').map(c=>AR[+c]).join('');}
+function arText(s){return String(s).replace(/[0-9]/g,c=>AR[+c]);}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+let li = 0;
+let qs = DATA.levels[li].q;
+let N = qs.length;
+let idx = 0, score = 0, answered = false, opts = [];
+let mixed = false, log = [];
+const MIXED_N = 25;
+
+const $ = id => document.getElementById(id);
+
+function renderQuestion(){
+  answered = false;
+  const q = qs[idx];
+  $('counter').textContent = (mixed ? 'امتحان مجمّع - ' : '') + 'سؤال ' + ar(idx+1) + ' من ' + ar(N);
+  $('score').textContent = 'النقاط: ' + ar(score);
+  $('progbar').style.width = (idx/N*100) + '%';
+  $('qtxt').textContent = arText(q.t);
+  $('feedback').innerHTML = '';
+  $('next').disabled = true;
+  $('next').textContent = (idx === N-1) ? 'شوف النتيجة' : 'التالي';
+
+  // four options, fresh shuffle every time
+  opts = shuffle(q.w.map(t => ({t, ok:false})).concat([{t:q.c, ok:true}]));
+  const box = $('opts'); box.innerHTML = '';
+  opts.forEach((o,i) => {
+    const b = document.createElement('button');
+    b.className = 'opt';
+    b.type = 'button';
+    b.innerHTML = '<span class="mk">' + ar(i+1) + '.</span>' + '<span class="answer">' + escapeHtml(arText(o.t)) + '</span>';
+    b.addEventListener('click', () => answer(b, o, q));
+    box.appendChild(b);
+  });
+}
+
+function escapeHtml(s){return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])).replace(/\(([أبجد])\)/g,'<bdi>($1)</bdi>');}
+
+function answer(btn, o, q){
+  if (answered) return;
+  answered = true;
+  const buttons = [...$('opts').children];
+  buttons.forEach(b => b.disabled = true);
+  buttons.forEach((b,i) => {
+    if (opts[i].ok) b.classList.add('ok');
+  });
+  if (o.ok){
+    score++;
+    $('score').textContent = 'النقاط: ' + ar(score);
+  } else {
+    btn.classList.add('bad');
+  }
+  const fb = $('feedback');
+  fb.innerHTML =
+    '<div class="res' + (o.ok ? '' : ' bad') + '">' +
+      '<p class="line">' + (o.ok ? 'صح ✔' : 'الإجابة الصح: ' + escapeHtml(arText(q.c))) + '</p>' +
+      '<span class="pg">صفحة ' + arText(q.p) + '</span>' +
+      '<details><summary>ليه الإجابة دي؟</summary><p class="book">' + escapeHtml(arText(q.n)) + '</p></details>' +
+    '</div>';
+  log.push({q:q, chosen:(o.ok ? '' : o.t), ok:!!o.ok});
+  $('next').disabled = false;
+}
+
+$('next').addEventListener('click', () => {
+  if (!answered) return;
+  if (idx === N-1){ showResult(); return; }
+  idx++; renderQuestion();
+});
+
+function showResult(){
+  $('quiz').classList.add('hide');
+  $('result').classList.remove('hide');
+  $('progbar').style.width = '100%';
+  const pct = Math.round(score/N*100);
+  $('scoreBig').textContent = ar(score) + ' من ' + ar(N);
+  let msg = 'راجع البطاقات تحت وأعد المحاولة.';
+  if (pct >= 90) msg = 'ممتاز! راجع البطاقات للثبات.';
+  else if (pct >= 70) msg = 'كويس، باقي شوية مراجعة على البطاقات.';
+  else if (pct >= 50) msg = 'نص الطريق — البطاقات هتساعدك تثبّت.';
+  $('scoreMsg').textContent = 'النسبة ' + ar(pct) + '٪ — ' + msg;
+  const rc = $('revcard'), rv = $('review');
+  if (mixed && rc && rv){
+    const wrong = log.filter(x => !x.ok);
+    rc.style.display = '';
+    if (!wrong.length){
+      rv.innerHTML = '<p class="line">مفيش ولا إجابة غلط — كل الأسئلة صح 👏</p>';
+    } else {
+      rv.innerHTML = wrong.map((w, i) => {
+        const L0 = DATA.levels.filter(L => (L.q || []).indexOf(w.q) >= 0)[0] || {};
+        return '<div class="res bad">' +
+          '<p class="line">' + ar(i+1) + '. ' + escapeHtml(arText(w.q.t)) + '</p>' +
+          '<p class="line">إجابتك: ' + escapeHtml(arText(w.chosen || '—')) + '</p>' +
+          '<p class="line">الصح: ' + escapeHtml(arText(w.q.c)) + '</p>' +
+          (L0.short ? '<span class="pg">' + escapeHtml(L0.short) + '</span> ' : '') +
+          (w.q.p ? '<span class="pg">صفحة ' + arText(w.q.p) + '</span>' : '') +
+        '</div>';
+      }).join('');
+    }
+  } else if (rc){ rc.style.display = 'none'; }
+  if ($('again')) $('again').textContent = mixed ? 'امتحان جديد بأسئلة مختلفة' : 'أعد المحاولة من الأول';
+  buildCards();
+}
+
+function buildCards(){
+  const box = $('cards'); box.innerHTML = '';
+  shuffle(DATA.cards).forEach(c => {
+    const el = document.createElement('div');
+    el.className = 'flip';
+    el.innerHTML = '<div class="q">' + escapeHtml(arText(c.t)) + '</div><div class="a">' + escapeHtml(arText(c.a)) + '</div><div class="hint">اضغط للإجابة</div>';
+    el.addEventListener('click', () => { el.classList.toggle('open'); el.querySelector('.hint').textContent = el.classList.contains('open') ? 'اضغط تاني لتخفيها' : 'اضغط للإجابة'; });
+    box.appendChild(el);
+  });
+}
+
+$('again').addEventListener('click', () => {
+  if (mixed){ startMixed(); return; }
+  idx = 0; score = 0; log = [];
+  $('result').classList.add('hide');
+  $('quiz').classList.remove('hide');
+  renderQuestion();
+});
+
+function startMixed(){
+  const all = [];
+  DATA.levels.forEach(L => (L.q || []).forEach(q => all.push(q)));
+  const picked = [];
+  DATA.levels.forEach(L => {
+    const arr = L.q || [];
+    if (arr.length) picked.push(arr[Math.floor(Math.random() * arr.length)]);
+  });
+  const rest = shuffle(all.filter(q => picked.indexOf(q) < 0));
+  const want = Math.min(MIXED_N, all.length);
+  while (picked.length < want && rest.length) picked.push(rest.pop());
+  mixed = true;
+  qs = shuffle(picked).slice(0, want);
+  N = qs.length; idx = 0; score = 0; log = [];
+  $('result').classList.add('hide'); $('quiz').classList.remove('hide');
+  buildTabs(); renderQuestion();
+  try { $('quiz').scrollIntoView({block:'start'}); } catch(e){}
+}
+
+function buildTabs(){
+  const box = $('tabs');
+  box.classList.remove('hide');
+  box.innerHTML = '';
+  if (DATA.levels.length > 1){
+    DATA.levels.forEach((l, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tab' + (!mixed && i === li ? ' on' : '');
+      var _tabsTxt = (l.short || l.title) + ' - ' + ar(l.q.length) + ' سؤال'; if (l.icon) { b.innerHTML = l.icon + ' '; b.appendChild(document.createTextNode(_tabsTxt)); } else { b.textContent = _tabsTxt; }
+      b.addEventListener('click', () => {
+        mixed = false;
+        li = i; qs = DATA.levels[li].q; N = qs.length;
+        idx = 0; score = 0; log = [];
+        $('result').classList.add('hide'); $('quiz').classList.remove('hide');
+        buildTabs(); renderQuestion();
+      });
+      box.appendChild(b);
+    });
+  }
+  const mb = document.createElement('button');
+  mb.type = 'button';
+  mb.className = 'tab mixed' + (mixed ? ' on' : '');
+  mb.textContent = 'امتحان مجمّع - ' + ar(MIXED_N) + ' سؤال';
+  mb.addEventListener('click', startMixed);
+  box.appendChild(mb);
+}
+buildTabs();
+renderQuestion();
+</script>
+
+<script src="/site/journey-progress.js" defer></script><script src="/banks/january/sec3-bio-term1-azhar.js" defer></script>
+<script src="/site/january-review.js" defer></script>
+<script src="/mozakra-belaaba/mb-nav.js" defer></script><script src="/mozakra-belaaba/mozakra-progress.js" defer></script><script src="/mozakra-belaaba/mb-review.js" defer></script></body>
