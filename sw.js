@@ -1,8 +1,8 @@
 /* ماتيجي نعرف — Service Worker واحد لجذر النطاق (scope: /)
    أساسي تلقائي + حزم اختيارية من /site/offline.html (mgn-pack-*)
    الفيديو/الصوت يحتاج إنترنت. */
-const CACHE='mgn-v49';
-const RUNTIME='mgn-runtime-v49';
+const CACHE='mgn-v50';
+const RUNTIME='mgn-runtime-v50';
 const OFFLINE='/offline.html';
 const SHELL=[OFFLINE,'/site/offline.html','/site/offline.js','/site/index.html','/site/today.html','/site/today.js','/site/nav.js','/site/install.js','/site/pwa.js','/site/continue-bar.js','/site/journey-progress.js','/site/daily.js','/site/daily-data.js','/site/counts-data.js','/site/ep-data.js','/site/theme.css','/site/theme.js','/site/premium.css','/site/premium-sections.css','/site/premium.js','/site/manifest.webmanifest','/site/icons/icon-192.png','/site/icons/icon-512.png','/site/icons/icon.svg','/site/icons/icon-maskable.svg','/site/icons/favicon.svg','/site/icons/sila-192.png','/site/icons/sila-512.png',
 '/site/cards/quran.html','/site/cards/study.html','/site/cards/games.html','/site/cards/tools.html','/site/cards/episodes.html','/site/cards/stories.html','/site/cards/books.html',
