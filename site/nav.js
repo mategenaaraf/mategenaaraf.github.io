@@ -44,6 +44,8 @@
 ["/site/true-false.html","games","صح ولا غلط؟ ٦٠ ثانية","لعبة بطاقات سريعة في ٦٠ ثانية من بنك ٨٨٦ سؤالًا موثّق المصدر: اسحب أو اضغط صح/غلط، ابنِ سلسلة إجابات، وشارك نتيجتك واجمع ختم جواز سفر المعرفة."],
 ["/site/who-am-i.html","games","من أنا؟","لعبة من أنا؟: ٤٠ شخصية من الأنبياء والنساء والصحابة بخمسة تلميحات متدرجة موثّقة المصدر، وشخصية يومية واحدة للكل. خمّن بدري تكسب أكتر وشارك نتيجتك واجمع ختم جواز سفر المعرفة."],
 ["/site/order-events.html","games","رتّب الأحداث","لعبة رتّب الأحداث: أحداث من السيرة النبوية مخلوطة ومهمتك ترتيبها من الأقدم للأحدث في ٣ مستويات صعوبة، مع شرح وتاريخ ومصدر كل حدث بعد الحل وشارك نتيجتك."],
+["/site/family-challenge.html","games","تحدي العيلة","لعبة تحدي العيلة: لاعبين على نفس الجهاز يتناوبون الأسئلة من بنك ٨٨٦ سؤالًا موثّق المصدر، مع لوحة نتائج وبطاقة فائز جاهزة للمشاركة واجمع ختم جواز سفر المعرفة."],
+["/site/complete-text.html","games","أكمل الآية/الحديث","لعبة أكمل الآية/الحديث: ٢٤ آية و١٨ حديثًا مشهورًا بكلمة ناقصة و٣ اختيارات، والنص كاملًا بمصدره بعد كل إجابة. شارك نتيجتك واجمع ختم جواز سفر المعرفة."],
 
 ["/mozakra-belaaba/","study","مذاكرة بلعبة",""],["/mozakra-belaaba/?pick=1","study","مذاكرة بلعبة",""],
 ["/site/cv/","tools","السيرة الذاتية","اكتب سيرتك الذاتية عربي أو إنجليزي وحمّلها PDF"],
@@ -275,7 +277,7 @@
   function active() {
     if (/cards\/quran|quran\.html|adhkar|prayer|worship|khatma|hifz|juz|tafsir|hajj|siyam|zakat-ahkam|imsakiya|sila/.test(p)) return "quran";
     if (/cards\/study|azhari-saghir|mozakra|knowledge-ladder|tuhfa|worksheets|flashcards|passport/.test(p)) return "study";
-    if (/cards\/games|crossword|true-false|order-events|who-am-i|four-houses|horuf|games\.html/.test(p)) return "games";
+    if (/cards\/games|crossword|true-false|complete-text|family-challenge|order-events|who-am-i|four-houses|horuf|games\.html/.test(p)) return "games";
     if (/cards\/tools|pdf-tools|remove-bg|id-photo|image-tools|ocr\.html|qr\.html|salary|invoice|debt|gold|hijri|mirath|spell|cv|utilities|offers|total-percent|meds|pregnancy|english-work|interview|skills|study-planner|zakat\.html/.test(p)) return "tools";
     if (/cards\/episodes|episodes\.html|search\.html/.test(p)) return "episodes";
     if (/cards\/stories|stories\//.test(p)) return "stories";
