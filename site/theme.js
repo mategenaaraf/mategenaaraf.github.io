@@ -88,7 +88,7 @@
     st.id = 'mbEasyStyle';
     st.textContent =
       '#mbEasyBtn{width:36px;height:36px;flex:none;border-radius:50%;border:1px solid #d9c48f;background:#0b4a3acc;color:#f2c14e;display:grid;place-items:center;cursor:pointer;padding:0;z-index:9;font:800 13px Cairo,Tahoma,sans-serif}' +
-      '#mbEasyBtn.mb-chead{position:absolute!important;top:12px!important;left:100px!important}' +
+      '#mbEasyBtn.mb-chead{position:absolute!important;top:12px!important;right:12px!important}' +
       '#mbEasyBtn.mb-hero{position:absolute!important;top:-42px!important;left:88px!important}' +
       '@media(max-width:380px){#mbEasyBtn.mb-hero{top:-40px!important;left:84px!important;width:34px!important;height:34px!important}}' +
       'html.mgn-easy{font-size:118%}' +
