@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-mgn="search">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>تحدي العيلة | ماتيجي نعرف</title>
+<meta name="description" content="لعبة تحدي العيلة: لاعبين على نفس الجهاز يتناوبون الأسئلة من بنك ٨٨٦ سؤالًا موثّق المصدر، مع لوحة نتائج وبطاقة فائز جاهزة للمشاركة.">
+<meta name="theme-color" content="#082d24">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ماتيجي نعرف"><meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="تحدي العيلة | ماتيجي نعرف"><meta property="og:description" content="لعبة تحدي العيلة: لاعبين على نفس الجهاز يتناوبون الأسئلة من بنك ٨٨٦ سؤالًا موثّق المصدر، مع لوحة نتائج وبطاقة فائز جاهزة للمشاركة.">
+<meta property="og:image" content="https://mategenaaraf.github.io/site/og.png"><meta property="og:url" content="https://mategenaaraf.github.io/site/family-challenge.html">
+<link rel="canonical" href="https://mategenaaraf.github.io/site/family-challenge.html">
+<link rel="manifest" href="/site/manifest.webmanifest"><link rel="icon" type="image/png" sizes="32x32" href="/site/icons/favicon-32.png"><link rel="apple-touch-icon" href="/site/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site/theme.css">
+<style>
+:root{--g:#0d4a3a;--g2:#082d24;--teal:#065d69;--gold:#f2c14e;--gold2:#c9962e;--cream:#f7f0e4;--card:#fffdf8;--ink:#16302a;--muted:#5b6f68;--line:#e9dfc8;--ok:#1e7d4f;--bad:#b3382c}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Cairo","Noto Sans Arabic",Tahoma,sans-serif;color:var(--ink);line-height:1.65;
+background:var(--cream) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90'><g fill='none' stroke='%230d4a3a' stroke-opacity='.05' stroke-width='1.1'><path d='M45 5l10 20 20-10-10 20 20 10-20 10 10 20-20-10-10 20-10-20-20 10 10-20-20-10 20-10-10-20 20 10z'/><circle cx='45' cy='45' r='10'/></g></svg>")}
+.bar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:6px;padding:8px 10px;background:#082d24f2;backdrop-filter:blur(10px);color:#fff;border-bottom:1px solid #ffffff1f}
+.bar .ttl{flex:1;min-width:0;font-size:14px;font-weight:800;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.nb{display:inline-flex;align-items:center;gap:4px;border:1px solid #ffffff2e;background:#ffffff14;color:#fff;border-radius:999px;padding:6px 11px;font-size:11.5px;font-weight:700;font-family:inherit;cursor:pointer;white-space:nowrap;text-decoration:none}
+.nb:active{background:var(--gold);color:#082d24}
+.hero{position:relative;overflow:hidden;color:#fff;padding:20px 16px 22px;text-align:center;
+background:radial-gradient(120% 90% at 50% -10%,#17805f 0,transparent 62%),linear-gradient(168deg,#0d4a3a,#082d24)}
+.hero:before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90'><g fill='none' stroke='%23f2c14e' stroke-opacity='.16' stroke-width='1.2'><path d='M45 5l10 20 20-10-10 20 20 10-20 10 10 20-20-10-10 20-10-20-20 10 10-20-20-10 20-10-10-20 20 10z'/><circle cx='45' cy='45' r='10'/></g></svg>");background-size:90px}
+.hero>*{position:relative}
+.hero .ic{width:56px;height:56px;margin:0 auto 8px;border-radius:17px;background:#ffffff1f;border:1px solid #ffffff30;color:var(--gold);display:grid;place-items:center}
+.hero h1{margin:0;font-size:25px;font-weight:900;line-height:1.35}
+.hero p{margin:7px auto 0;max-width:520px;font-size:13px;color:#ffffffd9;line-height:1.8}
+.hero .chip{margin-top:11px;display:inline-block;font-size:11.5px;font-weight:800;color:#082d24;background:var(--gold);border-radius:999px;padding:4px 13px}
+.wrap{max-width:620px;margin:0 auto;padding:14px 12px 34px}
+.card{background:var(--card);border:1px solid #eee3cb;border-radius:20px;box-shadow:0 8px 22px #0b3a2e14;padding:16px 14px;margin-bottom:12px}
+.hidden{display:none!important}
+.best{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:13px}
+.best>div{background:#f4efe2;border-radius:14px;padding:9px 4px;text-align:center;min-width:0}
+.best b{display:block;font-size:20px;color:var(--g);font-weight:900;line-height:1.3}
+.best small{font-size:10.5px;color:var(--muted);font-weight:700}
+.how{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-direction:column;gap:9px}
+.how li{display:flex;gap:9px;align-items:flex-start;font-size:13px}
+.how .n{flex:none;width:23px;height:23px;border-radius:50%;background:var(--g);color:var(--gold);display:grid;place-items:center;font-size:12px;font-weight:900;margin-top:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:15px;padding:12px 18px;font-family:inherit;font-size:15px;font-weight:900;cursor:pointer;background:linear-gradient(165deg,#11614c,#0d4a3a);color:#fff;box-shadow:0 8px 18px #0d4a3a33;text-decoration:none}
+.btn:active{transform:scale(.98)}
+.btn.big{width:100%;padding:15px;font-size:17px}
+.btn.alt{background:#f2ecdb;color:var(--g);box-shadow:none;border:1px solid var(--line)}
+.btn.gold{background:linear-gradient(165deg,#f6cd63,#e8ae2e);color:#082d24}
+.btn:disabled{opacity:.45;cursor:default;transform:none}
+.row{display:flex;gap:9px;flex-wrap:wrap}
+.row .btn{flex:1;min-width:130px}
+.note{font-size:11.5px;color:#8a7a45;margin:12px 4px 0;line-height:1.8}
+.note a{color:var(--teal);font-weight:900}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:13px}
+.modes button{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:10px 4px;font-family:inherit;font-size:13px;font-weight:800;color:var(--g);cursor:pointer;line-height:1.5}
+.modes button small{display:block;font-size:10px;color:var(--muted);font-weight:700}
+.modes button.on{border-color:var(--gold2);background:#fdf3d7;box-shadow:0 4px 12px #c9962e26}
+.hud{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-bottom:11px}
+.hud>div{background:var(--card);border:1px solid #eee3cb;border-radius:14px;padding:7px 2px;text-align:center;min-width:0}
+.hud b{display:block;font-size:18px;color:var(--g);font-weight:900;line-height:1.3}
+.hud small{font-size:10px;color:var(--muted);font-weight:700}
+.feed{min-height:26px;text-align:center;font-size:13.5px;font-weight:800;color:var(--ok);margin:9px 0}
+.feed.bad{color:var(--bad)}
+.opts{display:grid;grid-template-columns:1fr;gap:9px}
+@media(min-width:520px){.opts.two{grid-template-columns:1fr 1fr}}
+.opt{border:1.5px solid var(--line);background:#fff;border-radius:15px;padding:13px 14px;font-family:inherit;font-size:15px;font-weight:800;color:var(--ink);cursor:pointer;text-align:right;line-height:1.6;overflow-wrap:anywhere}
+.opt:active{transform:scale(.99)}
+.opt.ok{border-color:var(--ok);background:#e7f4ec;color:#14532d}
+.opt.bad{border-color:var(--bad);background:#fbeae7;color:#7c2117}
+.opt:disabled{cursor:default;opacity:.92}
+.src{font-size:11.5px;color:#8a7a45;margin-top:9px;line-height:1.8}
+.end{text-align:center}
+.end .big{font-size:22px;font-weight:900;color:var(--g)}
+.end .score{font-size:46px;font-weight:900;color:var(--gold2);line-height:1.25}
+.end .score small{font-size:15px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:13px 0}
+.stats>div{background:#f4efe2;border-radius:13px;padding:8px 2px;min-width:0}
+.stats b{display:block;font-size:17px;color:var(--g);font-weight:900}
+.stats small{font-size:10px;color:var(--muted);font-weight:700}
+.msg{font-size:12.5px;color:var(--teal);font-weight:700;min-height:20px;overflow-wrap:anywhere}
+.stampnote{font-size:12.5px;color:var(--muted)}
+.stampnote a{color:var(--teal);font-weight:900}
+.qtext{font-size:18px;font-weight:800;line-height:1.9;color:var(--ink);margin:4px 0 12px;overflow-wrap:anywhere}
+.house{display:inline-block;font-size:10.5px;font-weight:900;color:#7a6531;background:#f2ecdb;border-radius:999px;padding:3px 10px;margin-bottom:8px}
+input[type=text]{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:12px 13px;font-family:inherit;font-size:15px;font-weight:700;color:var(--ink);background:#fff;outline:none}
+input[type=text]:focus{border-color:var(--gold2)}
+label.fld{display:block;font-size:12.5px;font-weight:800;color:var(--g);margin:0 0 6px}
+@media(max-width:360px){.hero h1{font-size:22px}.qtext{font-size:16.5px}.opt{font-size:14px;padding:12px}.best b{font-size:17px}.stats b{font-size:15px}}
+</style>
+<script src="/site/theme.js"></script>
+</head>
+<body>
+<div class="bar">
+  <button class="nb" onclick="mgnBack()">› رجوع</button>
+  <span class="ttl">تحدي العيلة</span>
+  <a class="nb" href="/site/cards/games.html">الألعاب</a>
+</div>
+<header class="hero">
+  <span class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8" cy="8" r="3.2"/><path d="M2.5 19.5c.9-3 3-4.5 5.5-4.5s4.6 1.5 5.5 4.5"/><circle cx="16.5" cy="9" r="2.6"/><path d="M15.5 14.8c2.4-.2 4.6 1.2 5.5 4.2"/></svg></span>
+  <h1>تحدي العيلة</h1>
+  <p>لاعبين، جهاز واحد، وأسئلة بالدور من بنك ٨٨٦ سؤالًا… مين في العيلة هيكسب؟</p>
+  <span class="chip">لاعبين على نفس الجهاز • نقاط سرعة • بطاقة فائز</span>
+</header>
+<main class="wrap">
+
+<section class="card" id="startScr">
+  <div class="best">
+    <div><b id="bankCount">٨٨٦</b><small>سؤال في البنك</small></div>
+    <div><b id="gamesPlayed">٠</b><small>تحدي لعبتوه</small></div>
+    <div><b id="lastWinner">—</b><small>آخر فائز 🏆</small></div>
+  </div>
+  <ul class="how">
+    <li><span class="n">١</span><span>لاعبين على نفس الجهاز، كل واحد بيجاوب بالدور على سؤال من بنك <b>٨٨٦ سؤالًا</b> موثّق المصدر.</span></li>
+    <li><span class="n">٢</span><span>الإجابة الصحيحة بـ<b>١٠ نقاط</b>، ولو جاوبت في أول ٥ ثواني تاخد <b>٥ نقاط سرعة</b> زيادة.</span></li>
+    <li><span class="n">٣</span><span>بعد كل إجابة هتشوف الشرح والمصدر، وفي الآخر بطاقة فائز جاهزة للمشاركة.</span></li>
+  </ul>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:13px">
+    <div><label class="fld" for="name1">🟢 اللاعب الأول</label><input type="text" id="name1" maxlength="18" placeholder="الاسم الأول" autocomplete="off"></div>
+    <div><label class="fld" for="name2">🟡 اللاعب الثاني</label><input type="text" id="name2" maxlength="18" placeholder="الاسم الثاني" autocomplete="off"></div>
+  </div>
+  <div class="modes" role="group" aria-label="عدد الأسئلة لكل لاعب">
+    <button type="button" data-rounds="5">سريع<small>٥ أسئلة لكل لاعب</small></button>
+    <button type="button" data-rounds="8" class="on">متوسط<small>٨ أسئلة لكل لاعب</small></button>
+    <button type="button" data-rounds="12">طويل<small>١٢ سؤالًا لكل لاعب</small></button>
+  </div>
+  <button class="btn big" id="startBtn" type="button">ابدأ التحدي 👨‍👩‍👧‍👦</button>
+  <p class="note">الأسئلة من نفس بنك ألعاب ماتيجي نعرف الموثّق المصدر (عبادات وأخلاق، سيرة وقصص، قرآن، حديث) — وليست فتوى. النتيجة بتتسجل ختمًا في <a href="/site/passport.html">جواز سفر المعرفة</a>، واللعبة تعمل دون إنترنت بعد أول تحميل.</p>
+</section>
+
+<section id="gameScr" class="hidden">
+  <div class="versus">
+    <div class="pl p1" id="pl1"><small>🟢 اللاعب الأول</small><b id="plName1">—</b><span class="sc" id="plScore1">٠</span></div>
+    <div class="vs">ضد</div>
+    <div class="pl p2" id="pl2"><small>🟡 اللاعب الثاني</small><b id="plName2">—</b><span class="sc" id="plScore2">٠</span></div>
+  </div>
+  <div class="turn" id="turnBox"></div>
+  <div class="card">
+    <span class="house" id="qHouse"></span>
+    <span class="house" id="qProg" style="background:#fdf3d7"></span>
+    <p class="qtext" id="qText"></p>
+    <div class="tbar" aria-hidden="true"><i id="tfill"></i></div>
+    <div class="opts two" id="optsBox"></div>
+    <p class="feed" id="feed" aria-live="polite"></p>
+    <div class="hidden" id="explainBox">
+      <p id="qExplain" style="font-size:13.5px;margin:0"></p>
+      <p class="src" id="qSrc"></p>
+      <button class="btn" id="nextBtn" type="button" style="width:100%;margin-top:11px">السؤال اللي بعده</button>
+    </div>
+  </div>
+</section>
+
+<section class="card end hidden" id="endScr">
+  <div class="big" id="endTitle">🏆 الفائز</div>
+  <div class="versus" style="margin-top:13px">
+    <div class="pl p1"><small>🟢 اللاعب الأول</small><b id="endName1">—</b><span class="sc" id="endScore1">٠</span></div>
+    <div class="vs">ضد</div>
+    <div class="pl p2"><small>🟡 اللاعب الثاني</small><b id="endName2">—</b><span class="sc" id="endScore2">٠</span></div>
+  </div>
+  <canvas id="winCard" width="900" height="560" style="width:100%;max-width:440px;border-radius:18px;box-shadow:0 12px 28px #082d2433;margin:6px auto 4px;display:block"></canvas>
+  <div class="row" style="margin-top:12px">
+    <button class="btn gold" id="shareCardBtn" type="button">شارك بطاقة الفائز 🏆</button>
+    <button class="btn" id="shareBtn" type="button">شارك النتيجة</button>
+    <button class="btn alt" id="againBtn" type="button">تحدي جديد</button>
+  </div>
+  <p class="msg" id="shareMsg" aria-live="polite"></p>
+  <p class="stampnote">🏅 التحدي اتسجل ختمًا في <a href="/site/passport.html">جواز سفر المعرفة</a></p>
+</section>
+<style>
+.versus{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:stretch;margin-bottom:11px}
+.pl{border-radius:17px;padding:11px 10px;text-align:center;color:#fff;min-width:0;transition:box-shadow .2s,transform .2s}
+.pl.p1{background:linear-gradient(165deg,#11614c,#0d4a3a)}
+.pl.p2{background:linear-gradient(165deg,#b8860b,#8a6408)}
+.pl small{display:block;font-size:10.5px;font-weight:800;color:#ffffffc9}
+.pl b{display:block;font-size:16.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl .sc{display:block;font-size:30px;font-weight:900;color:var(--gold);line-height:1.3}
+.pl.p2 .sc{color:#fff3cf}
+.pl.turn-on{box-shadow:0 0 0 3px var(--gold),0 12px 24px #082d2433;transform:translateY(-2px)}
+.vs{align-self:center;font-weight:900;color:#8a7a45;font-size:13px}
+.turn{text-align:center;font-size:15px;font-weight:900;color:var(--g);background:#fdf3d7;border:1px solid #ecd9a0;border-radius:14px;padding:9px 10px;margin-bottom:11px}
+.tbar{height:8px;background:#efe6d2;border-radius:99px;overflow:hidden;margin:0 0 13px}
+.tbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#17805f,var(--gold));border-radius:99px}
+.tbar i.low{background:linear-gradient(90deg,#b3382c,#e07856)}
+</style>
+
+</main>
+<script>
+function mgnBack(){if(history.length>1)history.back();else location.href='/site/cards/games.html';}
+</script>
+<script src="/four-houses/data.js"></script>
+<script src="/four-houses/extra.js"></script>
+<script src="/four-houses/batch02.js"></script>
+<script src="/four-houses/batch04.js"></script>
+<script src="/four-houses/batch05.js"></script>
+<script src="/four-houses/batch06.js"></script>
+<script src="/four-houses/batch07.js"></script>
+<script>(function(){"use strict";
+function $(id){return document.getElementById(id);}
+function ar(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];});}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function loadState(key,def){try{var s=JSON.parse(localStorage.getItem(key)||'null');if(s&&typeof s==='object')return Object.assign({},def,s);}catch(e){}return Object.assign({},def);}
+function saveState(key,state){try{localStorage.setItem(key,JSON.stringify(state));}catch(e){}}
+function shareResult(title,msg,url,msgEl){
+  function copied(){msgEl.textContent='اتنسخت نتيجتك، الصقها في أي مكان تحب تشاركها فيه.';}
+  if(navigator.share){navigator.share({title:title,text:msg,url:url}).catch(function(){});}
+  else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(msg+' '+url).then(copied).catch(function(){msgEl.textContent=msg+' '+url;});}
+  else{msgEl.textContent=msg+' '+url;}
+}
+
+var KEY='mgn-family:v1',DUR=20;
+var state=loadState(KEY,{games:0,lastWinner:'',names:['','']});
+function save(){saveState(KEY,state);}
+/* نفس بنك البيوت الأربعة (٨٨٦ سؤالًا): ندمج EXTRA زي ما اللعبة الأصلية بتعمل، والدفعات بتدمج نفسها */
+var pool=[],total=0;
+try{
+  if(typeof EXTRA==='object'&&EXTRA)for(var k in EXTRA){
+    if(!HOUSES[k]||!Array.isArray(EXTRA[k]))continue;
+    var have={};HOUSES[k].questions.forEach(function(q){have[q.q]=1;});
+    EXTRA[k].forEach(function(q){if(q&&q.q&&Array.isArray(q.o)&&typeof q.a==='number'&&!have[q.q]){have[q.q]=1;HOUSES[k].questions.push(q);}});
+  }
+  ['ibadat','sira','quran','hadith'].forEach(function(k){
+    if(!HOUSES[k])return;
+    total+=HOUSES[k].questions.length;
+    HOUSES[k].questions.forEach(function(q){
+      if(q&&q.q&&Array.isArray(q.o)&&q.o.length>=2&&typeof q.a==='number'&&q.o[q.a])
+        pool.push({house:HOUSES[k].name,q:q});
+    });
+  });
+}catch(e){}
+if(total)$('bankCount').textContent=ar(total);
+function paintBest(){$('gamesPlayed').textContent=ar(state.games||0);$('lastWinner').textContent=state.lastWinner||'—';}
+paintBest();
+if(state.names){$('name1').value=state.names[0]||'';$('name2').value=state.names[1]||'';}
+var perPlayer=8;
+Array.prototype.forEach.call(document.querySelectorAll('.modes button'),function(b){
+  b.addEventListener('click',function(){
+    perPlayer=+b.getAttribute('data-rounds');
+    Array.prototype.forEach.call(document.querySelectorAll('.modes button'),function(x){x.classList.toggle('on',x===b);});
+  });
+});
+var players=[],deck=[],turn=0,asked=[0,0],cur=null,lock=false,endAt=0,timer=null,correctCount=[0,0];
+function start(){
+  if(!pool.length){alert('البنك لسه بيتحمّل، جرّب بعد ثواني.');return;}
+  var n1=$('name1').value.trim()||'اللاعب الأول';
+  var n2=$('name2').value.trim()||'اللاعب الثاني';
+  if(n1===n2)n2=n2+' (٢)';
+  players=[{name:n1,score:0},{name:n2,score:0}];
+  state.names=[n1,n2];save();
+  deck=shuffle(pool).slice(0,perPlayer*2);
+  turn=0;asked=[0,0];correctCount=[0,0];
+  $('plName1').textContent=n1;$('plName2').textContent=n2;
+  $('startScr').classList.add('hidden');$('endScr').classList.add('hidden');$('gameScr').classList.remove('hidden');
+  showQ();window.scrollTo({top:0,behavior:'smooth'});
+}
+function paintScores(){
+  $('plScore1').textContent=ar(players[0].score);
+  $('plScore2').textContent=ar(players[1].score);
+  $('pl1').classList.toggle('turn-on',turn===0);
+  $('pl2').classList.toggle('turn-on',turn===1);
+}
+function showQ(){
+  var idx=asked[0]+asked[1];
+  if(idx>=deck.length){finish();return;}
+  cur=deck[idx];lock=false;
+  paintScores();
+  $('turnBox').textContent=(turn===0?'🟢 دور ':'🟡 دور ')+players[turn].name+' — مرّر الجهاز له!';
+  $('qHouse').textContent=cur.house;
+  $('qProg').textContent='سؤال '+ar(asked[turn]+1)+' من '+ar(perPlayer)+' لـ'+players[turn].name;
+  $('qText').textContent=cur.q.q;
+  $('feed').textContent='';$('feed').className='feed';
+  $('explainBox').classList.add('hidden');
+  var opts=shuffle(cur.q.o.map(function(o,i){return {t:o,ok:i===cur.q.a};}));
+  $('optsBox').innerHTML=opts.map(function(o){
+    return '<button class="opt" type="button" data-ok="'+(o.ok?'1':'0')+'">'+esc(o.t)+'</button>';
+  }).join('');
+  Array.prototype.forEach.call($('optsBox').children,function(b){
+    b.addEventListener('click',function(){answer(b);});
+  });
+  endAt=Date.now()+DUR*1000;
+  cancelAnimationFrame(timer);timer=requestAnimationFrame(tick);
+}
+function tick(){
+  var left=Math.max(0,(endAt-Date.now())/1000);
+  var f=$('tfill');f.style.width=(left/DUR*100)+'%';f.className=left<=5?'low':'';
+  if(left<=0){if(!lock)timeout();return;}
+  timer=requestAnimationFrame(tick);
+}
+function settle(ok,btn){
+  lock=true;cancelAnimationFrame(timer);
+  Array.prototype.forEach.call($('optsBox').children,function(b){
+    b.disabled=true;
+    if(b.getAttribute('data-ok')==='1')b.classList.add('ok');
+  });
+  if(btn&&!ok)btn.classList.add('bad');
+  var feed=$('feed');
+  if(ok){
+    var fast=(endAt-Date.now())>=(DUR-5)*1000;
+    var pts=10+(fast?5:0);
+    players[turn].score+=pts;correctCount[turn]++;
+    feed.className='feed';
+    feed.textContent='🎉 صح يا '+players[turn].name+'! +'+ar(pts)+' نقطة'+(fast?' (منها ٥ سرعة ⚡)':'');
+    try{navigator.vibrate&&navigator.vibrate(25);}catch(e){}
+  }else{
+    feed.className='feed bad';
+    feed.textContent=(btn?'مش دي يا ':'خلص الوقت يا ')+players[turn].name+'… الصح: «'+cur.q.o[cur.q.a]+'»';
+    try{navigator.vibrate&&navigator.vibrate([60,40,60]);}catch(e){}
+  }
+  asked[turn]++;
+  paintScores();
+  var q=cur.q;
+  $('qExplain').textContent=q.ex||'';
+  $('qExplain').classList.toggle('hidden',!q.ex);
+  $('qSrc').innerHTML=q.srcLabel?('المصدر: '+(q.srcUrl?'<a href="'+esc(q.srcUrl)+'" target="_blank" rel="noopener" style="color:var(--teal);font-weight:800">'+esc(q.srcLabel)+'</a>':esc(q.srcLabel))+(q.unofficial?' (مصدر غير رسمي)':'')):'';
+  $('nextBtn').textContent=(asked[0]+asked[1]>=deck.length)?'شوفوا النتيجة 🏆':('دور '+players[1-turn].name+' ←');
+  $('explainBox').classList.remove('hidden');
+}
+function answer(btn){if(lock)return;settle(btn.getAttribute('data-ok')==='1',btn);}
+function timeout(){settle(false,null);}
+$('nextBtn').addEventListener('click',function(){
+  turn=1-turn;showQ();window.scrollTo({top:0,behavior:'smooth'});
+});
+function winner(){return players[0].score===players[1].score?-1:(players[0].score>players[1].score?0:1);}
+function drawCard(){
+  var c=$('winCard'),x=c.getContext('2d'),w=c.width,h=c.height;
+  var g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,'#0d4a3a');g.addColorStop(1,'#082d24');
+  x.fillStyle=g;x.fillRect(0,0,w,h);
+  x.strokeStyle='rgba(242,193,78,.35)';x.lineWidth=2;
+  for(var i=0;i<7;i++){x.beginPath();x.arc(w/2,h/2,90+i*55,0,Math.PI*2);x.stroke();}
+  x.strokeStyle='#f2c14e';x.lineWidth=6;x.strokeRect(18,18,w-36,h-36);
+  x.textAlign='center';x.direction='rtl';
+  var win=winner();
+  x.fillStyle='#f2c14e';x.font='900 44px Cairo,Tahoma,sans-serif';
+  x.fillText('🏆 تحدي العيلة',w/2,105);
+  x.fillStyle='#ffffff';x.font='900 58px Cairo,Tahoma,sans-serif';
+  x.fillText(win<0?'تعادل! 🤝':('الفائز: '+players[win].name),w/2,205);
+  x.font='800 40px Cairo,Tahoma,sans-serif';x.fillStyle='#f7f0e4';
+  x.fillText(players[0].name+'  '+ar(players[0].score)+'  —  '+ar(players[1].score)+'  '+players[1].name,w/2,300);
+  x.font='700 30px Cairo,Tahoma,sans-serif';x.fillStyle='#cfe0d9';
+  x.fillText('من بنك ٨٨٦ سؤالًا موثّق المصدر',w/2,365);
+  x.fillStyle='#f2c14e';x.font='900 36px Cairo,Tahoma,sans-serif';
+  x.fillText('ماتيجي نعرف',w/2,470);
+  x.font='700 24px Cairo,Tahoma,sans-serif';x.fillStyle='#cfe0d9';
+  x.fillText('mategenaaraf.github.io/site/family-challenge.html',w/2,515);
+}
+function finish(){
+  cancelAnimationFrame(timer);
+  var win=winner();
+  state.games=(state.games||0)+1;
+  state.lastWinner=win<0?'تعادل':players[win].name;
+  save();paintBest();
+  $('gameScr').classList.add('hidden');$('endScr').classList.remove('hidden');
+  $('endTitle').textContent=win<0?'🤝 تعادل! لعبتوا حلو انتوا الاتنين':('🏆 الفائز: '+players[win].name);
+  $('endName1').textContent=players[0].name;$('endName2').textContent=players[1].name;
+  $('endScore1').textContent=ar(players[0].score);$('endScore2').textContent=ar(players[1].score);
+  $('shareMsg').textContent='';
+  if(document.fonts&&document.fonts.ready){document.fonts.ready.then(drawCard);}else{drawCard();}
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function resultMsg(){
+  var win=winner();
+  return '👨‍👩‍👧‍👦 في «تحدي العيلة»: '+players[0].name+' '+ar(players[0].score)+' — '+ar(players[1].score)+' '+players[1].name
+    +(win<0?'، وخلصت تعادل 🤝':('، والفائز '+players[win].name+' 🏆'))+'. مين عندكم هيكسب التحدي الجاي؟';
+}
+$('startBtn').addEventListener('click',start);
+$('againBtn').addEventListener('click',function(){$('endScr').classList.add('hidden');$('startScr').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});});
+$('shareBtn').addEventListener('click',function(){
+  shareResult('تحدي العيلة — ماتيجي نعرف',resultMsg(),'https://mategenaaraf.github.io/site/family-challenge.html',$('shareMsg'));
+});
+$('shareCardBtn').addEventListener('click',function(){
+  drawCard();
+  $('winCard').toBlob(function(blob){
+    if(!blob)return;
+    var file=null;
+    try{file=new File([blob],'family-challenge.png',{type:'image/png'});}catch(e){}
+    if(file&&navigator.canShare&&navigator.canShare({files:[file]})){
+      navigator.share({title:'تحدي العيلة — ماتيجي نعرف',text:resultMsg(),files:[file]}).catch(function(){});
+    }else{
+      var a=document.createElement('a');
+      a.href=URL.createObjectURL(blob);a.download='family-challenge.png';a.click();
+      setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+      $('shareMsg').textContent='نزّلت بطاقة الفائز كصورة، شاركها من جهازك 🏆';
+    }
+  },'image/png');
+});
+})();</script>
+<script src="/site/nav.js" defer></script>
+</body></html>
