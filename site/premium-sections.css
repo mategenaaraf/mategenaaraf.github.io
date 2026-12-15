@@ -175,3 +175,11 @@ html:not([data-theme="dark"]) .srch{
 .list .row:nth-child(6n+4) .ic{background:linear-gradient(160deg,#1e3a5f,#0f172a)!important}
 .list .row:nth-child(6n+5) .ic{background:linear-gradient(160deg,#581c87,#2e1065)!important}
 .list .row:nth-child(6n+6) .ic{background:linear-gradient(160deg,#713f12,#422006)!important}
+
+/* 15 ديسمبر: أيقونات كاملة غير مقصوصة ومميزة لكل بطاقة */
+.list .row{justify-content:flex-start!important;padding:16px 10px 12px!important;gap:7px!important;overflow:hidden!important}
+.list .row .ic{width:62px!important;height:62px!important;margin:2px auto 0!important;flex:0 0 62px!important;color:#ffd95e!important;overflow:visible!important}
+.list .row .ic svg{width:38px!important;height:38px!important;stroke:currentColor!important;overflow:visible!important}
+.list .row b{display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.list .row small{-webkit-line-clamp:2!important}
+@media(max-width:380px){.list .row{padding:13px 8px 10px!important}.list .row .ic{width:56px!important;height:56px!important;flex-basis:56px!important}.list .row .ic svg{width:34px!important;height:34px!important}}

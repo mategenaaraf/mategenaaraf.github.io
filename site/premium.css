@@ -163,3 +163,12 @@ main{margin-top:14px!important}
 .list .row .ic{width:64px!important;height:64px!important;border-radius:18px!important;font-size:30px}
 .list .row .ic svg{width:34px!important;height:34px!important}
 .list .row small{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+
+/* 15 ديسمبر: أيقونات كاملة غير مقصوصة ومميزة لكل بطاقة */
+.list .row,.tile{justify-content:flex-start!important;overflow:hidden!important}
+.list .row{padding:16px 10px 12px!important;gap:7px!important}
+.list .row .ic,.tile .ic{color:#ffd95e!important;background:linear-gradient(160deg,#0d4a3a,#082d24)!important;border:1.5px solid rgba(201,150,46,.65)!important;overflow:visible!important;flex:none!important}
+.list .row .ic{width:62px!important;height:62px!important;margin:2px auto 0!important}
+.list .row .ic svg,.tile .ic svg{width:38px!important;height:38px!important;stroke:currentColor!important;overflow:visible!important}
+.list .row small{display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:380px){.list .row{padding:13px 8px 10px!important}.list .row .ic{width:56px!important;height:56px!important}.list .row .ic svg{width:34px!important;height:34px!important}}
