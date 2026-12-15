@@ -239,7 +239,18 @@
               if (r.scope === location.origin + '/site/') { try { r.unregister(); } catch (e) {} }
             });
           }).catch(function () {});
-          navigator.serviceWorker.register('/sw.js').catch(function () {});
+          var hadController = !!navigator.serviceWorker.controller;
+          navigator.serviceWorker.addEventListener('controllerchange', function () {
+            if (!hadController) return;
+            try {
+              if (sessionStorage.getItem('mgn-sw-reloaded')) return;
+              sessionStorage.setItem('mgn-sw-reloaded', '1');
+            } catch (e) {}
+            location.reload();
+          });
+          navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' })
+            .then(function (r) { try { r.update(); } catch (e) {} })
+            .catch(function () {});
         } catch (e) {}
       });
     }
@@ -311,4 +322,4 @@ if(!document.querySelector('link[rel="canonical"]')){var l=document.createElemen
 var d=(document.querySelector('meta[name="description"]')||{}).content||'ماتيجي نعرف — منصة تعليمية مجانية';
 meta('property','og:url',u);meta('property','og:title',document.title);meta('property','og:description',d);meta('property','og:image','https://mategenaaraf.github.io/site/og.png');meta('name','twitter:card','summary_large_image');
 if(location.pathname!=='/site/'&&!document.querySelector('.mgn-share')){var b=document.createElement('button');b.className='mgn-share';b.type='button';b.textContent='شارك';b.setAttribute('aria-label','مشاركة هذه الصفحة');b.style.cssText='position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:56px;z-index:99991;background:#fffaf0;color:#065d69;border:1.5px solid #d9c48f;border-radius:999px;padding:7px 13px;font-family:Cairo,system-ui,sans-serif;font-size:13px;font-weight:900;cursor:pointer;box-shadow:0 8px 20px rgba(4,63,73,.22)';
-b.onclick=function(){var data={title:document.title,text:d,url:u};if(navigator.share)navigator.share(data).catch(function(){});else if(navigator.clipboard){navigator.clipboard.writeText(u);b.textContent='اتنسخ الرابط';setTimeout(function(){b.textContent='شارك'},1800)}};document.body.appendChild(b)}}catch(e){}})();
+b.onclick=function(){var data={title:document.title,text:d,url:u};if(navigator.share)navigator.share(data).catch(function(){});else if(navigator.clipboard){navigator.clipboard.writeText(u);b.textContent='اتنسخ الرابط';setTimeout(function(){b.textContent='شارك'},1800)}};var hd=document.querySelector('.chead');if(hd){hd.classList.add('mgn-has-theme');hd.appendChild(b)}else document.body.appendChild(b)}}catch(e){}})();

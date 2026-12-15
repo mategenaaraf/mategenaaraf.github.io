@@ -5,7 +5,7 @@
    - الأصول الثابتة (js/css/صور/خطوط): من الكاش فورًا مع تحديث في الخلفية
    - مفيش تخزين للفيديو/الصوت (range) ولا لمصادر خارجية
    لو غيّرت الملف ده، غيّر رقم النسخة في CACHE. */
-const CACHE = 'mgn-v37';
+const CACHE = 'mgn-v38';
 const OFFLINE = '/offline.html';
 
 const SHELL = [
@@ -107,6 +107,24 @@ self.addEventListener('fetch', (e) => {
 
   // أصول ثابتة
   if (!/\.(css|js|png|jpg|jpeg|svg|webp|ico|woff2?|webmanifest|json)$/.test(url.pathname)) return;
+
+  /* CSS/JS: الشبكة الأول — الكاش أولًا كان بيخلي الهاتف شايف نسخة قديمة
+     (زر المظلم تحت المشاركة وزر التثبيت مخفي) بعد نشر الإصلاح. */
+  if (/\.(css|js)$/.test(url.pathname)) {
+    e.respondWith((async () => {
+      const cache = await caches.open(CACHE);
+      try {
+        const res = await Promise.race([fetch(req), timeout(2500).then(() => { throw new Error('timeout'); })]);
+        if (res && res.ok) cachePut(req, res);
+        return res;
+      } catch (_) {
+        const hit = await cache.match(req, { ignoreSearch: true });
+        if (hit) return hit;
+        throw _;
+      }
+    })());
+    return;
+  }
 
   e.respondWith((async () => {
     const cache = await caches.open(CACHE);
