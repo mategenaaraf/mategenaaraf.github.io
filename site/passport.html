@@ -59,6 +59,10 @@ var wa=get('mgn-whoami:v1')||{};
 stamps.push({ic:'🔍',t:'من أنا؟',d:(wa.known?('عرفت '+ar(wa.known)+' شخصية · أفضل نتيجة '+ar(wa.best||0)+' · سلسلة اليومي '+ar(wa.streak||0)+' يوم'):'خمّن أول شخصية من تلميحاتها ليظهر ختمك'),pct:Math.min(100,(wa.known||0)*2.5),href:'/site/who-am-i.html',go:'خمّن الشخصية'});
 var oe=get('mgn-order-events:v1')||{};
 stamps.push({ic:'🧭',t:'رتّب الأحداث',d:(oe.games?('أفضل نتيجة '+ar(oe.best||0)+' نقطة · '+ar(oe.perfect||0)+' ترتيب كامل · '+ar(oe.games)+' جولة'):'رتّب أول مجموعة أحداث من السيرة ليظهر ختمك'),pct:Math.min(100,(oe.best||0)),href:'/site/order-events.html',go:'رتّب الأحداث'});
+var fam=get('mgn-family:v1')||{};
+stamps.push({ic:'👨‍👩‍👧‍👦',t:'تحدي العيلة',d:(fam.games?(ar(fam.games)+' تحدي عائلي · آخر فائز: '+(fam.lastWinner||'—')):'العبوا أول تحدي عائلي على نفس الجهاز ليظهر ختمكم'),pct:Math.min(100,(fam.games||0)*20),href:'/site/family-challenge.html',go:'ابدأوا التحدي'});
+var ct=get('mgn-complete-text:v1')||{};
+stamps.push({ic:'📜',t:'أكمل الآية/الحديث',d:(ct.games?('أفضل نتيجة '+ar(ct.best||0)+' نقطة · كمّلت '+ar(ct.totalRight||0)+' نصًا صح · '+ar(ct.games)+' جولة'):'كمّل أول آية أو حديث ليظهر ختمك'),pct:Math.min(100,(ct.best||0)),href:'/site/complete-text.html',go:'كمّل النص'});
 stamps.push({ic:'📚',t:'القصص والكتب',d:nawN?'بدأت ختم الكتب بحفظ النووي':'ابدأ قصة أو كتاباً ليظهر ختمك',pct:nawN?50:0,href:'/site/cards/stories.html',go:'اقرأ قصة'});
 document.getElementById('stamps').innerHTML=stamps.map(function(s){
  return '<article class="stamp"><div class="ic">'+s.ic+'</div><b>'+esc(s.t)+'</b><p>'+esc(s.d)+'</p><div class="bar"><i style="width:'+Math.max(0,Math.min(100,s.pct))+'%"></i></div><p><a href="'+s.href+'">'+esc(s.go)+'</a></p></article>'}).join('');
