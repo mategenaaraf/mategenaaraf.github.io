@@ -1,0 +1,88 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//mategenaaraf//reminders//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:ماتيجي نعرف
+BEGIN:VEVENT
+UID:mgn-fast-sun@mategenaaraf.github.io
+DTSTAMP:20261215T220000Z
+DTSTART:20261220T200000
+DTEND:20261220T201500
+RRULE:FREQ=WEEKLY;BYDAY=SU
+SUMMARY:🌙 بكرة الاثنين — ناوي تصوم؟
+DESCRIPTION:تذكير بصيام الاثنين. افتح يومك في ماتيجي
+  نعرف:\nhttps://mategenaaraf.github.io/site/today.html
+URL:https://mategenaaraf.github.io/site/today.html
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:🌙 بكرة الاثنين — ناوي تصوم؟
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:mgn-fast-wed@mategenaaraf.github.io
+DTSTAMP:20261215T220000Z
+DTSTART:20261216T200000
+DTEND:20261216T201500
+RRULE:FREQ=WEEKLY;BYDAY=WE
+SUMMARY:🌙 بكرة الخميس — ناوي تصوم؟
+DESCRIPTION:تذكير بصيام الخميس. افتح يومك في ماتيجي
+  نعرف:\nhttps://mategenaaraf.github.io/site/today.html
+URL:https://mategenaaraf.github.io/site/today.html
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:🌙 بكرة الخميس — ناوي تصوم؟
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:mgn-salat-thu@mategenaaraf.github.io
+DTSTAMP:20261215T220000Z
+DTSTART:20261217T183000
+DTEND:20261217T184500
+RRULE:FREQ=WEEKLY;BYDAY=TH
+SUMMARY:🤲 ليلة الجمعة — الصلاة على النبي ﷺ
+DESCRIPTION:ساعة تقريبية بعد المغرب؛ الموعد الشرعي حسب أذان
+  المغرب في بلدك. الأذكار:\nhttps://mategenaaraf.github.io/s
+ ite/adhkar.html
+URL:https://mategenaaraf.github.io/site/adhkar.html
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:🤲 ليلة الجمعة — الصلاة على النبي ﷺ
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:mgn-friday@mategenaaraf.github.io
+DTSTAMP:20261215T220000Z
+DTSTART:20261218T080000
+DTEND:20261218T081500
+RRULE:FREQ=WEEKLY;BYDAY=FR
+SUMMARY:🕌 صباح الجمعة — سؤال اليوم وورقة العيلة
+DESCRIPTION:ابدأ جمعتك بسؤال اليوم ونشاط
+  العيلة:\nhttps://mategenaaraf.github.io/site/today.html
+URL:https://mategenaaraf.github.io/site/today.html
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:🕌 صباح الجمعة — سؤال اليوم وورقة العيلة
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:mgn-daily@mategenaaraf.github.io
+DTSTAMP:20261215T220000Z
+DTSTART:20261216T090000
+DTEND:20261216T091500
+RRULE:FREQ=DAILY
+SUMMARY:❓ سؤال اليوم في ماتيجي نعرف
+DESCRIPTION:سؤال واحد كل يوم
+  بمصدره:\nhttps://mategenaaraf.github.io/site/today.html
+URL:https://mategenaaraf.github.io/site/today.html
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:❓ سؤال اليوم في ماتيجي نعرف
+END:VALARM
+END:VEVENT
+END:VCALENDAR

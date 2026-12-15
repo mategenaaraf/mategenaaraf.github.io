@@ -288,6 +288,24 @@
         var _rec = JSON.parse(window.localStorage.getItem('mbl:v1') || 'null');
         if (_rec && _rec.bk === bank.key) window.localStorage.removeItem('mbl:v1');
       } catch (e) {}
+
+      /* خطاف دفتر أخطائي: حفظ الأخطاء محليًا بنفس صيغة mgn-mistakes-v1
+         (انظر site/ideas.js) — لا يغيّر تقدم المراجعة ولا نتيجتها. */
+      try {
+        var _mk = JSON.parse(window.localStorage.getItem('mgn-mistakes-v1') || 'null') || { v: 1, mastered: 0, items: [] };
+        if (!Array.isArray(_mk.items)) _mk.items = [];
+        var _now = Date.now(), _day = new Date(_now); _day.setHours(0, 0, 0, 0);
+        wrong.forEach(function (qi) {
+          var qq = Q[qi];
+          var _id = 'jan-' + bank.key + '-' + qi;
+          var _ex = null;
+          _mk.items.forEach(function (it) { if (it.id === _id) _ex = it; });
+          if (_ex) { _ex.pick = answers[qi]; _ex.step = 0; _ex.due = _day.getTime() + 864e5; _ex.added = _now; }
+          else _mk.items.push({ id: _id, q: qq.t, o: qq.o, a: qq.a, pick: answers[qi], note: qq.n || '', src: (bank.title || '') + (qq.lvlShort ? ' — ' + qq.lvlShort : ''), tag: 'مراجعة يناير: ' + (bank.subject || bank.key), added: _now, step: 0, due: _day.getTime() + 864e5 });
+        });
+        if (_mk.items.length > 400) _mk.items = _mk.items.slice(-400);
+        window.localStorage.setItem('mgn-mistakes-v1', JSON.stringify(_mk));
+      } catch (e) {}
       countPill.textContent = 'النتيجة';
       var used = total - Math.max(0, left);
       timerPill.textContent = byTime ? '⌛ خلص الوقت' : '⏱ ' + ar(Math.floor(used / 60)) + ':' + (used % 60 < 10 ? '٠' : '') + ar(used % 60);
@@ -305,6 +323,7 @@
         + '<button type="button" class="mgnj-b mgnj-again">أعد المحاولة</button>'
         + (bank.pdf ? '<a class="mgnj-b sec" href="' + esc(bank.pdf) + '" download>🖨️ ورقة الأسئلة PDF</a>' : '')
         + '<button type="button" class="mgnj-b sec mgnj-showrev">الإجابات والمراجعة</button>'
+        + '<a class="mgnj-b sec" href="/site/mistakes.html">📓 دفتر أخطائي</a>'
         + '<button type="button" class="mgnj-b sec mgnj-close2">إغلاق</button>'
         + '</div><div class="mgnj-rev mgnj-hide">';
       if (!wrong.length) {

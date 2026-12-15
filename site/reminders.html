@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ضيفنا لتقويم موبايلك — تذكيرات ماتيجي نعرف | ماتيجي نعرف</title>
+<meta name="description" content="ملف تقويم .ics واحد يضيف تذكيرات متكررة: صيام الاثنين والخميس قبلها بليلة، ليلة الجمعة، صباح الجمعة، وسؤال اليوم — من تقويم جهازك بلا حساب.">
+<link rel="canonical" href="https://mategenaaraf.github.io/site/reminders.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ماتيجي نعرف"><meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="ضيفنا لتقويم موبايلك — تذكيرات ماتيجي نعرف | ماتيجي نعرف"><meta property="og:description" content="ملف تقويم .ics واحد يضيف تذكيرات متكررة: صيام الاثنين والخميس قبلها بليلة، ليلة الجمعة، صباح الجمعة، وسؤال اليوم — من تقويم جهازك بلا حساب.">
+<meta property="og:url" content="https://mategenaaraf.github.io/site/reminders.html">
+<meta property="og:image" content="https://mategenaaraf.github.io/site/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#082d24">
+<link rel="manifest" href="/site/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="/site/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/site/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site/theme.css">
+<link rel="stylesheet" href="/site/ideas.css">
+<script src="/site/theme.js"></script>
+</head>
+<body>
+<header class="chead">
+<a class="back" href="/site/today.html">→ يومك في ماتيجي نعرف</a>
+<h1>🗓️ ضيفنا لتقويم موبايلك</h1>
+<p>الموقع ما يقدرش يبعت إشعارات، لكن تقويم موبايلك يقدر يفكّرك. نزّل ملف التذكيرات مرة واحدة وخلاص.</p>
+</header>
+<main>
+
+<section class="card">
+<p class="k">اختر تذكيراتك</p>
+<h2 class="t">إيه اللي يفكّرك بيه التقويم؟</h2>
+<label class="chk"><input type="checkbox" id="rFast" checked><span>🌙 صيام الاثنين والخميس<small>الأحد والأربعاء ٨ مساءً: «بكرة ناوي تصوم؟»</small></span></label>
+<label class="chk"><input type="checkbox" id="rSalat" checked><span>🤲 الصلاة على النبي ﷺ ليلة الجمعة<small>الخميس ٦:٣٠ مساءً تقريبًا — الموعد الشرعي حسب أذان المغرب في بلدك</small></span></label>
+<label class="chk"><input type="checkbox" id="rFriday" checked><span>🕌 صباح الجمعة<small>الجمعة ٨ صباحًا: سؤال اليوم وورقة العيلة</small></span></label>
+<label class="chk"><input type="checkbox" id="rDaily" checked><span>❓ سؤال اليوم<small>كل يوم ٩ صباحًا</small></span></label>
+<div class="row">
+<button class="btn" type="button" id="rDownload">نزّل ملف التقويم (.ics) ⬇️</button>
+<a class="btn sec" href="/site/mategenaaraf-reminders.ics" download>الملف الجاهز بكل التذكيرات</a>
+</div>
+<p class="src" id="rMsg"></p>
+</section>
+<section class="card">
+<p class="k">إزاي يشتغل؟</p>
+<h2 class="t">خطوة واحدة على موبايلك</h2>
+<p class="d"><b>أندرويد:</b> افتح الملف اللي نزل واختر تقويم جوجل ثم «إضافة». <b>آيفون:</b> افتح الملف واضغط «إضافة الكل». التذكيرات هتتكرر أسبوعيًا بتوقيت جهازك، وتقدر توقف أي تذكير من التقويم في أي وقت.</p>
+<div class="note">ساعة ليلة الجمعة تقريبية للتنبيه بس، مش موعد صلاة رسمي — المغرب بيختلف حسب بلدك والموسم، فاعتمد على أذان بلدك.</div>
+</section>
+
+<p class="foot"><a href="/site/">الرئيسية</a> • <a href="/site/today.html">يومك</a> • <a href="/site/my.html">مفضلتي</a> • <a href="/site/cards/games.html">الألعاب</a> • <a href="/site/cards/study.html">المذاكرة</a></p>
+</main>
+<script src="/site/ideas.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  document.getElementById('rDownload').onclick=function(){
+    var ics=MGN.buildICS({
+      fast:document.getElementById('rFast').checked,
+      salat:document.getElementById('rSalat').checked,
+      friday:document.getElementById('rFriday').checked,
+      daily:document.getElementById('rDaily').checked
+    });
+    MGN.download('mategenaaraf-reminders.ics',new Blob([ics],{type:'text/calendar;charset=utf-8'}));
+    document.getElementById('rMsg').textContent='الملف نزل — افتحه واختر «إضافة» في تقويمك 🗓️';
+  };
+});
+</script>
+<script src="/site/install.js" defer data-app="ماتيجي نعرف"></script>
+<script src="/site/nav.js" defer></script>
+</body>
+</html>

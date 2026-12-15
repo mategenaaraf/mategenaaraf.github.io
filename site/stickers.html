@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ملصقات وكاروسيل ماتيجي نعرف | ماتيجي نعرف</title>
+<meta name="description" content="نزّل ملصقات بعبارات ماتيجي نعرف، وحوّل حلقة من بنك سؤال اليوم لصور كاروسيل جاهزة للمشاركة — بمصدرها كما هو.">
+<link rel="canonical" href="https://mategenaaraf.github.io/site/stickers.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ماتيجي نعرف"><meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="ملصقات وكاروسيل ماتيجي نعرف | ماتيجي نعرف"><meta property="og:description" content="نزّل ملصقات بعبارات ماتيجي نعرف، وحوّل حلقة من بنك سؤال اليوم لصور كاروسيل جاهزة للمشاركة — بمصدرها كما هو.">
+<meta property="og:url" content="https://mategenaaraf.github.io/site/stickers.html">
+<meta property="og:image" content="https://mategenaaraf.github.io/site/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#082d24">
+<link rel="manifest" href="/site/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="/site/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/site/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site/theme.css">
+<link rel="stylesheet" href="/site/ideas.css">
+<script src="/site/theme.js"></script>
+</head>
+<body>
+<header class="chead">
+<a class="back" href="/site/today.html">→ يومك في ماتيجي نعرف</a>
+<h1>✨ ملصقات وكاروسيل</h1>
+<p>ملصقات خفيفة لرسايلك، وصور كاروسيل من حلقات موجودة بمصادرها — كله بيتولد على جهازك.</p>
+</header>
+<main>
+
+<section class="card">
+<p class="k">ملصقات</p>
+<h2 class="t">اختر عبارة ونزّلها صورة</h2>
+<div class="grid" id="stickerGrid"></div>
+<p class="src" id="stickerMsg"></p>
+</section>
+<section class="card">
+<p class="k">الحلقة في صور</p>
+<h2 class="t">كاروسيل من سؤال اليوم</h2>
+<p class="d">اختر حلقة من البنك، وهنعملها ٤ صور: السؤال، الخلاصة، المصدر، ودعوة متابعة — النص كما هو من البنك.</p>
+<label class="lb" for="carSel">الحلقة</label>
+<select id="carSel"></select>
+<button class="btn" type="button" id="carGo" style="width:100%">نزّل صور الكاروسيل ⬇️</button>
+<p class="src" id="carMsg"></p>
+</section>
+
+<p class="foot"><a href="/site/">الرئيسية</a> • <a href="/site/today.html">يومك</a> • <a href="/site/my.html">مفضلتي</a> • <a href="/site/cards/games.html">الألعاب</a> • <a href="/site/cards/study.html">المذاكرة</a></p>
+</main>
+<script src="/site/ideas.js" defer></script>
+<script src="/site/daily-data.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var phrases=['ماتيجي نعرف؟ 🌙','سؤال كل يوم ❓','أحسنت يا بطل 🏆','كمّل، قربت توصل 💪','حصادك بيكبر 🌱','اتحدى صاحبك ⚔️'];
+  var grid=document.getElementById('stickerGrid');
+  phrases.forEach(function(p){
+    var a=document.createElement('a');a.href='#';a.innerHTML=MGN.esc(p)+'<small>نزّل الملصق ⬇️</small>';
+    a.onclick=function(e){
+      e.preventDefault();
+      var canvas=MGN.cardCanvas(p,'','ماتيجي نعرف','mategenaaraf.github.io');
+      canvas.toBlob(function(b){MGN.download('mategenaaraf-sticker.png',b);
+        document.getElementById('stickerMsg').textContent='الملصق نزل — ابعته في رسايلك ✨';},'image/png');
+    };
+    grid.appendChild(a);
+  });
+  var pool=(window.MB_DAILY||[]).filter(function(q){return q&&q.q});
+  var sel=document.getElementById('carSel');
+  pool.forEach(function(q,i){
+    var o=document.createElement('option');o.value=i;o.textContent=q.title||q.q;sel.appendChild(o);
+  });
+  document.getElementById('carGo').onclick=function(){
+    var q=pool[+sel.value];if(!q)return;
+    var slides=[
+      ['سؤال الموقف ❓',q.q,[]],
+      ['الخلاصة ✅',q.o[q.a],[q.from||'']],
+      ['المصدر 📚',q.src||'',[]],
+      ['تابعنا 🌙','سؤال كل يوم في ماتيجي نعرف',['mategenaaraf.github.io/site/today.html']]
+    ];
+    slides.forEach(function(s,si){
+      setTimeout(function(){
+        var canvas=MGN.cardCanvas(s[0],s[1],s[2],'mategenaaraf.github.io');
+        canvas.toBlob(function(b){MGN.download('carousel-'+(si+1)+'.png',b);},'image/png');
+      },si*450);
+    });
+    document.getElementById('carMsg').textContent='بننزّل ٤ صور — رتبهم بنفس الرقم في منشورك 📸';
+  };
+});
+</script>
+<script src="/site/install.js" defer data-app="ماتيجي نعرف"></script>
+<script src="/site/nav.js" defer></script>
+</body>
+</html>

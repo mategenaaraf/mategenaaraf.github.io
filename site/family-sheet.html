@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ورقة العيلة — نشاط أسبوعي واحد | ماتيجي نعرف</title>
+<meta name="description" content="ورقة أسبوعية قابلة للطباعة: سؤال نقاش من بنك سؤال اليوم بمصدره، تحدي عائلي، وتذكير الأسبوع — نشاط واحد يجمع العيلة.">
+<link rel="canonical" href="https://mategenaaraf.github.io/site/family-sheet.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ماتيجي نعرف"><meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="ورقة العيلة — نشاط أسبوعي واحد | ماتيجي نعرف"><meta property="og:description" content="ورقة أسبوعية قابلة للطباعة: سؤال نقاش من بنك سؤال اليوم بمصدره، تحدي عائلي، وتذكير الأسبوع — نشاط واحد يجمع العيلة.">
+<meta property="og:url" content="https://mategenaaraf.github.io/site/family-sheet.html">
+<meta property="og:image" content="https://mategenaaraf.github.io/site/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#082d24">
+<link rel="manifest" href="/site/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="/site/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/site/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site/theme.css">
+<link rel="stylesheet" href="/site/ideas.css">
+<script src="/site/theme.js"></script>
+</head>
+<body>
+<header class="chead">
+<a class="back" href="/site/today.html">→ يومك في ماتيجي نعرف</a>
+<h1>👨‍👩‍👧‍👦 ورقة العيلة الأسبوعية</h1>
+<p>نشاط واحد كل أسبوع يجمع العيلة حوالين سؤال وتحدي — اطبعها أو احفظها على الموبايل.</p>
+</header>
+<main>
+
+<section class="card" id="famBox" aria-live="polite"></section>
+<div class="row noprint">
+<button class="btn" type="button" onclick="window.print()">اطبع ورقة الأسبوع 🖨️</button>
+<a class="btn sec" href="/site/reminders.html">فكّرني كل جمعة 🗓️</a>
+</div>
+
+<p class="foot"><a href="/site/">الرئيسية</a> • <a href="/site/today.html">يومك</a> • <a href="/site/my.html">مفضلتي</a> • <a href="/site/cards/games.html">الألعاب</a> • <a href="/site/cards/study.html">المذاكرة</a></p>
+</main>
+<script src="/site/ideas.js" defer></script>
+<script src="/site/daily-data.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var box=document.getElementById('famBox');
+  var pool=(window.MB_DAILY||[]).filter(function(q){return q&&q.q});
+  var now=new Date();
+  var week=Math.floor((now-new Date(now.getFullYear(),0,1))/6048e5);
+  var q=pool.length?MGN.seededPick(pool,1,'family-'+now.getFullYear()+'-'+week)[0]:null;
+  box.innerHTML='<p class="k">ورقة أسبوع '+MGN.ar(week+1)+' — '+MGN.ar(now.getFullYear())+'</p>'
+    +(q?'<h2 class="t">💬 سؤال النقاش على العشاء</h2><p class="q">'+MGN.esc(q.q)+'</p>'
+      +'<p class="d">كل واحد يقول رأيه الأول، وبعدين شوفوا الإجابة: <b>'+MGN.esc(q.o[q.a])+'</b></p>'
+      +'<div class="note">'+MGN.esc(q.from||'')+'</div><p class="src">المصدر: '+MGN.esc(q.src||'')+'</p>':'')
+    +'<h2 class="t" style="margin-top:18px">⚔️ تحدي العيلة</h2>'
+    +'<p class="d">العبوا جولة <a href="/site/challenge.html">اتحدى صاحبك</a> (٥ أسئلة) أو <a href="/site/family-challenge.html">تحدي العيلة</a> على نفس الجهاز، والفائز يختار حلو الأسبوع 🍰</p>'
+    +'<h2 class="t" style="margin-top:18px">🌙 تذكير الأسبوع</h2>'
+    +'<p class="d">صيام الاثنين والخميس لمن يقدر، والصلاة على النبي ﷺ ليلة الجمعة — وضيفوا <a href="/site/reminders.html">تذكيرات التقويم</a> عشان ما تنسوش. الأذكار من <a href="/site/adhkar.html">صفحة الأذكار</a>.</p>'
+    +'<p class="src">السؤال من بنك سؤال اليوم بمصدره كما هو، ويتغيّر كل أسبوع.</p>';
+});
+</script>
+<script src="/site/install.js" defer data-app="ماتيجي نعرف"></script>
+<script src="/site/nav.js" defer></script>
+</body>
+</html>
