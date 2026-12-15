@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>صح ولا غلط؟ ٦٠ ثانية | ماتيجي نعرف</title>
-<meta name="description" content="لعبة صح ولا غلط؟ ٦٠ ثانية: بطاقات سريعة من بنك أسئلة ماتيجي نعرف الموثّق المصدر (٨٨٦ سؤالًا في العبادات والسيرة والقرآن والحديث). اسحب البطاقة أو اضغط صح/غلط، ابنِ سلسلة إجابات، وشارك نتيجتك واجمع ختم جواز سفر المعرفة.">
+<meta name="description" content="لعبة صح ولا غلط؟ ٦٠ ثانية: بطاقات سريعة من بنك أسئلة ماتيجي نعرف الموثّق المصدر (١١٦٨ سؤالًا في العبادات والسيرة والقرآن والحديث). اسحب البطاقة أو اضغط صح/غلط، ابنِ سلسلة إجابات، وشارك نتيجتك واجمع ختم جواز سفر المعرفة.">
 <meta name="theme-color" content="#082d24">
 <meta property="og:type" content="website"><meta property="og:site_name" content="ماتيجي نعرف"><meta property="og:locale" content="ar_AR">
 <meta property="og:title" content="صح ولا غلط؟ ٦٠ ثانية | ماتيجي نعرف"><meta property="og:description" content="٦٠ ثانية وبطاقات سريعة: الإجابة المقترحة صح ولا غلط؟ ابنِ سلسلة وشارك نتيجتك.">
@@ -182,6 +182,7 @@ body.playing .hero{display:none}
 <script src="/four-houses/batch05.js"></script>
 <script src="/four-houses/batch06.js"></script>
 <script src="/four-houses/batch07.js"></script>
+<script src="/four-houses/batch08.js"></script>
 <script>
 function mgnBack(){if(history.length>1)history.back();else location.href='/site/cards/games.html';}
 (function(){
@@ -223,9 +224,10 @@ function buildDeck(){
   var seen={},last={};
   (state.seen||[]).forEach(function(id){seen[id]=1;});
   (state.last||[]).forEach(function(id){last[id]=1;});
-  var fresh=shuffle(pool.filter(function(p){return !seen[p.id]&&!last[p.id];}));
-  var old=shuffle(pool.filter(function(p){return seen[p.id]&&!last[p.id];}));
-  var prev=shuffle(pool.filter(function(p){return last[p.id];}));
+  function div(list){var g={},o=[];shuffle(list).forEach(function(x){var k=x.house+'-'+(x.q.lvl||1);if(!g[k]){g[k]=[];o.push(k);}g[k].push(x);});o=shuffle(o);var out=[],again=true;while(again){again=false;o.forEach(function(k){if(g[k].length){out.push(g[k].shift());again=true;}});}return out;}
+  var fresh=div(pool.filter(function(p){return !seen[p.id]&&!last[p.id];}));
+  var old=div(pool.filter(function(p){return seen[p.id]&&!last[p.id];}));
+  var prev=div(pool.filter(function(p){return last[p.id];}));
   return fresh.concat(old,prev);
 }
 function makeCard(p){
@@ -380,6 +382,7 @@ $('shareBtn').addEventListener('click',function(){
 });
 })();
 </script>
+<script src="/site/games-rotation.js"></script>
 <script src="/site/nav.js" defer></script>
 </body>
 </html>
