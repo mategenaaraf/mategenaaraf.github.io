@@ -1,3 +1,5 @@
+/* Cloudflare Web Analytics — عدّاد زيارات الموقع (توكن قياس عام) */
+(function(){try{if(document.querySelector('script[src*="cloudflareinsights.com/beacon"]'))return;var s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "6bbdffa6444a4c1c90c95396f30be16f"}');(document.head||document.documentElement).appendChild(s);}catch(e){}})();
 /* ماتيجي نعرف — تبديل الوضع المظلم/النهاري.
    بيتحفظ في المتصفح، وأول زيارة بتمشي على إعداد الجهاز.
    الزر بيتحط في الشريط العلوي (صفحات الكروت) أو جنب زر المشاركة (الرئيسية)،
