@@ -92,6 +92,17 @@ h1{font-size:1.5rem;margin:6px 0 4px;color:#065D69;font-weight:900}
   var AR="٠١٢٣٤٥٦٧٨٩";
   function ar(n){return String(n).replace(/[0-9]/g,function(d){return AR[+d]})}
   var LBL={p:"الابتدائي",a:"الأزهر الثانوي",e:"إعدادي أزهر"};
+  /* سطر الهيرو اللي فوق بيقول المرحلة — لازم يقول المرحلة الحقيقية للشهادة،
+     والهيرو نفسه بيتحقن بعدنا فبنعيد المحاولة كام مرة. */
+  var heroKind=null;
+  function syncHero(){
+    if(!heroKind) return;
+    var k=document.querySelector(".js-hero .js-k");
+    if(!k) return;
+    var want="رحلة الأزهري · "+LBL[heroKind];
+    if(k.textContent!==want) k.textContent=want;
+  }
+  [0,150,400,900,1600].forEach(function(t){ setTimeout(syncHero,t); });
   var NEED=30;
   function prog(){try{return JSON.parse(localStorage.getItem("mgn_mb_progress_v1")||"null")}catch(e){return null}}
   /* نتيجة كل امتحان بتتحفظ في مفتاح mbj:res:<اسم المادة> — بنضمّها لعدّاد المرحلة بتاعها،
@@ -157,6 +168,7 @@ h1{font-size:1.5rem;margin:6px 0 4px;color:#065D69;font-weight:900}
       document.getElementById("need").textContent=ar(NEED);
       document.getElementById("done").textContent=ar(best.tot);
       document.getElementById("fill").style.width=Math.round(best.tot/NEED*100)+"%";
+      heroKind=best.k; syncHero();
       return;
     }
     locked.style.display="none"; cert.style.display="block";
@@ -164,6 +176,7 @@ h1{font-size:1.5rem;margin:6px 0 4px;color:#065D69;font-weight:900}
     document.getElementById("s2").textContent=ar(Math.round(best.cor/best.tot*100))+"٪";
     document.getElementById("s3").textContent=ar(best.wr);
     document.getElementById("stageLine").textContent = "المرحلة: "+LBL[best.k]+" — "+ar(best.cor)+" إجابة صح من "+ar(best.tot)+".";
+    heroKind=best.k; syncHero();
     var now=new Date();
     try{
       document.getElementById("dateLine").textContent = now.toLocaleDateString("ar-EG",{day:"numeric",month:"long",year:"numeric"});
