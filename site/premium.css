@@ -146,3 +146,13 @@ main{margin-top:14px!important}
 .hero-inst{position:relative;z-index:8;display:block;margin-top:14px}
 .hero-inst #mnib{margin:0!important}
 @media(max-width:380px){.hero .share{left:8px!important;width:34px!important;height:34px!important}#mbThemeBtn.mb-hero{left:50px!important;width:34px!important;height:34px!important}.hero .brand{padding-left:82px!important}}
+
+/* إصلاح 15 ديسمبر: صف أزرار علوي مستقل لا يغطيه العنوان + داخلي جنب المشاركة */
+.hero{padding-top:58px!important}
+.hero .brand{padding-left:0!important}
+.hero .share{top:-42px!important;left:0!important;width:36px!important;height:36px!important;z-index:9!important;background:#0b4a3acc!important}
+#mbThemeBtn.mb-hero{position:absolute!important;top:-42px!important;left:44px!important;width:36px!important;height:36px!important;z-index:9!important;background:#0b4a3acc!important}
+.chead.mgn-has-theme{padding-top:62px!important}
+#mbThemeBtn.mb-chead{position:absolute!important;top:12px!important;left:12px!important;width:36px!important;height:36px!important;z-index:9!important;background:#0b4a3acc!important}
+.chead .mgn-share{position:absolute!important;top:12px!important;left:56px!important;z-index:9!important}
+@media(max-width:380px){.hero{padding-top:54px!important}.hero .share{top:-40px!important;width:34px!important;height:34px!important}#mbThemeBtn.mb-hero{top:-40px!important;left:42px!important;width:34px!important;height:34px!important}}

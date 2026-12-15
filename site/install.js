@@ -80,7 +80,7 @@
   }
   function ensureSW() {
     if (!('serviceWorker' in navigator)) return;
-    try { navigator.serviceWorker.register('/sw.js').catch(function () {}); } catch (e) {}
+    try { navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).then(function (r) { try { r.update(); } catch (e) {} }).catch(function () {}); } catch (e) {}
   }
 
   /* ---------- 2) الشكل ---------- */
