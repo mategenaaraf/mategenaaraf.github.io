@@ -157,3 +157,21 @@ html:not([data-theme="dark"]) .srch{
   border:1.5px solid #E3D3AE;border-radius:16px;
   box-shadow:0 6px 16px rgba(150,120,60,.10);
 }
+
+/* 15 ديسمبر: كل بطاقات الأقسام مربعات متساوية، عمودان حتى على الهاتف */
+.list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;align-items:stretch!important;background:none!important;border:0!important;box-shadow:none!important;overflow:visible!important}
+.list .row{position:relative;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important;gap:8px!important;aspect-ratio:1/1;min-height:0!important;height:100%;box-sizing:border-box;padding:14px 10px!important;overflow:hidden}
+.list .row .ic{width:64px!important;height:64px!important;flex:none!important;border-radius:18px!important;display:grid!important;place-items:center!important;font-size:30px!important;background:linear-gradient(160deg,#0d4a3a,#082d24)!important;color:#f2c14e!important;border:1.5px solid rgba(201,150,46,.65)!important;box-shadow:0 8px 18px rgba(8,45,36,.18)!important}
+.list .row .ic svg{width:34px!important;height:34px!important}
+.list .row .tx{min-width:0;width:100%}
+.list .row b{font-size:15.5px!important;line-height:1.45!important}
+.list .row small{display:-webkit-box!important;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:11.5px!important;line-height:1.55!important}
+.list .row .ch{display:none!important}
+.list .row .pill{position:absolute;top:8px;inset-inline-start:8px;margin:0!important}
+@media(max-width:380px){.list{gap:10px!important}.list .row{padding:12px 8px!important}.list .row .ic{width:56px!important;height:56px!important}.list .row .ic svg{width:30px!important;height:30px!important}.list .row b{font-size:14.5px!important}}
+@media(min-width:760px){.list{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+.list .row:nth-child(6n+2) .ic{background:linear-gradient(160deg,#14532d,#052e16)!important}
+.list .row:nth-child(6n+3) .ic{background:linear-gradient(160deg,#7c2d12,#431407)!important}
+.list .row:nth-child(6n+4) .ic{background:linear-gradient(160deg,#1e3a5f,#0f172a)!important}
+.list .row:nth-child(6n+5) .ic{background:linear-gradient(160deg,#581c87,#2e1065)!important}
+.list .row:nth-child(6n+6) .ic{background:linear-gradient(160deg,#713f12,#422006)!important}
