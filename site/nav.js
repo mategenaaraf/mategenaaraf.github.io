@@ -40,7 +40,8 @@
 ["/site/stories/fil.html","stories","حكاية الفيل","حكاية مصورة للأطفال عن الرحمة"],
 ["/azhari-saghir/","study","رحلة الأزهري الصغير",""],
 ["/knowledge-ladder/","games","رحلة المعرفة",""],
-["/site/crossword.html","games","كلمات متقاطعة إسلامية","لعبة كلمات متقاطعة في ١٠ مستويات: الصحابة والغزوات والأماكن والعبادات والشهور الفاضلة، مع تلميحات ونجوم وحفظ للتقدم."],
+["/site/crossword.html","games","كلمات متقاطعة إسلامية","لعبة كلمات متقاطعة في ٢٠ مستوى و١٧٠ كلمة: الصحابة والغزوات والأنبياء والعلماء والأخلاق، مع تلميحات ونجوم وحفظ للتقدم."],
+["/site/true-false.html","games","صح ولا غلط؟ ٦٠ ثانية","لعبة بطاقات سريعة في ٦٠ ثانية من بنك ٨٨٦ سؤالًا موثّق المصدر: اسحب أو اضغط صح/غلط، ابنِ سلسلة إجابات، وشارك نتيجتك واجمع ختم جواز سفر المعرفة."],
 
 ["/mozakra-belaaba/","study","مذاكرة بلعبة",""],["/mozakra-belaaba/?pick=1","study","مذاكرة بلعبة",""],
 ["/site/cv/","tools","السيرة الذاتية","اكتب سيرتك الذاتية عربي أو إنجليزي وحمّلها PDF"],
@@ -272,7 +273,7 @@
   function active() {
     if (/cards\/quran|quran\.html|adhkar|prayer|worship|khatma|hifz|juz|tafsir|hajj|siyam|zakat-ahkam|imsakiya|sila/.test(p)) return "quran";
     if (/cards\/study|azhari-saghir|mozakra|knowledge-ladder|tuhfa|worksheets|flashcards|passport/.test(p)) return "study";
-    if (/cards\/games|crossword|four-houses|horuf|games\.html/.test(p)) return "games";
+    if (/cards\/games|crossword|true-false|four-houses|horuf|games\.html/.test(p)) return "games";
     if (/cards\/tools|pdf-tools|remove-bg|id-photo|image-tools|ocr\.html|qr\.html|salary|invoice|debt|gold|hijri|mirath|spell|cv|utilities|offers|total-percent|meds|pregnancy|english-work|interview|skills|study-planner|zakat\.html/.test(p)) return "tools";
     if (/cards\/episodes|episodes\.html|search\.html/.test(p)) return "episodes";
     if (/cards\/stories|stories\//.test(p)) return "stories";
@@ -292,7 +293,7 @@
     + ".mgn-back{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));inset-inline-start:10px;z-index:99991;display:inline-flex;align-items:center;gap:5px;background:#fffaf0;color:#065d69;border:1.5px solid #d9c48f;border-radius:999px;padding:7px 13px;font-family:Cairo,system-ui,sans-serif;font-size:13px;font-weight:900;cursor:pointer;box-shadow:0 8px 20px rgba(4,63,73,.22)}"
     + ".mgn-back svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}"
     + "body:has(.mgn-bar) .mgn-back{top:calc(8px + env(safe-area-inset-top,0px))}body:has(.mgn-back) .mgn-b{margin-inline-start:88px}body:has(.mgn-back) .hero,body:has(.mgn-back) .chead{padding-inline-start:96px!important}@media(max-width:640px){body:has(.mgn-back) .hero,body:has(.mgn-back) .chead{padding-inline-start:88px!important}}"
-    + "@media(max-width:400px){.mgn-unav a{font-size:9px;padding-inline:0}.mgn-unav .uic{width:31px;height:31px}.mgn-unav svg{width:19px;height:19px}}@media(max-width:340px){.mgn-unav a{font-size:8.5px}.mgn-unav .uic{width:29px;height:29px}}"
+    + "@media(max-width:400px){.mgn-unav a{font-size:9px;padding-inline:0}.mgn-unav .uic{width:31px;height:31px}.mgn-unav svg{width:19px;height:19px}}@media(max-width:340px){.mgn-unav a{font-size:7.5px}.mgn-unav .uic{width:29px;height:29px}}"
     + "@media print{.mgn-unav,.mgn-back{display:none!important}body{padding-bottom:0!important}}";
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
   var nav = document.createElement("nav"); nav.className = "mgn-unav"; nav.setAttribute("aria-label", "الأقسام الرئيسية");

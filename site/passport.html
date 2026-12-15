@@ -53,6 +53,8 @@ try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(!k)conti
 }}catch(e){}
 stamps.push({ic:'🎮',t:'مذاكرة بلعبة والمواد',d:ar(subjQ)+' سؤالاً مجاباً'+(subjN?' من '+ar(subjN):'')+' · '+ar(levels)+' مستوى منجز',pct:subjN?subjQ/subjN*100:Math.min(100,levels*5),href:'/site/cards/study.html',go:'ذاكر بلعبة'});
 stamps.push({ic:'🗓️',t:'مراجعة يناير',d:ar(jan)+' سؤالاً في المراجعات',pct:Math.min(100,jan),href:'/site/cards/study.html',go:'راجع'});
+var tf=get('mgn-truefalse:v1')||{};
+stamps.push({ic:'⏱️',t:'صح ولا غلط؟ ٦٠ ثانية',d:(tf.games?('أفضل نتيجة '+ar(tf.best||0)+' نقطة · أطول سلسلة '+ar(tf.bestStreak||0)+' · '+ar(tf.games)+' جولة'):'العب أول جولة ٦٠ ثانية ليظهر ختمك'),pct:Math.min(100,(tf.best||0)/3),href:'/site/true-false.html',go:'العب ٦٠ ثانية'});
 stamps.push({ic:'📚',t:'القصص والكتب',d:nawN?'بدأت ختم الكتب بحفظ النووي':'ابدأ قصة أو كتاباً ليظهر ختمك',pct:nawN?50:0,href:'/site/cards/stories.html',go:'اقرأ قصة'});
 document.getElementById('stamps').innerHTML=stamps.map(function(s){
  return '<article class="stamp"><div class="ic">'+s.ic+'</div><b>'+esc(s.t)+'</b><p>'+esc(s.d)+'</p><div class="bar"><i style="width:'+Math.max(0,Math.min(100,s.pct))+'%"></i></div><p><a href="'+s.href+'">'+esc(s.go)+'</a></p></article>'}).join('');
