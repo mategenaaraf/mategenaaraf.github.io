@@ -40,7 +40,7 @@ html[data-theme="dark"] .tile .chip{color:var(--pm-gold2)}
 .tile .arw{color:var(--pm-gold)}
 .list{display:grid!important;grid-template-columns:1fr 1fr;gap:14px;background:transparent!important;border:0!important;box-shadow:none!important}
 @media(max-width:560px){.list{grid-template-columns:1fr 1fr}}
-@media(max-width:380px){.list{grid-template-columns:1fr}}
+@media(max-width:380px){.list{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 .list .row{background:var(--pm-card)!important;border:1.5px solid var(--pm-line)!important;border-radius:20px!important;padding:18px 14px!important;box-shadow:0 10px 24px rgba(90,70,20,.09);transition:transform .3s,box-shadow .3s;display:flex;flex-direction:column;gap:8px;align-items:flex-start;text-decoration:none}
 .list .row:hover{transform:translateY(-4px);box-shadow:0 18px 34px rgba(90,70,20,.15)}
 .list .row .ic{background:rgba(217,164,65,.15);color:#a87b1e;width:48px;height:48px;border-radius:14px;display:grid;place-items:center}
@@ -156,3 +156,10 @@ main{margin-top:14px!important}
 #mbThemeBtn.mb-chead{position:absolute!important;top:12px!important;left:12px!important;width:36px!important;height:36px!important;z-index:9!important;background:#0b4a3acc!important}
 .chead .mgn-share{position:absolute!important;top:12px!important;left:56px!important;z-index:9!important}
 @media(max-width:380px){.hero{padding-top:54px!important}.hero .share{top:-40px!important;width:34px!important;height:34px!important}#mbThemeBtn.mb-hero{top:-40px!important;left:42px!important;width:34px!important;height:34px!important}}
+
+/* 15 ديسمبر: مربعات متساوية في كل الأقسام */
+.list{grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch}
+.list .row{aspect-ratio:1/1;min-height:0!important;height:100%;box-sizing:border-box;justify-content:center;align-items:center!important;text-align:center!important;padding:14px 10px!important;overflow:hidden}
+.list .row .ic{width:64px!important;height:64px!important;border-radius:18px!important;font-size:30px}
+.list .row .ic svg{width:34px!important;height:34px!important}
+.list .row small{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}

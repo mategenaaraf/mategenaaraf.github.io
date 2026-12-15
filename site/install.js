@@ -50,7 +50,7 @@
 
   function markInstalled() {
     try { localStorage.setItem(INSTALLED_KEY, String(Date.now())); } catch (e) {}
-    if (card && card.parentNode) card.parentNode.removeChild(card);
+    /* يفضل ظاهرًا حتى بعد التثبيت بطلب مستر أحمد */
     if (sheet) sheet.classList.remove('on');
   }
 
@@ -146,6 +146,8 @@
 
   function build() {
     if (card) return;
+    var existing=document.getElementById('mnib');
+    if(existing){card=existing;style();var eb=card.querySelector('#mnib-btn');if(eb)eb.addEventListener('click',act);paint();return;}
     style();
     card = document.createElement('div');
     card.id = 'mnib';
@@ -269,7 +271,7 @@
     showSteps: openSheet,
     isStandalone: isStandalone,
     appName: APP,
-    hide: function () { if (card && card.parentNode) card.parentNode.removeChild(card); }
+    hide: function () { /* يفضل ظاهرًا حتى بعد التثبيت بطلب مستر أحمد */ }
   };
 
   ensureManifest();
@@ -278,7 +280,7 @@
 
   function start() {
     tidyTool();
-    if (isStandalone()) return; /* الزر يظهر دائمًا في المتصفح حتى لو اتثبت قبل كده — بيختفي جوه التطبيق نفسه بس */
+    /* يظهر دائمًا حتى داخل التطبيق المثبت بطلب مستر أحمد */
     build();
   }
   if (document.body) start();
