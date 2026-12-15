@@ -55,6 +55,10 @@ stamps.push({ic:'🎮',t:'مذاكرة بلعبة والمواد',d:ar(subjQ)+' 
 stamps.push({ic:'🗓️',t:'مراجعة يناير',d:ar(jan)+' سؤالاً في المراجعات',pct:Math.min(100,jan),href:'/site/cards/study.html',go:'راجع'});
 var tf=get('mgn-truefalse:v1')||{};
 stamps.push({ic:'⏱️',t:'صح ولا غلط؟ ٦٠ ثانية',d:(tf.games?('أفضل نتيجة '+ar(tf.best||0)+' نقطة · أطول سلسلة '+ar(tf.bestStreak||0)+' · '+ar(tf.games)+' جولة'):'العب أول جولة ٦٠ ثانية ليظهر ختمك'),pct:Math.min(100,(tf.best||0)/3),href:'/site/true-false.html',go:'العب ٦٠ ثانية'});
+var wa=get('mgn-whoami:v1')||{};
+stamps.push({ic:'🔍',t:'من أنا؟',d:(wa.known?('عرفت '+ar(wa.known)+' شخصية · أفضل نتيجة '+ar(wa.best||0)+' · سلسلة اليومي '+ar(wa.streak||0)+' يوم'):'خمّن أول شخصية من تلميحاتها ليظهر ختمك'),pct:Math.min(100,(wa.known||0)*2.5),href:'/site/who-am-i.html',go:'خمّن الشخصية'});
+var oe=get('mgn-order-events:v1')||{};
+stamps.push({ic:'🧭',t:'رتّب الأحداث',d:(oe.games?('أفضل نتيجة '+ar(oe.best||0)+' نقطة · '+ar(oe.perfect||0)+' ترتيب كامل · '+ar(oe.games)+' جولة'):'رتّب أول مجموعة أحداث من السيرة ليظهر ختمك'),pct:Math.min(100,(oe.best||0)),href:'/site/order-events.html',go:'رتّب الأحداث'});
 stamps.push({ic:'📚',t:'القصص والكتب',d:nawN?'بدأت ختم الكتب بحفظ النووي':'ابدأ قصة أو كتاباً ليظهر ختمك',pct:nawN?50:0,href:'/site/cards/stories.html',go:'اقرأ قصة'});
 document.getElementById('stamps').innerHTML=stamps.map(function(s){
  return '<article class="stamp"><div class="ic">'+s.ic+'</div><b>'+esc(s.t)+'</b><p>'+esc(s.d)+'</p><div class="bar"><i style="width:'+Math.max(0,Math.min(100,s.pct))+'%"></i></div><p><a href="'+s.href+'">'+esc(s.go)+'</a></p></article>'}).join('');

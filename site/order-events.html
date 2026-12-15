@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-mgn="search">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>رتّب الأحداث | ماتيجي نعرف</title>
+<meta name="description" content="لعبة رتّب الأحداث: أحداث من السيرة النبوية مخلوطة ومهمتك ترتيبها من الأقدم للأحدث في ٣ مستويات صعوبة، مع شرح وتاريخ ومصدر كل حدث بعد الحل.">
+<meta name="theme-color" content="#082d24">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ماتيجي نعرف"><meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="رتّب الأحداث | ماتيجي نعرف"><meta property="og:description" content="لعبة رتّب الأحداث: أحداث من السيرة النبوية مخلوطة ومهمتك ترتيبها من الأقدم للأحدث في ٣ مستويات صعوبة، مع شرح وتاريخ ومصدر كل حدث بعد الحل.">
+<meta property="og:image" content="https://mategenaaraf.github.io/site/og.png"><meta property="og:url" content="https://mategenaaraf.github.io/site/order-events.html">
+<link rel="canonical" href="https://mategenaaraf.github.io/site/order-events.html">
+<link rel="manifest" href="/site/manifest.webmanifest"><link rel="icon" type="image/png" sizes="32x32" href="/site/icons/favicon-32.png"><link rel="apple-touch-icon" href="/site/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site/theme.css">
+<style>
+:root{--g:#0d4a3a;--g2:#082d24;--teal:#065d69;--gold:#f2c14e;--gold2:#c9962e;--cream:#f7f0e4;--card:#fffdf8;--ink:#16302a;--muted:#5b6f68;--line:#e9dfc8;--ok:#1e7d4f;--bad:#b3382c}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Cairo","Noto Sans Arabic",Tahoma,sans-serif;color:var(--ink);line-height:1.65;
+background:var(--cream) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90'><g fill='none' stroke='%230d4a3a' stroke-opacity='.05' stroke-width='1.1'><path d='M45 5l10 20 20-10-10 20 20 10-20 10 10 20-20-10-10 20-10-20-20 10 10-20-20-10 20-10-10-20 20 10z'/><circle cx='45' cy='45' r='10'/></g></svg>")}
+.bar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:6px;padding:8px 10px;background:#082d24f2;backdrop-filter:blur(10px);color:#fff;border-bottom:1px solid #ffffff1f}
+.bar .ttl{flex:1;min-width:0;font-size:14px;font-weight:800;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.nb{display:inline-flex;align-items:center;gap:4px;border:1px solid #ffffff2e;background:#ffffff14;color:#fff;border-radius:999px;padding:6px 11px;font-size:11.5px;font-weight:700;font-family:inherit;cursor:pointer;white-space:nowrap;text-decoration:none}
+.nb:active{background:var(--gold);color:#082d24}
+.hero{position:relative;overflow:hidden;color:#fff;padding:20px 16px 22px;text-align:center;
+background:radial-gradient(120% 90% at 50% -10%,#17805f 0,transparent 62%),linear-gradient(168deg,#0d4a3a,#082d24)}
+.hero:before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90'><g fill='none' stroke='%23f2c14e' stroke-opacity='.16' stroke-width='1.2'><path d='M45 5l10 20 20-10-10 20 20 10-20 10 10 20-20-10-10 20-10-20-20 10 10-20-20-10 20-10-10-20 20 10z'/><circle cx='45' cy='45' r='10'/></g></svg>");background-size:90px}
+.hero>*{position:relative}
+.hero .ic{width:56px;height:56px;margin:0 auto 8px;border-radius:17px;background:#ffffff1f;border:1px solid #ffffff30;color:var(--gold);display:grid;place-items:center}
+.hero h1{margin:0;font-size:25px;font-weight:900;line-height:1.35}
+.hero p{margin:7px auto 0;max-width:520px;font-size:13px;color:#ffffffd9;line-height:1.8}
+.hero .chip{margin-top:11px;display:inline-block;font-size:11.5px;font-weight:800;color:#082d24;background:var(--gold);border-radius:999px;padding:4px 13px}
+.wrap{max-width:620px;margin:0 auto;padding:14px 12px 34px}
+.card{background:var(--card);border:1px solid #eee3cb;border-radius:20px;box-shadow:0 8px 22px #0b3a2e14;padding:16px 14px;margin-bottom:12px}
+.hidden{display:none!important}
+.best{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:13px}
+.best>div{background:#f4efe2;border-radius:14px;padding:9px 4px;text-align:center;min-width:0}
+.best b{display:block;font-size:20px;color:var(--g);font-weight:900;line-height:1.3}
+.best small{font-size:10.5px;color:var(--muted);font-weight:700}
+.how{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-direction:column;gap:9px}
+.how li{display:flex;gap:9px;align-items:flex-start;font-size:13px}
+.how .n{flex:none;width:23px;height:23px;border-radius:50%;background:var(--g);color:var(--gold);display:grid;place-items:center;font-size:12px;font-weight:900;margin-top:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:15px;padding:12px 18px;font-family:inherit;font-size:15px;font-weight:900;cursor:pointer;background:linear-gradient(165deg,#11614c,#0d4a3a);color:#fff;box-shadow:0 8px 18px #0d4a3a33;text-decoration:none}
+.btn:active{transform:scale(.98)}
+.btn.big{width:100%;padding:15px;font-size:17px}
+.btn.alt{background:#f2ecdb;color:var(--g);box-shadow:none;border:1px solid var(--line)}
+.btn.gold{background:linear-gradient(165deg,#f6cd63,#e8ae2e);color:#082d24}
+.btn:disabled{opacity:.45;cursor:default;transform:none}
+.row{display:flex;gap:9px;flex-wrap:wrap}
+.row .btn{flex:1;min-width:130px}
+.note{font-size:11.5px;color:#8a7a45;margin:12px 4px 0;line-height:1.8}
+.note a{color:var(--teal);font-weight:900}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:13px}
+.modes button{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:10px 4px;font-family:inherit;font-size:13px;font-weight:800;color:var(--g);cursor:pointer;line-height:1.5}
+.modes button small{display:block;font-size:10px;color:var(--muted);font-weight:700}
+.modes button.on{border-color:var(--gold2);background:#fdf3d7;box-shadow:0 4px 12px #c9962e26}
+.hud{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-bottom:11px}
+.hud>div{background:var(--card);border:1px solid #eee3cb;border-radius:14px;padding:7px 2px;text-align:center;min-width:0}
+.hud b{display:block;font-size:18px;color:var(--g);font-weight:900;line-height:1.3}
+.hud small{font-size:10px;color:var(--muted);font-weight:700}
+.feed{min-height:26px;text-align:center;font-size:13.5px;font-weight:800;color:var(--ok);margin:9px 0}
+.feed.bad{color:var(--bad)}
+.opts{display:grid;grid-template-columns:1fr;gap:9px}
+@media(min-width:520px){.opts.two{grid-template-columns:1fr 1fr}}
+.opt{border:1.5px solid var(--line);background:#fff;border-radius:15px;padding:13px 14px;font-family:inherit;font-size:15px;font-weight:800;color:var(--ink);cursor:pointer;text-align:right;line-height:1.6;overflow-wrap:anywhere}
+.opt:active{transform:scale(.99)}
+.opt.ok{border-color:var(--ok);background:#e7f4ec;color:#14532d}
+.opt.bad{border-color:var(--bad);background:#fbeae7;color:#7c2117}
+.opt:disabled{cursor:default;opacity:.92}
+.src{font-size:11.5px;color:#8a7a45;margin-top:9px;line-height:1.8}
+.end{text-align:center}
+.end .big{font-size:22px;font-weight:900;color:var(--g)}
+.end .score{font-size:46px;font-weight:900;color:var(--gold2);line-height:1.25}
+.end .score small{font-size:15px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:13px 0}
+.stats>div{background:#f4efe2;border-radius:13px;padding:8px 2px;min-width:0}
+.stats b{display:block;font-size:17px;color:var(--g);font-weight:900}
+.stats small{font-size:10px;color:var(--muted);font-weight:700}
+.msg{font-size:12.5px;color:var(--teal);font-weight:700;min-height:20px;overflow-wrap:anywhere}
+.stampnote{font-size:12.5px;color:var(--muted)}
+.stampnote a{color:var(--teal);font-weight:900}
+.qtext{font-size:18px;font-weight:800;line-height:1.9;color:var(--ink);margin:4px 0 12px;overflow-wrap:anywhere}
+.house{display:inline-block;font-size:10.5px;font-weight:900;color:#7a6531;background:#f2ecdb;border-radius:999px;padding:3px 10px;margin-bottom:8px}
+input[type=text]{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:12px 13px;font-family:inherit;font-size:15px;font-weight:700;color:var(--ink);background:#fff;outline:none}
+input[type=text]:focus{border-color:var(--gold2)}
+label.fld{display:block;font-size:12.5px;font-weight:800;color:var(--g);margin:0 0 6px}
+@media(max-width:360px){.hero h1{font-size:22px}.qtext{font-size:16.5px}.opt{font-size:14px;padding:12px}.best b{font-size:17px}.stats b{font-size:15px}}
+</style>
+<script src="/site/theme.js"></script>
+</head>
+<body>
+<div class="bar">
+  <button class="nb" onclick="mgnBack()">› رجوع</button>
+  <span class="ttl">رتّب الأحداث</span>
+  <a class="nb" href="/site/cards/games.html">الألعاب</a>
+</div>
+<header class="hero">
+  <span class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 4v16"/><circle cx="5" cy="6" r="2" fill="currentColor" stroke="none"/><circle cx="5" cy="12" r="2" fill="currentColor" stroke="none"/><circle cx="5" cy="18" r="2" fill="currentColor" stroke="none"/><path d="M10 6h9M10 12h7M10 18h9"/></svg></span>
+  <h1>رتّب الأحداث</h1>
+  <p>أحداث من السيرة النبوية اتلخبطت… تقدر ترجع كل حدث لمكانه من الأقدم للأحدث؟</p>
+  <span class="chip">٨ مجموعات سيرة • ٣ مستويات • شرح بعد الحل</span>
+</header>
+<main class="wrap">
+
+<section class="card" id="startScr">
+  <div class="best">
+    <div><b id="bestScore">٠</b><small>أفضل نتيجة</small></div>
+    <div><b id="perfectCount">٠</b><small>ترتيب كامل ⭐</small></div>
+    <div><b id="gamesPlayed">٠</b><small>جولة لعبتها</small></div>
+  </div>
+  <ul class="how">
+    <li><span class="n">١</span><span>أحداث من السيرة النبوية مخلوطة قدامك، ومهمتك ترتّبها من <b>الأقدم للأحدث</b>.</span></li>
+    <li><span class="n">٢</span><span>اضغط على الأحداث بالترتيب اللي شايفه صح، وتقدر ترجع خطوة أو تبدأ من الأول.</span></li>
+    <li><span class="n">٣</span><span>بعد التأكيد هتشوف الترتيب الصحيح بتاريخ كل حدث وشرحه ومصدره.</span></li>
+  </ul>
+  <div class="modes" role="group" aria-label="مستوى الصعوبة">
+    <button type="button" data-diff="4">سهل<small>٤ أحداث</small></button>
+    <button type="button" data-diff="5" class="on">متوسط<small>٥ أحداث</small></button>
+    <button type="button" data-diff="6">صعب<small>٦ أحداث</small></button>
+  </div>
+  <button class="btn big" id="startBtn" type="button">ابدأ الترتيب 🧭</button>
+  <p class="note">٨ مجموعات من السيرة النبوية بتواريخها المشهورة عند أهل السيرة (سيرة ابن هشام أساسًا). نتيجتك بتتسجل ختمًا في <a href="/site/passport.html">جواز سفر المعرفة</a>، واللعبة تعمل دون إنترنت بعد أول تحميل.</p>
+</section>
+
+<section id="gameScr" class="hidden">
+  <div class="hud">
+    <div><b id="hudSet">—</b><small>المجموعة</small></div>
+    <div><b id="hudPicked">٠</b><small>رتّبت</small></div>
+    <div><b id="hudLeft">٠</b><small>باقي</small></div>
+    <div><b id="hudScore">٠</b><small>نقاط الجولة</small></div>
+  </div>
+  <p class="feed" id="feed" aria-live="polite">اضغط على أقدم حدث الأول…</p>
+  <div class="evlist" id="evBox"></div>
+  <div class="row" style="margin-top:12px">
+    <button class="btn alt" id="undoBtn" type="button">↩ رجوع خطوة</button>
+    <button class="btn alt" id="resetBtn" type="button">ابدأ من الأول</button>
+    <button class="btn" id="checkBtn" type="button" disabled>تأكيد الترتيب ✓</button>
+  </div>
+  <div class="card hidden" id="explainBox" style="margin-top:12px">
+    <div style="font-size:17px;font-weight:900;color:var(--g)" id="explainTitle"></div>
+    <ol class="timeline" id="timeline"></ol>
+    <p class="src">المصدر: سيرة ابن هشام أساسًا، وصحيح البخاري (كتاب المغازي)، والقرآن الكريم في مواضعها (آل عمران ١٢٣، الأحزاب ٩–٢٥، الفتح، التوبة ٢٥ و٣٨–٤٢).</p>
+    <div class="row" style="margin-top:11px">
+      <button class="btn" id="nextBtn" type="button">مجموعة جديدة</button>
+      <button class="btn alt" id="finishBtn" type="button">اختم وشارك</button>
+    </div>
+  </div>
+</section>
+
+<section class="card end hidden" id="endScr">
+  <div class="big" id="endTitle">أحسنت!</div>
+  <div class="score"><span id="endScore">٠</span> <small>نقطة</small></div>
+  <div class="stats">
+    <div><b id="stSets">٠</b><small>مجموعة رتّبتها</small></div>
+    <div><b id="stPerfect">٠</b><small>ترتيب كامل ⭐</small></div>
+    <div><b id="stBest">٠</b><small>أفضل نتيجة</small></div>
+    <div><b id="stGames">٠</b><small>جولة لعبتها</small></div>
+  </div>
+  <div class="row">
+    <button class="btn" id="shareBtn" type="button">شارك نتيجتك</button>
+    <button class="btn alt" id="againBtn" type="button">العب تاني</button>
+  </div>
+  <p class="msg" id="shareMsg" aria-live="polite"></p>
+  <p class="stampnote">🏅 نتيجتك اتسجلت ختمًا في <a href="/site/passport.html">جواز سفر المعرفة</a></p>
+</section>
+<style>
+.evlist{display:flex;flex-direction:column;gap:9px}
+.ev{display:flex;align-items:center;gap:11px;width:100%;text-align:right;border:1.5px solid var(--line);background:var(--card);border-radius:16px;padding:13px 14px;font-family:inherit;font-size:15.5px;font-weight:800;color:var(--ink);cursor:pointer;line-height:1.6}
+.ev .ord{flex:none;width:30px;height:30px;border-radius:50%;border:2px dashed #d9cba6;color:#b3a071;display:grid;place-items:center;font-size:13px;font-weight:900}
+.ev.picked{border-color:var(--gold2);background:#fdf3d7}
+.ev.picked .ord{border-style:solid;background:var(--g);color:var(--gold);border-color:var(--g)}
+.ev.right{border-color:var(--ok);background:#e7f4ec}
+.ev.wrong{border-color:var(--bad);background:#fbeae7}
+.ev:disabled{cursor:default}
+.timeline{margin:11px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:0}
+.timeline li{position:relative;padding:0 26px 13px 0}
+.timeline li:before{content:"";position:absolute;inset-inline-start:7px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--gold);border:2px solid var(--gold2)}
+.timeline li:after{content:"";position:absolute;inset-inline-start:11px;top:20px;bottom:0;width:2px;background:#e9dfc8}
+.timeline li:last-child:after{display:none}
+.timeline b{color:var(--g);font-size:14.5px}
+.timeline .dt{font-size:11px;font-weight:900;color:#7a6531;background:#f2ecdb;border-radius:999px;padding:2px 9px;margin-inline-start:6px;white-space:nowrap}
+.timeline p{margin:2px 0 0;font-size:12.5px;color:var(--muted);line-height:1.75}
+</style>
+
+</main>
+<script>
+function mgnBack(){if(history.length>1)history.back();else location.href='/site/cards/games.html';}
+</script>
+<script>(function(){"use strict";
+function $(id){return document.getElementById(id);}
+function ar(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];});}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function loadState(key,def){try{var s=JSON.parse(localStorage.getItem(key)||'null');if(s&&typeof s==='object')return Object.assign({},def,s);}catch(e){}return Object.assign({},def);}
+function saveState(key,state){try{localStorage.setItem(key,JSON.stringify(state));}catch(e){}}
+function shareResult(title,msg,url,msgEl){
+  function copied(){msgEl.textContent='اتنسخت نتيجتك، الصقها في أي مكان تحب تشاركها فيه.';}
+  if(navigator.share){navigator.share({title:title,text:msg,url:url}).catch(function(){});}
+  else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(msg+' '+url).then(copied).catch(function(){msgEl.textContent=msg+' '+url;});}
+  else{msgEl.textContent=msg+' '+url;}
+}
+var SETS=[{"title": "مكية", "events": [{"name": "مولد النبي ﷺ", "date": "عام الفيل", "why": "وُلد النبي ﷺ بمكة في عام الفيل."}, {"name": "نزول الوحي في غار حراء", "date": "١٣ ق.هـ — بداية البعثة", "why": "نزل أول الوحي على النبي ﷺ وهو يتعبد في غار حراء."}, {"name": "الهجرة إلى الحبشة", "date": "٥ من البعثة", "why": "هاجر فريق من المسلمين إلى الحبشة فرارًا من أذى قريش."}, {"name": "عام الحزن", "date": "١٠ من البعثة", "why": "توفيت خديجة رضي الله عنها وأبو طالب في عام واحد فسمّي عام الحزن."}, {"name": "بيعة العقبة الثانية", "date": "١٣ من البعثة", "why": "بايع وفد من أهل المدينة النبي ﷺ عند العقبة قبل الهجرة."}, {"name": "الهجرة إلى المدينة", "date": "١هـ", "why": "هاجر النبي ﷺ وأصحابه إلى المدينة المنورة."}]}, {"title": "مدنية مبكرة", "events": [{"name": "الهجرة إلى المدينة", "date": "١هـ", "why": "هاجر النبي ﷺ وأصحابه إلى المدينة المنورة."}, {"name": "بناء المسجد النبوي", "date": "١هـ", "why": "بُني المسجد النبوي في المدينة بعد الهجرة مباشرة."}, {"name": "غزوة بدر الكبرى", "date": "رمضان ٢هـ", "why": "أول معركة كبرى بين المسلمين وقريش، وانتصر فيها المسلمون."}, {"name": "غزوة أحد", "date": "شوال ٣هـ", "why": "وقعت غزوة أحد عند جبل أحد قرب المدينة."}, {"name": "غزوة الخندق", "date": "٥هـ عند جمهور أهل السيرة", "why": "حفر المسلمون خندقًا حول المدينة بمشورة سلمان الفارسي رضي الله عنه."}, {"name": "صلح الحديبية", "date": "ذو القعدة ٦هـ", "why": "عقد النبي ﷺ صلحًا مع قريش في الحديبية، وفيه كانت بيعة الرضوان."}]}, {"title": "من الحديبية إلى حنين", "events": [{"name": "صلح الحديبية", "date": "ذو القعدة ٦هـ", "why": "عقد النبي ﷺ صلحًا مع قريش في الحديبية، وفيه كانت بيعة الرضوان."}, {"name": "غزوة خيبر", "date": "٧هـ", "why": "خرج المسلمون إلى خيبر بعد صلح الحديبية."}, {"name": "عمرة القضاء", "date": "ذو القعدة ٧هـ", "why": "اعتمر النبي ﷺ وأصحابه عمرة القضاء بموجب صلح الحديبية."}, {"name": "غزوة مؤتة", "date": "جمادى الأولى ٨هـ", "why": "وقعت مؤتة في الشام واستُشهد فيها زيد وجعفر وابن رواحة رضي الله عنهم."}, {"name": "فتح مكة", "date": "رمضان ٨هـ", "why": "دخل النبي ﷺ مكة فاتحًا وعفا عن أهلها."}, {"name": "غزوة حنين", "date": "شوال ٨هـ", "why": "وقعت غزوة حنين بعد فتح مكة بقليل."}]}, {"title": "السنوات الأخيرة", "events": [{"name": "فتح مكة", "date": "رمضان ٨هـ", "why": "دخل النبي ﷺ مكة فاتحًا وعفا عن أهلها."}, {"name": "غزوة حنين", "date": "شوال ٨هـ", "why": "وقعت غزوة حنين بعد فتح مكة بقليل."}, {"name": "غزوة تبوك", "date": "٩هـ", "why": "خرج المسلمون إلى تبوك في آخر غزوات النبي ﷺ."}, {"name": "حجة الوداع", "date": "ذو الحجة ١٠هـ", "why": "حجّ النبي ﷺ حجته الوحيدة بعد الهجرة وخطب خطبة الوداع."}, {"name": "وفاة النبي ﷺ", "date": "ربيع الأول ١١هـ", "why": "توفي النبي ﷺ بالمدينة المنورة."}]}, {"title": "مراجعة شاملة", "events": [{"name": "نزول الوحي", "date": "١٣ ق.هـ — بداية البعثة", "why": "نزل أول الوحي على النبي ﷺ وهو يتعبد في غار حراء."}, {"name": "الهجرة إلى الحبشة", "date": "٥ من البعثة", "why": "هاجر فريق من المسلمين إلى الحبشة فرارًا من أذى قريش."}, {"name": "الهجرة إلى المدينة", "date": "١هـ", "why": "هاجر النبي ﷺ وأصحابه إلى المدينة المنورة."}, {"name": "غزوة بدر", "date": "رمضان ٢هـ", "why": "أول معركة كبرى بين المسلمين وقريش، وانتصر فيها المسلمون."}, {"name": "فتح مكة", "date": "رمضان ٨هـ", "why": "دخل النبي ﷺ مكة فاتحًا وعفا عن أهلها."}, {"name": "حجة الوداع", "date": "ذو الحجة ١٠هـ", "why": "حجّ النبي ﷺ حجته الوحيدة بعد الهجرة وخطب خطبة الوداع."}]}, {"title": "غزوات وعهود", "events": [{"name": "غزوة بدر", "date": "رمضان ٢هـ", "why": "أول معركة كبرى بين المسلمين وقريش، وانتصر فيها المسلمون."}, {"name": "غزوة أحد", "date": "شوال ٣هـ", "why": "وقعت غزوة أحد عند جبل أحد قرب المدينة."}, {"name": "غزوة الخندق", "date": "٥هـ عند جمهور أهل السيرة", "why": "حفر المسلمون خندقًا حول المدينة بمشورة سلمان الفارسي رضي الله عنه."}, {"name": "صلح الحديبية", "date": "ذو القعدة ٦هـ", "why": "عقد النبي ﷺ صلحًا مع قريش في الحديبية، وفيه كانت بيعة الرضوان."}, {"name": "غزوة خيبر", "date": "٧هـ", "why": "خرج المسلمون إلى خيبر بعد صلح الحديبية."}, {"name": "غزوة تبوك", "date": "٩هـ", "why": "خرج المسلمون إلى تبوك في آخر غزوات النبي ﷺ."}]}, {"title": "قبل بدر", "events": [{"name": "الهجرة إلى المدينة", "date": "١هـ", "why": "هاجر النبي ﷺ وأصحابه إلى المدينة المنورة."}, {"name": "تحويل القبلة إلى الكعبة", "date": "شعبان ٢هـ", "why": "حُوّلت القبلة من بيت المقدس إلى الكعبة المشرفة."}, {"name": "غزوة بدر", "date": "رمضان ٢هـ", "why": "أول معركة كبرى بين المسلمين وقريش، وانتصر فيها المسلمون."}, {"name": "غزوة أحد", "date": "شوال ٣هـ", "why": "وقعت غزوة أحد عند جبل أحد قرب المدينة."}, {"name": "غزوة الخندق", "date": "٥هـ عند جمهور أهل السيرة", "why": "حفر المسلمون خندقًا حول المدينة بمشورة سلمان الفارسي رضي الله عنه."}]}, {"title": "محطات كبرى", "events": [{"name": "بيعة العقبة الثانية", "date": "١٣ من البعثة", "why": "بايع وفد من أهل المدينة النبي ﷺ عند العقبة قبل الهجرة."}, {"name": "الهجرة إلى المدينة", "date": "١هـ", "why": "هاجر النبي ﷺ وأصحابه إلى المدينة المنورة."}, {"name": "صلح الحديبية", "date": "ذو القعدة ٦هـ", "why": "عقد النبي ﷺ صلحًا مع قريش في الحديبية، وفيه كانت بيعة الرضوان."}, {"name": "فتح مكة", "date": "رمضان ٨هـ", "why": "دخل النبي ﷺ مكة فاتحًا وعفا عن أهلها."}, {"name": "حجة الوداع", "date": "ذو الحجة ١٠هـ", "why": "حجّ النبي ﷺ حجته الوحيدة بعد الهجرة وخطب خطبة الوداع."}, {"name": "وفاة النبي ﷺ", "date": "ربيع الأول ١١هـ", "why": "توفي النبي ﷺ بالمدينة المنورة."}]}];
+var KEY='mgn-order-events:v1';
+var state=loadState(KEY,{best:0,games:0,perfect:0,lastSet:-1});
+function save(){saveState(KEY,state);}
+function paintBest(){$('bestScore').textContent=ar(state.best||0);$('perfectCount').textContent=ar(state.perfect||0);$('gamesPlayed').textContent=ar(state.games||0);}
+paintBest();
+var diff=5,curSet=null,correct=[],shown=[],picked=[],checked=false,score=0,setsRun=0,perfectRun=0;
+Array.prototype.forEach.call(document.querySelectorAll('.modes button'),function(b){
+  b.addEventListener('click',function(){
+    diff=+b.getAttribute('data-diff');
+    Array.prototype.forEach.call(document.querySelectorAll('.modes button'),function(x){x.classList.toggle('on',x===b);});
+  });
+});
+function pickSet(){
+  var idx;
+  do{idx=Math.floor(Math.random()*SETS.length);}while(SETS.length>1&&idx===state.lastSet);
+  state.lastSet=idx;save();
+  curSet=SETS[idx];
+  var evs=curSet.events;
+  var n=Math.min(diff,evs.length);
+  var chosen=[];
+  for(var i=0;i<n;i++){chosen.push(evs[Math.round(i*(evs.length-1)/Math.max(1,n-1))]);}
+  correct=chosen;
+  shown=shuffle(chosen);
+  if(shown.every(function(e,i){return e===correct[i];})&&shown.length>1){shown=shown.slice(1).concat(shown[0]);}
+  picked=[];checked=false;
+  $('hudSet').textContent=curSet.title;
+  $('explainBox').classList.add('hidden');
+  $('feed').className='feed';$('feed').textContent='اضغط على أقدم حدث الأول…';
+  paint();
+}
+function paint(){
+  $('evBox').innerHTML=shown.map(function(e){
+    var pos=picked.indexOf(e);
+    var cls='ev'+(pos>=0?' picked':'');
+    if(checked){cls+=' '+(picked[correct.indexOf(e)]===e?'right':'wrong');}
+    return '<button type="button" class="'+cls+'" data-name="'+esc(e.name)+'"'+(checked?' disabled':'')+'>'
+      +'<span class="ord">'+(pos>=0?ar(pos+1):'؟')+'</span><span>'+esc(e.name)+'</span></button>';
+  }).join('');
+  Array.prototype.forEach.call($('evBox').children,function(b){
+    b.addEventListener('click',function(){tap(b.getAttribute('data-name'));});
+  });
+  $('hudPicked').textContent=ar(picked.length);
+  $('hudLeft').textContent=ar(correct.length-picked.length);
+  $('hudScore').textContent=ar(score);
+  $('checkBtn').disabled=checked||picked.length!==correct.length;
+  $('undoBtn').disabled=checked||!picked.length;
+  $('resetBtn').disabled=checked||!picked.length;
+}
+function tap(name){
+  if(checked)return;
+  var e=shown.filter(function(x){return x.name===name;})[0];
+  var pos=picked.indexOf(e);
+  if(pos>=0){picked.splice(pos,1);}
+  else{picked.push(e);}
+  $('feed').className='feed';
+  $('feed').textContent=picked.length===correct.length?'خلصت الترتيب! راجع واضغط تأكيد ✓':'تمام، كمّل: إيه اللي حصل بعد كده؟';
+  paint();
+}
+$('undoBtn').addEventListener('click',function(){if(!checked&&picked.length){picked.pop();paint();}});
+$('resetBtn').addEventListener('click',function(){if(!checked){picked=[];$('feed').textContent='اضغط على أقدم حدث الأول…';paint();}});
+$('checkBtn').addEventListener('click',function(){
+  if(checked||picked.length!==correct.length)return;
+  checked=true;setsRun++;
+  var right=0;
+  correct.forEach(function(e,i){if(picked[i]===e)right++;});
+  var perfect=right===correct.length;
+  var pts=right*10+(perfect?20:0);
+  score+=pts;
+  if(perfect){perfectRun++;state.perfect=(state.perfect||0)+1;save();}
+  $('feed').className='feed'+(perfect?'':' bad');
+  $('feed').textContent=perfect?'🎉 ترتيب كامل! +'+ar(pts)+' نقطة':'أصبت '+ar(right)+' من '+ar(correct.length)+' في مكانها — +'+ar(pts)+' نقطة. شوف الترتيب الصحيح تحت.';
+  $('explainTitle').textContent='الترتيب الصحيح — مجموعة «'+curSet.title+'»';
+  $('timeline').innerHTML=correct.map(function(e){
+    return '<li><b>'+esc(e.name)+'</b><span class="dt">'+esc(e.date)+'</span><p>'+esc(e.why)+'</p></li>';
+  }).join('');
+  $('explainBox').classList.remove('hidden');
+  paint();
+});
+function start(){
+  score=0;setsRun=0;perfectRun=0;
+  $('startScr').classList.add('hidden');$('endScr').classList.add('hidden');$('gameScr').classList.remove('hidden');
+  pickSet();window.scrollTo({top:0,behavior:'smooth'});
+}
+function finish(){
+  state.games=(state.games||0)+1;
+  var newBest=score>(state.best||0);
+  state.best=Math.max(state.best||0,score);save();paintBest();
+  $('gameScr').classList.add('hidden');$('endScr').classList.remove('hidden');
+  $('endTitle').textContent=newBest?'🎉 رقم قياسي جديد!':(perfectRun?'ما شاء الله، ترتيب كامل!':'أحسنت! جولة جميلة');
+  $('endScore').textContent=ar(score);
+  $('stSets').textContent=ar(setsRun);$('stPerfect').textContent=ar(perfectRun);
+  $('stBest').textContent=ar(state.best||0);$('stGames').textContent=ar(state.games||0);
+  $('shareMsg').textContent='';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+$('startBtn').addEventListener('click',start);
+$('againBtn').addEventListener('click',function(){$('endScr').classList.add('hidden');$('startScr').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});});
+$('nextBtn').addEventListener('click',function(){pickSet();window.scrollTo({top:0,behavior:'smooth'});});
+$('finishBtn').addEventListener('click',finish);
+$('shareBtn').addEventListener('click',function(){
+  shareResult('رتّب الأحداث — ماتيجي نعرف',
+    '🧭 في «رتّب الأحداث» رتّبت '+ar(setsRun)+' مجموعة من السيرة وجمعت '+ar(score)+' نقطة'+(perfectRun?'، منها '+ar(perfectRun)+' ترتيب كامل ⭐':'')+'. تقدر ترتّبها من الأقدم للأحدث؟',
+    'https://mategenaaraf.github.io/site/order-events.html',$('shareMsg'));
+});
+})();</script>
+<script src="/site/nav.js" defer></script>
+</body></html>
