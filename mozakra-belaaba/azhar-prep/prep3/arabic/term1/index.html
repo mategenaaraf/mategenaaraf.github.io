@@ -259,7 +259,7 @@ function buildTabs(){
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'tab' + (!mixed && i === li ? ' on' : '');
-      b.textContent = (l.icon ? l.icon + ' ' : '') + (l.short || l.title) + (l.term ? ' - ' + l.term : '') + ' - ' + ar(l.q.length) + ' سؤال';
+      var _tabsTxt = (l.short || l.title) + (l.term ? ' - ' + l.term : '') + ' - ' + ar(l.q.length) + ' سؤال'; if (l.icon) { b.innerHTML = l.icon + ' '; b.appendChild(document.createTextNode(_tabsTxt)); } else { b.textContent = _tabsTxt; }
       b.addEventListener('click', () => {
         mixed = false;
         li = i; qs = DATA.levels[li].q; N = qs.length;
