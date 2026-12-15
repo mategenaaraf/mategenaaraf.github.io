@@ -5,7 +5,7 @@
    - الأصول الثابتة (js/css/صور/خطوط): من الكاش فورًا مع تحديث في الخلفية
    - مفيش تخزين للفيديو/الصوت (range) ولا لمصادر خارجية
    لو غيّرت الملف ده، غيّر رقم النسخة في CACHE. */
-const CACHE = 'mgn-v39';
+const CACHE = 'mgn-v40';
 const OFFLINE = '/offline.html';
 
 const SHELL = [
@@ -42,6 +42,14 @@ const SHELL = [
   '/site/cards/study.html',
   '/site/cards/games.html',
   '/site/crossword.html',
+  '/site/true-false.html',
+  '/four-houses/data.js',
+  '/four-houses/extra.js',
+  '/four-houses/batch02.js',
+  '/four-houses/batch04.js',
+  '/four-houses/batch05.js',
+  '/four-houses/batch06.js',
+  '/four-houses/batch07.js',
   '/site/cards/books.html',
   '/site/cards/episodes.html',
   '/site/remove-bg.html',
