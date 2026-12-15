@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مفضلتي وكمّل من حيث وقفت | ماتيجي نعرف</title>
+<meta name="description" content="صفحاتك المفضلة وآخر ما فتحته وتكملة مذاكرتك وتحدي ٧ أيام في مكان واحد — بياناتك على جهازك فقط، بدون حساب.">
+<link rel="canonical" href="https://mategenaaraf.github.io/site/my.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ماتيجي نعرف"><meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="مفضلتي وكمّل من حيث وقفت | ماتيجي نعرف">
+<meta property="og:description" content="مفضلاتك وآخر صفحاتك وتكملة مذاكرتك — على جهازك فقط.">
+<meta property="og:url" content="https://mategenaaraf.github.io/site/my.html">
+<meta property="og:image" content="https://mategenaaraf.github.io/site/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#082d24">
+<link rel="manifest" href="/site/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="/site/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/site/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site/theme.css">
+<style>
+:root{--g:#0d4a3a;--g2:#082d24;--gold:#f2c14e;--gold2:#c9962e;--cream:#f7f0e4;--card:#fffdf8;--ink:#16302a;--muted:#5b6f68;--line:#e9dfc8}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Cairo,"Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;color:var(--ink);line-height:1.75;background:var(--cream)}
+a{color:var(--g)}
+.hero{position:relative;overflow:hidden;padding:22px 18px 30px;color:#fff;text-align:center;background:radial-gradient(120% 90% at 50% -10%,#17805f 0,transparent 62%),linear-gradient(168deg,#0d4a3a,#082d24)}
+.hero h1{margin:8px 0 4px;font-size:1.7rem;font-weight:800}
+.hero p{margin:0 auto;max-width:560px;color:#d9efe4}
+.hero .back{display:inline-flex;align-items:center;min-height:40px;color:#fde68a;font-weight:700;text-decoration:none;background:#ffffff22;border-radius:999px;padding:2px 16px}
+main{max-width:760px;margin:0 auto;padding:16px 14px 48px}
+h2.sec{font-size:1.1rem;color:var(--g);margin:24px 0 10px;display:flex;align-items:center;gap:8px}
+.row{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 14px;margin-bottom:9px;box-shadow:0 2px 8px rgba(22,48,42,.05)}
+.row a{flex:1;min-width:0;font-weight:800;text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row small{color:var(--muted);font-size:.8rem;flex:none}
+.row button{flex:none;font:inherit;font-weight:800;cursor:pointer;border:1.5px solid var(--line);background:var(--card);color:var(--gold2);border-radius:999px;width:38px;height:38px;font-size:17px;line-height:1}
+.empty{background:var(--card);border:1.5px dashed var(--line);border-radius:14px;padding:16px;text-align:center;color:var(--muted)}
+.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.quick a{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:13px;text-align:center;font-weight:800;text-decoration:none}
+.quick a b{display:block;color:var(--g)}
+.quick a span{font-size:.83rem;color:var(--muted);font-weight:600}
+.foot{color:var(--muted);font-size:.9rem;text-align:center;margin-top:26px}
+</style>
+</head>
+<body>
+<header class="hero">
+<a class="back" href="/site/">→ رجوع للموقع</a>
+<h1>مفضلتي وكمّل من حيث وقفت</h1>
+<p>كل حاجة تهمّك في مكان واحد — وبياناتك على جهازك بس، من غير حساب.</p>
+</header>
+<main>
+<div id="mbContinue"></div>
+
+<h2 class="sec">⭐ صفحاتي المفضلة</h2>
+<div id="favs"></div>
+<p class="foot" style="margin-top:6px">علّم أي صفحة بالنجمة ☆ في الشريط العلوي وهتظهر هنا.</p>
+
+<h2 class="sec">🕘 آخر ما فتحته</h2>
+<div id="recent"></div>
+
+<h2 class="sec">🌙 يومك وتقدمك</h2>
+<div class="quick">
+<a href="/site/today.html"><b>يومك في ماتيجي نعرف</b><span>سؤال وكنز ولعبة اليوم</span></a>
+<a href="/site/worship.html"><b>تحدي ٧ أيام</b><span id="streakLine">سجل عباداتك وسلسلة أيامك</span></a>
+<a href="/site/passport.html"><b>جواز سفر المعرفة</b><span>أختامك وشهادتك</span></a>
+<a href="/site/find.html"><b>بحث في الموقع كله</b><span>حلقات وأدوات وحكايات</span></a>
+</div>
+
+<p class="foot">المفضلة والسجل محفوظان في متصفحك على هذا الجهاز فقط، ومسح بيانات المتصفح يمسحهما. تقدم المذاكرة والألعاب لا يتأثر بهذه الصفحة.</p>
+</main>
+<script>
+(function(){
+'use strict';
+var FAV='mgn-favs-v1',REC='mgn-recent-v1';
+function load(k){try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return[]}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function when(ts){
+  var d=Date.now()-ts;
+  if(d<36e5)return 'من شوية';
+  if(d<864e5)return 'النهارده';
+  if(d<1728e5)return 'إمبارح';
+  return 'من '+Math.round(d/864e5)+' يوم';
+}
+function render(){
+  var favs=load(FAV),rec=load(REC);
+  document.getElementById('favs').innerHTML=favs.length?favs.map(function(f,i){
+    return '<div class="row"><a href="'+esc(f.u)+'">'+esc(f.t)+'</a><button type="button" data-unfav="'+i+'" aria-label="إزالة من المفضلة">★</button></div>';
+  }).join(''):'<div class="empty">لسه ما علّمتش صفحات مفضلة — افتح أي صفحة واضغط ☆ فوق.</div>';
+  document.getElementById('recent').innerHTML=rec.length?rec.map(function(r){
+    return '<div class="row"><a href="'+esc(r.u)+'">'+esc(r.t)+'</a><small>'+when(r.ts)+'</small></div>';
+  }).join(''):'<div class="empty">لسه ما فتحتش صفحات — ابدأ من <a href="/site/today.html">يومك</a> أو <a href="/site/find.html">البحث</a>.</div>';
+  document.querySelectorAll('[data-unfav]').forEach(function(b){
+    b.onclick=function(){var f=load(FAV);f.splice(+b.getAttribute('data-unfav'),1);save(FAV,f);render()};
+  });
+}
+render();
+/* سلسلة تحدي ٧ أيام من سجل العبادات (قراءة فقط) */
+try{
+  var w=JSON.parse(localStorage.getItem('worship_v1'))||{days:{}};
+  function key(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+  function fullDay(t){return t&&[0,1,2,3,4].every(function(i){return t['p'+i]})}
+  var streak=0,now=new Date();
+  for(var i=0;i<60;i++){
+    var d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-i);
+    if(fullDay(w.days[key(d)]))streak++;
+    else if(i>0)break;
+  }
+  if(streak>0)document.getElementById('streakLine').textContent='سلسلة الصلوات: '+String(streak).replace(/\d/g,function(x){return'٠١٢٣٤٥٦٧٨٩'[x]})+' يوم — كمّلها النهارده';
+}catch(e){}
+})();
+</script>
+<script src="/site/continue-bar.js" defer></script>
+<script src="/site/theme.js" defer></script>
+<script src="/site/install.js" defer data-app="ماتيجي نعرف"></script>
+<script src="/site/nav.js" defer></script>
+</body>
+</html>

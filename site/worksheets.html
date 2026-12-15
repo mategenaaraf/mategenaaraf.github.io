@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="/site/manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="/site/icons/favicon-32.png">
-<title>أوراق عمل مطبوعة من بنوك الأسئلة — ورقة طالب ومفتاح إجابة للمعلم | ماتيجي نعرف</title>
+<title>أوراق عمل ووضع المعلم — ورقة طالب ومفتاح إجابة وQR لعبة فصل | ماتيجي نعرف</title>
 <link rel="canonical" href="https://mategenaaraf.github.io/site/worksheets.html">
 <meta property="og:type" content="website"><meta property="og:site_name" content="ماتيجي نعرف"><meta property="og:locale" content="ar_AR">
 <meta property="og:title" content="أوراق عمل مطبوعة من بنوك الأسئلة — ورقة طالب ومفتاح إجابة للمعلم | ماتيجي نعرف">
@@ -73,7 +73,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 <body>
 <header>
   <h1>أوراق عمل مطبوعة</h1>
-  <p>ولّد ورقة عمل عشوائية من بنوك أسئلة الموقع واطبعها، مع مفتاح إجابة منفصل للمعلم</p>
+  <p>وضع المعلم: ولّد ورقة عمل من بنوك أسئلة الموقع واطبعها مع مفتاح إجابة منفصل، وخد QR يفتح نفس الأسئلة كلعبة للفصل</p>
 </header>
 <main>
   <section class="card controls" aria-label="إعدادات ورقة العمل">
@@ -109,6 +109,19 @@ button:disabled{opacity:.45;cursor:not-allowed}
     <p class="warn">تنبيه: الأسئلة تُختار عشوائيًا من بنوك أسئلة الموقع كما هي، وقد تحتاج إلى مراجعة معلم قبل الاعتماد عليها في تقييم رسمي. راجع ورقة العمل ومفتاح الإجابة قبل التوزيع.</p>
   </section>
 
+  <section class="card noprint" id="teacher" hidden aria-label="وضع المعلم — لعبة الفصل">
+    <h2 style="margin:0 0 6px;color:var(--g)">👩‍🏫 وضع المعلم — لعبة الفصل</h2>
+    <p style="margin:0 0 12px">اعرض الـQR ده على الشاشة أو اطبعه مع الورقة: كل طالب يمسحه هيلعب <b>نفس أسئلة ورقة العمل</b> على موبايله، والنتيجة تظهر له فورًا. مفتاح الإجابة يفضل معاك إنت بس.</p>
+    <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+      <img id="teacherQr" alt="رمز QR لعبة الفصل" width="170" height="170" style="border:2px solid var(--gold2,#c9962e);border-radius:14px;background:#fff;padding:6px">
+      <div style="flex:1;min-width:220px">
+        <p style="margin:0 0 8px;word-break:break-all"><a id="teacherLink" href="#" target="_blank" rel="noopener"></a></p>
+        <button class="ghost" id="copyPlay" type="button">انسخ رابط لعبة الفصل</button>
+        <button class="ghost" id="sharePlay" type="button">شارك كبطاقة صورة + QR</button>
+      </div>
+    </div>
+  </section>
+  <section class="card noprint" id="play" hidden aria-label="لعبة الفصل"></section>
   <section class="sheet worksheet" id="sheet" hidden aria-label="ورقة العمل"></section>
   <section class="sheet key" id="key" hidden aria-label="مفتاح الإجابة للمعلم"></section>
   <p class="foot noprint"><a href="/site/cards/tools.html">رجوع إلى أدوات الموقع</a> · ماتيجي نعرف</p>
@@ -157,7 +170,17 @@ function pickQuestions(levels,count,rng){
 
 var $=function(id){return document.getElementById(id);};
 var catalog=Array.isArray(window.MGN)?window.MGN:[];
-var currentBank=null,currentQuestions=[];
+var currentBank=null,currentQuestions=[],currentBankId="",currentSeed=0;
+function seededRng(seed){var a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function playUrl(){return "https://mategenaaraf.github.io/site/worksheets.html?play=1&bank="+encodeURIComponent(currentBankId)+"&seed="+currentSeed+"&n="+currentQuestions.length;}
+function qrDataUrl(text){
+  if(!window.qrcode)return "";
+  try{
+    if(qrcode.stringToBytesFuncs&&qrcode.stringToBytesFuncs["UTF-8"])qrcode.stringToBytes=qrcode.stringToBytesFuncs["UTF-8"];
+    for(var t=4;t<=12;t++){try{var qr=qrcode(t,"M");qr.addData(text);qr.make();return qr.createDataURL(6,12);}catch(e){}}
+  }catch(e){}
+  return "";
+}
 
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){
   return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
@@ -216,7 +239,9 @@ function render(){
     }).join("");
     return '<div class="q"><p class="qt">'+(i+1)+'. <span dir="auto">'+esc(q.q)+'</span></p><ul class="opts">'+opts+"</ul></div>";
   }).join("");
-  $("sheet").innerHTML=head+body+'<p class="foot">ماتيجي نعرف — ورقة مولّدة من بنوك أسئلة الموقع، وتحتاج مراجعة معلم قبل الاعتماد.</p>';
+  var qrImg=qrDataUrl(playUrl());
+  var qrBlock=qrImg?'<div style="display:flex;gap:12px;align-items:center;border:1.5px dashed #c9962e;border-radius:12px;padding:8px 12px;margin:0 0 14px"><img src="'+qrImg+'" alt="QR لعبة الفصل" width="86" height="86"><p style="margin:0"><b>العب نفس الأسئلة على موبايلك:</b> امسح الرمز وهتفتح لعبة الفصل بنفس أسئلة الورقة دي.</p></div>':"";
+  $("sheet").innerHTML=head+qrBlock+body+'<p class="foot">ماتيجي نعرف — ورقة مولّدة من بنوك أسئلة الموقع، وتحتاج مراجعة معلم قبل الاعتماد.</p>';
   $("sheet").hidden=false;
 
   var rows=qs.map(function(q,i){
@@ -232,6 +257,10 @@ function render(){
     +'<p class="foot">مفتاح منفصل لا يُوزَّع على الطلاب — راجعه قبل الاعتماد.</p>';
   $("key").hidden=false;
   $("regen").disabled=false;$("printSheet").disabled=false;$("printKey").disabled=false;
+  var t=$("teacher");if(t){t.hidden=false;
+    var u=playUrl(),link=$("teacherLink");link.href=u;link.textContent=u;
+    var img=$("teacherQr"),d=qrDataUrl(u);if(d)img.src=d;
+  }
 }
 function generate(){
   var meta=selectedBank();
@@ -241,8 +270,9 @@ function generate(){
   setMsg("جارٍ تحميل بنك الأسئلة…");
   $("gen").disabled=true;$("regen").disabled=true;
   loadBank(meta.id).then(function(bank){
-    currentBank=bank;
-    currentQuestions=pickQuestions(bank.levels,count);
+    currentBank=bank;currentBankId=meta.id;
+    currentSeed=Math.floor(Math.random()*1e9);
+    currentQuestions=pickQuestions(bank.levels,count,seededRng(currentSeed));
     if(!currentQuestions.length){setMsg("هذا البنك لا يحتوي أسئلة صالحة للطباعة.",true);return;}
     render();
     setMsg(currentQuestions.length<count
@@ -257,6 +287,69 @@ function printOnly(which){
   window.print();
 }
 window.addEventListener("afterprint",function(){document.body.removeAttribute("data-print");});
+$("copyPlay").addEventListener("click",function(){
+  var b=this,u=playUrl();
+  if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){b.textContent="تم النسخ ✓";});
+  else prompt("انسخ رابط لعبة الفصل",u);
+});
+$("sharePlay").addEventListener("click",function(){
+  if(window.mgnShareCard&&currentBank)mgnShareCard({
+    badge:"لعبة الفصل 👩‍🏫",
+    title:"العب أسئلة "+currentBank.subject,
+    sub:gradeLabel(currentBank.grade)+" • "+currentBank.unit+" • "+currentQuestions.length+" سؤال",
+    url:playUrl()
+  });
+});
+/* وضع لعب الفصل: نفس الأسئلة من البذرة، بدون مفتاح إجابة */
+(function playMode(){
+  var params;try{params=new URLSearchParams(location.search);}catch(e){return;}
+  if(params.get("play")!=="1")return;
+  var bankId=params.get("bank")||"",seed=parseInt(params.get("seed"),10)||0,n=parseInt(params.get("n"),10)||10;
+  if(!bankId)return;
+  document.querySelector(".controls").hidden=true;
+  var play=$("play");play.hidden=false;
+  play.innerHTML="<p>جارٍ تحميل أسئلة لعبة الفصل…</p>";
+  loadBank(bankId).then(function(bank){
+    var qs=pickQuestions(bank.levels,n,seededRng(seed));
+    if(!qs.length){play.innerHTML="<p>تعذّر تحميل الأسئلة.</p>";return;}
+    var i=0,score=0;
+    function show(){
+      if(i>=qs.length){
+        play.innerHTML="<h2 style='color:var(--g);margin:0 0 8px'>خلصت اللعبة 🎉</h2>"
+          +"<p style='font-size:1.2rem'>نتيجتك: <b>"+score+" من "+qs.length+"</b> في "+esc(bank.subject)+" — "+esc(bank.unit)+"</p>"
+          +'<div class="btns"><button class="primary" id="playShare" type="button">شارك نتيجتك كبطاقة صورة + QR</button>'
+          +'<a class="ghost" style="text-decoration:none;display:inline-flex;align-items:center" href="/site/worksheets.html">ورقة عمل جديدة</a></div>';
+        $("playShare").addEventListener("click",function(){
+          if(window.mgnShareCard)mgnShareCard({badge:"لعبة الفصل 👩‍🏫",
+            title:"جبت "+score+" من "+qs.length+" في "+bank.subject,
+            sub:bank.unit+" • العب نفس الأسئلة من الرمز",
+            url:location.href});
+        });
+        return;
+      }
+      var q=qs[i];
+      play.innerHTML="<p style='color:var(--muted,#5b6f68);margin:0 0 4px'>سؤال "+(i+1)+" من "+qs.length+" • "+esc(bank.subject)+"</p>"
+        +"<h2 style='margin:0 0 14px;font-size:1.2rem' dir='auto'>"+esc(q.q)+"</h2>"
+        +'<div style="display:grid;gap:10px">'+q.options.map(function(o,j){
+            return '<button type="button" class="ghost" data-opt="'+j+'" style="text-align:right;font-size:1.05rem;padding:12px 16px" dir="auto">'+LETTERS[j]+") "+esc(o)+"</button>";
+          }).join("")+"</div><p id='playFb' style='font-weight:800;min-height:1.8em;margin:12px 0 0'></p>";
+      play.querySelectorAll("[data-opt]").forEach(function(btn){
+        btn.addEventListener("click",function(){
+          var j=+btn.getAttribute("data-opt"),right=j===q.answerIndex;
+          if(right)score++;
+          play.querySelectorAll("[data-opt]").forEach(function(b2){
+            b2.disabled=true;
+            if(+b2.getAttribute("data-opt")===q.answerIndex)b2.style.cssText+=";background:#d1fae5;border-color:#059669";
+            else if(b2===btn)b2.style.cssText+=";background:#fee2e2;border-color:#dc2626";
+          });
+          $("playFb").textContent=right?"صح ✓ أحسنت!":"مش دي — الصح: "+q.answer;
+          setTimeout(function(){i++;show();},1400);
+        });
+      });
+    }
+    show();
+  }).catch(function(){play.innerHTML="<p>تعذّر تحميل بنك الأسئلة. تحقق من الاتصال وحدّث الصفحة.</p>";});
+})();
 
 if(!catalog.length){
   setMsg("تعذّر تحميل قائمة بنوك الأسئلة. حدّث الصفحة أو جرّب لاحقًا.",true);
@@ -274,5 +367,7 @@ if(!catalog.length){
   $("date").addEventListener("change",function(){if(currentBank)render();});
 }
 </script>
+<script src="/site/qr-lib.js" defer></script>
+<script src="/site/share-card.js" defer></script>
 </body>
 </html>
