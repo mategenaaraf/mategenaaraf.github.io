@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>موضوعك يهمنا — اقترح موضوع حلقة | ماتيجي نعرف</title>
+<meta name="description" content="اقترح موضوعًا تتمنى حلقة عنه في ماتيجي نعرف — الصفحة لا تجمع أي بيانات، اكتب اقتراحك وانسخه في تعليق على حلقاتنا.">
+<link rel="canonical" href="https://mategenaaraf.github.io/site/topic.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ماتيجي نعرف"><meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="موضوعك يهمنا — اقترح موضوع حلقة | ماتيجي نعرف"><meta property="og:description" content="اقترح موضوعًا تتمنى حلقة عنه في ماتيجي نعرف — الصفحة لا تجمع أي بيانات، اكتب اقتراحك وانسخه في تعليق على حلقاتنا.">
+<meta property="og:url" content="https://mategenaaraf.github.io/site/topic.html">
+<meta property="og:image" content="https://mategenaaraf.github.io/site/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#082d24">
+<link rel="manifest" href="/site/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="/site/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/site/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site/theme.css">
+<link rel="stylesheet" href="/site/ideas.css">
+<script src="/site/theme.js"></script>
+</head>
+<body>
+<header class="chead">
+<a class="back" href="/site/today.html">→ يومك في ماتيجي نعرف</a>
+<h1>💬 موضوعك يهمنا</h1>
+<p>عندك موقف أو سؤال تتمنى حلقة عنه؟ اكتبه هنا وانسخه في تعليق — الصفحة دي ما بتجمعش أي بيانات ولا بتبعت حاجة.</p>
+</header>
+<main>
+
+<section class="card">
+<p class="k">اقتراحك</p>
+<h2 class="t">إيه الموضوع اللي تتمنى حلقة عنه؟</h2>
+<label class="lb" for="topicText">الموضوع وموقفك باختصار (من غير أسماء أو بيانات شخصية)</label>
+<textarea id="topicText" rows="4" placeholder="مثال: موقف بيحصل معايا في الشغل وعايز أعرف الحكم…"></textarea>
+<div class="row">
+<button class="btn" type="button" id="topicCopy">انسخ اقتراحي 📋</button>
+<a class="btn sec" href="/site/cards/episodes.html">افتح الحلقات وعلّق 🎬</a>
+</div>
+<p class="src" id="topicMsg"></p>
+<div class="note">الصندوق ده لاقتراح <b>موضوعات حلقات</b>، مش لطلب فتوى شخصية. الإجابات في الحلقات من مصادر دار الإفتاء المصرية كالمعتاد، والاقتراحات بتتفرز يدويًا قبل أي نشر ومن غير أسماء أصحابها.</div>
+</section>
+<section class="card">
+<p class="k">إزاي يوصلنا؟</p>
+<h2 class="t">الصقه في تعليق</h2>
+<p class="d">بعد النسخ، الصق اقتراحك في تعليق على أحدث حلقة في صفحاتنا (فيسبوك/إنستجرام/يوتيوب/TikTok/Threads باسم «ماتيجي نعرف») أو تحت أي حلقة هنا في الموقع. الموضوعات اللي بتتكرر منكم هي أولوية الحلقات الجاية.</p>
+<p class="d">قبل ما تقترح، جرّب <a href="/site/search.html">ابحث بموقفك</a> — يمكن حلقتك موجودة أصلًا 🔍</p>
+</section>
+
+<p class="foot"><a href="/site/">الرئيسية</a> • <a href="/site/today.html">يومك</a> • <a href="/site/my.html">مفضلتي</a> • <a href="/site/cards/games.html">الألعاب</a> • <a href="/site/cards/study.html">المذاكرة</a></p>
+</main>
+<script src="/site/ideas.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  document.getElementById('topicCopy').onclick=function(){
+    var t=document.getElementById('topicText').value.trim();
+    var msg=document.getElementById('topicMsg');
+    if(!t){msg.textContent='اكتب اقتراحك الأول ✍️';return;}
+    MGN.copyText('اقتراح موضوع لحلقة في ماتيجي نعرف: '+t).then(function(ok){
+      msg.textContent=ok?'اتنسخ ✅ الصقه في تعليق على أحدث حلقة.':'النسخ ما اشتغلش — انسخه يدويًا من المربع.';
+    });
+  };
+});
+</script>
+<script src="/site/install.js" defer data-app="ماتيجي نعرف"></script>
+<script src="/site/nav.js" defer></script>
+</body>
+</html>

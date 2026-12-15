@@ -76,3 +76,63 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
   else mount();
 })();
+
+/* قراءة سهلة ونت خفيف — خط أكبر وتباين أعلى وحركة أقل، محفوظ على الجهاز.
+   يعمل فوق الوضع المظلم ولا يلغيه، ولا يخفي أي محتوى أو مصدر. */
+(function () {
+  var KEY = 'mgn-easy-v1';
+  function on() { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } }
+  function style() {
+    if (document.getElementById('mbEasyStyle')) return;
+    var st = document.createElement('style');
+    st.id = 'mbEasyStyle';
+    st.textContent =
+      '#mbEasyBtn{width:36px;height:36px;flex:none;border-radius:50%;border:1px solid #d9c48f;background:#0b4a3acc;color:#f2c14e;display:grid;place-items:center;cursor:pointer;padding:0;z-index:9;font:800 13px Cairo,Tahoma,sans-serif}' +
+      '#mbEasyBtn.mb-chead{position:absolute!important;top:12px!important;left:100px!important}' +
+      '#mbEasyBtn.mb-hero{position:absolute!important;top:-42px!important;left:88px!important}' +
+      '@media(max-width:380px){#mbEasyBtn.mb-hero{top:-40px!important;left:84px!important;width:34px!important;height:34px!important}}' +
+      'html.mgn-easy{font-size:118%}' +
+      'html.mgn-easy body{line-height:1.95}' +
+      'html.mgn-easy *{animation:none!important;transition:none!important}' +
+      'html.mgn-easy img{filter:none}' +
+      'html.mgn-easy a{text-decoration-thickness:2px}';
+    (document.head || document.documentElement).appendChild(st);
+  }
+  function apply(v) {
+    document.documentElement.classList.toggle('mgn-easy', v);
+    var b = document.getElementById('mbEasyBtn');
+    if (b) {
+      b.setAttribute('aria-pressed', v ? 'true' : 'false');
+      b.setAttribute('aria-label', v ? 'إيقاف القراءة السهلة' : 'قراءة سهلة ونت خفيف');
+      b.setAttribute('title', v ? 'إيقاف القراءة السهلة' : 'قراءة سهلة ونت خفيف');
+    }
+    if (v) {
+      /* نت خفيف: تأجيل الصور غير المحمّلة بعد */
+      try {
+        document.querySelectorAll('img:not([loading])').forEach(function (im) {
+          if (!im.complete) im.setAttribute('loading', 'lazy');
+        });
+      } catch (e) {}
+    }
+  }
+  function mount() {
+    style();
+    if (document.getElementById('mbEasyBtn') || !document.body) return;
+    var b = document.createElement('button');
+    b.id = 'mbEasyBtn'; b.type = 'button'; b.textContent = 'Aa';
+    var head = document.querySelector('.chead');
+    var sb = document.querySelector('.mgn-sb2') || document.querySelector('.share');
+    if (head) { b.className = 'mb-chead'; head.appendChild(b); }
+    else if (sb && sb.parentNode) { b.className = 'mb-hero'; sb.parentNode.appendChild(b); }
+    else return; /* بلا ترويسة مناسبة لا نزحم الصفحة بزر عائم */
+    b.addEventListener('click', function () {
+      var v = !on();
+      try { localStorage.setItem(KEY, v ? '1' : '0'); } catch (e) {}
+      apply(v);
+    });
+    apply(on());
+  }
+  style(); apply(on());
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
+  else mount();
+})();

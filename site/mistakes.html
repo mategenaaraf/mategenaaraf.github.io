@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>دفتر أخطائي — مراجعة من أخطاءك أنت | ماتيجي نعرف</title>
+<meta name="description" content="كل إجابة خاطئة في الامتحان والتحدي ومراجعة يناير تتحفظ على جهازك وتتعاد عليك بفواصل متباعدة حتى تتقنها — بشرح البنك نفسه.">
+<link rel="canonical" href="https://mategenaaraf.github.io/site/mistakes.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ماتيجي نعرف"><meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="دفتر أخطائي — مراجعة من أخطاءك أنت | ماتيجي نعرف"><meta property="og:description" content="كل إجابة خاطئة في الامتحان والتحدي ومراجعة يناير تتحفظ على جهازك وتتعاد عليك بفواصل متباعدة حتى تتقنها — بشرح البنك نفسه.">
+<meta property="og:url" content="https://mategenaaraf.github.io/site/mistakes.html">
+<meta property="og:image" content="https://mategenaaraf.github.io/site/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#082d24">
+<link rel="manifest" href="/site/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="/site/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/site/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site/theme.css">
+<link rel="stylesheet" href="/site/ideas.css">
+<script src="/site/theme.js"></script>
+</head>
+<body>
+<header class="chead">
+<a class="back" href="/site/today.html">→ يومك في ماتيجي نعرف</a>
+<h1>📓 دفتر أخطائي</h1>
+<p>أخطاءك بتتجمع هنا على جهازك وتتعاد عليك بفواصل (بكرة، بعد ٣ أيام، بعد أسبوع…) لحد ما تتقنها وتخرج من الدفتر.</p>
+</header>
+<main>
+
+<section class="card" id="mkBox" aria-live="polite"></section>
+<section class="card" id="mkAll"></section>
+<div class="note">الشرح المعروض هو شرح البنك الموثّق نفسه كما هو. الدفتر على جهازك بس، وتقدم المذاكرة والألعاب لا يتأثر بيه.</div>
+
+<p class="foot"><a href="/site/">الرئيسية</a> • <a href="/site/today.html">يومك</a> • <a href="/site/my.html">مفضلتي</a> • <a href="/site/cards/games.html">الألعاب</a> • <a href="/site/cards/study.html">المذاكرة</a></p>
+</main>
+<script src="/site/ideas.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var box=document.getElementById('mkBox'),allBox=document.getElementById('mkAll');
+  var queue=[],qi=0;
+  function fmtDate(ts){
+    var d=new Date(ts),today=new Date();today.setHours(0,0,0,0);
+    var diff=Math.round((new Date(ts).setHours(0,0,0,0)-today.getTime())/864e5);
+    if(diff<=0)return 'النهارده';
+    if(diff===1)return 'بكرة';
+    return 'بعد '+MGN.ar(diff)+' يوم';
+  }
+  function renderAll(){
+    var d=MGN.Mistakes.all();
+    if(!d.items.length){allBox.innerHTML='<p class="k">كل الأسئلة</p><h2 class="t">الدفتر فاضي 🎉</h2><p class="d">مفيش أخطاء محفوظة. أخطاءك في <a href="/site/exam.html">الامتحان</a> و<a href="/site/challenge.html">التحدي</a> ومراجعة يناير هتظهر هنا تلقائيًا.</p>';return;}
+    allBox.innerHTML='<p class="k">كل الأسئلة في الدفتر ('+MGN.ar(d.items.length)+')</p>'
+      +d.items.map(function(it){
+        return '<div class="note" style="margin-top:9px"><b>'+MGN.esc(it.q)+'</b><br>'
+          +'الصح: '+MGN.esc(it.o[it.a])+(it.tag?' · '+MGN.esc(it.tag):'')+' · مراجعة: '+fmtDate(it.due)
+          +' <button type="button" class="pill" data-del="'+it.id+'" style="cursor:pointer;font:inherit">إزالة</button></div>';
+      }).join('');
+    allBox.querySelectorAll('[data-del]').forEach(function(b){
+      b.onclick=function(){MGN.Mistakes.remove(b.getAttribute('data-del'));render();};
+    });
+  }
+  function render(){
+    var d=MGN.Mistakes.all(),due=MGN.Mistakes.due();
+    renderAll();
+    if(!due.length){
+      box.innerHTML='<p class="k">مراجعة النهاردة</p><h2 class="t">'+(d.items.length?'مفيش مراجعة مستحقة النهاردة ✅':'لسه مفيش أخطاء في دفترك')+'</h2>'
+        +'<p class="d">'+(d.items.length?'عندك '+MGN.ar(d.items.length)+' سؤال في الدفتر، أقرب مراجعة '+fmtDate(Math.min.apply(null,d.items.map(function(x){return x.due})))+'.':'العب <a href="/site/exam.html">امتحان تدريبي</a> أو <a href="/site/challenge.html">تحدي صاحبك</a> وأي خطأ هيتحفظ هنا لمراجعته.')
+        +(d.mastered?' أتقنت لحد دلوقتي '+MGN.ar(d.mastered)+' سؤال وخرج من الدفتر 🏆':'')+'</p>';
+      return;
+    }
+    queue=due.slice();qi=0;renderQ();
+  }
+  function renderQ(){
+    if(qi>=queue.length){
+      box.innerHTML='<p class="k">مراجعة النهاردة</p><h2 class="t">خلصت مراجعة النهاردة 🎉</h2><p class="d">الأسئلة الصح هترجع بعد فاصل أطول، واللي أتقنته خرج من الدفتر.</p><button class="btn" type="button" id="mkAgain">شوف الدفتر</button>';
+      document.getElementById('mkAgain').onclick=render;renderAll();return;
+    }
+    var it=queue[qi];
+    box.innerHTML='<p class="k">مراجعة النهاردة — '+MGN.ar(qi+1)+' من '+MGN.ar(queue.length)+(it.tag?' · '+MGN.esc(it.tag):'')+'</p>'
+      +'<div class="prog"><i style="width:'+(qi/queue.length*100)+'%"></i></div>'
+      +'<p class="q">'+MGN.esc(it.q)+'</p><div id="mkOpts"></div><div id="mkAfter"></div>';
+    var wrap=document.getElementById('mkOpts');
+    it.o.forEach(function(o,oi){
+      var b=document.createElement('button');b.type='button';b.className='opt';b.textContent=o;
+      b.onclick=function(){
+        var ok=oi===it.a;
+        var res=MGN.Mistakes.review(it.id,ok);
+        wrap.querySelectorAll('.opt').forEach(function(x,xi){x.disabled=true;if(xi===it.a)x.classList.add('right');else if(xi===oi)x.classList.add('wrong');});
+        document.getElementById('mkAfter').innerHTML='<div class="note">'+(ok?(res.mastered?'🏆 أتقنته! خرج من الدفتر.':'✅ صح! هرجع أسألك فيه '+fmtDate(res.due)+'.'):'❌ الصح: '+MGN.esc(it.o[it.a])+' — هرجع أسألك فيه بكرة.')
+          +(it.note?'<br>'+MGN.esc(it.note):'')+'</div>'
+          +(it.src?'<p class="src">المصدر: '+MGN.esc(it.src)+'</p>':'')
+          +'<button class="btn" type="button" id="mkNext">'+(qi<queue.length-1?'اللي بعده ←':'خلصت 🏁')+'</button>';
+        document.getElementById('mkNext').onclick=function(){qi++;renderQ();};
+      };
+      wrap.appendChild(b);
+    });
+  }
+  render();
+});
+</script>
+<script src="/site/install.js" defer data-app="ماتيجي نعرف"></script>
+<script src="/site/nav.js" defer></script>
+</body>
+</html>

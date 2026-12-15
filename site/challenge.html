@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>اتحدى صاحبك — نفس ٥ أسئلة برابط واحد | ماتيجي نعرف</title>
+<meta name="description" content="العب ٥ أسئلة من بنك سؤال اليوم الموثّق المصدر، وابعت لصاحبك رابطًا يلعب بيه نفس الأسئلة وتتقارن النتيجتان — بلا حساب وبلا أسماء.">
+<link rel="canonical" href="https://mategenaaraf.github.io/site/challenge.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ماتيجي نعرف"><meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="اتحدى صاحبك — نفس ٥ أسئلة برابط واحد | ماتيجي نعرف"><meta property="og:description" content="العب ٥ أسئلة من بنك سؤال اليوم الموثّق المصدر، وابعت لصاحبك رابطًا يلعب بيه نفس الأسئلة وتتقارن النتيجتان — بلا حساب وبلا أسماء.">
+<meta property="og:url" content="https://mategenaaraf.github.io/site/challenge.html">
+<meta property="og:image" content="https://mategenaaraf.github.io/site/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#082d24">
+<link rel="manifest" href="/site/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="/site/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/site/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site/theme.css">
+<link rel="stylesheet" href="/site/ideas.css">
+<script src="/site/theme.js"></script>
+</head>
+<body>
+<header class="chead">
+<a class="back" href="/site/today.html">→ يومك في ماتيجي نعرف</a>
+<h1>⚔️ اتحدى صاحبك</h1>
+<p>٥ أسئلة من بنك «سؤال اليوم» بمصادرها. ابعت الرابط لصاحبك يلعب نفس الأسئلة، وشوفوا مين جاب أكتر — من غير حساب ولا أسماء.</p>
+</header>
+<main>
+
+<section class="card" id="chBox" aria-live="polite"></section>
+<div class="note">لعب ودي بين الصحاب: النتيجة جوه الرابط نفسه ومفيش جوائز رسمية. الأسئلة من بنك سؤال اليوم وإجاباتها بمصادرها كما هي. أخطاءك بتتحفظ في <a href="/site/mistakes.html">دفتر أخطائي</a> على جهازك.</div>
+
+<p class="foot"><a href="/site/">الرئيسية</a> • <a href="/site/today.html">يومك</a> • <a href="/site/my.html">مفضلتي</a> • <a href="/site/cards/games.html">الألعاب</a> • <a href="/site/cards/study.html">المذاكرة</a></p>
+</main>
+<script src="/site/ideas.js" defer></script>
+<script src="/site/daily-data.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var box=document.getElementById('chBox');
+  var params=new URLSearchParams(location.search);
+  var seed=params.get('s'), sender=params.get('r');
+  sender=(sender!==null && /^\d+$/.test(sender))?Math.min(5,+sender):null;
+  var pool=(window.MB_DAILY||[]).filter(function(q){return q&&q.q&&Array.isArray(q.o)&&typeof q.a==='number'});
+  if(pool.length<5){box.innerHTML='<h2 class="t">بنك الأسئلة مش متاح دلوقتي</h2><p class="d">جرّب تاني بعد شوية أو العب من <a href="/site/today.html">يومك</a>.</p>';return;}
+  function start(s,isFriend){
+    var qs=MGN.seededPick(pool,5,s),i=0,score=0,answers=[];
+    function render(){
+      if(i>=qs.length)return finish();
+      var q=qs[i];
+      box.innerHTML='<p class="k">السؤال '+MGN.ar(i+1)+' من ٥'+(isFriend?' — نفس أسئلة صاحبك':'')+'</p>'
+        +'<div class="prog"><i style="width:'+(i/5*100)+'%"></i></div>'
+        +'<p class="q">'+MGN.esc(q.q)+'</p><div id="chOpts"></div><div id="chAfter"></div>';
+      var wrap=document.getElementById('chOpts');
+      q.o.forEach(function(o,oi){
+        var b=document.createElement('button');b.type='button';b.className='opt';b.textContent=o;
+        b.onclick=function(){
+          var ok=oi===q.a;if(ok)score++;answers.push(oi);
+          if(!ok)MGN.Mistakes.add({q:q.q,o:q.o,a:q.a,pick:oi,note:q.from||'',src:q.src||'',tag:'اتحدى صاحبك'});
+          wrap.querySelectorAll('.opt').forEach(function(x,xi){x.disabled=true;if(xi===q.a)x.classList.add('right');else if(xi===oi)x.classList.add('wrong');});
+          document.getElementById('chAfter').innerHTML='<div class="note">'+(ok?'✅ صح! ':'❌ الصح: '+MGN.esc(q.o[q.a])+'<br>')+MGN.esc(q.from||'')+'</div>'
+            +'<p class="src">المصدر: '+MGN.esc(q.src||'')+'</p>'
+            +'<button class="btn" type="button" id="chNext">'+(i<4?'السؤال اللي بعده ←':'شوف النتيجة 🏁')+'</button>';
+          document.getElementById('chNext').onclick=function(){i++;render();};
+        };
+        wrap.appendChild(b);
+      });
+    }
+    function finish(){
+      var link=location.origin+'/site/challenge.html?s='+encodeURIComponent(s)+'&r='+score;
+      var cmp='';
+      if(sender!==null){
+        cmp=score>sender?'🎉 كسبت صاحبك!':score<sender?'صاحبك كسب الجولة دي — رد التحدي!':'تعادل! 🤝';
+        cmp='<p class="q center">أنت '+MGN.ar(score)+'/٥ — صاحبك '+MGN.ar(sender)+'/٥<br>'+cmp+'</p>';
+      }
+      box.innerHTML='<p class="k center">نتيجتك</p><p class="big">'+MGN.ar(score)+' / ٥</p>'+cmp
+        +'<p class="d center">'+(sender!==null?'ابعت نتيجتك لصاحبك أو اتحداه في ٥ أسئلة جديدة:':'ابعت الرابط ده لصاحبك يلعب نفس الأسئلة الخمسة:')+'</p>'
+        +'<div class="row"><button class="btn" type="button" id="chShare">ابعت التحدي 📤</button>'
+        +'<button class="btn sec" type="button" id="chCopy">انسخ الرابط 🔗</button></div>'
+        +'<div class="row"><button class="btn sec" type="button" id="chNew">تحدي جديد (٥ أسئلة تانية) 🔁</button>'
+        +'<a class="btn sec" href="/site/mistakes.html">دفتر أخطائي 📓</a></div>'
+        +'<p class="src center" id="chMsg"></p>';
+      var msg=document.getElementById('chMsg');
+      document.getElementById('chShare').onclick=function(){
+        MGN.shareLink(link,'اتحداك في ٥ أسئلة من ماتيجي نعرف ⚔️ أنا جبت '+score+'/٥، تقدر تكسبني؟')
+          .then(function(r){msg.textContent=r==='shared'?'اتفتحت المشاركة 📤':r==='copied'?'الرابط اتنسخ — الصقه لصاحبك 🔗':'انسخ الرابط من شريط العنوان';});
+      };
+      document.getElementById('chCopy').onclick=function(){
+        MGN.copyText(link).then(function(ok){msg.textContent=ok?'الرابط اتنسخ 🔗':'انسخ الرابط من شريط العنوان';});
+      };
+      document.getElementById('chNew').onclick=function(){
+        history.replaceState(null,'','/site/challenge.html');
+        sender=null;start(MGN.newSeed(),false);
+      };
+    }
+    render();
+  }
+  if(seed){
+    box.innerHTML='<p class="k">وصلك تحدي ⚔️</p><h2 class="t">صاحبك بيتحداك في نفس ٥ أسئلة</h2>'
+      +(sender!==null?'<p class="d">هو جاب <b>'+MGN.ar(sender)+'/٥</b> — تقدر تكسبه؟</p>':'<p class="d">العب وشوف نتيجتك.</p>')
+      +'<button class="btn" type="button" id="chGo">ابدأ التحدي ←</button>';
+    document.getElementById('chGo').onclick=function(){start(seed,true);};
+  }else{
+    box.innerHTML='<p class="k">جولة سريعة</p><h2 class="t">العب ٥ أسئلة وابعت نفسها لصاحبك</h2>'
+      +'<p class="d">الرابط اللي هيتولد بعد الجولة فيه نفس الأسئلة ونتيجتك — صاحبك يلعب ويتقارن بيك.</p>'
+      +'<button class="btn" type="button" id="chGo">ابدأ الجولة ←</button>';
+    document.getElementById('chGo').onclick=function(){start(MGN.newSeed(),false);};
+  }
+});
+</script>
+<script src="/site/install.js" defer data-app="ماتيجي نعرف"></script>
+<script src="/site/nav.js" defer></script>
+</body>
+</html>
