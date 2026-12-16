@@ -402,3 +402,38 @@ var d=(document.querySelector('meta[name="description"]')||{}).content||'مات�
 meta('property','og:url',u);meta('property','og:title',document.title);meta('property','og:description',d);meta('property','og:image','https://mategenaaraf.github.io/site/og.png');meta('name','twitter:card','summary_large_image');
 if(location.pathname!=='/site/'&&location.pathname!=='/site/index.html'&&!document.querySelector('.mgn-share')&&!document.querySelector('.share')){var b=document.createElement('button');b.className='mgn-share';b.type='button';b.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5.5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="18.5" r="2.6"/><path d="M8.4 10.8l7.2-4M8.4 13.2l7.2 4"/></svg>';b.setAttribute('aria-label','مشاركة هذه الصفحة');b.style.cssText='position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:56px;z-index:99991;background:#fffaf0;color:#065d69;border:1.5px solid #d9c48f;border-radius:50%;width:36px;height:36px;display:grid;place-items:center;padding:0;font-family:Cairo,system-ui,sans-serif;font-size:13px;font-weight:900;cursor:pointer;box-shadow:0 8px 20px rgba(4,63,73,.22)';
 b.onclick=function(){var data={title:document.title,text:d,url:u};if(navigator.share)navigator.share(data).catch(function(){});else if(navigator.clipboard){navigator.clipboard.writeText(u);b.title='اتنسخ الرابط';setTimeout(function(){b.title=''},1800)}};var hd=document.querySelector('.chead');if(hd){hd.classList.add('mgn-has-theme');hd.appendChild(b)}else document.body.appendChild(b)}}catch(e){}})();
+
+/* ===== مراجعة بصرية شاملة 16 ديسمبر: قصّ أفقي + تباين أيقونات ===== */
+(function(){
+  var css="html,body{overflow-x:clip!important;max-width:100%}"
+   +"*,*::before,*::after{box-sizing:border-box}"
+   +"img,svg,video,iframe,canvas{max-width:100%}"
+   +"table{display:block;max-width:100%;overflow-x:auto}"
+   +"input,select,textarea,button{max-width:100%}"
+   +"select{width:100%;text-overflow:ellipsis}"
+   +"p,li,td,th,h1,h2,h3,h4,span,a,div{overflow-wrap:break-word}"
+   +".wrap,.container,main,section,article{max-width:100%}"
+   +"[class*=drop],[class*=upload],[class*=dashed]{max-width:100%!important}"
+   +".mgn-unav a.on{color:#054A54}.mgn-unav svg{width:22px;height:22px}";
+  var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
+  function lum(c){var m=c.match(/[\d.]+/g);if(!m||m.length<3)return null;var a=m.slice(0,3).map(function(v){v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4)});return 0.2126*a[0]+0.7152*a[1]+0.0722*a[2]}
+  function fixIcons(){
+    document.querySelectorAll("svg").forEach(function(s){
+      var el=s.parentElement,bg=null;
+      for(var i=0;el&&i<4;i++,el=el.parentElement){
+        var b=getComputedStyle(el).backgroundColor;
+        if(b&&b!=="transparent"&&!/rgba\([^)]*,\s*0\)/.test(b)){bg=b;break}
+      }
+      if(!bg)return; var L=lum(bg); if(L===null)return;
+      var col=L>0.35?"#054A54":"#F7E7BE";
+      var holder=s.parentElement;
+      if(holder&&(holder.children.length===1||/ic|icon|tile|badge/i.test(holder.className||""))){
+        holder.style.setProperty("color",col,"important");
+      }
+      s.style.setProperty("color",col,"important");
+      s.querySelectorAll("[stroke]").forEach(function(n){var v=n.getAttribute("stroke");if(v&&v!=="none"&&v!=="currentColor")n.setAttribute("stroke",col)});
+    });
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fixIcons);else fixIcons();
+  setTimeout(fixIcons,600);setTimeout(fixIcons,1800);
+})();
