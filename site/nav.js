@@ -413,7 +413,7 @@ b.onclick=function(){var data={title:document.title,text:d,url:u};if(navigator.s
    +"select{width:100%;text-overflow:ellipsis}"
    +"p,li,td,th,h1,h2,h3,h4,span,a,div{overflow-wrap:break-word}"
    +".wrap,.container,main,section,article{max-width:100%}"
-   +"[class*=drop],[class*=upload],[class*=dashed]{max-width:100%!important}"
+   +"[class*=drop],[class*=upload],[class*=dashed]{max-width:100%!important}label.drop{display:block;width:100%}"
    +".mgn-unav a.on{color:#054A54}.mgn-unav svg{width:22px;height:22px}";
   var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
   function lum(c){var m=c.match(/[\d.]+/g);if(!m||m.length<3)return null;var a=m.slice(0,3).map(function(v){v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4)});return 0.2126*a[0]+0.7152*a[1]+0.0722*a[2]}
@@ -422,7 +422,7 @@ b.onclick=function(){var data={title:document.title,text:d,url:u};if(navigator.s
       var el=s.parentElement,bg=null;
       for(var i=0;el&&i<4;i++,el=el.parentElement){
         var b=getComputedStyle(el).backgroundColor;
-        if(b&&b!=="transparent"&&!/rgba\([^)]*,\s*0\)/.test(b)){bg=b;break}
+        var am=b.match(/rgba\([^)]*,\s*([\d.]+)\)/);if(b&&b!=="transparent"&&(!am||parseFloat(am[1])>=0.5)){bg=b;break}
       }
       if(!bg)return; var L=lum(bg); if(L===null)return;
       var col=L>0.35?"#054A54":"#F7E7BE";
