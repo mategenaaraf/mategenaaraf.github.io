@@ -1,10 +1,10 @@
 /* ماتيجي نعرف — Service Worker واحد لجذر النطاق (scope: /)
    أساسي تلقائي + حزم اختيارية من /site/offline.html (mgn-pack-*)
    الفيديو/الصوت يحتاج إنترنت. */
-const CACHE='mgn-v54';
-const RUNTIME='mgn-runtime-v53';
+const CACHE='mgn-v55';
+const RUNTIME='mgn-runtime-v54';
 const OFFLINE='/offline.html';
-const SHELL=[OFFLINE,'/site/offline.html','/site/offline.js','/site/index.html','/site/today.html','/site/today.js','/site/nav.js','/site/install.js','/site/pwa.js','/site/continue-bar.js','/site/journey-progress.js','/site/daily.js','/site/daily-data.js','/site/counts-data.js','/site/ep-data.js','/site/theme.css','/site/theme.js','/site/premium.css','/site/premium-sections.css','/site/premium.js','/site/manifest.webmanifest','/site/icons/icon-192.png','/site/icons/icon-512.png','/site/icons/icon.svg','/site/icons/icon-maskable.svg','/site/icons/favicon.svg','/site/icons/sila-192.png','/site/icons/sila-512.png',
+const SHELL=[OFFLINE,'/','/site/','/site/offline.html','/site/offline.js','/site/index.html','/site/today.html','/site/today.js','/site/nav.js','/site/install.js','/site/pwa.js','/site/continue-bar.js','/site/journey-progress.js','/site/daily.js','/site/daily-data.js','/site/counts-data.js','/site/ep-data.js','/site/theme.css','/site/theme.js','/site/premium.css','/site/premium-sections.css','/site/premium.js','/site/manifest.webmanifest','/site/icons/icon-192.png','/site/icons/icon-512.png','/site/icons/icon-maskable-192.png','/site/icons/icon-maskable-512.png','/site/icons/icon.svg','/site/icons/icon-maskable.svg','/site/icons/favicon.svg','/site/icons/sila-192.png','/site/icons/sila-512.png',
 '/site/cards/quran.html','/site/cards/study.html','/site/cards/games.html','/site/cards/tools.html','/site/cards/episodes.html','/site/cards/stories.html','/site/cards/books.html',
 '/site/quran.html','/site/adhkar.html','/site/prayer.html','/site/worship.html','/site/search.html','/site/episodes.html',
 '/mozakra-belaaba/index.html','/mozakra-belaaba/azhar-prep/index.html','/mozakra-belaaba/azhar/index.html','/azhari-saghir/index.html',
@@ -26,7 +26,7 @@ self.addEventListener('fetch',e=>{
  if(url.origin!==self.location.origin&&!CDN.test(url.hostname))return;
  if(req.mode==='navigate'){
   e.respondWith((async()=>{try{const res=await Promise.race([fetch(req),timeout(NAV_TIMEOUT).then(()=>{throw new Error('timeout');})]);if(res&&res.ok)cachePut(req,res);return res;}
-  catch(_){const hit=await caches.match(req,{ignoreSearch:true});if(hit)return hit;const off=await caches.match(OFFLINE);if(off)return off;return new Response('غير متصل — الفيديو والصوت يحتاجان إنترنت، وحمّل الحزم من صفحة التحميل دون إنترنت وأنت متصل.',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}});}})());return;}
+  catch(_){const hit=await caches.match(req,{ignoreSearch:true});if(hit)return hit;if(url.pathname==='/'||url.pathname==='/site/'||url.pathname==='/site/index.html'){const home=await caches.match('/site/index.html')||await caches.match('/site/');if(home)return home;}const off=await caches.match(OFFLINE);if(off)return off;return new Response('غير متصل — الفيديو والصوت يحتاجان إنترنت، وحمّل الحزم من صفحة التحميل دون إنترنت وأنت متصل.',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}});}})());return;}
  if(!/\.(css|js|png|jpg|jpeg|svg|webp|ico|woff2?|webmanifest|json|xml)$/.test(url.pathname)&&url.origin===self.location.origin)return;
  if(/\.(css|js)$/.test(url.pathname)&&url.origin===self.location.origin){
   e.respondWith((async()=>{try{const res=await Promise.race([fetch(req),timeout(2500).then(()=>{throw new Error('timeout');})]);if(res&&res.ok)cachePut(req,res);return res;}
