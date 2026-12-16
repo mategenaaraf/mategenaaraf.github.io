@@ -207,5 +207,5 @@ function run(){var t=document.getElementById('txt').value;found=check(t);
 function applyOne(i){var ta=document.getElementById('txt'),f=found[i],t=ta.value;ta.value=t.slice(0,f.start)+f.right+t.slice(f.end);run()}
 function fixCertain(){var ta=document.getElementById('txt'),t=ta.value,f=check(t).filter(function(x){return x.certain}),o='',p=0;f.forEach(function(x){o+=t.slice(p,x.start)+x.right;p=x.end});ta.value=o+t.slice(p);run()}
 </script>
-</body>
+<script src="/site/nav.js" defer></script></body>
 </html>
