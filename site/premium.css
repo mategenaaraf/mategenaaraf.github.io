@@ -172,3 +172,16 @@ main{margin-top:14px!important}
 .list .row .ic svg,.tile .ic svg{width:38px!important;height:38px!important;stroke:currentColor!important;overflow:visible!important}
 .list .row small{display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical;overflow:hidden}
 @media(max-width:380px){.list .row{padding:13px 8px 10px!important}.list .row .ic{width:56px!important;height:56px!important}.list .row .ic svg{width:34px!important;height:34px!important}}
+
+/* 16 ديسمبر: تباين الأيقونات والخطوط — أيقونة ذهبية فاتحة على بلاطة داكنة دائمًا،
+   بأولوية أعلى من أي تعريف داخل الصفحات، ووصف أغمق، وشريط سفلي أوضح */
+body .tile .ic,body .list .row .ic{color:#ffd95e!important}
+body .tile .ic svg,body .list .row .ic svg{stroke:#ffd95e!important;stroke-width:2.2!important}
+html:not([data-theme="dark"]) body .tile p,
+html:not([data-theme="dark"]) body .list .row small{color:#42594f!important}
+html:not([data-theme="dark"]) body .pm-welcome b{color:#8a6414!important}
+body .pm-nav a{color:#42594f!important;font-size:12.5px!important;font-weight:700!important}
+body .pm-nav a .pm-ic{font-size:24px!important}
+body .pm-nav a.pm-on{color:#065d69!important}
+html[data-theme="dark"] body .pm-nav a{color:#cfe0d9!important}
+html[data-theme="dark"] body .pm-nav a.pm-on{color:#ffd95e!important}

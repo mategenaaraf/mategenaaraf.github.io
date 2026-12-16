@@ -183,3 +183,15 @@ html:not([data-theme="dark"]) .srch{
 .list .row b{display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .list .row small{-webkit-line-clamp:2!important}
 @media(max-width:380px){.list .row{padding:13px 8px 10px!important}.list .row .ic{width:56px!important;height:56px!important;flex-basis:56px!important}.list .row .ic svg{width:34px!important;height:34px!important}}
+
+/* 16 ديسمبر: إصلاح تباين الأيقونات — السبب كان تعريفًا داخل صفحة الأدوات
+   يلوّن الأيقونة بالأخضر الغامق بينما خلفيات nth-child الداكنة تكسب،
+   فتظهر الأيقونة غامقة على غامق. القواعد التالية بأولوية أعلى صراحةً. */
+body .list .row .ic{color:#ffd95e!important}
+body .list .row .ic svg{stroke:#ffd95e!important;stroke-width:2.2!important;width:38px!important;height:38px!important}
+@media(max-width:480px){body .list .row .ic{width:66px!important;height:66px!important}body .list .row .ic svg{width:36px!important;height:36px!important}}
+@media(max-width:360px){body .list .row .ic{width:58px!important;height:58px!important}body .list .row .ic svg{width:32px!important;height:32px!important}}
+/* وصف البطاقات: أغمق ليُقرأ بوضوح على الكريمي */
+html:not([data-theme="dark"]) body .list .row small,
+html:not([data-theme="dark"]) body .row small,
+html:not([data-theme="dark"]) body .stx small{color:#46584f!important;font-size:12.5px!important;line-height:1.65!important}
