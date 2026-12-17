@@ -4,7 +4,7 @@ var KEY='mgn-theme-v7';
 function cur(){try{var t=localStorage.getItem(KEY);return (t==='ivory'||t==='bronze')?t:'emerald'}catch(e){return 'emerald'}}
 function apply(t){document.documentElement.setAttribute('data-mgn-theme',t);try{localStorage.setItem(KEY,t)}catch(e){}}
 apply(cur());
-if(!document.querySelector('link[href*="v7.css"]')){var l=document.createElement('link');l.rel='stylesheet';l.href='/site/v7.css';document.head.appendChild(l)}
+if(!document.querySelector('link[href*="v7.css"]')){var l=document.createElement('link');l.rel='stylesheet';l.href='/site/v7.css?v=2';document.head.appendChild(l)}
 /* تحميل مسبق عند اللمس لتنقل لحظي */
 var pref={};
 document.addEventListener('pointerdown',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;try{var u=new URL(a.href,location.href);if(u.origin!==location.origin||pref[u.pathname])return;pref[u.pathname]=1;var r=document.createElement('link');r.rel='prefetch';r.href=u.pathname;document.head.appendChild(r)}catch(_){}},{passive:true});
@@ -52,6 +52,20 @@ function home(){
   if(tiles&&tiles.parentNode)tiles.parentNode.insertBefore(bento,tiles);
  };document.head.appendChild(s);
 }
+function prayer(){
+ var pr=document.querySelector('.prayer'),ims=/imsakiya/.test(location.pathname);
+ if(!pr&&!ims)return;
+ var s=document.createElement('script');s.src='/site/v7-img.js';s.onload=function(){
+  var I=window.MGN_V7_IMG||{};if(!I.mosque)return;
+  if(pr&&!pr.querySelector('.v7-pbg')){pr.classList.add('has-bg');
+   pr.insertAdjacentHTML('afterbegin','<img class="v7-pbg" alt="" src="'+I.mosque+'"><div class="v7-pshade"></div>');}
+  if(ims&&!document.querySelector('.v7-prayer-hero')){
+   var hd=document.querySelector('header');if(!hd)return;
+   var d=document.createElement('section');d.className='v7-prayer-hero';d.setAttribute('aria-label','مواقيت الصلاة');
+   d.innerHTML='<img alt="" src="'+I.mosque+'"><div class="shade"></div><div class="in"><h2>مواقيت الصلاة</h2><p>الفجر والمغرب والعشاء لكل يوم · القاهرة والجيزة</p></div>';
+   hd.parentNode.insertBefore(d,hd.nextSibling);}
+ };document.head.appendChild(s);
+}
 function mount(){
  var ov=picker();
  var b=document.createElement('button');b.id='v7ThemeBtn';b.type='button';b.textContent='◐';
@@ -61,7 +75,7 @@ function mount(){
  if(hero){b.style.cssText='position:absolute;top:-42px;left:132px';hero.appendChild(b)}
  else if(chead){b.style.cssText='position:absolute;top:12px;left:144px';chead.appendChild(b)}
  else{b.style.cssText='position:fixed;bottom:calc(96px + env(safe-area-inset-bottom,0px));inset-inline-end:14px;z-index:99991;width:44px;height:44px';document.body.appendChild(b)}
- home();
+ home();prayer();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
 })();
