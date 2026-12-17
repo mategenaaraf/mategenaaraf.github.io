@@ -452,7 +452,7 @@ b.onclick=function(){var data={title:document.title,text:d,url:u};if(navigator.s
       if(!bg)return; var L=lum(bg); if(L===null)return;
       var col=L>0.35?"#054A54":"#F7E7BE";
       var holder=s.parentElement;
-      if(holder&&(holder.children.length===1||/ic|icon|tile|badge/i.test(holder.className||""))){
+      if(holder&&((holder.children.length===1&&!(holder.textContent||"").trim())||/ic|icon|tile|badge/i.test(holder.className||""))){
         holder.style.setProperty("color",col,"important");
       }
       s.style.setProperty("color",col,"important");
