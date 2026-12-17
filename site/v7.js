@@ -4,7 +4,7 @@ var KEY='mgn-theme-v7';
 function cur(){try{var t=localStorage.getItem(KEY);return (t==='ivory'||t==='bronze')?t:'emerald'}catch(e){return 'emerald'}}
 function apply(t){document.documentElement.setAttribute('data-mgn-theme',t);try{localStorage.setItem(KEY,t)}catch(e){}}
 apply(cur());
-if(!document.querySelector('link[href*="v7.css"]')){var l=document.createElement('link');l.rel='stylesheet';l.href='/site/v7.css?v=2';document.head.appendChild(l)}
+if(!document.querySelector('link[href*="v7.css"]')){var l=document.createElement('link');l.rel='stylesheet';l.href='/site/v7.css?v=3';document.head.appendChild(l)}
 /* تحميل مسبق عند اللمس لتنقل لحظي */
 var pref={};
 document.addEventListener('pointerdown',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;try{var u=new URL(a.href,location.href);if(u.origin!==location.origin||pref[u.pathname])return;pref[u.pathname]=1;var r=document.createElement('link');r.rel='prefetch';r.href=u.pathname;document.head.appendChild(r)}catch(_){}},{passive:true});
@@ -66,6 +66,21 @@ function prayer(){
    hd.parentNode.insertBefore(d,hd.nextSibling);}
  };document.head.appendChild(s);
 }
+
+function section(){
+ var path=location.pathname;
+ var map=[[/tools|tool\//,'tools'],[/episode/,'episodes'],[/stories|story|hikaya/,'stories'],[/study|school|azhar|madrasa|dhakir/,'study'],[/games|game/,'games'],[/quran|adhkar|mushaf|hadith/,'mushaf'],[/imsakiya|prayer|salah/,'mosque']];
+ var key=null;for(var i=0;i<map.length;i++){if(map[i][0].test(path)){key=map[i][1];break}}
+ if(!key)return;
+ var s=document.createElement('script');s.src='/site/v7-img.js';s.onload=function(){
+  var I=window.MGN_V7_IMG||{};var img=I[key];if(!img)return;
+  document.body.classList.add('v8-img');
+  document.body.style.setProperty('--v8-img','url("'+img+'")');
+  var hd=document.querySelector('.chead');
+  if(hd&&!hd.querySelector('.v8-hbg')){hd.classList.add('v8-hero');
+   hd.insertAdjacentHTML('afterbegin','<img class="v8-hbg" alt="" loading="eager" src="'+img+'"><div class="v8-hshade"></div>');}
+ };document.head.appendChild(s);
+}
 function mount(){
  var ov=picker();
  var b=document.createElement('button');b.id='v7ThemeBtn';b.type='button';b.textContent='◐';
@@ -75,7 +90,7 @@ function mount(){
  if(hero){b.style.cssText='position:absolute;top:-42px;left:132px';hero.appendChild(b)}
  else if(chead){b.style.cssText='position:absolute;top:12px;left:144px';chead.appendChild(b)}
  else{b.style.cssText='position:fixed;bottom:calc(96px + env(safe-area-inset-bottom,0px));inset-inline-end:14px;z-index:99991;width:44px;height:44px';document.body.appendChild(b)}
- home();prayer();
+ home();prayer();section();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
 })();
