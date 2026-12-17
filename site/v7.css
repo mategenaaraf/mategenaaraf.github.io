@@ -126,3 +126,32 @@ td{color:var(--v7-ink);border-bottom-color:var(--line)!important}
 .v7-prayer-hero h2{margin:0;font-size:22px;text-shadow:0 2px 12px rgba(0,0,0,.6)}
 .v7-prayer-hero p{margin:2px 0 0;font-size:12.5px}
 @media (prefers-reduced-motion:reduce){.row{transition:none}.row:active{transform:none}}
+
+/* v8 (17 ديسمبر 22:50): كروت الصفحات بصور حية بنفس الثيمات + خطوط ظاهرة لا تتعارض.
+   هيرو القسم صورة واقعية بغطاء داكن متدرج (نص أبيض تباينه ≥4.5 حتى فوق أفتح صورة)،
+   وكروت المحتوى صورة القسم تحت زجاج الثيم بدرجة 88% فالنص بلون الثيم يفضل مقروءًا. */
+:root{--v8-tint:rgba(255,253,244,.88)}
+html[data-mgn-theme="ivory"]{--v8-tint:rgba(255,255,250,.88)}
+html[data-mgn-theme="bronze"]{--v8-tint:rgba(18,26,50,.88)}
+html[data-theme="dark"]{--v8-tint:rgba(8,38,30,.88)}
+html[data-mgn-theme="bronze"][data-theme="dark"]{--v8-tint:rgba(14,20,42,.9)}
+body.v8-img .card,body.v8-img .td-card,body.v8-img .stagecard,body.v8-img .stcard,body.v8-img .epcard,body.v8-img .mcard,body.v8-img .panel,body.v8-img .box,body.v8-img .qcard,body.v8-img .seccard,body.v8-img .hcard,body.v8-img .gamecard,body.v8-img .book-card,body.v8-img .pa-card,body.v8-img .charcard,body.v8-img .list,body.v8-img .vid,body.v8-img .mbd,body.v8-img .note,body.v8-img details,body.v8-img .today-entry,body.v8-img .row{
+ background:linear-gradient(var(--v8-tint),var(--v8-tint)),var(--v8-img) center/cover no-repeat!important}
+body.v8-img .card p,body.v8-img .card small,body.v8-img .row small,body.v8-img .row p,body.v8-img .td-card p,body.v8-img .note{color:var(--v7-mut)}
+/* هيرو القسم بصورة حية */
+.chead.v8-hero{isolation:isolate;border-radius:0 0 28px 28px}
+.chead .v8-hbg{position:absolute!important;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.chead .v8-hshade{position:absolute!important;inset:0;z-index:0;background:linear-gradient(180deg,rgba(3,18,12,.72),rgba(3,18,12,.68) 45%,rgba(3,18,12,.9))}
+html[data-mgn-theme="ivory"] .chead .v8-hshade{background:linear-gradient(180deg,rgba(30,36,18,.74),rgba(30,36,18,.7) 45%,rgba(24,30,14,.9))}
+html[data-mgn-theme="bronze"] .chead .v8-hshade{background:linear-gradient(180deg,rgba(8,12,28,.74),rgba(8,12,28,.68) 45%,rgba(6,9,22,.9))}
+.chead.v8-hero>*:not(.v8-hbg):not(.v8-hshade){position:relative;z-index:1}
+.chead.v8-hero h1,.chead.v8-hero .ttl{color:#fff8e7!important;text-shadow:0 2px 14px rgba(0,0,0,.75)}
+.chead.v8-hero p{color:#fff3d6!important;text-shadow:0 1px 10px rgba(0,0,0,.8)}
+.chead.v8-hero .ic{background:rgba(8,22,16,.45)!important;backdrop-filter:blur(10px);border:1px solid rgba(255,233,176,.65);color:#ffe9b0!important}
+.chead.v8-hero .cnt{background:linear-gradient(145deg,#f2c14e,#c9962e)!important;color:#2e2000!important;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.chead.v8-hero:before{display:none}
+
+body.v8-img{--v7-mut:#3f554c}
+html[data-mgn-theme="ivory"] body.v8-img{--v7-mut:#514c36}
+html[data-mgn-theme="bronze"] body.v8-img,html[data-theme="dark"] body.v8-img{--v7-mut:#c4b294}
+html[data-theme="dark"] body.v8-img{--v7-mut:#b7d0c4}

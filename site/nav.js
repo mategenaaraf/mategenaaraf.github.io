@@ -28,7 +28,7 @@
       document.head.appendChild(tj);
     }
     if (!document.querySelector('script[src*="v7.js"]')) {
-      var v7 = document.createElement("script"); v7.src = "/site/v7.js?v=2"; v7.defer = true;
+      var v7 = document.createElement("script"); v7.src = "/site/v7.js?v=3"; v7.defer = true;
       document.head.appendChild(v7);
     }
   } catch (e) {}
