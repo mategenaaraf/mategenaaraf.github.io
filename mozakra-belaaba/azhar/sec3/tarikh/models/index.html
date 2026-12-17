@@ -262,7 +262,7 @@ function startMixed(){
   while (picked.length < want && rest.length) picked.push(rest.pop());
   mixed = true;
   qs = shuffle(picked).slice(0, want);
-  N = qs.length; idx = 0; score = 0; log = [];
+  N = qs.length; NMC = qs.filter(x => !x.essay).length; idx = 0; score = 0; log = [];
   $('result').classList.add('hide'); $('quiz').classList.remove('hide');
   buildTabs(); renderQuestion();
   try { $('quiz').scrollIntoView({block:'start'}); } catch(e){}
