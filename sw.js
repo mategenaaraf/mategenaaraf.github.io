@@ -1,7 +1,7 @@
 /* ماتيجي نعرف — Service Worker واحد لجذر النطاق (scope: /)
    أساسي تلقائي + حزم اختيارية من /site/offline.html (mgn-pack-*)
    الفيديو/الصوت يحتاج إنترنت. */
-const CACHE='mgn-v61';
+const CACHE='mgn-v62';
 const RUNTIME='mgn-runtime-v55';
 const OFFLINE='/offline.html';
 const SHELL=[OFFLINE,'/','/site/','/site/offline.html','/site/offline.js','/site/index.html','/site/today.html','/site/today.js','/site/nav.js','/site/install.js','/site/pwa.js','/site/continue-bar.js','/site/journey-progress.js','/site/daily.js','/site/daily-data.js','/site/counts-data.js','/site/ep-data.js','/site/theme.css','/site/theme.js','/site/premium.css','/site/premium-sections.css','/site/premium.js','/site/manifest.webmanifest','/site/icons/icon-192.png','/site/icons/icon-512.png','/site/icons/icon-maskable-192.png','/site/icons/icon-maskable-512.png','/site/icons/icon.svg','/site/icons/icon-maskable.svg','/site/icons/favicon.svg','/site/icons/sila-192.png','/site/icons/sila-512.png',

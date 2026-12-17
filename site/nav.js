@@ -4,6 +4,31 @@
    لإضافة صفحة جديدة: سطر واحد في P تحت. لا شيء غير كده. */
 (function () {
   if (window.__mgn) return; window.__mgn = 1;
+  /* تناسق عام: زر تثبيت + canonical + وصف لكل صفحة (مراجعة 17 ديسمبر) */
+  try {
+    if (!document.querySelector('link[rel="canonical"]')) {
+      var cn = document.createElement("link"); cn.rel = "canonical";
+      cn.href = location.origin + location.pathname; document.head.appendChild(cn);
+    }
+    if (!document.querySelector('meta[name="description"]')) {
+      var md = document.createElement("meta"); md.name = "description";
+      md.content = (document.title || "ماتيجي نعرف") + " — ماتيجي نعرف: تعليم مجاني مبسط بمصادر موثقة.";
+      document.head.appendChild(md);
+    }
+    if (!document.querySelector('script[src*="install.js"]')) {
+      var is = document.createElement("script"); is.src = "/site/install.js"; is.defer = true;
+      document.head.appendChild(is);
+    }
+    if (!document.querySelector('link[href*="theme.css"]')) {
+      var tc = document.createElement("link"); tc.rel = "stylesheet"; tc.href = "/site/theme.css";
+      document.head.appendChild(tc);
+    }
+    if (!document.querySelector('script[src*="theme.js"]')) {
+      var tj = document.createElement("script"); tj.src = "/site/theme.js"; tj.defer = true;
+      document.head.appendChild(tj);
+    }
+  } catch (e) {}
+  try{var fx=document.createElement("style");fx.textContent=".mgn-unav a.on,.mgn-unav a.on *{color:#fdf6e0!important}.mgn-toast,.toast{pointer-events:none!important}";document.head.appendChild(fx);}catch(e){}
   var SO = document.documentElement.getAttribute("data-mgn") === "search";
   var G = [["quran","قرآن وعبادات"],["study","ذاكر وراجع"],["games","ألعاب"],["tools","أدوات مجانية"],["stories","قصص وحكايات"],["books","كتب مقروءة ومسموعة"],["episodes","حلقات تبسيط الفتاوى"]];
   var P = [
@@ -16,7 +41,7 @@
 ["/site/horuf.html","study","الحروف مع الحركات — اسمع وكرر واختبر نفسك","الحروف العربية مع الفتحة والكسرة والضمة للأطفال: اسمع وكرر واختبر نفسك، مجانًا وبدون تسجيل"],
 ["/site/imsakiya.html","quran","إمساكية رجب وشعبان ورمضان 1448 (2026-2027) مجانًا","إمساكية رجب وشعبان ورمضان 1448 هـ مجانية: مواقيت الفجر والمغرب والعشاء لكل يوم بتوقيت القا"],
 ["/site/juz.html","quran","تحفيظ جزء عم للأطفال بالتكرار","تحفيظ جزء عم سورة سورة بالاستماع والتكرار بصوت الحصري المعلّم، مناسب للأطفال."],
-["/site/kalimat.html","books","كلمات القرآن","تعريف بكتاب كلمات القرآن تفسير وبيان للشيخ حسنين مخلوف، مع مقتطف قصير من مقدمته ورابط النا"],
+["/site/kalimat.html","books","كلمات القرآن","تعريف بكتاب كلمات القرآن تفسير وبيان للشيخ حسنين محمد مخلوف، مع مقتطف قصير من مقدمته ورابط النا"],
 ["/site/khatma.html","quran","ورد ختمة القرآن اليومي","اختر ختمة القرآن في كام يوم، ويحسب لك الورد اليومي ويفتحه في المصحف، مجانًا وبدون إعلانات."],
 ["/site/listen.html","books","اسمع كتابك — ماتيجي نعرف","كلاسيكيات الأدب العربي صوتًا… مجانًا. البخلاء للجاحظ وكليلة ودمنة، بثلاث أصوات والقراءة بت"],
 ["/site/minhaj.html","books","مختصر منهاج القاصدين","مختصر منهاج القاصدين لنجم الدين ابن قدامة المقدسي: النص كاملا على الفصول مع بحث."],
