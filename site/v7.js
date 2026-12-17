@@ -4,7 +4,7 @@ var KEY='mgn-theme-v7';
 function cur(){try{var t=localStorage.getItem(KEY);return (t==='ivory'||t==='bronze')?t:'emerald'}catch(e){return 'emerald'}}
 function apply(t){document.documentElement.setAttribute('data-mgn-theme',t);try{localStorage.setItem(KEY,t)}catch(e){}}
 apply(cur());
-if(!document.querySelector('link[href*="v7.css"]')){var l=document.createElement('link');l.rel='stylesheet';l.href='/site/v7.css?v=3';document.head.appendChild(l)}
+if(!document.querySelector('link[href*="v7.css"]')){var l=document.createElement('link');l.rel='stylesheet';l.href='/site/v7.css?v=4';document.head.appendChild(l)}
 /* تحميل مسبق عند اللمس لتنقل لحظي */
 var pref={};
 document.addEventListener('pointerdown',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;try{var u=new URL(a.href,location.href);if(u.origin!==location.origin||pref[u.pathname])return;pref[u.pathname]=1;var r=document.createElement('link');r.rel='prefetch';r.href=u.pathname;document.head.appendChild(r)}catch(_){}},{passive:true});
@@ -22,6 +22,7 @@ function picker(){
  render();ov.addEventListener('click',function(e){if(e.target===ov)ov.classList.remove('open')});
  document.body.appendChild(ov);return ov;
 }
+function loadImg(keys,cb){window.MGN_V7_IMG=window.MGN_V7_IMG||{};var left=keys.filter(function(k){return !window.MGN_V7_IMG[k]});if(!left.length)return cb(window.MGN_V7_IMG);var done=0;left.forEach(function(k){var s=document.createElement('script');s.src='/site/v7-img-'+k+'.js';s.onload=s.onerror=function(){if(++done===left.length)cb(window.MGN_V7_IMG)};document.head.appendChild(s)})}
 function streak(){
  try{var k='mgn-streak-v1',today=new Date();today.setHours(0,0,0,0);
  var s=JSON.parse(localStorage.getItem(k)||'{"d":0,"n":0}');var day=today.getTime(),diff=Math.round((day-s.d)/864e5);
@@ -31,8 +32,7 @@ function home(){
  if(!/^\/(site\/?(index\.html)?)?$/.test(location.pathname))return;
  if(document.querySelector('.v7-stations'))return;
  var main=document.querySelector('main');if(!main)return;
- var s=document.createElement('script');s.src='/site/v7-img.js';s.onload=function(){
-  var I=window.MGN_V7_IMG||{};var h=new Date().getHours();
+ loadImg(['mosque','lantern','kaaba','mushaf'],function(I){var h=new Date().getHours();
   var stops=[[7,'٧ ص','آية اليوم'],[9,'٩ ص','كلمة من القرآن'],[16,'٤ ع','غلطة بنعملها'],[20,'٨ م','حديث اليوم']];
   var next=stops.find(function(x){return h<x[0]})||stops[0];
   var sec=document.createElement('section');sec.className='v7-stations';sec.setAttribute('aria-label','محطات النهارده');
@@ -50,13 +50,12 @@ function home(){
    bc(I.mosque,'rnd','cards/games.html','الألعاب','ألعاب للعائلة');
   var tiles=document.querySelector('.tiles');
   if(tiles&&tiles.parentNode)tiles.parentNode.insertBefore(bento,tiles);
- };document.head.appendChild(s);
+ });
 }
 function prayer(){
  var pr=document.querySelector('.prayer'),ims=/imsakiya/.test(location.pathname);
  if(!pr&&!ims)return;
- var s=document.createElement('script');s.src='/site/v7-img.js';s.onload=function(){
-  var I=window.MGN_V7_IMG||{};if(!I.mosque)return;
+ loadImg(['mosque'],function(I){if(!I.mosque)return;
   if(pr&&!pr.querySelector('.v7-pbg')){pr.classList.add('has-bg');
    pr.insertAdjacentHTML('afterbegin','<img class="v7-pbg" alt="" src="'+I.mosque+'"><div class="v7-pshade"></div>');}
   if(ims&&!document.querySelector('.v7-prayer-hero')){
@@ -64,7 +63,7 @@ function prayer(){
    var d=document.createElement('section');d.className='v7-prayer-hero';d.setAttribute('aria-label','مواقيت الصلاة');
    d.innerHTML='<img alt="" src="'+I.mosque+'"><div class="shade"></div><div class="in"><h2>مواقيت الصلاة</h2><p>الفجر والمغرب والعشاء لكل يوم · القاهرة والجيزة</p></div>';
    hd.parentNode.insertBefore(d,hd.nextSibling);}
- };document.head.appendChild(s);
+ });
 }
 
 function section(){
@@ -72,14 +71,13 @@ function section(){
  var map=[[/tools|tool\//,'tools'],[/episode/,'episodes'],[/stories|story|hikaya/,'stories'],[/study|school|azhar|madrasa|dhakir/,'study'],[/games|game/,'games'],[/quran|adhkar|mushaf|hadith/,'mushaf'],[/imsakiya|prayer|salah/,'mosque']];
  var key=null;for(var i=0;i<map.length;i++){if(map[i][0].test(path)){key=map[i][1];break}}
  if(!key)return;
- var s=document.createElement('script');s.src='/site/v7-img.js';s.onload=function(){
-  var I=window.MGN_V7_IMG||{};var img=I[key];if(!img)return;
+ loadImg([key],function(I){var img=I[key];if(!img)return;
   document.body.classList.add('v8-img');
   document.body.style.setProperty('--v8-img','url("'+img+'")');
   var hd=document.querySelector('.chead');
   if(hd&&!hd.querySelector('.v8-hbg')){hd.classList.add('v8-hero');
    hd.insertAdjacentHTML('afterbegin','<img class="v8-hbg" alt="" loading="eager" src="'+img+'"><div class="v8-hshade"></div>');}
- };document.head.appendChild(s);
+ });
 }
 function mount(){
  var ov=picker();
