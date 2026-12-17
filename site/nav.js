@@ -27,6 +27,10 @@
       var tj = document.createElement("script"); tj.src = "/site/theme.js"; tj.defer = true;
       document.head.appendChild(tj);
     }
+    if (!document.querySelector('script[src*="v7.js"]')) {
+      var v7 = document.createElement("script"); v7.src = "/site/v7.js"; v7.defer = true;
+      document.head.appendChild(v7);
+    }
   } catch (e) {}
   try{var fx=document.createElement("style");fx.textContent=".mgn-unav a.on,.mgn-unav a.on *{color:#fdf6e0!important}.mgn-toast,.toast{pointer-events:none!important}";document.head.appendChild(fx);}catch(e){}
   var SO = document.documentElement.getAttribute("data-mgn") === "search";
