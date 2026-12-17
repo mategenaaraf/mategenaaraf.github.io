@@ -1,0 +1,39 @@
+/*!
+ * page-return.css — «ارجع للصفحة» | ستايل الزرار والعارض
+ * مفيش أي اعتماد على متغيرات الصفحة، ومفيش تعارض مع .pg (الشارة النصية).
+ */
+
+/* ---------- الزرار اللي بيحل مكان شارة «صفحة N» ---------- */
+button.pg-btn{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(180deg,#fcd34d,#fbbf24);color:#3b2a00;border:0;border-radius:999px;padding:8px 14px;font:inherit;font-size:.9rem;font-weight:800;line-height:1.4;cursor:pointer;box-shadow:0 3px 0 #b45309;min-height:40px;margin:2px 0 8px;text-align:right}
+button.pg-btn::before{content:"↩";font-size:1.05rem;line-height:1;font-weight:800}
+button.pg-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #b45309}
+button.pg-btn:focus-visible{outline:3px solid #065f46;outline-offset:2px}
+
+/* ---------- العارض ---------- */
+.pv{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;background:#02120c;color:#fff;font-family:inherit}
+.pv[hidden]{display:none}
+.pv-bar{display:flex;align-items:center;gap:10px;padding:10px 12px;padding-top:max(10px,env(safe-area-inset-top));background:#064e3b;border-bottom:2px solid #0b7a5a}
+.pv-title{margin:0;flex:1;font-size:.92rem;font-weight:800;color:#fde68a;line-height:1.6}
+.pv-x{font:inherit;font-weight:800;font-size:.95rem;background:#fbbf24;color:#3b2a00;border:0;border-radius:12px;padding:0 16px;min-height:44px;cursor:pointer;box-shadow:0 3px 0 #b45309;flex:none}
+.pv-x:active{transform:translateY(2px);box-shadow:0 1px 0 #b45309}
+.pv-x:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.pv-stage{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none;background:#02120c;cursor:grab}
+.pv-stage.grabbing{cursor:grabbing}
+.pv-img{display:block;max-width:100%;max-height:100%;transform-origin:center center;will-change:transform;background:#fff;user-select:none;-webkit-user-drag:none;box-shadow:0 8px 30px #000a}
+.pv-img[hidden]{display:none}
+.pv-msg{margin:0;padding:24px 18px;text-align:center;font-weight:800;color:#fde68a;line-height:1.9}
+.pv-tools{display:flex;gap:10px;justify-content:center;align-items:center;padding:10px 12px;background:#064e3b;border-top:2px solid #0b7a5a}
+.pv-tools button{font:inherit;font-weight:800;font-size:1.15rem;color:#fff;background:#ffffff1f;border:2px solid #ffffff44;border-radius:12px;min-width:52px;min-height:44px;cursor:pointer}
+.pv-tools button:active{background:#ffffff33}
+.pv-tools button:focus-visible{outline:3px solid #fbbf24;outline-offset:2px}
+.pv-tools #pvReset{font-size:.95rem;min-width:74px}
+.pv-hint{margin:0;padding:0 12px 10px;background:#064e3b;padding-bottom:max(10px,env(safe-area-inset-bottom));color:#a7f3d0;font-size:.75rem;text-align:center;line-height:1.7}
+
+@media (max-width:420px){
+  button.pg-btn{font-size:.85rem;padding:8px 12px}
+  .pv-title{font-size:.85rem}
+}
+@media (min-width:760px){
+  .pv-title{font-size:1.05rem}
+  .pv-tools button{min-width:60px;min-height:48px}
+}
