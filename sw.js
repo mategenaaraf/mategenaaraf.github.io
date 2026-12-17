@@ -1,10 +1,10 @@
 /* ماتيجي نعرف — Service Worker واحد لجذر النطاق (scope: /)
    أساسي تلقائي + حزم اختيارية من /site/offline.html (mgn-pack-*)
    الفيديو/الصوت يحتاج إنترنت. */
-const CACHE='mgn-v62';
+const CACHE='mgn-v63';
 const RUNTIME='mgn-runtime-v55';
 const OFFLINE='/offline.html';
-const SHELL=[OFFLINE,'/','/site/','/site/offline.html','/site/offline.js','/site/index.html','/site/today.html','/site/today.js','/site/nav.js','/site/install.js','/site/pwa.js','/site/continue-bar.js','/site/journey-progress.js','/site/daily.js','/site/daily-data.js','/site/counts-data.js','/site/ep-data.js','/site/theme.css','/site/theme.js','/site/premium.css','/site/premium-sections.css','/site/premium.js','/site/manifest.webmanifest','/site/icons/icon-192.png','/site/icons/icon-512.png','/site/icons/icon-maskable-192.png','/site/icons/icon-maskable-512.png','/site/icons/icon.svg','/site/icons/icon-maskable.svg','/site/icons/favicon.svg','/site/icons/sila-192.png','/site/icons/sila-512.png',
+const SHELL=[OFFLINE,'/','/site/','/site/offline.html','/site/offline.js','/site/index.html','/site/today.html','/site/today.js','/site/nav.js','/site/install.js','/site/pwa.js','/site/continue-bar.js','/site/journey-progress.js','/site/daily.js','/site/daily-data.js','/site/counts-data.js','/site/ep-data.js','/site/theme.css','/site/theme.js','/site/v7.css','/site/v7.js','/site/v7-img.js','/site/premium.css','/site/premium-sections.css','/site/premium.js','/site/manifest.webmanifest','/site/icons/icon-192.png','/site/icons/icon-512.png','/site/icons/icon-maskable-192.png','/site/icons/icon-maskable-512.png','/site/icons/icon.svg','/site/icons/icon-maskable.svg','/site/icons/favicon.svg','/site/icons/sila-192.png','/site/icons/sila-512.png',
 '/site/cards/quran.html','/site/cards/study.html','/site/cards/games.html','/site/cards/tools.html','/site/cards/episodes.html','/site/cards/stories.html','/site/cards/books.html',
 '/site/quran.html','/site/adhkar.html','/site/prayer.html','/site/worship.html','/site/search.html','/site/episodes.html','/site/imsakiya.html','/site/sources.html','/site/privacy.html','/site/sila.html',
 '/mozakra-belaaba/index.html','/mozakra-belaaba/azhar-prep/index.html','/mozakra-belaaba/azhar/index.html','/azhari-saghir/index.html',

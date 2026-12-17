@@ -1,0 +1,67 @@
+/* ماتيجي نعرف v7 — ثيمات (زمردي/عاجي/ليلي برونزي) + هيرو محطات + تنقل سريع */
+(function(){
+var KEY='mgn-theme-v7';
+function cur(){try{var t=localStorage.getItem(KEY);return (t==='ivory'||t==='bronze')?t:'emerald'}catch(e){return 'emerald'}}
+function apply(t){document.documentElement.setAttribute('data-mgn-theme',t);try{localStorage.setItem(KEY,t)}catch(e){}}
+apply(cur());
+if(!document.querySelector('link[href*="v7.css"]')){var l=document.createElement('link');l.rel='stylesheet';l.href='/site/v7.css';document.head.appendChild(l)}
+/* تحميل مسبق عند اللمس لتنقل لحظي */
+var pref={};
+document.addEventListener('pointerdown',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;try{var u=new URL(a.href,location.href);if(u.origin!==location.origin||pref[u.pathname])return;pref[u.pathname]=1;var r=document.createElement('link');r.rel='prefetch';r.href=u.pathname;document.head.appendChild(r)}catch(_){}},{passive:true});
+var THEMES=[
+ {k:'emerald',n:'زمردي',d:'هوية ماتيجي نعرف: أخضر زمردي ودهبي على كريمي',dots:['#0d5c44','#d99a26','#f7ead0','#0a3d2f'],style:'background:linear-gradient(150deg,#145c44,#0a3d2f);color:#fff8e7'},
+ {k:'ivory',n:'عاجي',d:'ضوء عاجي وخضرة زيتون ولمسة نحاسية',dots:['#5c6e3c','#b87333','#fbf7ec','#33402a'],style:'background:linear-gradient(150deg,#fbf7ec,#eee3c8);color:#33402a'},
+ {k:'bronze',n:'ليلي برونزي',d:'فخامة ليلية داكنة بلمسات البرونز والعنبر',dots:['#131a2e','#c98a3d','#e8a84c','#f3e9d2'],style:'background:linear-gradient(150deg,#1b2440,#0c1120);color:#f3e9d2'}];
+function picker(){
+ var ov=document.createElement('div');ov.className='v7-pick';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','اختر مظهر الموقع');
+ function render(){var c=cur();ov.innerHTML='<div class="v7-sheet"><h2>اختر مظهر الموقع</h2><div class="sub">٣ ثيمات، اختيارك يتحفظ على جهازك ويتطبق فورًا على كل الصفحات</div>'+
+  THEMES.map(function(t){return '<button type="button" class="v7-tcard" data-k="'+t.k+'" style="'+t.style+'">'+(c===t.k?'<span class="v7-check">✓</span>':'')+'<h3>ثيم '+t.n+'</h3><p>'+t.d+'</p><span class="v7-dots">'+t.dots.map(function(d){return '<i style="background:'+d+'"></i>'}).join('')+'</span><div class="v7-apply">'+(c===t.k?'المظهر النشط حاليًا':'اضغط لتطبيق هذا المظهر')+'</div></button>'}).join('')+
+  '<button type="button" class="v7-apply" data-close="1" style="width:100%;background:none;color:inherit">إغلاق</button></div>';
+  ov.querySelectorAll('.v7-tcard').forEach(function(b){b.addEventListener('click',function(){apply(b.getAttribute('data-k'));render()})});
+  ov.querySelector('[data-close]').addEventListener('click',function(){ov.classList.remove('open')});}
+ render();ov.addEventListener('click',function(e){if(e.target===ov)ov.classList.remove('open')});
+ document.body.appendChild(ov);return ov;
+}
+function streak(){
+ try{var k='mgn-streak-v1',today=new Date();today.setHours(0,0,0,0);
+ var s=JSON.parse(localStorage.getItem(k)||'{"d":0,"n":0}');var day=today.getTime(),diff=Math.round((day-s.d)/864e5);
+ if(diff===1)s.n+=1;else if(diff!==0)s.n=1;s.d=day;localStorage.setItem(k,JSON.stringify(s));return s.n}catch(e){return 1}
+}
+function home(){
+ if(!/^\/(site\/?(index\.html)?)?$/.test(location.pathname))return;
+ if(document.querySelector('.v7-stations'))return;
+ var main=document.querySelector('main');if(!main)return;
+ var s=document.createElement('script');s.src='/site/v7-img.js';s.onload=function(){
+  var I=window.MGN_V7_IMG||{};var h=new Date().getHours();
+  var stops=[[7,'٧ ص','آية اليوم'],[9,'٩ ص','كلمة من القرآن'],[16,'٤ ع','غلطة بنعملها'],[20,'٨ م','حديث اليوم']];
+  var next=stops.find(function(x){return h<x[0]})||stops[0];
+  var sec=document.createElement('section');sec.className='v7-stations';sec.setAttribute('aria-label','محطات النهارده');
+  sec.innerHTML='<img class="bg" alt="" src="'+(I.mosque||'')+'"><div class="shade"></div>'+
+   '<div class="v7-streak">🔥 '+streak()+' أيام متابعة</div>'+
+   '<div class="v7-next">المحطة الجاية: '+next[2]+' '+next[1]+'</div>'+
+   '<div class="in"><h2>محطات النهارده</h2><p>ابدأ يومك بالنور واختمه بالنور</p><div class="v7-stops">'+
+   stops.map(function(x){return '<a class="v7-stop'+(x===next?' now':'')+'" href="cards/episodes.html"><b>'+x[1]+'</b>'+x[2]+'</a>'}).join('')+'</div></div>';
+  main.insertBefore(sec,main.firstChild);
+  var bento=document.createElement('div');bento.className='v7-bento';
+  function bc(img,cls,href,t,sub){return '<a class="v7-bc '+cls+'" href="'+href+'"><img loading="lazy" alt="" src="'+img+'"><span class="v7-lab"><b>'+t+'</b><small>'+sub+'</small></span></a>'}
+  bento.innerHTML=bc(I.lantern,'tall','cards/episodes.html','الحلقات','٢٢٦ حلقة بمصادرها')+
+   bc(I.kaaba,'wide','cards/quran.html','القرآن والحديث','آية وكلمة وحديث كل يوم')+
+   bc(I.mushaf,'rnd','cards/tools.html','الأدوات','٢٩ أداة مجانية')+
+   bc(I.mosque,'rnd','cards/games.html','الألعاب','ألعاب للعائلة');
+  var tiles=document.querySelector('.tiles');
+  if(tiles&&tiles.parentNode)tiles.parentNode.insertBefore(bento,tiles);
+ };document.head.appendChild(s);
+}
+function mount(){
+ var ov=picker();
+ var b=document.createElement('button');b.id='v7ThemeBtn';b.type='button';b.textContent='◐';
+ b.setAttribute('aria-label','اختر مظهر الموقع');b.title='اختر مظهر الموقع';
+ b.addEventListener('click',function(){ov.classList.add('open')});
+ var hero=document.querySelector('.hero .brand'),chead=document.querySelector('.chead');
+ if(hero){b.style.cssText='position:absolute;top:-42px;left:132px';hero.appendChild(b)}
+ else if(chead){b.style.cssText='position:absolute;top:12px;left:144px';chead.appendChild(b)}
+ else{b.style.cssText='position:fixed;bottom:calc(96px + env(safe-area-inset-bottom,0px));inset-inline-end:14px;z-index:99991;width:44px;height:44px';document.body.appendChild(b)}
+ home();
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
+})();
