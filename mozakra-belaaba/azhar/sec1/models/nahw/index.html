@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#065f46">
 <meta name="description" content="أسئلة الاختيار من متعدد من النماذج الاسترشادية الرسمية في النحو (قطاع المعاهد الأزهرية) لأولى ثانوي أزهر، خمسة نماذج، مع تعليل لكل إجابة ودرجة ثقة.">
-<title>النحو — النموذج الاسترشادي الأول، الصف الأول الثانوي الأزهري ٢٠٢٦/٢٠٢٧ | مذاكرة بلعبة</title>
+<title>النحو — النماذج الاسترشادية، الصف الأول الثانوي الأزهري ٢٠٢٦/٢٠٢٧ | مذاكرة بلعبة</title>
 <style>
 :root{--g1:#064e3b;--g2:#047857;--g3:#10b981;--gold:#fbbf24;--bg:#065f46;--card:#fffdf5;--ink:#10231b;--bad:#dc2626;--ok:#15803d;--mut:#4b5563}
 *{box-sizing:border-box}
@@ -70,12 +70,12 @@ details .book{font-size:.95rem;line-height:2;margin:8px 0 0;color:#1f2937}
 <body>
 <div class="wrap">
   <div class="back"><a href="../index.html">← النماذج الاسترشادية</a><a href="../../index.html">تغيير الصف</a><a href="https://mategenaaraf.github.io/site/">← الرجوع للموقع</a></div>
-  <h1>النحو — النماذج الاسترشادية ١–٥، الصف الأول الثانوي الأزهري ٢٠٢٦/٢٠٢٧</h1>
-  <p class="sub"><span data-mbn="q">٤٠</span> سؤال اختيار من متعدد من النماذج الاسترشادية الرسمية ١–٥ في مادة النحو، مع تعليل لكل إجابة ودرجة ثقة، و٩ أسئلة معلَّمة للمراجعة.</p>
+  <h1>النحو — النماذج الاسترشادية من ١ إلى ٥، الصف الأول الثانوي الأزهري ٢٠٢٦/٢٠٢٧</h1>
+  <p class="sub"><span data-mbn="q">٤٠</span> سؤال اختيار من متعدد من النماذج الاسترشادية الرسمية من ١ إلى ٥ في مادة النحو، مع تعليل لكل إجابة ودرجة ثقة، و٩ أسئلة معلَّمة للمراجعة.</p>
   <div class="note">النماذج الرسمية بلا نموذج إجابة؛ الإجابات هنا مبنية على شرح ابن عقيل وعلى قواعد الباب، ودرجة الثقة مكتوبة مع كل سؤال. الأسئلة المقالية (الإعراب والاستخراج والتعريف) خارج نطاق هذه الصفحة، وكذلك أي سؤال بديله غير واضح في صورة الورقة.</div>
   <div class="tabs" id="tabs"></div>
   <div class="note">النموذج الرسمي من غير نموذج إجابة — الإجابات دي اجتهاد مبني على المنهج، ودرجة الثقة مكتوبة مع كل سؤال. راجعها معلم المادة قبل الاعتماد.</div>
-  <p class="src" data-src="https://mtrl.azhar.gov.eg/education/expexams/index.htm">المصدر: قطاع المعاهد الأزهرية — النماذج الاسترشادية، الصف الأول الثانوي (نظام البكالوريا)، الفصل الدراسي الأول، النماذج ١–٥ — مادة النحو (صفحتا ٥ و٦ من كل كراسة). نص السؤال كما ورد في النموذج بعد تصحيح أخطاء التعرف الضوئي فقط.</p>
+  <p class="src" data-src="https://mtrl.azhar.gov.eg/education/expexams/index.htm">المصدر: قطاع المعاهد الأزهرية — النماذج الاسترشادية، الصف الأول الثانوي (نظام البكالوريا)، الفصل الدراسي الأول، النماذج من ١ إلى ٥ — مادة النحو (صفحتا ٥ و٦ من كل كراسة). نص السؤال كما ورد في النموذج بعد تصحيح أخطاء التعرف الضوئي فقط.</p>
 
   <div class="bar"><span class="pill" id="counter">سؤال ١ من ٤٠</span><span class="pill" id="score">النقاط: ٠</span></div>
   <div class="prog"><i id="progbar"></i></div>
@@ -123,7 +123,8 @@ let qs = DATA.levels[li].q;
 let N = qs.length;
 let idx = 0, score = 0, answered = false, opts = [];
 let mixed = false, log = [];
-const MIXED_N = Math.min(20, DATA.levels.reduce(function(a,l){return a+((l.q||[]).length);},0));
+const ALL_Q = (DATA.levels||[]).reduce(function(a,l){return a+((l.q||[]).length);},0);
+const MIXED_N = Math.min(20, ALL_Q);
 
 const $ = id => document.getElementById(id);
 
@@ -266,7 +267,7 @@ function buildTabs(){
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'tab' + (!mixed && i === li ? ' on' : '');
-      var _t=(l.short || l.title) + (l.term ? ' · ' + l.term : '') + ' · ' + ar(l.q.length) + ' سؤال';
+      var _t=(l.short || l.title) + (l.term ? ' — ' + l.term : '') + ' — ' + ar(l.q.length) + ' سؤال';
       if(l.icon){ b.innerHTML = l.icon + ' '; b.appendChild(document.createTextNode(_t)); } else { b.textContent = _t; }
       b.addEventListener('click', () => {
         mixed = false;
@@ -281,7 +282,7 @@ function buildTabs(){
   const mb = document.createElement('button');
   mb.type = 'button';
   mb.className = 'tab mixed' + (mixed ? ' on' : '');
-  mb.textContent = 'امتحان مجمّع · ' + ar(MIXED_N) + ' سؤال';
+  mb.textContent = 'امتحان مجمّع — ' + ar(MIXED_N) + ' سؤال';
   mb.addEventListener('click', startMixed);
   box.appendChild(mb);
 }
