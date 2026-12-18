@@ -1,0 +1,10 @@
+.mn-empty-search-idle{display:none!important}
+.mn-cities-compact{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;gap:8px!important;padding:4px 2px 8px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.mn-cities-compact>*{flex:0 0 auto;white-space:nowrap}
+.mn-city-chip{border:1px solid rgba(201,150,46,.55);background:rgba(255,253,248,.92);color:#0b4a3a;border-radius:999px;padding:.35rem .8rem;font:inherit;font-size:.85rem;font-weight:700;cursor:pointer}
+.mn-city-chip[aria-pressed="true"]{background:#0b4a3a;color:#ffe9b0}
+.mn-video-fallback-card{display:grid;gap:12px;padding:20px;border-radius:18px;background:linear-gradient(145deg,rgba(12,34,29,.95),rgba(7,19,17,.98));border:1px solid rgba(229,181,87,.35);color:#f4f7f6}
+.mn-video-fallback-actions{display:flex;flex-wrap:wrap;gap:10px}
+.mn-video-fallback-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;background:#e5b557;color:#111;font-weight:700;text-decoration:none}
+.mn-quiz-share-bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.mn-quiz-share-btn{padding:8px 14px;border-radius:10px;border:1px solid rgba(11,74,58,.35);background:rgba(11,74,58,.08);color:inherit;font:inherit;font-size:.88rem;font-weight:700;cursor:pointer}
