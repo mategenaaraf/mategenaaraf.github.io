@@ -398,7 +398,7 @@
   "subject": "التاريخ",
   "unit": "الترم الأول",
   "scope": "azhar",
-  "n": 0,
+  "n": 381,
   "kind": "page",
   "src": "../mozakra-belaaba/azhar/sec2/tarikh/term1/index.html",
   "legacyPath": "/mozakra-belaaba/azhar/sec2/tarikh/term1/index.html"
@@ -420,7 +420,7 @@
   "subject": "الفِرَق",
   "unit": "الترم الأول",
   "scope": "azhar",
-  "n": 0,
+  "n": 366,
   "kind": "page",
   "src": "../mozakra-belaaba/azhar/sec2/firaq/term1/index.html",
   "legacyPath": "/mozakra-belaaba/azhar/sec2/firaq/term1/index.html"
@@ -453,7 +453,7 @@
   "subject": "المطالعة والإنشاء",
   "unit": "الترم الأول",
   "scope": "azhar",
-  "n": 0,
+  "n": 829,
   "kind": "page",
   "src": "../mozakra-belaaba/azhar/sec3/reading/term1/index.html",
   "legacyPath": "/mozakra-belaaba/azhar/sec3/reading/term1/index.html"

@@ -125,7 +125,7 @@ window.MGN=[
 "subject": "اللغة العربية",
 "unit": "الترم الأول",
 "scope": "azhar",
-"n": 342
+"n": 341
 },
 {
 "id": "grade5-arabic-term1-ministry",
@@ -133,7 +133,7 @@ window.MGN=[
 "subject": "اللغة العربية",
 "unit": "الترم الأول",
 "scope": "ministry",
-"n": 342
+"n": 341
 },
 {
 "id": "grade6-social-december",
