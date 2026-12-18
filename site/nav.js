@@ -58,7 +58,7 @@
   } catch (e) {}
   try{var fx=document.createElement("style");fx.textContent=".mgn-unav a.on,.mgn-unav a.on *{color:#fdf6e0!important}.mgn-toast,.toast{pointer-events:none!important}";document.head.appendChild(fx);}catch(e){}
   var SO = document.documentElement.getAttribute("data-mgn") === "search";
-  var G = [["quran","قرآن وعبادات"],["study","ذاكر وراجع"],["games","ألعاب"],["tools","أدوات مجانية"],["stories","قصص وحكايات"],["books","كتب مقروءة ومسموعة"],["episodes","حلقات تبسيط الفتاوى"]];
+  var G = [["quran","قرآن وعبادات"],["study","ذاكر وراجع"],["games","ألعاب"],["tools","أدوات مجانية"],["stories","قصص وحكايات"],["books","كتب مقروءة"],["audiobooks","كتب مسموعة"],["episodes","حلقات تبسيط الفتاوى"]];
   var P = [
 ["/site/adhkar.html","quran","أذكار الصباح والمساء من حصن المسلم","أذكار الصباح والمساء والأذكار اليومية من حصن المسلم بشكل سهل ومرتب، مع عداد لكل ذكر ومصدره"],
 ["/site/asbab.html","books","أسباب النزول","أسباب النزول للإمام النووي: النص كاملا مقسما على السور مع بحث."],
@@ -71,8 +71,8 @@
 ["/site/juz.html","quran","تحفيظ جزء عم للأطفال بالتكرار","تحفيظ جزء عم سورة سورة بالاستماع والتكرار بصوت الحصري المعلّم، مناسب للأطفال."],
 ["/site/kalimat.html","books","كلمات القرآن","تعريف بكتاب كلمات القرآن تفسير وبيان للشيخ حسنين محمد مخلوف، مع مقتطف قصير من مقدمته ورابط النا"],
 ["/site/khatma.html","quran","ورد ختمة القرآن اليومي","اختر ختمة القرآن في كام يوم، ويحسب لك الورد اليومي ويفتحه في المصحف، مجانًا وبدون إعلانات."],
-["/site/listen.html","books","اسمع كتابك — ماتيجي نعرف","كلاسيكيات الأدب العربي صوتًا… مجانًا. البخلاء للجاحظ وكليلة ودمنة، بثلاث أصوات والقراءة بت"],
-["/site/minhaj.html","books","مختصر منهاج القاصدين","مختصر منهاج القاصدين لنجم الدين ابن قدامة المقدسي: النص كاملا على الفصول مع بحث."],
+["/site/listen.html","audiobooks","اسمع كتابك — ماتيجي نعرف","كلاسيكيات الأدب العربي صوتًا… مجانًا. البخلاء للجاحظ وكليلة ودمنة، بثلاث أصوات والقراءة بت"],
+["/site/cards/audio-books.html","audiobooks","الكتب المسموعة","اسمع كتابك: البخلاء وكليلة ودمنة بصوت واضح سطر بسطر، ودروس صوتية قصيرة."],["/site/audio-lessons.html","audiobooks","دروس صوتية","دروس قصيرة في العقيدة والفقه والسيرة مع مصدر كل درس."],["/site/minhaj.html","books","مختصر منهاج القاصدين","مختصر منهاج القاصدين لنجم الدين ابن قدامة المقدسي: النص كاملا على الفصول مع بحث."],
 ["/site/nawawi.html","books","الأربعون النووية","متن الأربعين النووية للإمام النووي: ٤٢ حديثا بالتشكيل مع تخريج المؤلف، وتتبع ما حفظته."],
 ["/site/prayer.html","quran","مواقيت الصلاة اليوم","مواقيت الصلاة لمدن مصر، والصلاة القادمة تظهر أول ما تفتح الموقع، مع مقارنة بجدول دار الإفت"],
 ["/site/quran.html","quran","القرآن الكريم","المصحف الشريف كاملًا 604 صفحات يعمل بدون إنترنت، واستمع لتلاوة المنشاوي المرتل والحصري الم"],
@@ -116,7 +116,7 @@
 ["/site/privacy.html","home","سياسة الخصوصية","سياسة الخصوصية لخدمة التنبيهات التشغيلية الخاصة بمشروع Project Investigation For All."],
 ];
   var REL = {"/site/quran.html": ["/site/tafsir.html","/site/khatma.html","/site/kalimat.html"],"/site/tafsir.html": ["/site/quran.html","/site/asbab.html","/site/kalimat.html"],"/site/zakat.html": ["/site/debt.html","/site/salary.html","/site/invoice.html"],"/site/prayer.html": ["/site/adhkar.html","/site/worship.html","/site/imsakiya.html"],"/site/adhkar.html": ["/site/prayer.html","/site/worship.html","/site/nawawi.html"],"/site/juz.html": ["/site/horuf.html","/site/tuhfa.html","/site/stories/"],"/site/horuf.html": ["/site/juz.html","/site/tuhfa.html","/site/stories/"],"/site/tuhfa.html": ["/site/juz.html","/site/horuf.html","/site/nawawi.html"],"/site/hifz.html": ["/site/khatma.html","/site/juz.html","/mozakra-belaaba/"],"/site/listen.html": ["/site/quran.html","/site/tafsir.html","/site/episodes.html"],"/site/episodes.html": ["/site/listen.html","/site/","/site/quran.html"],"/site/salary.html": ["/site/invoice.html","/site/debt.html","/site/cv/"],"/site/invoice.html": ["/site/salary.html","/site/debt.html","/site/cv/"],"/site/debt.html": ["/site/zakat.html","/site/salary.html","/site/invoice.html"],"/site/stories/": ["/site/juz.html","/site/horuf.html","/four-houses/"],"/site/sila.html": ["/site/stories/","/four-houses/","/site/adhkar.html"],"/four-houses/": ["/site/stories/","/site/juz.html","/site/sila.html"],"/mozakra-belaaba/": ["/azhari-saghir/","/knowledge-ladder/","/site/hifz.html"],"/azhari-saghir/": ["/mozakra-belaaba/","/knowledge-ladder/","/site/stories/"],"/knowledge-ladder/": ["/mozakra-belaaba/","/azhari-saghir/","/site/hifz.html"]};
-  var GU = {quran: "/site/cards/quran.html", study: "/site/cards/study.html", games: "/site/cards/games.html", tools: "/site/cards/tools.html", stories: "/site/cards/stories.html", books: "/site/cards/books.html", episodes: "/site/cards/episodes.html"};
+  var GU = {audiobooks: "/site/cards/audio-books.html", quran: "/site/cards/quran.html", study: "/site/cards/study.html", games: "/site/cards/games.html", tools: "/site/cards/tools.html", stories: "/site/cards/stories.html", books: "/site/cards/books.html", episodes: "/site/cards/episodes.html"};
   var p = location.pathname.replace(/\/index\.html$/, "/");
   if (p === "/site") p = "/site/";
   var cur = null, i, u;
@@ -126,7 +126,7 @@
   for (i = 0; i < G.length; i++) if (G[i][0] === gate) { glabel = G[i][1]; }
   function n(s) { return (s || "").replace(/[\u064B-\u0652\u0670\u0640]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه"); }
   /* ===== بحث موحد + مفضلة و«كمّل» (بيانات محلية فقط) ===== */
-  var GL = {home:"الرئيسية",quran:"قرآن وعبادات",study:"مذاكرة",games:"ألعاب",tools:"أدوات",stories:"حكايات",books:"كتب",episodes:"حلقات ومواقف"};
+  var GL = {home:"الرئيسية",quran:"قرآن وعبادات",study:"مذاكرة",games:"ألعاب",tools:"أدوات",stories:"حكايات",books:"كتب مقروءة",audiobooks:"كتب مسموعة",episodes:"حلقات ومواقف"};
   var idxLoaded = false, idxLoading = false;
   function loadIndex(cb) {
     if (window.MGN_SEARCH_INDEX) { idxLoaded = true; cb && cb(); return; }
@@ -235,7 +235,7 @@
    + ".mgn-bar .mgn-g[data-k=quran]{--gc:#065D69}.mgn-bar .mgn-g[data-k=study]{--gc:#065D69}"
    + ".mgn-bar .mgn-g[data-k=games]{--gc:#065D69}.mgn-bar .mgn-g[data-k=tools]{--gc:#065D69}"
    + ".mgn-bar .mgn-g[data-k=stories]{--gc:#065D69}.mgn-bar .mgn-g[data-k=books]{--gc:#065D69}"
-   + ".mgn-bar .mgn-g[data-k=episodes]{--gc:#065D69}"
+   + ".mgn-bar .mgn-g[data-k=episodes]{--gc:#065D69}.mgn-bar .mgn-g[data-k=audiobooks]{background:#3b1d5e;color:#ffe9b0;border-color:#c9a7eb}.mgn-bar .mgn-g[data-k=audiobooks].on{background:#ffe9b0;color:#2a1245}"
    + ".mgn-bar .mgn-g.on{background:#F8F0E0;color:#065D69;border-color:#D6B16F;box-shadow:none;font-weight:900}"
    + ".mgn-bar .mgn-g:not(.on){opacity:1}"
    + "@media(max-width:520px){.mgn-bar .mgn-gs{flex-wrap:wrap;overflow:visible;scroll-snap-type:none}.mgn-bar .mgn-g{flex:1 1 calc(25% - 6px);font-size:10.5px;padding:5px 6px}}"
@@ -394,11 +394,12 @@
   if (window.__mgnUnified) return; window.__mgnUnified = 1;
   var p = location.pathname.replace(/\/index\.html$/, "/");
   var items = [
-    ["quran", "القرآن والأذكار", "/site/cards/quran.html", '<path d="M12 5.5C10.4 4.2 8.2 3.8 4.5 3.8v14.4c3.7 0 5.9.4 7.5 1.7 1.6-1.3 3.8-1.7 7.5-1.7V3.8c-3.7 0-5.9.4-7.5 1.7z"/><path d="M12 5.5v14.4"/><path d="M16.8 7.2a2.6 2.6 0 1 0 1.8 4.4 3.4 3.4 0 0 1-1.8-4.4z" fill="currentColor" stroke="none"/>'],
+    ["quran", "القرآن", "/site/cards/quran.html", '<path d="M12 5.5C10.4 4.2 8.2 3.8 4.5 3.8v14.4c3.7 0 5.9.4 7.5 1.7 1.6-1.3 3.8-1.7 7.5-1.7V3.8c-3.7 0-5.9.4-7.5 1.7z"/><path d="M12 5.5v14.4"/><path d="M16.8 7.2a2.6 2.6 0 1 0 1.8 4.4 3.4 3.4 0 0 1-1.8-4.4z" fill="currentColor" stroke="none"/>'],
     ["study", "المذاكرة", "/site/cards/study.html", '<path d="M2.5 9.5L12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5v4.2c0 1.7 2.5 3 5.5 3s5.5-1.3 5.5-3v-4.2"/><path d="M21.5 9.5V15"/>'],
     ["games", "الألعاب", "/site/cards/games.html", '<path d="M7.5 7h9a5 5 0 0 1 5 5v1.5a3.5 3.5 0 0 1-6.2 2.2L14 14.3H10l-1.3 1.4A3.5 3.5 0 0 1 2.5 13.5V12a5 5 0 0 1 5-5z"/><path d="M7 10v4M5 12h4"/><circle cx="16" cy="10.5" r=".9" fill="currentColor" stroke="none"/><circle cx="18.2" cy="12.7" r=".9" fill="currentColor" stroke="none"/>'],
     ["tools", "الأدوات", "/site/cards/tools.html", '<path d="M15.2 5.6a4.6 4.6 0 0 0-6.1 6.1L3.4 17.4a2.1 2.1 0 1 0 3 3l5.7-5.7a4.6 4.6 0 0 0 6.1-6.1l-3.4 3.4-2.7-2.7z"/><path d="M19.5 3.2l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z" fill="currentColor" stroke="none"/>'],
     ["episodes", "الحلقات", "/site/cards/episodes.html", '<path d="M5 20V10a7 7 0 0 1 14 0v10"/><path d="M3.5 20h17"/><path d="M10 9.8l5 2.9-5 2.9z" fill="currentColor" stroke="none"/>'],
+    ["audiobooks", "المسموعة", "/site/cards/audio-books.html", '<path d="M4.2 14.5v-2.2a7.8 7.8 0 0 1 15.6 0v2.2"/><rect x="2.4" y="13.4" width="4.4" height="7" rx="2.2"/><rect x="17.2" y="13.4" width="4.4" height="7" rx="2.2"/><path d="M19.4 20.4c0 1.2-1 2.1-2.4 2.1h-2.5"/>'],
     ["stories", "الحكايات", "/site/cards/stories.html", '<path d="M12 6.2C10 4.7 7.4 4.2 3.8 4.2v13.6c3.6 0 6.2.5 8.2 2 2-1.5 4.6-2 8.2-2V4.2c-3.6 0-6.2.5-8.2 2z"/><path d="M12 6.2v13.6"/><path d="M12 8.6l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z" fill="currentColor" stroke="none"/>']
   ];
   function active() {
@@ -407,6 +408,7 @@
     if (/cards\/games|crossword|true-false|complete-text|family-challenge|order-events|who-am-i|four-houses|horuf|games\.html/.test(p)) return "games";
     if (/cards\/tools|pdf-tools|remove-bg|id-photo|image-tools|ocr\.html|qr\.html|salary|invoice|debt|gold|hijri|mirath|spell|cv|utilities|offers|total-percent|meds|pregnancy|english-work|interview|skills|study-planner|zakat\.html/.test(p)) return "tools";
     if (/cards\/episodes|episodes\.html|search\.html/.test(p)) return "episodes";
+    if (/cards\/audio-books|listen\.html|audio-lessons/.test(p)) return "audiobooks";
     if (/cards\/stories|stories\//.test(p)) return "stories";
     return "";
   }
@@ -419,7 +421,7 @@
     + ".mgn-unav a{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;color:#065d69;font-size:10.5px;font-weight:800;line-height:1.15;padding:6px 1px 5px;border-radius:19px;white-space:nowrap}"
     + ".mgn-unav .uic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#065d69;color:#f2c14e;border:1.5px solid #d9a441;box-shadow:0 4px 10px rgba(4,63,73,.25)}"
     + ".mgn-unav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.05;stroke-linecap:round;stroke-linejoin:round}"
-    + ".mgn-unav a.on{background:#065d69;color:#fdf6e0}"
+    + ".mgn-unav a.on{background:#065d69;color:#fdf6e0}.mgn-unav a[data-k=audiobooks] .uic{background:#3b1d5e;color:#ffe9b0;border-color:#c9a7eb}.mgn-unav a[data-k=audiobooks].on{background:#3b1d5e;color:#ffe9b0}.mgn-unav a{font-size:9.5px}"
     + ".mgn-unav a.on .uic{background:#f2c14e;color:#065d69;border-color:#fff3d6}"
     + ".mgn-back{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));inset-inline-start:10px;z-index:99991;display:inline-flex;align-items:center;gap:5px;background:#fffaf0;color:#065d69;border:1.5px solid #d9c48f;border-radius:50%;width:36px;height:36px;display:grid;place-items:center;padding:0;font-family:Cairo,system-ui,sans-serif;font-size:13px;font-weight:900;cursor:pointer;box-shadow:0 8px 20px rgba(4,63,73,.22)}"
     + ".mgn-back svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}"
@@ -429,7 +431,7 @@
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
   var nav = document.createElement("nav"); nav.className = "mgn-unav"; nav.setAttribute("aria-label", "الأقسام الرئيسية");
   nav.innerHTML = items.map(function (it) {
-    return '<a href="' + it[2] + '"' + (it[0] === act ? ' class="on" aria-current="page"' : '') + '><span class="uic"><svg viewBox="0 0 24 24" aria-hidden="true">' + it[3] + "</svg></span>" + it[1] + "</a>";
+    return '<a data-k="' + it[0] + '" href="' + it[2] + '"' + (it[0] === act ? ' class="on" aria-current="page"' : '') + '><span class="uic"><svg viewBox="0 0 24 24" aria-hidden="true">' + it[3] + "</svg></span>" + it[1] + "</a>";
   }).join("");
   document.body.appendChild(nav);
   var hasOwnBack = [].slice.call(document.querySelectorAll("button,a")).some(function (el) {
