@@ -1,3 +1,22 @@
+/* ترحيل قسري v69: فحص تحديث فوري + إعادة تحميل مرة واحدة عند تغيّر المتحكم */
+(function(){try{
+  if(!('serviceWorker' in navigator))return;
+  var hadController=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange',function(){
+    if(!hadController)return;
+    try{
+      if(sessionStorage.getItem('mgn-sw-v69'))return;
+      sessionStorage.setItem('mgn-sw-v69','1');
+    }catch(e){}
+    location.reload();
+  });
+  navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(function(r){
+    try{r.update()}catch(e){}
+    document.addEventListener('visibilitychange',function(){
+      if(document.visibilityState==='visible'){try{r.update()}catch(e){}}
+    });
+  }).catch(function(){});
+}catch(e){}})();
 /* ===== ماتيجي نعرف — الشريط الموحّد (ملف واحد) =====
    الاستخدام: سطر واحد في كل صفحة قبل </body>:
    <script src="/site/nav.js" defer></script>
@@ -16,24 +35,24 @@
       document.head.appendChild(md);
     }
     if (!document.querySelector('script[src*="install.js"]')) {
-      var is = document.createElement("script"); is.src = "/site/install.js"; is.defer = true;
+      var is = document.createElement("script"); is.src = "/site/install.js?v=69"; is.defer = true;
       document.head.appendChild(is);
     }
     if (!document.querySelector('link[href*="theme.css"]')) {
-      var tc = document.createElement("link"); tc.rel = "stylesheet"; tc.href = "/site/theme.css";
+      var tc = document.createElement("link"); tc.rel = "stylesheet"; tc.href = "/site/theme.css?v=69";
       document.head.appendChild(tc);
     }
     if (!document.querySelector('script[src*="theme.js"]')) {
-      var tj = document.createElement("script"); tj.src = "/site/theme.js"; tj.defer = true;
+      var tj = document.createElement("script"); tj.src = "/site/theme.js?v=69"; tj.defer = true;
       document.head.appendChild(tj);
     }
     try{var _t=localStorage.getItem('mgn-theme-v7');document.documentElement.setAttribute('data-mgn-theme',(_t==='ivory'||_t==='bronze')?_t:'emerald')}catch(e){}
     if (!document.querySelector('link[href*="v7.css"]')) {
-      var vc = document.createElement("link"); vc.rel = "stylesheet"; vc.href = "/site/v7.css?v=5";
+      var vc = document.createElement("link"); vc.rel = "stylesheet"; vc.href = "/site/v7.css?v=6";
       document.head.appendChild(vc);
     }
     if (!document.querySelector('script[src*="v7.js"]')) {
-      var v7 = document.createElement("script"); v7.src = "/site/v7.js?v=5"; v7.defer = true;
+      var v7 = document.createElement("script"); v7.src = "/site/v7.js?v=6"; v7.defer = true;
       document.head.appendChild(v7);
     }
   } catch (e) {}

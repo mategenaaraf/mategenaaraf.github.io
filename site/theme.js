@@ -1,6 +1,25 @@
+/* ترحيل قسري v69: فحص تحديث فوري + إعادة تحميل مرة واحدة عند تغيّر المتحكم */
+(function(){try{
+  if(!('serviceWorker' in navigator))return;
+  var hadController=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange',function(){
+    if(!hadController)return;
+    try{
+      if(sessionStorage.getItem('mgn-sw-v69'))return;
+      sessionStorage.setItem('mgn-sw-v69','1');
+    }catch(e){}
+    location.reload();
+  });
+  navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(function(r){
+    try{r.update()}catch(e){}
+    document.addEventListener('visibilitychange',function(){
+      if(document.visibilityState==='visible'){try{r.update()}catch(e){}}
+    });
+  }).catch(function(){});
+}catch(e){}})();
 /* إصلاح وميض الشكل القديم: الثيم المحفوظ وv7.css قبل أول رسم */
 (function(){try{var t=localStorage.getItem('mgn-theme-v7');document.documentElement.setAttribute('data-mgn-theme',(t==='ivory'||t==='bronze')?t:'emerald')}catch(e){document.documentElement.setAttribute('data-mgn-theme','emerald')}
-if(!document.querySelector('link[href*="v7.css"]')){var l=document.createElement('link');l.rel='stylesheet';l.href='/site/v7.css?v=5';(document.head||document.documentElement).appendChild(l)}})();
+if(!document.querySelector('link[href*="v7.css"]')){var l=document.createElement('link');l.rel='stylesheet';l.href='/site/v7.css?v=6';(document.head||document.documentElement).appendChild(l)}})();
 /* Cloudflare Web Analytics — عدّاد زيارات الموقع (توكن قياس عام) */
 (function(){try{if(document.querySelector('script[src*="cloudflareinsights.com/beacon"]'))return;var s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "6bbdffa6444a4c1c90c95396f30be16f"}');(document.head||document.documentElement).appendChild(s);}catch(e){}})();
 /* ماتيجي نعرف — تبديل الوضع المظلم/النهاري.
