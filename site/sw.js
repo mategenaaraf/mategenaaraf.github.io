@@ -1,9 +1,9 @@
 /* Legacy /site/ service worker retired: root /sw.js (scope /) is the only worker.
-   v2 (18 Dec 2026): preserves current root caches (mgn-v69) instead of deleting them,
+   v2 (18 Dec 2026): preserves current root caches (mgn-v70) instead of deleting them,
    clears every older cache, unregisters, reloads its clients once. */
 self.addEventListener('install',e=>{e.waitUntil(self.skipWaiting())});
 self.addEventListener('activate',e=>{e.waitUntil((async()=>{
-  const keep=k=>k==='mgn-v69'||k==='mgn-runtime-v69'||k.indexOf('mgn-pack-')===0;
+  const keep=k=>k==='mgn-v70'||k==='mgn-runtime-v70'||k.indexOf('mgn-pack-')===0;
   const ks=await caches.keys();
   await Promise.all(ks.filter(k=>!keep(k)).map(k=>caches.delete(k)));
   await self.clients.claim();

@@ -4,7 +4,7 @@ var KEY='mgn-theme-v7';
 function cur(){try{var t=localStorage.getItem(KEY);return (t==='ivory'||t==='bronze')?t:'emerald'}catch(e){return 'emerald'}}
 function apply(t){document.documentElement.setAttribute('data-mgn-theme',t);try{localStorage.setItem(KEY,t)}catch(e){}}
 apply(cur());
-if(!document.querySelector('link[href*="v7.css"]')){var l=document.createElement('link');l.rel='stylesheet';l.href='/site/v7.css?v=6';document.head.appendChild(l)}
+if(!document.querySelector('link[href*="v7.css"]')){var l=document.createElement('link');l.rel='stylesheet';l.href='/site/v7.css?v=7';document.head.appendChild(l)}
 /* تحميل مسبق عند اللمس لتنقل لحظي */
 var pref={};
 document.addEventListener('pointerdown',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;try{var u=new URL(a.href,location.href);if(u.origin!==location.origin||pref[u.pathname])return;pref[u.pathname]=1;var r=document.createElement('link');r.rel='prefetch';r.href=u.pathname;document.head.appendChild(r)}catch(_){}},{passive:true});

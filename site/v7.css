@@ -163,3 +163,68 @@ html[data-mgn-theme="bronze"] body.v8-img .kick,html[data-theme="dark"] body.v8-
 body.v8-img h2.sec{color:var(--v7-ink)!important}
 /* حجز مكان الهيرو قبل وصول الصورة حتى لا تقفز الصفحة */
 .v7-stations{min-height:230px}
+
+/* v9 تباين (18 ديسمبر ليلًا، لقطة مستر أحمد صفحة مواقيت الصلاة):
+   العنوان كان كريمي/ذهبي شفاف على خلفية كريمي (تباين ~1.1) في صفحات بلا صورة هيرو
+   أو بكاش CSS قديم. القاعدة: سطح داكن دائمًا تحت النص الفاتح، ونص داكن على الذهبي/الفاتح،
+   في كل الثيمات والوضع المظلم، وv7.css محمّل في كل الصفحات فيكسب أي ستايل صفحة. */
+.chead,header.chead,.hero{
+ background:linear-gradient(165deg,#0a7280 0%,#065d69 55%,#043f36 100%)!important;color:#fff8e7!important}
+html[data-mgn-theme="ivory"] .chead,html[data-mgn-theme="ivory"] .hero{
+ background:linear-gradient(165deg,#5c6e3c 0%,#44552c 60%,#2e3d1e 100%)!important}
+html[data-mgn-theme="bronze"] .chead,html[data-mgn-theme="bronze"] .hero,
+html[data-theme="dark"] .chead,html[data-theme="dark"] .hero{
+ background:linear-gradient(165deg,#1b2440 0%,#101830 60%,#0a0f1e 100%)!important}
+.chead h1,.chead .ttl,.chead h2,.hero h1,.hero .ttl,header.chead h1{
+ color:#fff8e7!important;-webkit-text-fill-color:#fff8e7!important;
+ background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;
+ text-shadow:0 2px 14px rgba(0,0,0,.55)}
+.chead p,.chead small,.hero p,.hero small,header.chead p{color:#ffe9be!important;text-shadow:0 1px 10px rgba(0,0,0,.55)}
+.chead .ic,.hero .ic{color:#ffe9b0!important}
+.chead a,.hero a{color:#ffe9b0!important}
+.chead .cnt,.hero .cnt,.cnt,.chip,.pill{background:linear-gradient(145deg,#f2c14e,#d99a26)!important;color:#2e2000!important}
+.chead .v8-hshade{background:linear-gradient(180deg,rgba(3,18,12,.78),rgba(3,18,12,.72) 45%,rgba(3,18,12,.92))!important}
+/* نص المحتوى: حبر الثيم دائمًا، والثانوي أغمق من القديم */
+body{color:var(--v7-ink)}
+h1,h2,h3,h4,.sec h2,.grp,main>h1,.w>h1{color:var(--v7-ink)}
+.chead h1,.chead h2,.hero h1,.v7-stations h2,.v7-prayer-hero h2,.prayer.has-bg h2{color:#fff8e7!important}
+.card,.td-card,.stagecard,.stcard,.epcard,.mcard,.panel,.box,.qcard,.seccard,.hcard,.gamecard,.book-card,.pa-card,.charcard,.list,.vid,.mbd,.note,details,.row,.today-entry,.srcbox,.qbox,.pbox{color:var(--v7-ink)!important}
+.card p,.card small,.td-card p,.td-card small,.row small,.row p,.note,.mbd .q,.src,footer,footer p,.foot .rights{color:var(--v7-mut)!important}
+:root{--v7-mut:#3f554c}
+html[data-mgn-theme="ivory"]{--v7-mut:#514c36}
+html[data-mgn-theme="bronze"],html[data-theme="dark"]{--v7-mut:#c4b294}
+html[data-theme="dark"]:not([data-mgn-theme="bronze"]){--v7-mut:#b7d0c4}
+a{color:#0d5c44}
+html[data-mgn-theme="ivory"] a{color:#44552c}
+html[data-mgn-theme="bronze"] a,html[data-theme="dark"] a{color:#8fd8bf}
+.chead a,.hero a,.bar a,.v7-stop,.tile a{color:#ffe9b0!important}
+.kick,.gold,.sec .n{color:#8a5a10!important}
+html[data-mgn-theme="bronze"] .kick,html[data-theme="dark"] .kick,
+html[data-mgn-theme="bronze"] .gold,html[data-theme="dark"] .gold{color:#ffe9b0!important}
+/* ذهبي = نص داكن دائمًا (جداول/شريط سفلي/أزرار) */
+th{background:linear-gradient(145deg,#f2c14e,#c9962e)!important;color:#2e2000!important}
+td{color:var(--v7-ink)!important}
+.mgn-unav a{color:#3f554c!important}
+html[data-mgn-theme="bronze"] .mgn-unav a,html[data-theme="dark"] .mgn-unav a{color:#c4b294!important}
+.mgn-unav a.on{background:linear-gradient(145deg,#f2c14e,#d99a26)!important;color:#2e2000!important}
+.mgn-unav a.on .uic{color:#2e2000!important}
+.bar{background:linear-gradient(180deg,#0a7280,#065d69)!important;color:#fff8e7!important}
+.bar .ttl{color:#fff8e7!important}
+.nb{color:#fff8e7!important}
+input,select,textarea{color:var(--v7-ink)!important}
+input::placeholder,textarea::placeholder{color:var(--v7-mut)!important;opacity:1}
+.btn,.vbtn{color:#fff8e7}
+.b2{color:#073b1e!important}.b3{color:#0d5c44!important}
+html[data-theme="dark"] .b3,html[data-mgn-theme="bronze"] .b3{color:#8fd8bf!important}
+.prayer:not(.has-bg),.prayer:not(.has-bg) .nm,.prayer:not(.has-bg) .lbl,.prayer:not(.has-bg) .times b{color:var(--v7-ink)!important}
+.v7-stations .shade{background:linear-gradient(180deg,rgba(0,0,0,.22),rgba(4,20,14,.45) 34%,rgba(4,20,14,.9))!important}
+.v7-prayer-hero .shade{background:linear-gradient(180deg,rgba(0,0,0,.22),rgba(4,20,14,.45) 35%,rgba(4,20,14,.92))!important}
+.v7-lab{background:rgba(8,22,16,.72)!important;color:#fff8e7!important}
+.foot{background:#043f36!important;color:#d8ece2!important}
+.foot a{color:#ffe9b0!important}
+.card h1,.card h2,.card h3,.card h4,.today-entry h2,.today-entry h3,.mbd h3,.panel h2,.panel h3,.box h2,.box h3,.qcard h3,.epcard h3,.row h3,.list h3,details summary{color:var(--v7-ink)!important;-webkit-text-fill-color:var(--v7-ink)!important;background:none!important}
+.today-entry p,.today-entry small,.mgn-quick small,.tile small{color:var(--v7-mut)!important}
+.tile,.tile h3,.tile b{color:#fff8e7!important}
+.tile small{color:#ffe9be!important}
+.hero-inst,#mnib{color:#2e2000!important}
+.grp{color:var(--v7-ink)!important}

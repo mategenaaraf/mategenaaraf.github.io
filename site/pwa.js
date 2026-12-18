@@ -1,12 +1,12 @@
-/* ترحيل قسري v69: فحص تحديث فوري + إعادة تحميل مرة واحدة عند تغيّر المتحكم */
+/* ترحيل قسري v70: فحص تحديث فوري + إعادة تحميل مرة واحدة عند تغيّر المتحكم */
 (function(){try{
   if(!('serviceWorker' in navigator))return;
   var hadController=!!navigator.serviceWorker.controller;
   navigator.serviceWorker.addEventListener('controllerchange',function(){
     if(!hadController)return;
     try{
-      if(sessionStorage.getItem('mgn-sw-v69'))return;
-      sessionStorage.setItem('mgn-sw-v69','1');
+      if(sessionStorage.getItem('mgn-sw-v70'))return;
+      sessionStorage.setItem('mgn-sw-v70','1');
     }catch(e){}
     location.reload();
   });

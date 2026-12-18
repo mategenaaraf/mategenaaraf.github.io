@@ -1,12 +1,12 @@
-/* ترحيل قسري v69: فحص تحديث فوري + إعادة تحميل مرة واحدة عند تغيّر المتحكم */
+/* ترحيل قسري v70: فحص تحديث فوري + إعادة تحميل مرة واحدة عند تغيّر المتحكم */
 (function(){try{
   if(!('serviceWorker' in navigator))return;
   var hadController=!!navigator.serviceWorker.controller;
   navigator.serviceWorker.addEventListener('controllerchange',function(){
     if(!hadController)return;
     try{
-      if(sessionStorage.getItem('mgn-sw-v69'))return;
-      sessionStorage.setItem('mgn-sw-v69','1');
+      if(sessionStorage.getItem('mgn-sw-v70'))return;
+      sessionStorage.setItem('mgn-sw-v70','1');
     }catch(e){}
     location.reload();
   });
@@ -35,20 +35,20 @@
       document.head.appendChild(md);
     }
     if (!document.querySelector('script[src*="install.js"]')) {
-      var is = document.createElement("script"); is.src = "/site/install.js?v=69"; is.defer = true;
+      var is = document.createElement("script"); is.src = "/site/install.js?v=70"; is.defer = true;
       document.head.appendChild(is);
     }
     if (!document.querySelector('link[href*="theme.css"]')) {
-      var tc = document.createElement("link"); tc.rel = "stylesheet"; tc.href = "/site/theme.css?v=69";
+      var tc = document.createElement("link"); tc.rel = "stylesheet"; tc.href = "/site/theme.css?v=70";
       document.head.appendChild(tc);
     }
     if (!document.querySelector('script[src*="theme.js"]')) {
-      var tj = document.createElement("script"); tj.src = "/site/theme.js?v=69"; tj.defer = true;
+      var tj = document.createElement("script"); tj.src = "/site/theme.js?v=70"; tj.defer = true;
       document.head.appendChild(tj);
     }
     try{var _t=localStorage.getItem('mgn-theme-v7');document.documentElement.setAttribute('data-mgn-theme',(_t==='ivory'||_t==='bronze')?_t:'emerald')}catch(e){}
     if (!document.querySelector('link[href*="v7.css"]')) {
-      var vc = document.createElement("link"); vc.rel = "stylesheet"; vc.href = "/site/v7.css?v=6";
+      var vc = document.createElement("link"); vc.rel = "stylesheet"; vc.href = "/site/v7.css?v=7";
       document.head.appendChild(vc);
     }
     if (!document.querySelector('script[src*="v7.js"]')) {
