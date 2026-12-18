@@ -29,11 +29,11 @@
     }
     try{var _t=localStorage.getItem('mgn-theme-v7');document.documentElement.setAttribute('data-mgn-theme',(_t==='ivory'||_t==='bronze')?_t:'emerald')}catch(e){}
     if (!document.querySelector('link[href*="v7.css"]')) {
-      var vc = document.createElement("link"); vc.rel = "stylesheet"; vc.href = "/site/v7.css?v=4";
+      var vc = document.createElement("link"); vc.rel = "stylesheet"; vc.href = "/site/v7.css?v=5";
       document.head.appendChild(vc);
     }
     if (!document.querySelector('script[src*="v7.js"]')) {
-      var v7 = document.createElement("script"); v7.src = "/site/v7.js?v=4"; v7.defer = true;
+      var v7 = document.createElement("script"); v7.src = "/site/v7.js?v=5"; v7.defer = true;
       document.head.appendChild(v7);
     }
   } catch (e) {}
