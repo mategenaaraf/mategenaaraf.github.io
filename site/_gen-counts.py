@@ -69,7 +69,7 @@ def religion_bank_count():
 def books_count():
     """عدد الكتب المقروءة/المسموعة = صفوف صفحة الكروت، وكل كتاب لازم صفحته تفتح."""
     s = open(os.path.join(ROOT, 'cards/books.html'), encoding='utf-8').read()
-    return len(re.findall(r'class="row"', s))
+    return len(re.findall(r'class="row" data-cat=', s))
 
 
 def games_count():
