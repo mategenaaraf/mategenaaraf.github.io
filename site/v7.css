@@ -228,3 +228,51 @@ html[data-theme="dark"] .b3,html[data-mgn-theme="bronze"] .b3{color:#8fd8bf!impo
 .tile small{color:#ffe9be!important}
 .hero-inst,#mnib{color:#2e2000!important}
 .grp{color:var(--v7-ink)!important}
+
+/* v10 تمييز الأقسام (18 ديسمبر ليلًا): خلفيات وأيقونات وأشكال مختلفة لكل قسم،
+   بلا مربعات موحدة غير مناسبة وبلا تشابه يخفي الهوية، مع بقاء التباين ≥4.5.
+   كل قسم له لون مميز وشكل كارت وشكل أيقونة، والأيقونات المتجاورة تتناوب درجاتها. */
+body[data-sec="tools"]{--sec:#0a7280;--sec2:#065d69;--sec-soft:rgba(10,114,128,.14)}
+body[data-sec="episodes"]{--sec:#7c4a12;--sec2:#5c3608;--sec-soft:rgba(201,150,46,.18)}
+body[data-sec="stories"]{--sec:#6d4c7d;--sec2:#4e3460;--sec-soft:rgba(109,76,125,.15)}
+body[data-sec="study"]{--sec:#1d5c8a;--sec2:#144263;--sec-soft:rgba(29,92,138,.14)}
+body[data-sec="games"]{--sec:#b3541e;--sec2:#8a3f14;--sec-soft:rgba(179,84,30,.15)}
+body[data-sec="quran"]{--sec:#0d5c44;--sec2:#083d2d;--sec-soft:rgba(13,92,68,.15)}
+body[data-sec="prayer"]{--sec:#065d69;--sec2:#043f36;--sec-soft:rgba(6,93,105,.15)}
+body[data-sec]{background-image:radial-gradient(120% 42% at 50% 0%,var(--sec-soft),transparent 70%)!important}
+body[data-sec] .chead{background:linear-gradient(165deg,var(--sec) 0%,var(--sec2) 100%)!important}
+html[data-mgn-theme="bronze"] body[data-sec] .chead,html[data-theme="dark"] body[data-sec] .chead{
+ background:linear-gradient(165deg,#1b2440 0%,var(--sec2) 130%)!important}
+/* أشكال كروت غير مربعة: قوس/ورقة/كبسولة حسب القسم، وتناوب داخل القائمة */
+.tile{border-radius:64px 64px 22px 22px!important;aspect-ratio:auto!important;min-height:118px}
+.card,.panel,.box,.qcard,.seccard,.hcard,.gamecard,.book-card,.pa-card,.charcard,.epcard,.mcard,.stagecard,.stcard,.td-card{
+ border-radius:26px 26px 26px 10px!important}
+.card:nth-child(even),.epcard:nth-child(even),.gamecard:nth-child(even),.book-card:nth-child(even){
+ border-radius:26px 10px 26px 26px!important}
+body[data-sec="quran"] .card,body[data-sec="prayer"] .card{border-radius:72px 72px 24px 24px!important}
+body[data-sec="games"] .card,body[data-sec="games"] .gamecard{border-radius:30px 30px 30px 30px!important}
+body[data-sec="stories"] .card{border-radius:24px 64px 24px 24px!important}
+body[data-sec="study"] .card{border-radius:18px 18px 18px 4px!important}
+.row{border-radius:20px 20px 20px 8px!important}
+.row:nth-child(even){border-radius:20px 8px 20px 20px!important}
+.list,.vid,.note,details{border-radius:22px!important}
+/* أيقونات مميزة: شكل ولون حسب القسم + تناوب درجات للمتجاورة */
+.ic,.row .ic,.card .ic,.tile .ic{
+ background:linear-gradient(145deg,var(--sec,#0d5c44),var(--sec2,#083d2d))!important;
+ color:#ffe9b0!important;border:1.5px solid rgba(255,233,176,.65)!important;
+ border-radius:18px 18px 18px 6px!important;box-shadow:0 8px 18px rgba(4,40,30,.28)}
+body[data-sec="quran"] .ic,body[data-sec="prayer"] .ic{border-radius:50% 50% 18px 18px!important}
+body[data-sec="games"] .ic{border-radius:50%!important}
+body[data-sec="stories"] .ic{border-radius:6px 22px 6px 22px!important}
+body[data-sec="study"] .ic{border-radius:8px!important}
+body[data-sec="episodes"] .ic{border-radius:22px 6px 22px 6px!important}
+.row:nth-child(3n+2) .ic,.card:nth-child(3n+2) .ic{filter:hue-rotate(28deg) saturate(1.15)}
+.row:nth-child(3n) .ic,.card:nth-child(3n) .ic{filter:hue-rotate(-24deg) brightness(1.12)}
+.ic svg{stroke:#ffe9b0!important;stroke-width:2.1}
+.chead .ic{background:rgba(8,22,16,.45)!important}
+.mgn-unav .uic{color:inherit}
+.mgn-unav a:nth-child(2) .uic{color:#7c4a12}.mgn-unav a:nth-child(3) .uic{color:#b3541e}
+.mgn-unav a:nth-child(4) .uic{color:#0a7280}.mgn-unav a:nth-child(5) .uic{color:#6d4c7d}
+.mgn-unav a:nth-child(6) .uic{color:#1d5c8a}
+html[data-mgn-theme="bronze"] .mgn-unav .uic,html[data-theme="dark"] .mgn-unav .uic{color:#e8cf8f!important}
+.mgn-unav a.on .uic{color:#2e2000!important}
