@@ -37,7 +37,9 @@
     [/booklet|كراسة|مراجعة/, "كراسة مراجعة", "⭐"]
   ];
   var subj = "", icon = "⭐";
-  for (var i = 0; i < SUBJECTS.length; i++) {
+  /* إصلاح: كلمة «علوم» موجودة جوّه «المعلومات»، فكانت صفحة الكمبيوتر بتطلع «العلوم» */
+  if (/\/ict\/|كمبيوتر|تكنولوجيا المعلومات/.test(hay)) { subj = "الكمبيوتر وتكنولوجيا المعلومات"; icon = "💻"; }
+  for (var i = 0; i < SUBJECTS.length && !subj; i++) {
     if (SUBJECTS[i][0].test(hay)) { subj = SUBJECTS[i][1]; icon = SUBJECTS[i][2]; break; }
   }
   var grade = "";
