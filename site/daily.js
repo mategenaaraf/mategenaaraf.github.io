@@ -57,7 +57,8 @@
     '.mbd .src{margin:8px 0 0;font-size:.8rem;color:#92400e;line-height:1.7}' +
     '.mbd .src a{color:#065f46;font-weight:800;white-space:nowrap}' +'.mbd .src.l{margin-top:4px}' +
     '.mbd .note{margin:8px 0 0;font-size:.76rem;color:#92400e;opacity:.95}' +
-    '.mbd .streak{font-size:.78rem;font-weight:800;color:#b45309;margin-top:8px}';
+    '.mbd .streak{font-size:.78rem;font-weight:800;color:#b45309;margin-top:8px}' +
+    '.mbd .share{display:flex;gap:8px;margin-top:10px}.mbd .share a{flex:1;text-align:center;text-decoration:none;font-weight:900;border-radius:999px;padding:9px 6px;color:#fff}.mbd .share .wa{background:#128c4a}.mbd .share .fb{background:#1877f2}';
   document.head.appendChild(css);
 
   function render() {
@@ -66,6 +67,9 @@
       h += '<button type="button" class="o" data-i="' + i + '">' + ar(i + 1) + '. ' + esc(item.o[i]) + '</button>';
     }
     h += '<div class="reveal"></div>';
+    var shareText = 'سؤال سريع من «ماتيجي نعرف» — اختبر نفسك وشارك السؤال: ' + item.q + ' https://mategenaaraf.github.io/site/#daily';
+    h += '<div class="share"><a class="wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=' + encodeURIComponent(shareText) + '">شارك على واتساب</a>'
+      + '<a class="fb" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent('https://mategenaaraf.github.io/site/#daily') + '">شارك على فيسبوك</a></div>';
     host.innerHTML = h;
     var box = document.createElement('div');
     box.className = 'mbd';
@@ -91,8 +95,8 @@
     r.innerHTML = '<div class="ans"><b>' + (right ? 'إجابة صح ✓' : 'الإجابة الصح: ' + esc(item.o[item.a])) + '</b><br>'
       + esc(item.from) + '</div>'
       + '<p class="src">المصدر: ' + ar(esc(item.src)) + '</p>'
-      + '<p class="src l"><a href="' + esc(item.url) + '" target="_blank" rel="noopener">نص الفتوى ↗</a>'
-      + ' <a href="https://www.youtube.com/watch?v=' + esc(item.yt) + '" target="_blank" rel="noopener">الحلقة ' + ar(parseInt(item.n, 10)) + ' ↗</a></p>'
+      + '<p class="src l"><a href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">نص الفتوى ↗</a>'
+      + ' <a href="https://www.youtube.com/watch?v=' + esc(item.yt) + '" target="_blank" rel="noopener noreferrer">الحلقة ' + ar(parseInt(item.n, 10)) + ' ↗</a></p>'
       + '<p class="note">ده تبسيط لفتوى منشورة من مصدرها، مش فتوى جديدة. الصوت والرسم في الحلقات اصطناعيان.</p>';
 
     if (silent) return;
