@@ -19,7 +19,7 @@ main{max-width:760px;margin:auto;padding:0 1rem}.card{background:rgba(248,244,23
 .ring{width:min(78vw,340px);height:min(78vw,340px);margin:auto;position:relative}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}.track{fill:none;stroke:#ddd4bb;stroke-width:14}.prog{fill:none;stroke:#c9a24b;stroke-width:14;stroke-linecap:round;transition:stroke-dashoffset .25s}
 .beads{position:absolute;inset:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#1e8a66,#0b3d2e 70%);box-shadow:inset 0 0 0 6px rgba(232,200,119,.55),0 18px 40px rgba(0,0,0,.3);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;padding:1rem}
-.beads:active{transform:scale(.985)}#dhikr{font-size:clamp(1.5rem,6vw,2.2rem);font-weight:800;line-height:1.6}#count{font-size:clamp(3.4rem,15vw,5.4rem);font-weight:800;color:#ffe9b0;line-height:1.1}#goalTxt{font-weight:700;opacity:.95}
+.beads:active{transform:scale(.985)}#dhikr{font-size:clamp(1.5rem,6vw,2.2rem);font-weight:800;line-height:1.6}#dhikr.long{font-size:clamp(1.05rem,4.4vw,1.45rem);line-height:1.7}#count{font-size:clamp(3.4rem,15vw,5.4rem);font-weight:800;color:#ffe9b0;line-height:1.1}#goalTxt{font-weight:700;opacity:.95}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;text-align:center}.stats div{background:#eef5ef;border:1px solid #cfe0d4;border-radius:18px;padding:.7rem}.stats b{display:block;font-size:1.35rem;color:#0b3d2e}
 .opts{display:flex;gap:.45rem;flex-wrap:wrap;justify-content:center;margin:.7rem 0}.row{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center;align-items:center;margin:.6rem 0}
 input[type=number]{width:7rem;padding:.55rem;border:2px solid #146c50;border-radius:12px;font-family:inherit;font-weight:800;text-align:center}
@@ -62,17 +62,18 @@ var ADHKAR=[
 {t:"لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّه",s:"كنز من كنوز الجنة — متفق عليه، البخاري ٦٣٨٤ ومسلم ٢٧٠٤"},
 {t:"سُبْحَانَ اللهِ وَبِحَمْدِهِ",s:"مائة مرة حُطت خطاياه وإن كانت مثل زبد البحر — متفق عليه، البخاري ٦٤٠٥ ومسلم ٢٦٩١"},
 {t:"سُبْحَانَ اللهِ وَالْحَمْدُ لِلَّهِ وَلَا إِلَٰهَ إِلَّا اللهُ وَاللهُ أَكْبَر",s:"أحب الكلام إلى الله — صحيح مسلم ٢١٣٧"},
-{t:"حَسْبُنَا اللهُ وَنِعْمَ الْوَكِيل",s:"﴿حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ﴾ آل عمران ١٧٣"}];
+{t:"حَسْبُنَا اللهُ وَنِعْمَ الْوَكِيل",s:"﴿حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ﴾ آل عمران ١٧٣"},
+{t:"لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير",s:"من قالها مائة مرة كانت له عدل عشر رقاب وكُتبت له مائة حسنة ومُحيت عنه مائة سيئة — متفق عليه، البخاري ٣٢٩٣ ومسلم ٢٦٩١",g:100}];
 var KEY='mgn-tasbih-v1',todayKey=new Date().toDateString();
 var st={i:0,count:0,goal:33,rounds:0,today:0,day:todayKey,vib:true,snd:false};
 try{var old=JSON.parse(localStorage.getItem(KEY)||'null');if(old)st=Object.assign(st,old);}catch(e){}
 if(st.day!==todayKey){st.day=todayKey;st.today=0;}
 var $=function(id){return document.getElementById(id)},ar=function(n){return Number(n).toLocaleString('ar-EG')};
 var chips=$('chips');
-ADHKAR.forEach(function(d,idx){var b=document.createElement('button');b.textContent=d.t;b.onclick=function(ev){ev.stopPropagation();st.i=idx;st.count=0;save();render();};chips.appendChild(b);});
+ADHKAR.forEach(function(d,idx){var b=document.createElement('button');b.textContent=d.t;b.onclick=function(ev){ev.stopPropagation();st.i=idx;st.count=0;if(d.g)st.goal=d.g;save();render();};chips.appendChild(b);});
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
 function render(){
- $('dhikr').textContent=ADHKAR[st.i].t;$('src').textContent='المصدر: '+ADHKAR[st.i].s;
+ $('dhikr').textContent=ADHKAR[st.i].t;$('dhikr').className=ADHKAR[st.i].t.length>40?'long':'';$('src').textContent='المصدر: '+ADHKAR[st.i].s;
  $('count').textContent=ar(st.count);$('goalTxt').textContent='من '+ar(st.goal);
  $('round').textContent=ar(st.rounds+1);$('rounds').textContent=ar(st.rounds);$('today').textContent=ar(st.today);
  var C=2*Math.PI*88,p=$('prog');p.style.strokeDasharray=C;p.style.strokeDashoffset=C*(1-Math.min(st.count/st.goal,1));
@@ -95,7 +96,7 @@ $('setCustom').onclick=function(){var v=parseInt($('custom').value,10);if(v>0){s
 $('vib').onchange=function(){st.vib=this.checked;save();};$('snd').onchange=function(){st.snd=this.checked;save();beep(660);};
 $('undo').onclick=function(){if(st.count>0){st.count--;if(st.today>0)st.today--;}save();render();};
 $('reset').onclick=function(){st.count=0;$('done').textContent='اتصفّرت الجولة الحالية.';save();render();};
-$('next').onclick=function(){st.i=(st.i+1)%ADHKAR.length;st.count=0;save();render();window.scrollTo({top:0,behavior:'smooth'});};
+$('next').onclick=function(){st.i=(st.i+1)%ADHKAR.length;st.count=0;if(ADHKAR[st.i].g)st.goal=ADHKAR[st.i].g;save();render();window.scrollTo({top:0,behavior:'smooth'});};
 save();render();
 </script>
 <script src="/site/nav.js" defer></script>
