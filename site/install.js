@@ -5,8 +5,8 @@
   navigator.serviceWorker.addEventListener('controllerchange',function(){
     if(!hadController)return;
     try{
-      if(sessionStorage.getItem('mgn-sw-v70'))return;
-      sessionStorage.setItem('mgn-sw-v70','1');
+      if(sessionStorage.getItem('mgn-sw-v71'))return;
+      sessionStorage.setItem('mgn-sw-v71','1');
     }catch(e){}
     location.reload();
   });
@@ -87,7 +87,7 @@
     if (document.querySelector('link[rel="manifest"]')) return;
     var l = document.createElement('link');
     l.rel = 'manifest';
-    l.href = '/site/manifest.webmanifest?v=70';
+    l.href = '/site/manifest.webmanifest?v=71';
     document.head.appendChild(l);
   }
   function ensureAppleIcon() {
