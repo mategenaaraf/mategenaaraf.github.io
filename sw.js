@@ -3,8 +3,8 @@
    قبل أي نسخة محدّثة، ففضل الشكل القديم على موبايل مستر أحمد رغم التحديث.
    v69: تفعيل فوري، مسح كل الكاشات القديمة، network-first للتنقل وCSS/JS،
    مطابقة كاش مقصورة على كاشات النسخة الحالية، وإعادة تحميل الصفحات المفتوحة مرة عند الترقية. */
-const CACHE='mgn-v69';
-const RUNTIME='mgn-runtime-v69';
+const CACHE='mgn-v70';
+const RUNTIME='mgn-runtime-v70';
 const OFFLINE='/offline.html';
 const CORE=[OFFLINE,'/','/site/','/site/index.html','/site/offline.html','/site/nav.js','/site/install.js','/site/pwa.js','/site/theme.css','/site/theme.js','/site/v7.css','/site/v7.js','/site/manifest.webmanifest','/site/icons/icon-192.png','/site/icons/icon-512.png'];
 const SHELL=[OFFLINE,'/','/site/','/site/offline.html','/site/offline.js','/site/index.html','/site/today.html','/site/today.js','/site/nav.js','/site/install.js','/site/pwa.js','/site/continue-bar.js','/site/journey-progress.js','/site/daily.js','/site/daily-data.js','/site/counts-data.js','/site/ep-data.js','/site/theme.css','/site/theme.js','/site/v7.css','/site/v7.js','/site/v7-img-mosque.js','/site/v7-img-mushaf.js','/site/v7-img-lantern.js','/site/v7-img-kaaba.js','/site/v7-img-tools.js','/site/v7-img-episodes.js','/site/v7-img-stories.js','/site/v7-img-study.js','/site/v7-img-games.js','/site/premium.css','/site/premium-sections.css','/site/premium.js','/site/manifest.webmanifest','/site/icons/icon-192.png','/site/icons/icon-512.png','/site/icons/icon-maskable-192.png','/site/icons/icon-maskable-512.png','/site/icons/icon.svg','/site/icons/icon-maskable.svg','/site/icons/favicon.svg','/site/icons/sila-192.png','/site/icons/sila-512.png',
@@ -47,14 +47,14 @@ async function matchCurrent(req,opts){
 }
 function timeout(ms){return new Promise(r=>setTimeout(r,ms));}
 const CDN=/(^|\.)(fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net|unpkg\.com|cdnjs\.cloudflare\.com)$/;
-const CRITICAL='<script>try{var t=localStorage.getItem("mgn-theme-v7");document.documentElement.setAttribute("data-mgn-theme",(t==="ivory"||t==="bronze")?t:"emerald");var d=localStorage.getItem("mbtheme:v1");if(d)document.documentElement.setAttribute("data-theme",d)}catch(e){}</'+'script><link rel="stylesheet" href="/site/v7.css?v=6"><style>html{background:#fdf6e0}html[data-mgn-theme="bronze"],html[data-theme="dark"]{background:#10182e}</style>';
+const CRITICAL='<script>try{var t=localStorage.getItem("mgn-theme-v7");document.documentElement.setAttribute("data-mgn-theme",(t==="ivory"||t==="bronze")?t:"emerald");var d=localStorage.getItem("mbtheme:v1");if(d)document.documentElement.setAttribute("data-theme",d)}catch(e){}</'+'script><link rel="stylesheet" href="/site/v7.css?v=7"><style>html{background:#fdf6e0}html[data-mgn-theme="bronze"],html[data-theme="dark"]{background:#10182e}</style>';
 async function withCritical(res){
  try{
   if(!res||!res.ok)return res;
   const ct=res.headers.get('content-type')||'';
   if(ct.indexOf('text/html')<0)return res;
   let html=await res.clone().text();
-  if(html.indexOf('mgn-theme-v7')>=0&&html.indexOf('v7.css?v=6')>=0)return res;
+  if(html.indexOf('mgn-theme-v7')>=0&&html.indexOf('v7.css?v=7')>=0)return res;
   const i=html.search(/<head[^>]*>/i);
   if(i<0)return res;
   const j=html.indexOf('>',i)+1;
