@@ -1,4 +1,4 @@
-/* ماتيجي نعرف — المؤذن مع مواقيت الصلاة.
+/* ماتيجي نعرف — المؤذن مع مواقيت الصلاة، بخلفية حية تتناوب بين المسجد الحرام والمسجد النبوي والمسجد الأقصى.
    الأصوات كلها من مصادر مرخّصة بوضوح (روابط المصدر والترخيص داخل البطاقة).
    لا نضيف تسجيلات مشهورة تاريخيًا (مصر/السعودية) إلا بإذن أو ترخيص واضح.
    التنبيه والصوت يعملان أثناء فتح الموقع/التطبيق؛ المتصفح قد يمنع الصوت
@@ -12,6 +12,12 @@ var VOICES=[
  {id:'makkah',label:'مكة — المسجد الحرام',src:'https://upload.wikimedia.org/wikipedia/commons/a/a7/Adhan%2C_Great_Mosque_of_Mecca_-_Jan_21%2C_2013.webm',credit:'Seyfula Islam — Wikimedia Commons (بدون تعديل)',source:'https://commons.wikimedia.org/wiki/File:Adhan,_Great_Mosque_of_Mecca_-_Jan_21,_2013.webm',license:'CC BY 3.0',licenseUrl:'https://creativecommons.org/licenses/by/3.0/'},
  {id:'madinah',label:'المدينة — المسجد النبوي',src:'https://upload.wikimedia.org/wikipedia/commons/transcoded/7/7c/33937_ejaz215_call-to-prayer-from-the-prophet-s-mo.ogg/33937_ejaz215_call-to-prayer-from-the-prophet-s-mo.ogg.mp3',credit:'ejaz215 — Wikimedia Commons (بدون تعديل)',source:'https://commons.wikimedia.org/wiki/File:33937_ejaz215_call-to-prayer-from-the-prophet-s-mo.ogg',license:'CC BY 3.0',licenseUrl:'https://creativecommons.org/licenses/by/3.0/'},
  {id:'general',label:'أذان عام هادئ',src:'https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b0/Beautiful_adhan.ogg/Beautiful_adhan.ogg.mp3',credit:'Adam-synagda — Wikimedia Commons (بدون تعديل)',source:'https://commons.wikimedia.org/wiki/File:Beautiful_adhan.ogg',license:'CC0 1.0',licenseUrl:'https://creativecommons.org/publicdomain/zero/1.0/'}
+];
+
+var BACKGROUNDS=[
+ {id:'haram',label:'المسجد الحرام',src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Kaaba%2C_Never_still.jpg/960px-Kaaba%2C_Never_still.jpg',credit:'omar_chatriwala — Wikimedia Commons',source:'https://commons.wikimedia.org/wiki/File:Kaaba,_Never_still.jpg',license:'CC BY 2.0',licenseUrl:'https://creativecommons.org/licenses/by/2.0/'},
+ {id:'nabawi',label:'المسجد النبوي',src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Al-Masjid_al-Nabawi_-_panoramio_%282%29.jpg/960px-Al-Masjid_al-Nabawi_-_panoramio_%282%29.jpg',credit:'Tevfik Teker — Wikimedia Commons',source:'https://commons.wikimedia.org/wiki/File:Al-Masjid_al-Nabawi_-_panoramio_(2).jpg',license:'CC BY 3.0',licenseUrl:'https://creativecommons.org/licenses/by/3.0/'},
+ {id:'aqsa',label:'المسجد الأقصى',src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Al-Aqsa_Mosque_by_David_Shankbone.jpg/960px-Al-Aqsa_Mosque_by_David_Shankbone.jpg',credit:'David Shankbone — Wikimedia Commons',source:'https://commons.wikimedia.org/wiki/File:Al-Aqsa_Mosque_by_David_Shankbone.jpg',license:'CC BY-SA 3.0',licenseUrl:'https://creativecommons.org/licenses/by-sa/3.0/'}
 ];
 var CITIES=[["القاهرة",30.0444,31.2357],["الجيزة",30.0131,31.2089],["الإسكندرية",31.2001,29.9187],["بورسعيد",31.2653,32.3019],["السويس",29.9668,32.5498],["الإسماعيلية",30.5965,32.2715],["دمياط",31.4165,31.8133],["المنصورة",31.0409,31.3785],["الزقازيق",30.5877,31.502],["بنها",30.466,31.1848],["طنطا",30.7865,31.0004],["شبين الكوم",30.5972,30.9876],["دمنهور",31.0341,30.4682],["كفر الشيخ",31.1107,30.9388],["الفيوم",29.3084,30.8428],["بني سويف",29.0661,31.0994],["المنيا",28.1099,30.7503],["أسيوط",27.1809,31.1847],["سوهاج",26.5591,31.6957],["قنا",26.1551,32.716],["الأقصر",25.6872,32.6396],["أسوان",24.0889,32.8998],["الغردقة",27.2579,33.8116],["شرم الشيخ",27.9158,34.33],["العريش",31.1316,33.7984],["مرسى مطروح",31.3543,27.2373]];
 var NAMES=[["fajr","الفجر"],["dhuhr","الظهر"],["asr","العصر"],["maghrib","المغرب"],["isha","العشاء"]];
@@ -120,7 +126,7 @@ function build(){
  if(!anchor)return;
  var style=document.createElement('style');
  style.textContent=
- '#mgnMuezzin{margin:.8rem 0;background:linear-gradient(150deg,#07392b,#0b4a37 55%,#123f5a);color:#fff8e7;border:1px solid rgba(232,200,119,.65);border-radius:24px 24px 24px 8px;padding:1rem;box-shadow:0 14px 34px rgba(4,35,27,.28);font-family:inherit;line-height:1.7}'+
+ '#mgnMuezzin{position:relative;isolation:isolate;overflow:hidden;margin:.8rem 0;background:#07392b;color:#fff8e7;border:1px solid rgba(232,200,119,.65);border-radius:24px 24px 24px 8px;padding:1rem;box-shadow:0 14px 34px rgba(4,35,27,.28);font-family:inherit;line-height:1.7}'+
  '#mgnMuezzin *{box-sizing:border-box}#mgnMuezzin h2{margin:0;font-size:1.25rem;line-height:1.5;color:#ffe9ad}#mgnMuezzin p{margin:.25rem 0 .7rem;color:#fff8e7}'+
  '#mgnMuezzin .mz-head{display:flex;gap:.75rem;align-items:flex-start}#mgnMuezzin .mz-icon{flex:none;width:46px;height:46px;border-radius:16px 16px 16px 6px;background:rgba(255,233,173,.16);display:grid;place-items:center;color:#ffe9ad}'+
  '#mgnMuezzin label{font-weight:800;color:#fff8e7}#mgnMuezzin select{width:100%;margin:.3rem 0 .65rem;padding:.72rem .8rem .72rem 2.3rem;border-radius:14px;font-size:.98rem;border:2px solid #e8c877;background:#fffdf4;color:#12352a;font:inherit;font-weight:700}'+
@@ -128,15 +134,33 @@ function build(){
  '#mgnMuezzin .mz-switch{display:flex;align-items:center;gap:.55rem;background:rgba(255,255,255,.12);border:1px solid rgba(255,233,173,.45);border-radius:999px;padding:.45rem .8rem}#mgnMuezzin input[type=checkbox]{width:1.25rem;height:1.25rem;accent-color:#f2c14e}'+
  '#mgnMuezzin input[type=range]{flex:1;min-width:130px;accent-color:#f2c14e}#mgnMuezzin #mzStatus{background:rgba(0,0,0,.24);border-radius:14px;padding:.65rem .8rem;margin:.7rem 0;color:#fff}'+
  '#mgnMuezzin details{margin-top:.6rem;color:#fff8e7}#mgnMuezzin summary{cursor:pointer;font-weight:900;color:#ffe9ad}#mgnMuezzin details li{margin:.45rem 0}#mgnMuezzin a{color:#ffe9ad;text-decoration:underline;text-underline-offset:3px}'+
+
+ '#mgnMuezzin .mz-bg{position:absolute;inset:0;z-index:-3;overflow:hidden;background:#07392b}'+
+ '#mgnMuezzin .mz-bg img{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;opacity:0;transition:opacity 1.6s ease;will-change:transform,opacity}'+
+ '#mgnMuezzin .mz-bg img.active{opacity:1;animation:mzKenBurns 16s ease-in-out infinite alternate}'+
+ '@keyframes mzKenBurns{from{transform:scale(1.02) translate3d(0,0,0)}to{transform:scale(1.13) translate3d(-2.2%,-1.6%,0)}}'+
+ '#mgnMuezzin::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(3,31,24,.72),rgba(3,31,24,.88) 58%,rgba(3,31,24,.94)),radial-gradient(circle at 88% 0,rgba(242,193,78,.28),transparent 46%)}'+
+ '#mgnMuezzin::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(255,255,255,.08),transparent 42%);pointer-events:none}'+
+ '#mgnMuezzin .mz-bgbar{display:flex;align-items:center;justify-content:space-between;gap:.7rem;margin:.65rem 0 .2rem}'+
+ '#mgnMuezzin .mz-bglabel{background:rgba(3,31,24,.78);border:1px solid rgba(255,233,173,.55);color:#ffe9ad;border-radius:999px;padding:.18rem .75rem;font-weight:900;backdrop-filter:blur(8px)}'+
+ '#mgnMuezzin .mz-dots{display:flex;gap:.38rem}#mgnMuezzin .mz-dot{width:.72rem;height:.72rem;padding:0;border-radius:50%;background:rgba(255,255,255,.45);border:1px solid rgba(255,255,255,.8)}'+
+ '#mgnMuezzin .mz-dot.active{background:#f2c14e;transform:scale(1.25)}'+
+ '#mgnMuezzin select,#mgnMuezzin #mzStatus{box-shadow:0 8px 22px rgba(0,0,0,.24)}'+
+ '@media (prefers-reduced-motion:reduce){#mgnMuezzin .mz-bg img{transition:none;animation:none!important}}'+
  '@media(max-width:430px){#mgnMuezzin{padding:.9rem}#mgnMuezzin button{flex:1 1 auto}}';
  document.head.appendChild(style);
  var card=document.createElement('section');
  card.id='mgnMuezzin';card.setAttribute('aria-label','إعدادات المؤذن');
  var options=VOICES.map(function(v){return '<option value="'+v.id+'">'+v.label+'</option>';}).join('');
+ var bgCredits=BACKGROUNDS.map(function(v){return '<li><b>خلفية '+v.label+'</b><br>'+v.credit+' — <a href="'+v.source+'" target="_blank" rel="noopener noreferrer">المصدر</a> · <a href="'+v.licenseUrl+'" target="_blank" rel="noopener noreferrer">'+v.license+'</a></li>';}).join('');
  var credits=VOICES.map(function(v){
   return '<li><b>'+v.label+'</b><br>'+v.credit+' — <a href="'+v.source+'" target="_blank" rel="noopener noreferrer">المصدر</a> · <a href="'+v.licenseUrl+'" target="_blank" rel="noopener noreferrer">'+v.license+'</a></li>';
  }).join('');
+ var bgImgs=BACKGROUNDS.map(function(b,i){return '<img src="'+b.src+'" alt="" loading="'+(i?'lazy':'eager')+'" decoding="async" class="'+(i?'':'active')+'">';}).join('');
+ var bgDots=BACKGROUNDS.map(function(b,i){return '<button type="button" class="mz-dot'+(i?'':' active')+'" data-bg-index="'+i+'" aria-label="عرض خلفية '+b.label+'"></button>';}).join('');
  card.innerHTML=
+ '<div class="mz-bg" aria-hidden="true">'+bgImgs+'</div>'+
+ '<div class="mz-bgbar"><span class="mz-bglabel" id="mzBgLabel">'+BACKGROUNDS[0].label+'</span><span class="mz-dots">'+bgDots+'</span></div>'+
  '<div class="mz-head"><span class="mz-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M19 14.5A8 8 0 1 1 9.5 5a6.5 6.5 0 0 0 9.5 9.5z"/><path d="M17.5 3.5v3M16 5h3"/></svg></span><div><h2>المؤذن مع مواقيت الصلاة</h2><p>اختر صوتًا من القاهرة أو الحرمين، وسيُرفع الأذان في وقته أثناء فتح الموقع.</p></div></div>'+
  '<label for="mzVoice">صوت المؤذن</label><select id="mzVoice">'+options+'</select>'+
  '<div class="mz-row"><label class="mz-switch"><input id="mzEnabled" type="checkbox"> تفعيل الأذان في وقته</label>'+
@@ -145,7 +169,7 @@ function build(){
  '<div class="mz-row"><label for="mzVolume">مستوى الصوت</label><input id="mzVolume" type="range" min="0" max="100" step="5"></div>'+
  '<div class="mz-row"><button id="mzPreview" type="button">معاينة الصوت</button><button id="mzStop" type="button" class="secondary">إيقاف</button><button id="mzPermission" type="button" class="secondary">السماح بالتنبيهات</button></div>'+
  '<div id="mzStatus" role="status" aria-live="polite"></div>'+
- '<details><summary>مصادر الأصوات وتراخيصها</summary><p>اخترنا تسجيلات مرخّصة بوضوح فقط. أصوات المشاهير التاريخيين في مصر والسعودية لا نضيفها إلا بإذن أو ترخيص صريح، حتى لا نستخدم تسجيلًا بغير حق.</p><ul>'+credits+'</ul></details>';
+ '<details><summary>مصادر الأصوات والصور وتراخيصها</summary><p>اخترنا تسجيلات مرخّصة بوضوح فقط. أصوات المشاهير التاريخيين في مصر والسعودية لا نضيفها إلا بإذن أو ترخيص صريح، حتى لا نستخدم تسجيلًا بغير حق.</p><ul>'+credits+'</ul></details>';
  anchor.parentNode.insertBefore(card,anchor.nextSibling);
  ui={voice:card.querySelector('#mzVoice'),enabled:card.querySelector('#mzEnabled'),fajr:card.querySelector('#mzFajr'),notify:card.querySelector('#mzNotify'),volume:card.querySelector('#mzVolume'),preview:card.querySelector('#mzPreview'),stop:card.querySelector('#mzStop'),permission:card.querySelector('#mzPermission'),status:card.querySelector('#mzStatus')};
  ui.voice.value=settings.voice;ui.enabled.checked=!!settings.enabled;ui.fajr.checked=settings.fajrVoice!==false;ui.notify.checked=settings.notify!==false;ui.volume.value=Math.round((+settings.volume||0.9)*100);
@@ -180,6 +204,24 @@ function build(){
   try{localStorage.setItem('mgn_city',citySel.value);localStorage.setItem('prayer_city',citySel.value);}catch(e){}
   refreshStatus();
  });
+
+ var bgIndex=0,bgTimer=null,reducedMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var bgEls=card.querySelectorAll('.mz-bg img'),dotEls=card.querySelectorAll('.mz-dot'),bgLabel=card.querySelector('#mzBgLabel');
+ function showBg(i){
+  bgIndex=(i+BACKGROUNDS.length)%BACKGROUNDS.length;
+  bgEls.forEach(function(el,j){el.classList.toggle('active',j===bgIndex);});
+  dotEls.forEach(function(el,j){el.classList.toggle('active',j===bgIndex);el.setAttribute('aria-pressed',j===bgIndex?'true':'false');});
+  if(bgLabel)bgLabel.textContent=BACKGROUNDS[bgIndex].label;
+ }
+ function startBg(){
+  if(reducedMotion||bgTimer)return;
+  bgTimer=setInterval(function(){if(!document.hidden)showBg(bgIndex+1);},8000);
+ }
+ dotEls.forEach(function(el){el.addEventListener('click',function(){showBg(+el.getAttribute('data-bg-index'));});});
+ document.addEventListener('visibilitychange',function(){
+  if(document.hidden){if(bgTimer){clearInterval(bgTimer);bgTimer=null;}}else startBg();
+ });
+ showBg(0);startBg();
  setInterval(checkPrayer,1000);setInterval(function(){if(!playingLabel&&Date.now()>statusHoldUntil)refreshStatus();},30000);
  checkPrayer();
  /* نقطة اختبار آمنة للمحاكاة المحلية فقط: ?muezzin-test=1 */
