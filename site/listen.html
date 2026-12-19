@@ -508,6 +508,16 @@ function playPart(j){
 }
 
 document.addEventListener('DOMContentLoaded', function(){ try{ renderAudioShelf(); }catch(e){} });
+/* فتح كتاب مباشرة من الهاش: listen.html#tawba / #hadi / #fawaid / #salat */
+function openFromHash(){
+  try{
+    var h=(location.hash||'').replace(/^#/,'').trim();
+    if(!h) return;
+    for(var i=0;i<AUDIOBOOKS.length;i++){ if(AUDIOBOOKS[i].id===h){ openAudiobook(i); return; } }
+  }catch(e){}
+}
+document.addEventListener('DOMContentLoaded', function(){ setTimeout(openFromHash,80); });
+window.addEventListener('hashchange', openFromHash);
 try{ renderAudioShelf(); }catch(e){}
 </script>
 
