@@ -1,10 +1,10 @@
-/* ماتيجي نعرف — Service Worker واحد لجذر النطاق (scope: /) — v79 دفع كاش بعد البريميوم والترقيع والتباين 18 ديسمبر 2026
+/* ماتيجي نعرف — Service Worker واحد لجذر النطاق (scope: /) — v80 ترحيل أقوى: تفعيل لا ينتظر precache، وإعادة تحميل تلقائية لو الشبكة البطيئة قدّمت نسخة قديمة ثم وصلت الجديدة — بعد v79 دفع كاش بعد البريميوم والترقيع والتباين 18 ديسمبر 2026
    سبب v69: v68 كان cache-first للتنقل وcaches.match العام قدّم نسخة precache القديمة
    قبل أي نسخة محدّثة، ففضل الشكل القديم على موبايل مستر أحمد رغم التحديث.
    v69: تفعيل فوري، مسح كل الكاشات القديمة، network-first للتنقل وCSS/JS،
    مطابقة كاش مقصورة على كاشات النسخة الحالية، وإعادة تحميل الصفحات المفتوحة مرة عند الترقية. */
-const CACHE='mgn-v79';
-const RUNTIME='mgn-runtime-v79';
+const CACHE='mgn-v80';
+const RUNTIME='mgn-runtime-v80';
 const OFFLINE='/offline.html';
 const CORE=[OFFLINE,'/','/site/','/site/index.html','/site/offline.html','/site/nav.js','/site/install.js','/site/pwa.js','/site/theme.css','/site/theme.js','/site/v7.css','/site/v7.js','/site/manifest.webmanifest','/site/icons/icon-192.png','/site/icons/icon-512.png'];
 const SHELL=[OFFLINE,'/','/site/','/site/offline.html','/site/offline.js','/site/index.html','/site/today.html','/site/today.js','/site/nav.js','/site/install.js','/site/pwa.js','/site/continue-bar.js','/site/journey-progress.js','/site/daily.js','/site/daily-data.js','/site/counts-data.js','/site/ep-data.js','/site/theme.css','/site/theme.js','/site/v7.css','/site/v7.js','/site/v7-img-mosque.js','/site/v7-img-mushaf.js','/site/v7-img-lantern.js','/site/v7-img-kaaba.js','/site/v7-img-tools.js','/site/v7-img-episodes.js','/site/v7-img-stories.js','/site/v7-img-study.js','/site/v7-img-games.js','/site/premium.css','/site/premium-sections.css','/site/premium.js','/site/mategenaaraf-premium.css','/site/mategenaaraf-premium.js','/site/mn-patch.css','/site/mn-patch.js','/site/manifest.webmanifest','/site/icons/icon-192.png','/site/icons/icon-512.png','/site/icons/icon-maskable-192.png','/site/icons/icon-maskable-512.png','/site/icons/icon.svg','/site/icons/icon-maskable.svg','/site/icons/favicon.svg','/site/icons/sila-192.png','/site/icons/sila-512.png',
@@ -20,7 +20,9 @@ const NAV_TIMEOUT=2500;
 function precache(list){return caches.open(CACHE).then(c=>Promise.all(list.map(u=>c.add(new Request(u,{cache:'reload'})).catch(()=>null))));}
 self.addEventListener('install',e=>{
   /* skipWaiting فورًا: التفعيل لا ينتظر precache الكامل (كان بيعلّق الترقية) */
-  e.waitUntil(Promise.all([self.skipWaiting(),precache(CORE)]));
+  /* v80: لا نربط التفعيل بالـprecache أبدًا — على شبكة بطيئة كان يعلّق الترقية كلها */
+  e.waitUntil(self.skipWaiting());
+  precache(CORE).catch(()=>null);
 });
 self.addEventListener('activate',e=>{
   e.waitUntil((async()=>{
@@ -29,11 +31,9 @@ self.addEventListener('activate',e=>{
     await Promise.all(ks.filter(k=>k!==CACHE&&k!==RUNTIME&&k.indexOf('mgn-pack-')!==0).map(k=>caches.delete(k)));
     await self.clients.claim();
     precache(SHELL).catch(()=>null); /* باقي الأساسي في الخلفية بعد التفعيل */
-    if(hadOld){
-      /* ترقية من نسخة قديمة: أعد تحميل الصفحات المفتوحة مرة لتدخل الشكل الجديد فورًا */
-      const cs=await self.clients.matchAll({type:'window'});
-      await Promise.all(cs.map(c=>c.navigate(c.url).catch(()=>null)));
-    }
+    /* v80: لا client.navigate أثناء التفعيل — في محاكاة كروميوم علّق الصفحة ومنع
+       ظهور الجديد. إعادة التحميل تتم من الصفحة عند controllerchange، والتنقل
+       network-first يجلب الجديد في أول فتح أصلًا. hadOld محفوظ للتوثيق. */
   })());
 });
 self.addEventListener('message',e=>{if(e.data&&e.data.type==='SKIP_WAITING')self.skipWaiting();});
@@ -65,33 +65,50 @@ async function withCritical(res){
 }
 self.addEventListener('fetch',e=>{
  const req=e.request;if(req.method!=='GET')return;const url=new URL(req.url);
+ if(url.pathname==='/sw.js'||url.pathname==='/site/sw.js')return; /* فحص تحديث الـSW لا يمر بالكاش أبدًا */
  const media=/\.(mp4|webm|mp3|m4a|wav|ogg)$/i.test(url.pathname);
  if(req.headers.has('range')||media)return;
  if(url.origin!==self.location.origin&&!CDN.test(url.hostname))return;
  if(req.mode==='navigate'){
-  /* network-first دائمًا: الصفحة الجديدة تصل في نفس التحديث، والكاش للانقطاع فقط */
-  e.respondWith((async()=>{
+  /* network-first دائمًا: الصفحة الجديدة تصل في نفس التحديث، والكاش للانقطاع فقط.
+     v80: waitUntil تُستدعى متزامنًا وقت الحدث لا داخل async بعد await (كانت قد ترمي
+     وتعلّق التنقل على الشبكة البطيئة فيبقى الشكل القديم). */
+  let lateCheck=null;
+  const responseP=(async()=>{
    const net=fetch(req).then(res=>{if(res&&res.ok)cachePut(req,res.clone());return res;}).catch(()=>null);
    const res=await Promise.race([net,timeout(NAV_TIMEOUT).then(()=>null)]);
    if(res&&res.ok)return withCritical(res);
    const hit=await matchCurrent(req,{ignoreSearch:true});
-   if(hit){e.waitUntil(net.catch(()=>null));return withCritical(hit);}
+   if(hit){
+     const hitText=hit.clone().text().catch(()=>null);
+     /* قدّمنا الكاش لبطء الشبكة؛ لو وصلت نسخة أحدث مختلفة أعد تحميل العميل مرة */
+     lateCheck=(async()=>{try{const late=await net;if(!late||!late.ok)return;
+       const a=await hitText;const b=await late.clone().text().catch(()=>null);
+       if(a&&b&&a!==b){const cs=await self.clients.matchAll({type:'window'});const c=cs.find(x=>x.id===e.clientId)||cs[0];if(c)await c.navigate(c.url).catch(()=>null);}
+     }catch(_){}})();
+     return withCritical(hit);}
    if(url.pathname==='/'||url.pathname==='/site/'||url.pathname==='/site/index.html'){const home=await matchCurrent('/site/index.html')||await matchCurrent('/site/');if(home)return withCritical(home);}
    const off=await matchCurrent(OFFLINE);if(off)return withCritical(off);
    const late=await net;if(late)return withCritical(late);
    return new Response('غير متصل — الفيديو والصوت يحتاجان إنترنت، وحمّل الحزم من صفحة التحميل دون إنترنت وأنت متصل.',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}});
-  })());return;}
+  })();
+  e.respondWith(responseP);
+  e.waitUntil(responseP.then(()=>lateCheck).catch(()=>null));
+  return;}
  if(!/\.(css|js|png|jpg|jpeg|svg|webp|ico|woff2?|webmanifest|json|xml)$/.test(url.pathname)&&url.origin===self.location.origin)return;
  if(/\.(css|js|webmanifest)$/.test(url.pathname)&&url.origin===self.location.origin){
   /* network-first للكود والثيم: لا nav/theme/v7 قديم بعد اليوم */
-  e.respondWith((async()=>{
+  const assetP=(async()=>{
    const net=fetch(req).then(res=>{if(res&&res.ok)cachePut(req,res.clone());return res;}).catch(()=>null);
    const res=await Promise.race([net,timeout(NAV_TIMEOUT).then(()=>null)]);
    if(res&&res.ok)return res;
    const hit=await matchCurrent(req,{ignoreSearch:true});
-   if(hit){e.waitUntil(net.catch(()=>null));return hit;}
+   if(hit)return hit;
    const late=await net;if(late)return late;
-   throw new Error('offline asset');})());return;}
+   throw new Error('offline asset');})();
+  e.respondWith(assetP);
+  e.waitUntil(assetP.catch(()=>null));
+  return;}
  e.respondWith((async()=>{const hit=await matchCurrent(req,{ignoreSearch:true});const net=fetch(req).then(res=>{cachePut(req,res);return res;}).catch(()=>hit);return hit||net;})());
 });
 self.addEventListener('push',e=>{let d={title:'مذكّر صلة الرحم',body:'كلمة طيبة لحد من حبايبك النهارده 💛'};try{if(e.data)d=Object.assign(d,e.data.json());}catch(_){}

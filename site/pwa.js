@@ -5,16 +5,27 @@
   navigator.serviceWorker.addEventListener('controllerchange',function(){
     if(!hadController)return;
     try{
-      if(sessionStorage.getItem('mgn-sw-v71'))return;
-      sessionStorage.setItem('mgn-sw-v71','1');
+      if(sessionStorage.getItem('mgn-sw-v80'))return;
+      sessionStorage.setItem('mgn-sw-v80','1');
     }catch(e){}
     location.reload();
   });
   navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(function(r){
-    try{r.update()}catch(e){}
+    function kick(){try{r.update()}catch(e){}
+      try{if(r.waiting)r.waiting.postMessage({type:'SKIP_WAITING'})}catch(e){}}
+    kick();
+    try{r.addEventListener('updatefound',function(){
+      var w=r.installing;if(!w)return;
+      w.addEventListener('statechange',function(){
+        if(w.state==='installed'&&navigator.serviceWorker.controller){
+          try{w.postMessage({type:'SKIP_WAITING'})}catch(e){}
+        }});
+    })}catch(e){}
     document.addEventListener('visibilitychange',function(){
-      if(document.visibilityState==='visible'){try{r.update()}catch(e){}}
+      if(document.visibilityState==='visible')kick();
     });
+    window.addEventListener('pageshow',kick);
+    setInterval(function(){if(document.visibilityState==='visible')kick()},60000);
   }).catch(function(){});
 }catch(e){}})();
 /* ماتيجي نعرف — شريط تثبيت الموقع على الموبايل + تسجيل الـservice worker
