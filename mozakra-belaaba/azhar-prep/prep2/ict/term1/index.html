@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#065f46">
+<meta name="description" content="الأنظمة الذكية وتأثيرها على التغيرات المناخية التهديدات السيبرانية المتقدمة البيانات الضخمة البيانات الضخمة وعلاقتها بالذكاء الاصطناعي مبادئ تصميم واجهات المواق">
+<title>كمبيوتر — تانية إعدادي — الترم الأول | مذاكرة بلعبة</title>
+<style>
+:root{--g1:#064e3b;--g2:#047857;--g3:#10b981;--gold:#fbbf24;--bg:#065f46;--card:#fffdf5;--ink:#10231b;--bad:#dc2626;--ok:#15803d;--mut:#4b5563}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Noto Naskh Arabic","Noto Sans Arabic",Tahoma,system-ui,sans-serif;color:var(--ink);min-height:100vh;background-color:var(--bg);
+background-image:radial-gradient(circle at 20% 10%,#0f7a5a55 0,transparent 40%),radial-gradient(circle at 80% 90%,#0f7a5a55 0,transparent 40%)}
+.wrap{max-width:720px;margin:0 auto;padding:14px 14px 48px}
+.back{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.back a{color:#fde68a;font-weight:800;text-decoration:none;background:#ffffff22;border-radius:999px;padding:6px 12px;font-size:.9rem}
+h1{color:#fff;font-size:1.15rem;line-height:1.7;margin:6px 0 4px}
+.sub{color:#d1fae5;font-size:.92rem;margin:0 0 10px}
+.note{background:#fffbeb;border:2px solid #f59e0b;border-radius:14px;padding:9px 12px;font-weight:800;color:#7c2d12;font-size:.9rem;margin:0 0 12px}
+.src{color:#d1fae5;font-size:.78rem;line-height:1.7;margin:0 0 12px;overflow-wrap:anywhere;word-break:break-word}
+.card{background:var(--card);border-radius:20px;padding:16px;margin:12px 0;box-shadow:0 6px 0 #0003}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#fff;font-weight:800;font-size:.9rem}
+.pill{background:#ffffff22;border-radius:999px;padding:4px 12px}
+.prog{height:12px;background:#ffffff33;border-radius:99px;overflow:hidden;margin-top:8px}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--g3),var(--gold));transition:width .35s}
+.qtxt{font-size:1.1rem;line-height:2;font-weight:700;margin:0 0 14px}
+.opts{display:grid;gap:10px}
+.opt{font:inherit;text-align:right;width:100%;min-height:52px;background:#fff;border:3px solid #a7f3d0;border-radius:16px;padding:12px 14px;font-size:1rem;line-height:1.9;color:var(--ink);cursor:pointer;box-shadow:0 4px 0 #6ee7b7}
+.opt:active{transform:translateY(2px);box-shadow:0 2px 0 #6ee7b7}
+.opt:disabled{cursor:default;opacity:1}
+.opt.ok{border-color:var(--ok);background:#ecfdf5;box-shadow:0 4px 0 #86efac}
+.opt.bad{border-color:var(--bad);background:#fef2f2;box-shadow:0 4px 0 #fca5a5}
+.opt .mk{font-weight:800;margin-inline-end:6px}
+.res{margin-top:12px;border-radius:14px;padding:12px;background:#ecfdf5;border:2px solid #a7f3d0}
+.res.bad{background:#fef2f2;border-color:#fca5a5}
+.res .line{font-weight:800;margin:0 0 6px}
+.pg{display:inline-block;background:#065f46;color:#fff;border-radius:999px;padding:3px 12px;font-size:.85rem;font-weight:800;margin:2px 0 8px}
+details{border-top:1px dashed #cbd5e1;padding-top:8px;margin-top:4px}
+details summary{cursor:pointer;font-weight:800;color:var(--g1)}
+details .book{font-size:.95rem;line-height:2;margin:8px 0 0;color:#1f2937}
+.row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.btn{font:inherit;border:0;border-radius:16px;padding:13px 20px;font-weight:800;cursor:pointer;background:var(--gold);color:#3b2a00;box-shadow:0 5px 0 #b45309;font-size:1rem;flex:1;min-height:50px}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #b45309}
+.btn.sec{background:#fff;color:var(--g1);box-shadow:0 5px 0 #9ca3af}
+.big{font-size:1.6rem;font-weight:800;color:var(--g1);margin:0 0 6px;text-align:center}
+.center{text-align:center}
+.cards{display:grid;gap:12px;margin-top:10px}
+.flip{background:#fff;border:3px solid #a7f3d0;border-radius:18px;padding:14px;cursor:pointer;min-height:64px;box-shadow:0 4px 0 #6ee7b7}
+.flip .q{font-weight:800;line-height:1.9}
+.flip .a{display:none;margin-top:8px;padding-top:8px;border-top:1px dashed #cbd5e1;line-height:2;color:#065f46}
+.flip.open .a{display:block}
+.flip .hint{color:var(--mut);font-size:.8rem;margin-top:4px}
+.foot{color:#d1fae5;font-size:.78rem;text-align:center;margin-top:22px;line-height:1.8}
+.hide{display:none}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.tabs.hide{display:none}
+.tab.mixed{background:#fbbf24;color:#3b2a00;font-weight:800}.tab.mixed.on{box-shadow:0 0 0 3px #ffffff66}.tab.mixed::before{content:""}
+.tab{font:inherit;border:0;border-radius:999px;padding:9px 16px;font-weight:800;font-size:.9rem;cursor:pointer;background:#ffffff22;color:#fff;min-height:44px}
+.tab.on{background:var(--gold);color:#3b2a00}
+@media (max-width:420px){.qtxt{font-size:1.02rem}.wrap{padding:12px 10px 40px}.card{padding:14px}}
+</style>
+<script src="/site/ga.js" defer></script></head>
+<body>
+<div class="wrap">
+  <div class="back"><a href="../../index.html">← الإعدادي الأزهري</a><a href="../../../index.html">تغيير الصف</a><a href="https://mategenaaraf.github.io/site/">← الرجوع للموقع</a></div>
+  <h1>كمبيوتر — تانية إعدادي — الترم الأول</h1>
+  <p class="sub">مراجعات بالمواد، من الكتب الرسمية — الترم الأول 2026/2027</p>
+  <div class="tabs" id="tabs"></div>
+  <div class="note">تجريبي ويحتاج مراجعة معلم/شيخ.</div>
+  
+  
+  <p class="src">المصدر المتحقق: كتاب الكمبيوتر وتكنولوجيا المعلومات والاتصالات — الصف الثاني الإعدادي — الترم الأول 2026/2027 (وزارة التربية والتعليم) — الشرح وأرقام الصفحات منه.</p>
+
+  <div class="bar"><span class="pill" id="counter">سؤال ١ من ٧</span><span class="pill" id="score">النقاط: ٠</span></div>
+  <div class="prog"><i id="progbar"></i></div>
+
+  <section id="quiz">
+    <div class="card">
+      <p class="qtxt" id="qtxt"></p>
+      <div class="opts" id="opts"></div>
+      <div id="feedback"></div>
+      <div class="row"><button class="btn" id="next" disabled>التالي</button></div>
+    </div>
+  </section>
+
+  <section id="result" class="hide">
+    <div class="card center">
+      <p class="big" id="scoreBig"></p>
+      <p id="scoreMsg" style="margin:0 0 4px"></p>
+      <div class="row"><button class="btn" id="again">أعد المحاولة من الأول</button></div>
+    </div>
+    <div class="card" id="revcard" style="display:none">
+      <p style="font-weight:800;margin:0 0 4px;color:#b91c1c">مراجعة الإجابات الغلط</p>
+      <div id="review"></div>
+    </div>
+    <div class="card">
+      <p style="font-weight:800;margin:0 0 4px;color:#065f46">بطاقات المراجعة</p>
+      <p style="margin:0 0 6px;font-size:.85rem;color:#4b5563">اضغط على البطاقة تشوف الإجابة.</p>
+      <div class="cards" id="cards"></div>
+    </div>
+  </section>
+
+  <p class="foot">الأسئلة والنصوص من الكتاب المقرر، والصفحة للمراجعة الشخصية. لا تُغني عن المذاكرة من الكتاب.</p>
+</div>
+
+<script>
+const DATA = {"levels": [{"id": "prep2-ict-1", "title": "الأنظمة الذكية وتأثيرها على التغيرات المناخية", "short": "الأنظمة الذكية وتأثيرها على ", "icon": "🌱", "term": 1, "q": [{"t": "IoT تعني", "c": "إنترنت الأشياء", "w": ["الذكاء الاصطناعي", "الواقع الافتراضي"], "n": "IoT = Internet of Things. (الدرس الأول ص 23)", "p": ""}, {"t": "AI تعني", "c": "الذكاء الاصطناعي", "w": ["الروبوتات", "البيانات الضخمة"], "n": "AI = Artificial Intelligence. (الدرس الأول ص 23)", "p": ""}, {"t": "الأنظمة الذكية المترابطة تجمع بين", "c": "IoT وAI والروبوتات", "w": ["الحاسوب والطابعة", "الهاتف والتلفاز"], "n": "من تعريف الأنظمة الذكية في الدرس. (الدرس الأول ص 23)", "p": ""}, {"t": "الوظيفة الرئيسية للذكاء الاصطناعي", "c": "تحليل البيانات واتخاذ القرارات", "w": ["تصنيع الأجهزة", "تشغيل الإنترنت"], "n": "الذكاء الاصطناعي يحلل ويقرر. (الدرس الأول ص 23)", "p": ""}, {"t": "التقنية التي تسمح للأجهزة بالاتصال بالإنترنت وتبادل البيانات", "c": "إنترنت الأشياء IoT", "w": ["الواقع الافتراضي VR", "الطباعة ثلاثية الأبعاد"], "n": "IoT تصل الأجهزة بالشبكة. (الدرس الأول ص 23)", "p": ""}, {"t": "تأثير الأنظمة الذكية في مواجهة المشكلات البيئية", "c": "مراقبة التلوث وتحسين استهلاك الطاقة", "w": ["زيادة التلوث", "إيقاف الزراعة"], "n": "من أهداف الدرس: مواجهة التلوث. (الدرس الأول ص 23)", "p": ""}, {"t": "مثال على نظام ذكي في الزراعة", "c": "ريّ آلي يعمل بحساسات", "w": ["محراث يدوي", "سقي بالدلاء"], "n": "الحساسات تراقب الرطوبة وتتحكم في الري. (الدرس الأول ص 23)", "p": ""}, {"t": "الروبوتات في الأنظمة الذكية تستخدم في", "c": "أداء مهام متكررة أو خطرة", "w": ["استبدال المعلم", "إلغاء البرمجة"], "n": "الروبوتات تنفذ مهام. (الدرس الأول ص 23)", "p": ""}]}, {"id": "prep2-ict-2", "title": "التهديدات السيبرانية المتقدمة", "short": "التهديدات السيبرانية المتقدم", "icon": "📘", "term": 1, "q": [{"t": "برنامج الفدية Ransomware", "c": "يشفر الملفات ويطلب فدية لفك التشفير", "w": ["يعرض إعلانات", "ينظف الملفات المؤقتة"], "n": "من أشهر التهديدات المتقدمة. (الدرس الثاني ص 33)", "p": ""}, {"t": "هجمات DDoS تهدف إلى", "c": "تعطيل موقع أو خدمة عبر الإنترنت", "w": ["سرقة كلمات المرور", "تسريع الموقع"], "n": "الحرمان من الخدمة الموزعة. (الدرس الثاني ص 33)", "p": ""}, {"t": "التصيد الاحتيالي Phishing", "c": "خداع المستخدم لسرقة بياناته", "w": ["تحديث النظام", "نسخ احتياطي"], "n": "يعتمد على رسائل مزيفة. (الدرس الثاني ص 33)", "p": ""}, {"t": "من علامات الرسالة المشبوهة (التصيد)", "c": "روابط غريبة وطلب بيانات شخصية", "w": ["اسم مرسل معروف دائمًا", "لا تحتوي روابط"], "n": "التحقق من المرسل والروابط. (الدرس الثاني ص 33)", "p": ""}, {"t": "من طرق مواجهة التهديدات السيبرانية", "c": "تحديث البرامج واستخدام كلمات مرور قوية", "w": ["فتح كل الروابط", "إيقاف مضاد الفيروسات"], "n": "الوقاية تبدأ بالتحديث والوعي. (الدرس الثاني ص 33)", "p": ""}, {"t": "البرمجيات الخبيثة Malware تشمل", "c": "الفيروسات وبرامج الفدية", "w": ["برامج الجداول", "أنظمة التشغيل"], "n": "البرمجيات الخبيثة أنواع. (الدرس الثاني ص 33)", "p": ""}, {"t": "خطة مواجهة هجمات DDoS", "c": "الاستعانة بجهات حماية ومراقبة حركة الشبكة", "w": ["إغلاق الجهاز نهائيًا", "نشر كلمة المرور"], "n": "الحماية تحتاج مراقبة واستعانة بمختصين. (الدرس الثاني ص 33)", "p": ""}, {"t": "سرقة الهوية الرقمية تعني", "c": "انتحال بيانات شخص لاستخدامها", "w": ["تغيير الاسم فقط", "نسيان كلمة المرور"], "n": "من مخاطر التهديدات المتقدمة. (الدرس الثاني ص 33)", "p": ""}]}, {"id": "prep2-ict-3", "title": "البيانات الضخمة", "short": "البيانات الضخمة", "icon": "🔢", "term": 1, "q": [{"t": "البيانات الضخمة Big Data", "c": "كميات ضخمة من البيانات لا تُعالج بالبرامج التقليدية", "w": ["ملف صغير في Excel", "رسالة واحدة"], "n": "لا تُعالج بالبرامج التقليدية. (الدرس الثالث ص 37)", "p": ""}, {"t": "من خصائص البيانات الضخمة", "c": "الحجم والسرعة والتنوع", "w": ["الصغر والبساطة", "القلة"], "n": "خصائص Big Data. (الدرس الثالث ص 37)", "p": ""}, {"t": "من مصادر البيانات الضخمة", "c": "وسائل التواصل الاجتماعي والأجهزة المتصلة بالإنترنت", "w": ["الكتب المدرسية فقط", "الدفاتر"], "n": "مصادر متعددة. (الدرس الثالث ص 37)", "p": ""}, {"t": "البيانات الضخمة يمكن معالجتها بسهولة باستخدام Excel", "c": "خطأ", "w": ["صح", "صح في كل الحالات"], "n": "لا تُعالج بالبرامج التقليدية. (الدرس الثالث ص 37)", "p": ""}, {"t": "تحليل البيانات الضخمة يساعد على", "c": "اتخاذ قرارات أفضل وأسرع", "w": ["زيادة الأخطاء", "إبطاء العمل"], "n": "من فوائد التحليل. (الدرس الثالث ص 37)", "p": ""}, {"t": "كل ما يُجمع من وسائل التواصل الاجتماعي موثق", "c": "خطأ", "w": ["صح", "صح دائمًا"], "n": "ليست كل البيانات موثقة. (الدرس الثالث ص 37)", "p": ""}, {"t": "البيانات المالية تُعد من مصادر البيانات الضخمة", "c": "صح", "w": ["خطأ", "لا علاقة لها"], "n": "من مصادر البيانات. (الدرس الثالث ص 37)", "p": ""}, {"t": "الأجهزة المتصلة بالإنترنت تُعد مصدرًا للبيانات الضخمة", "c": "صح", "w": ["خطأ", "ليست مصدرًا"], "n": "IoT مصدر بيانات. (الدرس الثالث ص 37)", "p": ""}]}, {"id": "prep2-ict-4", "title": "البيانات الضخمة وعلاقتها بالذكاء الاصطناعي", "short": "البيانات الضخمة وعلاقتها بال", "icon": "🧪", "term": 1, "q": [{"t": "من مراحل معالجة البيانات الضخمة", "c": "التجميع ثم التنظيف ثم التحليل", "w": ["الحذف ثم النشر", "الطباعة ثم الحفظ"], "n": "مراحل المعالجة. (الدرس الرابع ص 44)", "p": ""}, {"t": "تنظيف البيانات يعني", "c": "التعامل مع الأخطاء والقيم المفقودة", "w": ["حذف كل البيانات", "نسخ البيانات"], "n": "تنظيف = معالجة الأخطاء. (الدرس الرابع ص 44)", "p": ""}, {"t": "تجميع البيانات هو", "c": "جمع كميات ضخمة من مصادر متنوعة", "w": ["حذف البيانات", "طباعة البيانات"], "n": "مرحلة التجميع. (الدرس الرابع ص 44)", "p": ""}, {"t": "البيانات الضخمة ليس لها دور في تطور الذكاء الاصطناعي", "c": "خطأ", "w": ["صح", "صح أحيانًا"], "n": "البيانات وقود الذكاء الاصطناعي. (الدرس الرابع ص 44)", "p": ""}, {"t": "تقنيات الذكاء الاصطناعي تساعد في", "c": "معالجة وتحليل البيانات الضخمة", "w": ["إلغاء البيانات", "إبطاء التحليل"], "n": "علاقة متبادلة. (الدرس الرابع ص 44)", "p": ""}, {"t": "معالجة البيانات الضخمة لا تستلزم تخزينها", "c": "خطأ", "w": ["صح", "صح دائمًا"], "n": "المعالجة تحتاج تخزينًا. (الدرس الرابع ص 44)", "p": ""}, {"t": "من استخدامات البيانات الضخمة مع الذكاء الاصطناعي", "c": "التنبؤ باحتياجات المستخدمين", "w": ["منع التحليل", "إيقاف الإنترنت"], "n": "أمثلة على الاستخدام. (الدرس الرابع ص 44)", "p": ""}, {"t": "الذكاء الاصطناعي يتعلم من", "c": "البيانات الكبيرة والمتنوعة", "w": ["الألوان فقط", "الأصوات فقط"], "n": "التعلم يحتاج بيانات. (الدرس الرابع ص 44)", "p": ""}]}, {"id": "prep2-ict-5", "title": "مبادئ تصميم واجهات المواقع الإلكترونية", "short": "مبادئ تصميم واجهات المواقع ا", "icon": "🌍", "term": 1, "q": [{"t": "تصميم تجربة المستخدم UX يهتم بـ", "c": "سهولة استخدام المنتج وفعاليته", "w": ["جاذبية الألوان فقط", "سرعة الإنترنت"], "n": "UX = تجربة الاستخدام. (الدرس الأول — الوحدة الثانية ص 45)", "p": ""}, {"t": "تصميم واجهة المستخدم UI يهتم بـ", "c": "المظهر المرئي الجذاب للمنتج", "w": ["رضا المستخدم الكلي", "سرعة التحميل"], "n": "UI = الواجهة المرئية. (الدرس الأول — الوحدة الثانية ص 45)", "p": ""}, {"t": "من عناصر تصميم الواجهة", "c": "الألوان والخطوط والترتيب", "w": ["كلمة المرور", "سرعة المعالج"], "n": "عناصر مرئية. (الدرس الأول — الوحدة الثانية ص 45)", "p": ""}, {"t": "موقع جيد التصميم يجب أن يكون", "c": "سهل الاستخدام وسريع التحميل", "w": ["معقدًا", "بلا صور"], "n": "من مبادئ التصميم. (الدرس الأول — الوحدة الثانية ص 45)", "p": ""}, {"t": "سهولة التنقل في الموقع من أهداف", "c": "تجربة المستخدم UX", "w": ["تصميم الأجهزة", "البرمجة"], "n": "التنقل جزء من التجربة. (الدرس الأول — الوحدة الثانية ص 45)", "p": ""}, {"t": "من أخطاء التصميم", "c": "ألوان متضاربة ونصوص صغيرة", "w": ["عناوين واضحة", "ترتيب منطقي"], "n": "الوضوح أساس التصميم. (الدرس الأول — الوحدة الثانية ص 45)", "p": ""}, {"t": "الغرض من تصميم الواجهات", "c": "تسهيل وصول المستخدم للمعلومة", "w": ["زيادة التعقيد", "إخفاء المحتوى"], "n": "الواجهة وسيلة لا غاية. (الدرس الأول — الوحدة الثانية ص 45)", "p": ""}, {"t": "من صفات التصميم الاحترافي", "c": "الاتساق والوضوح", "w": ["العشوائية", "التكرار بلا داع"], "n": "الاتساق مبدأ أساسي. (الدرس الأول — الوحدة الثانية ص 45)", "p": ""}]}, {"id": "prep2-ict-6", "title": "تنسيق صفحات الويب CSS", "short": "تنسيق صفحات الويب CSS", "icon": "💻", "term": 1, "q": [{"t": "لغة CSS تُستخدم في", "c": "تنسيق صفحات الويب وفصل التنسيق عن المحتوى", "w": ["بناء الهيكل فقط", "تشغيل الصوت"], "n": "CSS للتنسيق. (الدرس الثاني — الوحدة الثانية ص 59)", "p": ""}, {"t": "لغة HTML تُستخدم في", "c": "بناء هيكل الصفحة ومحتواها", "w": ["تنسيق الألوان فقط", "قواعد البيانات"], "n": "HTML للهيكل. (الدرس الثاني — الوحدة الثانية ص 59)", "p": ""}, {"t": "يمكن لملف CSS خارجي أن ينسق", "c": "عددًا كبيرًا من صفحات HTML دفعة واحدة", "w": ["صفحة واحدة فقط", "لا ينسق شيئًا"], "n": "من فوائد CSS. (الدرس الثاني — الوحدة الثانية ص 59)", "p": ""}, {"t": "يتم إدراج ملف CSS خارجي في HTML باستخدام", "c": "وسم link", "w": ["وسم font", "وسم img"], "n": "الإدراج بوسم link. (الدرس الثاني — الوحدة الثانية ص 59)", "p": ""}, {"t": "وسم font لا يزال الطريقة المفضلة لتنسيق النصوص", "c": "خطأ", "w": ["صح", "صح دائمًا"], "n": "CSS هي الطريقة الحديثة. (الدرس الثاني — الوحدة الثانية ص 59)", "p": ""}, {"t": "من فوائد CSS", "c": "توفير الوقت وتوحيد الشكل", "w": ["زيادة حجم الصفحة", "تعقيد التعديل"], "n": "فوائد التنسيق الموحد. (الدرس الثاني — الوحدة الثانية ص 59)", "p": ""}, {"t": "البنية الأساسية لقاعدة CSS", "c": "المحدد ثم الخاصية والقيمة", "w": ["الوسم فقط", "الرابط فقط"], "n": "selector property value. (الدرس الثاني — الوحدة الثانية ص 59)", "p": ""}, {"t": "CSS تتحكم في", "c": "الألوان والخطوط والمسافات", "w": ["محتوى النص", "اسم الملف"], "n": "التنسيق المرئي. (الدرس الثاني — الوحدة الثانية ص 59)", "p": ""}]}, {"id": "prep2-ict-7", "title": "مشروعي الرقمي لمدرستي", "short": "مشروعي الرقمي لمدرستي", "icon": "🕌", "term": 1, "q": [{"t": "مشروعي الرقمي يُبنى باستخدام لغة", "c": "HTML", "w": ["Python", "CSS فقط"], "n": "المشروع بصفحات HTML. (الدرس الثالث — الوحدة الثانية ص 68)", "p": ""}, {"t": "من خطوات بناء صفحة المدرسة", "c": "تحديد المحتوى ثم كتابة الأكواد ثم التنسيق", "w": ["الحذف ثم الطباعة", "النشر قبل الكتابة"], "n": "خطوات منطقية. (الدرس الثالث — الوحدة الثانية ص 68)", "p": ""}, {"t": "لجعل صفحة المدرسة جذابة نستخدم", "c": "الصور والألوان المناسبة", "w": ["نصًا فقط", "روابط عشوائية"], "n": "الجاذبية من العناصر. (الدرس الثالث — الوحدة الثانية ص 68)", "p": ""}, {"t": "من عناصر صفحة المدرسة", "c": "العنوان والفقرات والصور", "w": ["كلمة المرور", "لوحة المفاتيح"], "n": "محتوى الصفحة. (الدرس الثالث — الوحدة الثانية ص 68)", "p": ""}, {"t": "قبل نشر الموقع يجب", "c": "اختباره والتأكد من الروابط", "w": ["حذفه", "إخفاؤه"], "n": "الاختبار قبل النشر. (الدرس الثالث — الوحدة الثانية ص 68)", "p": ""}, {"t": "وسم img يُستخدم لإضافة", "c": "صورة", "w": ["جدول", "رابط"], "n": "img للصور. (الدرس الثالث — الوحدة الثانية ص 68)", "p": ""}]}, {"id": "prep2-ict-8", "title": "إنشاء موقعك الإلكتروني بمساعدة الذكاء الاصطناعي", "short": "إنشاء موقعك الإلكتروني بمساع", "icon": "📖", "term": 1, "q": [{"t": "الغرض الأساسي من إنشاء موقع إلكتروني", "c": "التواصل وعرض المعلومات", "w": ["اللعب فقط", "إرسال رسائل نصية فقط"], "n": "غرض المواقع. (الدرس الرابع — الوحدة الثانية ص 79)", "p": ""}, {"t": "ما جعل إنشاء المواقع أسهل في الوقت الحالي", "c": "استخدام تقنيات الذكاء الاصطناعي", "w": ["زيادة عدد المبرمجين", "اختفاء لغات البرمجة"], "n": "أدوات AI تسهل البناء. (الدرس الرابع — الوحدة الثانية ص 79)", "p": ""}, {"t": "من أدوات الذكاء الاصطناعي التي تساعد في بناء المواقع", "c": "مولدات المواقع بالذكاء الاصطناعي", "w": ["الآلة الحاسبة", "الطابعة"], "n": "أدوات توليد. (الدرس الرابع — الوحدة الثانية ص 79)", "p": ""}, {"t": "قبل نشر الموقع على الإنترنت يجب", "c": "مراجعة المحتوى والحقوق", "w": ["نسخ محتوى غيره", "إخفاء المصادر"], "n": "احترام الحقوق. (الدرس الرابع — الوحدة الثانية ص 79)", "p": ""}, {"t": "الذكاء الاصطناعي في بناء المواقع", "c": "يقترح تصميمًا وأكوادًا", "w": ["يلغي الحاجة للمراجعة", "يمنع التعديل"], "n": "المساعدة لا تلغي المراجعة. (الدرس الرابع — الوحدة الثانية ص 79)", "p": ""}, {"t": "من مزايا الاستعانة بالذكاء الاصطناعي في المواقع", "c": "توفير الوقت في التصميم", "w": ["منع النشر", "حذف المحتوى"], "n": "توفير الوقت. (الدرس الرابع — الوحدة الثانية ص 79)", "p": ""}]}], "cards": [{"t": "IoT تعني", "a": "إنترنت الأشياء"}, {"t": "AI تعني", "a": "الذكاء الاصطناعي"}, {"t": "برنامج الفدية Ransomware", "a": "يشفر الملفات ويطلب فدية لفك التشفير"}, {"t": "هجمات DDoS تهدف إلى", "a": "تعطيل موقع أو خدمة عبر الإنترنت"}, {"t": "البيانات الضخمة Big Data", "a": "كميات ضخمة من البيانات لا تُعالج بالبرامج التقليدية"}, {"t": "من خصائص البيانات الضخمة", "a": "الحجم والسرعة والتنوع"}, {"t": "من مراحل معالجة البيانات الضخمة", "a": "التجميع ثم التنظيف ثم التحليل"}, {"t": "تنظيف البيانات يعني", "a": "التعامل مع الأخطاء والقيم المفقودة"}, {"t": "تصميم تجربة المستخدم UX يهتم بـ", "a": "سهولة استخدام المنتج وفعاليته"}, {"t": "تصميم واجهة المستخدم UI يهتم بـ", "a": "المظهر المرئي الجذاب للمنتج"}, {"t": "لغة CSS تُستخدم في", "a": "تنسيق صفحات الويب وفصل التنسيق عن المحتوى"}, {"t": "لغة HTML تُستخدم في", "a": "بناء هيكل الصفحة ومحتواها"}, {"t": "مشروعي الرقمي يُبنى باستخدام لغة", "a": "HTML"}, {"t": "من خطوات بناء صفحة المدرسة", "a": "تحديد المحتوى ثم كتابة الأكواد ثم التنسيق"}, {"t": "الغرض الأساسي من إنشاء موقع إلكتروني", "a": "التواصل وعرض المعلومات"}, {"t": "ما جعل إنشاء المواقع أسهل في الوقت الحالي", "a": "استخدام تقنيات الذكاء الاصطناعي"}]};
+
+const AR = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+function ar(n){return String(n).split('').map(c=>AR[+c]).join('');}
+function arText(s){return String(s).replace(/[0-9]/g,c=>AR[+c]);}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+let li = 0;
+let qs = DATA.levels[li].q;
+let N = qs.length;
+let idx = 0, score = 0, answered = false, opts = [];
+let mixed = false, log = [];
+const MIXED_N = 25;
+
+const $ = id => document.getElementById(id);
+
+function renderQuestion(){
+  answered = false;
+  const q = qs[idx];
+  $('counter').textContent = (mixed ? 'امتحان مجمّع - ' : '') + 'سؤال ' + ar(idx+1) + ' من ' + ar(N);
+  $('score').textContent = 'النقاط: ' + ar(score);
+  $('progbar').style.width = (idx/N*100) + '%';
+  $('qtxt').textContent = arText(q.t);
+  $('feedback').innerHTML = '';
+  $('next').disabled = true;
+  $('next').textContent = (idx === N-1) ? 'شوف النتيجة' : 'التالي';
+
+  // four options, fresh shuffle every time
+  opts = shuffle(q.w.map(t => ({t, ok:false})).concat([{t:q.c, ok:true}]));
+  const box = $('opts'); box.innerHTML = '';
+  opts.forEach((o,i) => {
+    const b = document.createElement('button');
+    b.className = 'opt';
+    b.type = 'button';
+    b.innerHTML = '<span class="mk">' + ar(i+1) + '.</span>' + escapeHtml(arText(o.t));
+    b.addEventListener('click', () => answer(b, o, q));
+    box.appendChild(b);
+  });
+}
+
+function escapeHtml(s){return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])).replace(/\(([أبجد])\)/g,'<bdi>($1)</bdi>');}
+
+function answer(btn, o, q){
+  if (answered) return;
+  answered = true;
+  const buttons = [...$('opts').children];
+  buttons.forEach(b => b.disabled = true);
+  buttons.forEach((b,i) => {
+    if (opts[i].ok) b.classList.add('ok');
+  });
+  if (o.ok){
+    score++;
+    $('score').textContent = 'النقاط: ' + ar(score);
+  } else {
+    btn.classList.add('bad');
+  }
+  const fb = $('feedback');
+  fb.innerHTML =
+    '<div class="res' + (o.ok ? '' : ' bad') + '">' +
+      '<p class="line">' + (o.ok ? 'صح ✔' : 'الإجابة الصح: ' + escapeHtml(arText(q.c))) + '</p>' +
+      '<span class="pg">صفحة ' + arText(q.p) + '</span>' +
+      '<details><summary>ليه الإجابة دي؟</summary><p class="book">' + escapeHtml(arText(q.n)) + '</p></details>' +
+    '</div>';
+  log.push({q:q, chosen:(o.ok ? '' : o.t), ok:!!o.ok});
+  $('next').disabled = false;
+}
+
+$('next').addEventListener('click', () => {
+  if (!answered) return;
+  if (idx === N-1){ showResult(); return; }
+  idx++; renderQuestion();
+});
+
+function showResult(){
+  $('quiz').classList.add('hide');
+  $('result').classList.remove('hide');
+  $('progbar').style.width = '100%';
+  const pct = Math.round(score/N*100);
+  $('scoreBig').textContent = ar(score) + ' من ' + ar(N);
+  let msg = 'راجع البطاقات تحت وأعد المحاولة.';
+  if (pct >= 90) msg = 'ممتاز! راجع البطاقات للثبات.';
+  else if (pct >= 70) msg = 'كويس، باقي شوية مراجعة على البطاقات.';
+  else if (pct >= 50) msg = 'نص الطريق — البطاقات هتساعدك تثبّت.';
+  $('scoreMsg').textContent = 'النسبة ' + ar(pct) + '٪ — ' + msg;
+  const rc = $('revcard'), rv = $('review');
+  if (mixed && rc && rv){
+    const wrong = log.filter(x => !x.ok);
+    rc.style.display = '';
+    if (!wrong.length){
+      rv.innerHTML = '<p class="line">مفيش ولا إجابة غلط — كل الأسئلة صح 👏</p>';
+    } else {
+      rv.innerHTML = wrong.map((w, i) => {
+        const L0 = DATA.levels.filter(L => (L.q || []).indexOf(w.q) >= 0)[0] || {};
+        return '<div class="res bad">' +
+          '<p class="line">' + ar(i+1) + '. ' + escapeHtml(arText(w.q.t)) + '</p>' +
+          '<p class="line">إجابتك: ' + escapeHtml(arText(w.chosen || '—')) + '</p>' +
+          '<p class="line">الصح: ' + escapeHtml(arText(w.q.c)) + '</p>' +
+          (L0.short ? '<span class="pg">' + escapeHtml(L0.short) + '</span> ' : '') +
+          (w.q.p ? '<span class="pg">صفحة ' + arText(w.q.p) + '</span>' : '') +
+        '</div>';
+      }).join('');
+    }
+  } else if (rc){ rc.style.display = 'none'; }
+  if ($('again')) $('again').textContent = mixed ? 'امتحان جديد بأسئلة مختلفة' : 'أعد المحاولة من الأول';
+  buildCards();
+}
+
+function buildCards(){
+  const box = $('cards'); box.innerHTML = '';
+  shuffle(DATA.cards).forEach(c => {
+    const el = document.createElement('div');
+    el.className = 'flip';
+    el.innerHTML = '<div class="q">' + escapeHtml(arText(c.t)) + '</div><div class="a">' + escapeHtml(arText(c.a)) + '</div><div class="hint">اضغط للإجابة</div>';
+    el.addEventListener('click', () => { el.classList.toggle('open'); el.querySelector('.hint').textContent = el.classList.contains('open') ? 'اضغط تاني لتخفيها' : 'اضغط للإجابة'; });
+    box.appendChild(el);
+  });
+}
+
+$('again').addEventListener('click', () => {
+  if (mixed){ startMixed(); return; }
+  idx = 0; score = 0; log = [];
+  $('result').classList.add('hide');
+  $('quiz').classList.remove('hide');
+  renderQuestion();
+});
+
+function startMixed(){
+  const all = [];
+  DATA.levels.forEach(L => (L.q || []).forEach(q => all.push(q)));
+  const picked = [];
+  DATA.levels.forEach(L => {
+    const arr = L.q || [];
+    if (arr.length) picked.push(arr[Math.floor(Math.random() * arr.length)]);
+  });
+  const rest = shuffle(all.filter(q => picked.indexOf(q) < 0));
+  const want = Math.min(MIXED_N, all.length);
+  while (picked.length < want && rest.length) picked.push(rest.pop());
+  mixed = true;
+  qs = shuffle(picked).slice(0, want);
+  N = qs.length; idx = 0; score = 0; log = [];
+  $('result').classList.add('hide'); $('quiz').classList.remove('hide');
+  buildTabs(); renderQuestion();
+  try { $('quiz').scrollIntoView({block:'start'}); } catch(e){}
+}
+
+function buildTabs(){
+  const box = $('tabs');
+  box.classList.remove('hide');
+  box.innerHTML = '';
+  if (DATA.levels.length > 1){
+    DATA.levels.forEach((l, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tab' + (!mixed && i === li ? ' on' : '');
+      var _tabsTxt = (l.short || l.title) + (l.term ? ' - ' + l.term : '') + ' - ' + ar(l.q.length) + ' سؤال'; if (l.icon) { b.innerHTML = l.icon + ' '; b.appendChild(document.createTextNode(_tabsTxt)); } else { b.textContent = _tabsTxt; }
+      b.addEventListener('click', () => {
+        mixed = false;
+        li = i; qs = DATA.levels[li].q; N = qs.length;
+        idx = 0; score = 0; log = [];
+        $('result').classList.add('hide'); $('quiz').classList.remove('hide');
+        buildTabs(); renderQuestion();
+      });
+      box.appendChild(b);
+    });
+  }
+  const mb = document.createElement('button');
+  mb.type = 'button';
+  mb.className = 'tab mixed' + (mixed ? ' on' : '');
+  mb.textContent = 'امتحان مجمّع - ' + ar(MIXED_N) + ' سؤال';
+  mb.addEventListener('click', startMixed);
+  box.appendChild(mb);
+}
+buildTabs();
+renderQuestion();
+</script>
+
+<script>(function(){try{var A="٠١٢٣٤٥٦٧٨٩";function f(n){return String(n).replace(/[0-9]/g,function(d){return A[+d]})}var t=0;(DATA.levels||[]).forEach(function(l){t+=(l.q||[]).length});var c=(DATA.cards||[]).length;document.querySelectorAll("[data-mbn]").forEach(function(e){e.textContent=f(e.getAttribute("data-mbn")==="q"?t:c)})}catch(e){}})();</script><script src="/site/journey-progress.js" defer></script>
+
+
+<script src="/mozakra-belaaba/mb-nav.js" defer></script><script src="/mozakra-belaaba/mozakra-progress.js" defer></script><script src="/mozakra-belaaba/mb-review.js" defer></script></body>

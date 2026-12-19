@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#065f46">
+<meta name="description" content="التفكير الحاسوبي وحل المشكلات خوارزميات الذكاء الاصطناعي السلاسل النصية والقوائم في Python الدوال ذات المعاملات في Python معالجة أخطاء مدخلات المستخدم في Python">
+<title>كمبيوتر — تالتة إعدادي — الترم الأول | مذاكرة بلعبة</title>
+<style>
+:root{--g1:#064e3b;--g2:#047857;--g3:#10b981;--gold:#fbbf24;--bg:#065f46;--card:#fffdf5;--ink:#10231b;--bad:#dc2626;--ok:#15803d;--mut:#4b5563}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Noto Naskh Arabic","Noto Sans Arabic",Tahoma,system-ui,sans-serif;color:var(--ink);min-height:100vh;background-color:var(--bg);
+background-image:radial-gradient(circle at 20% 10%,#0f7a5a55 0,transparent 40%),radial-gradient(circle at 80% 90%,#0f7a5a55 0,transparent 40%)}
+.wrap{max-width:720px;margin:0 auto;padding:14px 14px 48px}
+.back{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.back a{color:#fde68a;font-weight:800;text-decoration:none;background:#ffffff22;border-radius:999px;padding:6px 12px;font-size:.9rem}
+h1{color:#fff;font-size:1.15rem;line-height:1.7;margin:6px 0 4px}
+.sub{color:#d1fae5;font-size:.92rem;margin:0 0 10px}
+.note{background:#fffbeb;border:2px solid #f59e0b;border-radius:14px;padding:9px 12px;font-weight:800;color:#7c2d12;font-size:.9rem;margin:0 0 12px}
+.src{color:#d1fae5;font-size:.78rem;line-height:1.7;margin:0 0 12px;overflow-wrap:anywhere;word-break:break-word}
+.card{background:var(--card);border-radius:20px;padding:16px;margin:12px 0;box-shadow:0 6px 0 #0003}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#fff;font-weight:800;font-size:.9rem}
+.pill{background:#ffffff22;border-radius:999px;padding:4px 12px}
+.prog{height:12px;background:#ffffff33;border-radius:99px;overflow:hidden;margin-top:8px}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--g3),var(--gold));transition:width .35s}
+.qtxt{font-size:1.1rem;line-height:2;font-weight:700;margin:0 0 14px}
+.opts{display:grid;gap:10px}
+.opt{font:inherit;text-align:right;width:100%;min-height:52px;background:#fff;border:3px solid #a7f3d0;border-radius:16px;padding:12px 14px;font-size:1rem;line-height:1.9;color:var(--ink);cursor:pointer;box-shadow:0 4px 0 #6ee7b7}
+.opt:active{transform:translateY(2px);box-shadow:0 2px 0 #6ee7b7}
+.opt:disabled{cursor:default;opacity:1}
+.opt.ok{border-color:var(--ok);background:#ecfdf5;box-shadow:0 4px 0 #86efac}
+.opt.bad{border-color:var(--bad);background:#fef2f2;box-shadow:0 4px 0 #fca5a5}
+.opt .mk{font-weight:800;margin-inline-end:6px}
+.res{margin-top:12px;border-radius:14px;padding:12px;background:#ecfdf5;border:2px solid #a7f3d0}
+.res.bad{background:#fef2f2;border-color:#fca5a5}
+.res .line{font-weight:800;margin:0 0 6px}
+.pg{display:inline-block;background:#065f46;color:#fff;border-radius:999px;padding:3px 12px;font-size:.85rem;font-weight:800;margin:2px 0 8px}
+details{border-top:1px dashed #cbd5e1;padding-top:8px;margin-top:4px}
+details summary{cursor:pointer;font-weight:800;color:var(--g1)}
+details .book{font-size:.95rem;line-height:2;margin:8px 0 0;color:#1f2937}
+.row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.btn{font:inherit;border:0;border-radius:16px;padding:13px 20px;font-weight:800;cursor:pointer;background:var(--gold);color:#3b2a00;box-shadow:0 5px 0 #b45309;font-size:1rem;flex:1;min-height:50px}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #b45309}
+.btn.sec{background:#fff;color:var(--g1);box-shadow:0 5px 0 #9ca3af}
+.big{font-size:1.6rem;font-weight:800;color:var(--g1);margin:0 0 6px;text-align:center}
+.center{text-align:center}
+.cards{display:grid;gap:12px;margin-top:10px}
+.flip{background:#fff;border:3px solid #a7f3d0;border-radius:18px;padding:14px;cursor:pointer;min-height:64px;box-shadow:0 4px 0 #6ee7b7}
+.flip .q{font-weight:800;line-height:1.9}
+.flip .a{display:none;margin-top:8px;padding-top:8px;border-top:1px dashed #cbd5e1;line-height:2;color:#065f46}
+.flip.open .a{display:block}
+.flip .hint{color:var(--mut);font-size:.8rem;margin-top:4px}
+.foot{color:#d1fae5;font-size:.78rem;text-align:center;margin-top:22px;line-height:1.8}
+.hide{display:none}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.tabs.hide{display:none}
+.tab.mixed{background:#fbbf24;color:#3b2a00;font-weight:800}.tab.mixed.on{box-shadow:0 0 0 3px #ffffff66}.tab.mixed::before{content:""}
+.tab{font:inherit;border:0;border-radius:999px;padding:9px 16px;font-weight:800;font-size:.9rem;cursor:pointer;background:#ffffff22;color:#fff;min-height:44px}
+.tab.on{background:var(--gold);color:#3b2a00}
+@media (max-width:420px){.qtxt{font-size:1.02rem}.wrap{padding:12px 10px 40px}.card{padding:14px}}
+</style>
+<script src="/site/ga.js" defer></script></head>
+<body>
+<div class="wrap">
+  <div class="back"><a href="../../index.html">← الإعدادي الأزهري</a><a href="../../../index.html">تغيير الصف</a><a href="https://mategenaaraf.github.io/site/">← الرجوع للموقع</a></div>
+  <h1>كمبيوتر — تالتة إعدادي — الترم الأول</h1>
+  <p class="sub">مراجعات بالمواد، من الكتب الرسمية — الترم الأول 2026/2027</p>
+  <div class="tabs" id="tabs"></div>
+  <div class="note">تجريبي ويحتاج مراجعة معلم/شيخ.</div>
+  
+  
+  <p class="src">المصدر المتحقق: كتاب الكمبيوتر وتكنولوجيا المعلومات والاتصالات — الصف الثالث الإعدادي — الترم الأول 2026/2027 (وزارة التربية والتعليم) — الشرح وأرقام الصفحات منه.</p>
+
+  <div class="bar"><span class="pill" id="counter">سؤال ١ من ٧</span><span class="pill" id="score">النقاط: ٠</span></div>
+  <div class="prog"><i id="progbar"></i></div>
+
+  <section id="quiz">
+    <div class="card">
+      <p class="qtxt" id="qtxt"></p>
+      <div class="opts" id="opts"></div>
+      <div id="feedback"></div>
+      <div class="row"><button class="btn" id="next" disabled>التالي</button></div>
+    </div>
+  </section>
+
+  <section id="result" class="hide">
+    <div class="card center">
+      <p class="big" id="scoreBig"></p>
+      <p id="scoreMsg" style="margin:0 0 4px"></p>
+      <div class="row"><button class="btn" id="again">أعد المحاولة من الأول</button></div>
+    </div>
+    <div class="card" id="revcard" style="display:none">
+      <p style="font-weight:800;margin:0 0 4px;color:#b91c1c">مراجعة الإجابات الغلط</p>
+      <div id="review"></div>
+    </div>
+    <div class="card">
+      <p style="font-weight:800;margin:0 0 4px;color:#065f46">بطاقات المراجعة</p>
+      <p style="margin:0 0 6px;font-size:.85rem;color:#4b5563">اضغط على البطاقة تشوف الإجابة.</p>
+      <div class="cards" id="cards"></div>
+    </div>
+  </section>
+
+  <p class="foot">الأسئلة والنصوص من الكتاب المقرر، والصفحة للمراجعة الشخصية. لا تُغني عن المذاكرة من الكتاب.</p>
+</div>
+
+<script>
+const DATA = {"levels": [{"id": "prep3-ict-1", "title": "التفكير الحاسوبي وحل المشكلات", "short": "التفكير الحاسوبي وحل المشكلا", "icon": "🌱", "term": 1, "q": [{"t": "التفكير الحاسوبي هو", "c": "طريقة لتحليل المشكلات وحلها بخطوات منظمة", "w": ["تشغيل الحاسوب فقط", "حفظ الأوامر"], "n": "من تعريف الدرس. (الدرس الأول ص 5)", "p": ""}, {"t": "من خطوات حل المشكلة", "c": "فهم المشكلة ثم وضع الخطة ثم التنفيذ ثم التقييم", "w": ["التنفيذ قبل الفهم", "الحل العشوائي"], "n": "خطوات منظمة. (الدرس الأول ص 5)", "p": ""}, {"t": "الخوارزمية هي", "c": "سلسلة خطوات محددة لحل مشكلة", "w": ["جهاز حاسوب", "لغة برمجة"], "n": "تعريف الخوارزمية. (الدرس الأول ص 5)", "p": ""}, {"t": "من خصائص الخوارزمية", "c": "الوضوح والانتهاء", "w": ["الغموض", "التكرار بلا نهاية"], "n": "خصائص الخوارزمية. (الدرس الأول ص 5)", "p": ""}, {"t": "التفكير الحاسوبي يساعد في", "c": "تحويل المشكلة إلى خطوات يمكن تنفيذها", "w": ["إلغاء المشكلة", "تأجيل الحل"], "n": "التحويل إلى خطوات. (الدرس الأول ص 5)", "p": ""}, {"t": "من مهارات التفكير الحاسوبي", "c": "التجريد والتحليل", "w": ["الحفظ الأعمى", "التخمين"], "n": "مهارات التفكير الحاسوبي. (الدرس الأول ص 5)", "p": ""}, {"t": "التحقق من صحة الحل يكون", "c": "باختبار النتائج", "w": ["بالتخمين", "بالإهمال"], "n": "الاختبار خطوة أساسية. (الدرس الأول ص 5)", "p": ""}, {"t": "المخطط الانسيابي يُستخدم لـ", "c": "تمثيل خطوات الحل", "w": ["كتابة الشعر", "تنسيق الصور"], "n": "تمثيل بصري للخطوات. (الدرس الأول ص 5)", "p": ""}]}, {"id": "prep3-ict-2", "title": "خوارزميات الذكاء الاصطناعي", "short": "خوارزميات الذكاء الاصطناعي", "icon": "📘", "term": 1, "q": [{"t": "خوارزميات الذكاء الاصطناعي تعتمد على", "c": "البيانات والتدريب", "w": ["الصدفة", "الحفظ اليدوي"], "n": "التعلم من البيانات. (الدرس الثاني ص 18)", "p": ""}, {"t": "التعلم الآلي Machine Learning فرع من", "c": "الذكاء الاصطناعي", "w": ["الشبكات الاجتماعية", "أنظمة التشغيل"], "n": "ML فرع من AI. (الدرس الثاني ص 18)", "p": ""}, {"t": "من أنواع التعلم الآلي", "c": "التعلم تحت الإشراف وغير الخاضع للإشراف", "w": ["التعلم اليدوي", "التعلم بالكتابة"], "n": "أنواع التعلم. (الدرس الثاني ص 18)", "p": ""}, {"t": "في التعلم تحت الإشراف", "c": "نُدرّب النموذج على بيانات مصنفة", "w": ["لا نستخدم بيانات", "نستخدم بيانات غير مصنفة"], "n": "بيانات مصنفة. (الدرس الثاني ص 18)", "p": ""}, {"t": "النموذج الجيد في الذكاء الاصطناعي", "c": "يعطي نتائج دقيقة على بيانات جديدة", "w": ["يحفظ بيانات التدريب فقط", "لا يعطي نتائج"], "n": "الدقة على بيانات جديدة. (الدرس الثاني ص 18)", "p": ""}, {"t": "من تطبيقات خوارزميات الذكاء الاصطناعي", "c": "التعرف على الصور والأصوات", "w": ["طباعة الملفات", "تنظيف الشاشة"], "n": "تطبيقات واسعة. (الدرس الثاني ص 18)", "p": ""}, {"t": "تحتاج خوارزميات الذكاء الاصطناعي إلى", "c": "قدرة حوسبية وبيانات", "w": ["ألوان فقط", "أصوات فقط"], "n": "موارد حسابية وبيانات. (الدرس الثاني ص 18)", "p": ""}, {"t": "التحيز في نماذج الذكاء الاصطناعي ينتج عن", "c": "بيانات غير ممثلة للواقع", "w": ["سرعة الإنترنت", "حجم الشاشة"], "n": "البيانات المتحيزة تنتج تحيزًا. (الدرس الثاني ص 18)", "p": ""}]}, {"id": "prep3-ict-3", "title": "السلاسل النصية والقوائم في Python", "short": "السلاسل النصية والقوائم في P", "icon": "🔢", "term": 1, "q": [{"t": "السلسلة النصية String في Python", "c": "تكتب بين علامتي تنصيص", "w": ["بين أقواس مربعة", "بلا علامات"], "n": "من قواعد السلاسل. (الدرس الثالث ص 31)", "p": ""}, {"t": "القائمة List في Python تكتب بين", "c": "أقواس مربعة", "w": ["علامتي تنصيص", "أقواس معقوفة"], "n": "List بين أقواس مربعة. (الدرس الثالث ص 31)", "p": ""}, {"t": "لطباعة سلسلة نصية في Python نستخدم", "c": "print", "w": ["input", "len"], "n": "print للطباعة. (الدرس الثالث ص 31)", "p": ""}, {"t": "الدالة len() تُرجع", "c": "طول السلسلة أو القائمة", "w": ["أول عنصر", "آخر عنصر"], "n": "len = الطول. (الدرس الثالث ص 31)", "p": ""}, {"t": "للوصول إلى أول عنصر في قائمة", "c": "اسم القائمة ثم الفهرس صفر", "w": ["اسم القائمة ثم الفهرس واحد", "اسم القائمة فقط"], "n": "الفهرسة تبدأ من صفر. (الدرس الثالث ص 31)", "p": ""}, {"t": "يمكن تعديل عناصر القائمة", "c": "نعم، القائمة قابلة للتعديل", "w": ["لا، ثابتة", "بعد الطباعة فقط"], "n": "القوائم قابلة للتعديل. (الدرس الثالث ص 31)", "p": ""}, {"t": "لإضافة عنصر إلى قائمة نستخدم", "c": "append", "w": ["print", "input"], "n": "append للإضافة. (الدرس الثالث ص 31)", "p": ""}, {"t": "السلسلة النصية في Python", "c": "غير قابلة للتعديل", "w": ["قابلة للتعديل", "لا تُطبع"], "n": "السلاسل ثابتة. (الدرس الثالث ص 31)", "p": ""}]}, {"id": "prep3-ict-4", "title": "الدوال ذات المعاملات في Python", "short": "الدوال ذات المعاملات في Pyth", "icon": "🧪", "term": 1, "q": [{"t": "الدالة Function هي", "c": "مجموعة أوامر تُنفذ عند استدعائها", "w": ["ملف بيانات", "صورة"], "n": "تعريف الدالة. (الدرس الرابع ص 43)", "p": ""}, {"t": "الكلمة المفتاحية لتعريف دالة في Python", "c": "def", "w": ["func", "define"], "n": "def لتعريف الدالة. (الدرس الرابع ص 43)", "p": ""}, {"t": "المعاملات Parameters هي", "c": "قيم تُمرر للدالة عند استدعائها", "w": ["أخطاء", "ملفات"], "n": "المعاملات مدخلات الدالة. (الدرس الرابع ص 43)", "p": ""}, {"t": "الدالة ترجع القيمة بـ", "c": "return", "w": ["print", "input"], "n": "return لإرجاع القيمة. (الدرس الرابع ص 43)", "p": ""}, {"t": "من فوائد الدوال", "c": "تقليل التكرار وتنظيم الكود", "w": ["زيادة الأخطاء", "إبطاء البرنامج"], "n": "فوائد الدوال. (الدرس الرابع ص 43)", "p": ""}, {"t": "استدعاء الدالة يكون بـ", "c": "اسم الدالة مع الأقواس", "w": ["اسم الدالة بلا أقواس", "كلمة def فقط"], "n": "الاستدعاء بأقواس. (الدرس الرابع ص 43)", "p": ""}, {"t": "إذا لم ترجع الدالة قيمة فإنها ترجع", "c": "None", "w": ["صفر", "خطأ"], "n": "None في Python. (الدرس الرابع ص 43)", "p": ""}, {"t": "المعامل الافتراضي في الدالة", "c": "قيمة تُستخدم عند عدم تمرير قيمة", "w": ["قيمة إجبارية", "خطأ برمجي"], "n": "القيمة الافتراضية. (الدرس الرابع ص 43)", "p": ""}]}, {"id": "prep3-ict-5", "title": "معالجة أخطاء مدخلات المستخدم في Python", "short": "معالجة أخطاء مدخلات المستخدم", "icon": "🌍", "term": 1, "q": [{"t": "لمعالجة أخطاء المدخلات نستخدم", "c": "try وexcept", "w": ["print وinput", "def وreturn"], "n": "بنية try/except. (الدرس الخامس ص 53)", "p": ""}, {"t": "الخطأ ValueError يحدث عند", "c": "إدخال قيمة غير مناسبة للنوع", "w": ["حفظ الملف", "طباعة نص"], "n": "نوع قيمة خاطئ. (الدرس الخامس ص 53)", "p": ""}, {"t": "التحقق من المدخلات يعني", "c": "التأكد من صحة القيمة قبل استخدامها", "w": ["حذف المدخلات", "تجاهلها"], "n": "التحقق من الصحة. (الدرس الخامس ص 53)", "p": ""}, {"t": "عند حدوث خطأ في try", "c": "ينفذ except", "w": ["ينفذ print", "يتوقف البرنامج دائمًا"], "n": "سلوك try/except. (الدرس الخامس ص 53)", "p": ""}, {"t": "من أمثلة المدخلات الخاطئة", "c": "إدخال حروف مكان رقم", "w": ["إدخال رقم صحيح", "إدخال مسافة"], "n": "نوع خاطئ. (الدرس الخامس ص 53)", "p": ""}, {"t": "معالجة الأخطاء تجعل البرنامج", "c": "أكثر أمانًا واستقرارًا", "w": ["أبطأ دائمًا", "أقل فائدة"], "n": "الاستقرار. (الدرس الخامس ص 53)", "p": ""}]}, {"id": "prep3-ict-6", "title": "التنبؤ باستخدام نموذج الذكاء الاصطناعي", "short": "التنبؤ باستخدام نموذج الذكاء", "icon": "💻", "term": 1, "q": [{"t": "التنبؤ في الذكاء الاصطناعي يعتمد على", "c": "بيانات سابقة ونموذج مدرب", "w": ["التخمين العشوائي", "الطباعة"], "n": "النماذج تتنبأ من البيانات. (الدرس الأول — الوحدة الثانية ص 65)", "p": ""}, {"t": "دقة التنبؤ تتحسن بـ", "c": "بيانات أكثر وتدريب أفضل", "w": ["إهمال البيانات", "تقليل التدريب"], "n": "جودة البيانات. (الدرس الأول — الوحدة الثانية ص 65)", "p": ""}, {"t": "من تطبيقات التنبؤ", "c": "توقع حالة الطقس", "w": ["طباعة مستند", "تنسيق نص"], "n": "تطبيقات التنبؤ. (الدرس الأول — الوحدة الثانية ص 65)", "p": ""}, {"t": "نموذج التنبؤ يحتاج إلى", "c": "مدخلات صحيحة", "w": ["مدخلات عشوائية", "لا مدخلات"], "n": "المدخلات الصحيحة. (الدرس الأول — الوحدة الثانية ص 65)", "p": ""}, {"t": "التنبؤ ليس يقينًا دائمًا", "c": "صح", "w": ["خطأ", "صح دائمًا"], "n": "التنبؤ احتمالي. (الدرس الأول — الوحدة الثانية ص 65)", "p": ""}, {"t": "من أخلاقيات استخدام نماذج التنبؤ", "c": "احترام الخصوصية", "w": ["نشر بيانات الناس", "تجاهل الموافقة"], "n": "الخصوصية. (الدرس الأول — الوحدة الثانية ص 65)", "p": ""}]}, {"id": "prep3-ict-7", "title": "الذكاء الاصطناعي وحقوق الملكية الفكرية", "short": "الذكاء الاصطناعي وحقوق الملك", "icon": "🕌", "term": 1, "q": [{"t": "حقوق الملكية الفكرية تحمي", "c": "إبداع المؤلفين وأعمالهم", "w": ["أجهزة الحاسوب", "شبكات الإنترنت"], "n": "حماية الإبداع. (الدرس الثاني — الوحدة الثانية ص 76)", "p": ""}, {"t": "اذكر صورة من صور الملكية الفكرية", "c": "حق المؤلف والعلامات التجارية", "w": ["حق الطبع فقط", "لا شيء"], "n": "صور متعددة. (الدرس الثاني — الوحدة الثانية ص 76)", "p": ""}, {"t": "استخدام محتوى من الإنترنت بلا إذن", "c": "انتهاك لحقوق الملكية", "w": ["مسموح دائمًا", "مباح"], "n": "يحتاج إذنًا. (الدرس الثاني — الوحدة الثانية ص 76)", "p": ""}, {"t": "المحتوى الذي ينشئه الذكاء الاصطناعي", "c": "يحتاج مراجعة وحقوقًا واضحة", "w": ["مباح بلا قيود", "ممنوع دائمًا"], "n": "مسألة حقوق جديدة. (الدرس الثاني — الوحدة الثانية ص 76)", "p": ""}, {"t": "من مصادر المحتوى المسموح", "c": "المحتوى المرخص أو المفتوح", "w": ["كل ما على الإنترنت", "المحتوى المجهول"], "n": "الترخيص مهم. (الدرس الثاني — الوحدة الثانية ص 76)", "p": ""}, {"t": "نشر عمل شخص آخر باسمك", "c": "انتحال وانتهاك", "w": ["مباح", "تطوير"], "n": "انتهاك صريح. (الدرس الثاني — الوحدة الثانية ص 76)", "p": ""}]}, {"id": "prep3-ict-8", "title": "الوعي السيبراني والألعاب الإلكترونية الخطرة", "short": "الوعي السيبراني والألعاب الإ", "icon": "📖", "term": 1, "q": [{"t": "من مخاطر الألعاب الإلكترونية الخطرة", "c": "الإدمان وسرقة البيانات", "w": ["زيادة التركيز", "تحسين النوم"], "n": "مخاطر الألعاب. (الدرس الثالث — الوحدة الثانية ص 81)", "p": ""}, {"t": "الألعاب المجهولة المصدر قد", "c": "تحتوي برمجيات خبيثة", "w": ["تزيد الأمان", "تحمي الجهاز"], "n": "مصدر غير موثوق. (الدرس الثالث — الوحدة الثانية ص 81)", "p": ""}, {"t": "من قواعد الوعي السيبراني", "c": "عدم مشاركة كلمات المرور", "w": ["نشر رقم الهاتف", "فتح كل الروابط"], "n": "الوعي السيبراني. (الدرس الثالث — الوحدة الثانية ص 81)", "p": ""}, {"t": "الاستخدام الآمن للألعاب يتضمن", "c": "ضبط وقت اللعب واختيار مصادر موثوقة", "w": ["اللعب ليلًا كله", "تحميل أي لعبة"], "n": "الاستخدام المتوازن. (الدرس الثالث — الوحدة الثانية ص 81)", "p": ""}, {"t": "التنمر الإلكتروني من مخاطر", "c": "الإنترنت والألعاب", "w": ["القراءة", "الرياضة"], "n": "من المخاطر الرقمية. (الدرس الثالث — الوحدة الثانية ص 81)", "p": ""}, {"t": "عند التعرض لتهديد إلكتروني يجب", "c": "إبلاغ شخص موثوق والجهات المختصة", "w": ["الرد بالمثل", "الصمت دائمًا"], "n": "الإبلاغ الصحيح. (الدرس الثالث — الوحدة الثانية ص 81)", "p": ""}]}, {"id": "prep3-ict-9", "title": "الذكاء الاصطناعي والتزييف العميق Deepfake", "short": "الذكاء الاصطناعي والتزييف ال", "icon": "🧭", "term": 1, "q": [{"t": "التزييف العميق Deepfake", "c": "محتوى مزيف يُصنع بالذكاء الاصطناعي", "w": ["تصوير حقيقي", "طباعة ثلاثية الأبعاد"], "n": "تعريف التزييف العميق. (الدرس الرابع — الوحدة الثانية ص 87)", "p": ""}, {"t": "من صور التزييف العميق", "c": "فيديوهات لأشخاص لم يقولوها", "w": ["صور فوتوغرافية حقيقية", "نصوص مقروءة"], "n": "تزييف الفيديو. (الدرس الرابع — الوحدة الثانية ص 87)", "p": ""}, {"t": "من مخاطر التزييف العميق", "c": "نشر الشائعات والابتزاز", "w": ["تحسين الصور", "زيادة الصدق"], "n": "مخاطر كبيرة. (الدرس الرابع — الوحدة الثانية ص 87)", "p": ""}, {"t": "لكشف التزييف العميق", "c": "التحقق من المصدر وأدوات الكشف", "w": ["الثقة بكل فيديو", "مشاركته فورًا"], "n": "التحقق ضروري. (الدرس الرابع — الوحدة الثانية ص 87)", "p": ""}, {"t": "مشاركة محتوى مزيف", "c": "تساعد في نشر الباطل", "w": ["توضح الحقيقة", "لا تؤثر"], "n": "المشاركة مسؤولية. (الدرس الرابع — الوحدة الثانية ص 87)", "p": ""}, {"t": "الذكاء الاصطناعي قد يُستخدم في", "c": "الخير أو الشر حسب المستخدم", "w": ["الخير فقط", "الشر فقط"], "n": "الأداة حسب الاستخدام. (الدرس الرابع — الوحدة الثانية ص 87)", "p": ""}]}], "cards": [{"t": "التفكير الحاسوبي هو", "a": "طريقة لتحليل المشكلات وحلها بخطوات منظمة"}, {"t": "من خطوات حل المشكلة", "a": "فهم المشكلة ثم وضع الخطة ثم التنفيذ ثم التقييم"}, {"t": "خوارزميات الذكاء الاصطناعي تعتمد على", "a": "البيانات والتدريب"}, {"t": "التعلم الآلي Machine Learning فرع من", "a": "الذكاء الاصطناعي"}, {"t": "السلسلة النصية String في Python", "a": "تكتب بين علامتي تنصيص"}, {"t": "القائمة List في Python تكتب بين", "a": "أقواس مربعة"}, {"t": "الدالة Function هي", "a": "مجموعة أوامر تُنفذ عند استدعائها"}, {"t": "الكلمة المفتاحية لتعريف دالة في Python", "a": "def"}, {"t": "لمعالجة أخطاء المدخلات نستخدم", "a": "try وexcept"}, {"t": "الخطأ ValueError يحدث عند", "a": "إدخال قيمة غير مناسبة للنوع"}, {"t": "التنبؤ في الذكاء الاصطناعي يعتمد على", "a": "بيانات سابقة ونموذج مدرب"}, {"t": "دقة التنبؤ تتحسن بـ", "a": "بيانات أكثر وتدريب أفضل"}, {"t": "حقوق الملكية الفكرية تحمي", "a": "إبداع المؤلفين وأعمالهم"}, {"t": "اذكر صورة من صور الملكية الفكرية", "a": "حق المؤلف والعلامات التجارية"}, {"t": "من مخاطر الألعاب الإلكترونية الخطرة", "a": "الإدمان وسرقة البيانات"}, {"t": "الألعاب المجهولة المصدر قد", "a": "تحتوي برمجيات خبيثة"}, {"t": "التزييف العميق Deepfake", "a": "محتوى مزيف يُصنع بالذكاء الاصطناعي"}, {"t": "من صور التزييف العميق", "a": "فيديوهات لأشخاص لم يقولوها"}]};
+
+const AR = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+function ar(n){return String(n).split('').map(c=>AR[+c]).join('');}
+function arText(s){return String(s).replace(/[0-9]/g,c=>AR[+c]);}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+let li = 0;
+let qs = DATA.levels[li].q;
+let N = qs.length;
+let idx = 0, score = 0, answered = false, opts = [];
+let mixed = false, log = [];
+const MIXED_N = 25;
+
+const $ = id => document.getElementById(id);
+
+function renderQuestion(){
+  answered = false;
+  const q = qs[idx];
+  $('counter').textContent = (mixed ? 'امتحان مجمّع - ' : '') + 'سؤال ' + ar(idx+1) + ' من ' + ar(N);
+  $('score').textContent = 'النقاط: ' + ar(score);
+  $('progbar').style.width = (idx/N*100) + '%';
+  $('qtxt').textContent = arText(q.t);
+  $('feedback').innerHTML = '';
+  $('next').disabled = true;
+  $('next').textContent = (idx === N-1) ? 'شوف النتيجة' : 'التالي';
+
+  // four options, fresh shuffle every time
+  opts = shuffle(q.w.map(t => ({t, ok:false})).concat([{t:q.c, ok:true}]));
+  const box = $('opts'); box.innerHTML = '';
+  opts.forEach((o,i) => {
+    const b = document.createElement('button');
+    b.className = 'opt';
+    b.type = 'button';
+    b.innerHTML = '<span class="mk">' + ar(i+1) + '.</span>' + escapeHtml(arText(o.t));
+    b.addEventListener('click', () => answer(b, o, q));
+    box.appendChild(b);
+  });
+}
+
+function escapeHtml(s){return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])).replace(/\(([أبجد])\)/g,'<bdi>($1)</bdi>');}
+
+function answer(btn, o, q){
+  if (answered) return;
+  answered = true;
+  const buttons = [...$('opts').children];
+  buttons.forEach(b => b.disabled = true);
+  buttons.forEach((b,i) => {
+    if (opts[i].ok) b.classList.add('ok');
+  });
+  if (o.ok){
+    score++;
+    $('score').textContent = 'النقاط: ' + ar(score);
+  } else {
+    btn.classList.add('bad');
+  }
+  const fb = $('feedback');
+  fb.innerHTML =
+    '<div class="res' + (o.ok ? '' : ' bad') + '">' +
+      '<p class="line">' + (o.ok ? 'صح ✔' : 'الإجابة الصح: ' + escapeHtml(arText(q.c))) + '</p>' +
+      '<span class="pg">صفحة ' + arText(q.p) + '</span>' +
+      '<details><summary>ليه الإجابة دي؟</summary><p class="book">' + escapeHtml(arText(q.n)) + '</p></details>' +
+    '</div>';
+  log.push({q:q, chosen:(o.ok ? '' : o.t), ok:!!o.ok});
+  $('next').disabled = false;
+}
+
+$('next').addEventListener('click', () => {
+  if (!answered) return;
+  if (idx === N-1){ showResult(); return; }
+  idx++; renderQuestion();
+});
+
+function showResult(){
+  $('quiz').classList.add('hide');
+  $('result').classList.remove('hide');
+  $('progbar').style.width = '100%';
+  const pct = Math.round(score/N*100);
+  $('scoreBig').textContent = ar(score) + ' من ' + ar(N);
+  let msg = 'راجع البطاقات تحت وأعد المحاولة.';
+  if (pct >= 90) msg = 'ممتاز! راجع البطاقات للثبات.';
+  else if (pct >= 70) msg = 'كويس، باقي شوية مراجعة على البطاقات.';
+  else if (pct >= 50) msg = 'نص الطريق — البطاقات هتساعدك تثبّت.';
+  $('scoreMsg').textContent = 'النسبة ' + ar(pct) + '٪ — ' + msg;
+  const rc = $('revcard'), rv = $('review');
+  if (mixed && rc && rv){
+    const wrong = log.filter(x => !x.ok);
+    rc.style.display = '';
+    if (!wrong.length){
+      rv.innerHTML = '<p class="line">مفيش ولا إجابة غلط — كل الأسئلة صح 👏</p>';
+    } else {
+      rv.innerHTML = wrong.map((w, i) => {
+        const L0 = DATA.levels.filter(L => (L.q || []).indexOf(w.q) >= 0)[0] || {};
+        return '<div class="res bad">' +
+          '<p class="line">' + ar(i+1) + '. ' + escapeHtml(arText(w.q.t)) + '</p>' +
+          '<p class="line">إجابتك: ' + escapeHtml(arText(w.chosen || '—')) + '</p>' +
+          '<p class="line">الصح: ' + escapeHtml(arText(w.q.c)) + '</p>' +
+          (L0.short ? '<span class="pg">' + escapeHtml(L0.short) + '</span> ' : '') +
+          (w.q.p ? '<span class="pg">صفحة ' + arText(w.q.p) + '</span>' : '') +
+        '</div>';
+      }).join('');
+    }
+  } else if (rc){ rc.style.display = 'none'; }
+  if ($('again')) $('again').textContent = mixed ? 'امتحان جديد بأسئلة مختلفة' : 'أعد المحاولة من الأول';
+  buildCards();
+}
+
+function buildCards(){
+  const box = $('cards'); box.innerHTML = '';
+  shuffle(DATA.cards).forEach(c => {
+    const el = document.createElement('div');
+    el.className = 'flip';
+    el.innerHTML = '<div class="q">' + escapeHtml(arText(c.t)) + '</div><div class="a">' + escapeHtml(arText(c.a)) + '</div><div class="hint">اضغط للإجابة</div>';
+    el.addEventListener('click', () => { el.classList.toggle('open'); el.querySelector('.hint').textContent = el.classList.contains('open') ? 'اضغط تاني لتخفيها' : 'اضغط للإجابة'; });
+    box.appendChild(el);
+  });
+}
+
+$('again').addEventListener('click', () => {
+  if (mixed){ startMixed(); return; }
+  idx = 0; score = 0; log = [];
+  $('result').classList.add('hide');
+  $('quiz').classList.remove('hide');
+  renderQuestion();
+});
+
+function startMixed(){
+  const all = [];
+  DATA.levels.forEach(L => (L.q || []).forEach(q => all.push(q)));
+  const picked = [];
+  DATA.levels.forEach(L => {
+    const arr = L.q || [];
+    if (arr.length) picked.push(arr[Math.floor(Math.random() * arr.length)]);
+  });
+  const rest = shuffle(all.filter(q => picked.indexOf(q) < 0));
+  const want = Math.min(MIXED_N, all.length);
+  while (picked.length < want && rest.length) picked.push(rest.pop());
+  mixed = true;
+  qs = shuffle(picked).slice(0, want);
+  N = qs.length; idx = 0; score = 0; log = [];
+  $('result').classList.add('hide'); $('quiz').classList.remove('hide');
+  buildTabs(); renderQuestion();
+  try { $('quiz').scrollIntoView({block:'start'}); } catch(e){}
+}
+
+function buildTabs(){
+  const box = $('tabs');
+  box.classList.remove('hide');
+  box.innerHTML = '';
+  if (DATA.levels.length > 1){
+    DATA.levels.forEach((l, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tab' + (!mixed && i === li ? ' on' : '');
+      var _tabsTxt = (l.short || l.title) + (l.term ? ' - ' + l.term : '') + ' - ' + ar(l.q.length) + ' سؤال'; if (l.icon) { b.innerHTML = l.icon + ' '; b.appendChild(document.createTextNode(_tabsTxt)); } else { b.textContent = _tabsTxt; }
+      b.addEventListener('click', () => {
+        mixed = false;
+        li = i; qs = DATA.levels[li].q; N = qs.length;
+        idx = 0; score = 0; log = [];
+        $('result').classList.add('hide'); $('quiz').classList.remove('hide');
+        buildTabs(); renderQuestion();
+      });
+      box.appendChild(b);
+    });
+  }
+  const mb = document.createElement('button');
+  mb.type = 'button';
+  mb.className = 'tab mixed' + (mixed ? ' on' : '');
+  mb.textContent = 'امتحان مجمّع - ' + ar(MIXED_N) + ' سؤال';
+  mb.addEventListener('click', startMixed);
+  box.appendChild(mb);
+}
+buildTabs();
+renderQuestion();
+</script>
+
+<script>(function(){try{var A="٠١٢٣٤٥٦٧٨٩";function f(n){return String(n).replace(/[0-9]/g,function(d){return A[+d]})}var t=0;(DATA.levels||[]).forEach(function(l){t+=(l.q||[]).length});var c=(DATA.cards||[]).length;document.querySelectorAll("[data-mbn]").forEach(function(e){e.textContent=f(e.getAttribute("data-mbn")==="q"?t:c)})}catch(e){}})();</script><script src="/site/journey-progress.js" defer></script>
+
+
+<script src="/mozakra-belaaba/mb-nav.js" defer></script><script src="/mozakra-belaaba/mozakra-progress.js" defer></script><script src="/mozakra-belaaba/mb-review.js" defer></script></body>
