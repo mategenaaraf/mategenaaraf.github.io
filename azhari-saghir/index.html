@@ -375,7 +375,7 @@ const REL=window.REL,MONTHS=REL.months;
 const NZ=window.NZ||{},NZA=g=>NZ["g"+g]||[];
 const GRN={1:"الأول",2:"الثاني",3:"الثالث",4:"الرابع",5:"الخامس",6:"السادس"};
 function mkRel(id){const [,g,p,k,x]=id.split(":");
- if(k==="N"){const n=+x,cnt=B.surahs[n].verses.length,set=new Set([cnt]);[-3,-2,-1,1,2,3,4,5].forEach(d=>{if(cnt+d>0)set.add(cnt+d)});const w=shuf([...set].filter(v=>v!==cnt)).slice(0,3);return{gr:+g,id,sec:"islamic",kind:"mcq",q:`كم عدد آيات سورة ${B.surahs[n].name}؟`,opts:[cnt,...w].map(String),ans:0,off:true,src:"السورة مقررة في الجدول الرسمي . عدد الآيات من api.quran.com"}}}
+ if(k==="N"){const n=+x,cnt=B.surahs[n].verses.length,set=new Set([cnt]);[-3,-2,-1,1,2,3,4,5].forEach(d=>{if(cnt+d>0)set.add(cnt+d)});const w=shuf([...set].filter(v=>v!==cnt)).slice(0,3);return{gr:+g,id,sec:"islamic",kind:"mcq",q:`كم عدد آيات سورة ${B.surahs[n].name}؟`,opts:[cnt,...w].map(String),ans:0,off:true,src:"السورة مقررة في الجدول الرسمي (mtrl.azhar.gov.eg/education/curr-2026). عدد الآيات من api.quran.com"}}}
 const relIdsM=(g,p)=>{const L=[];REL.D.forEach((d,i)=>{if(!EXCL.has(i)&&d[0]===g&&d[1]===p&&d[2]!=="o")L.push("d:"+i)});
  [...new Set(((REL.S[g]||{})[p])||[])].forEach(n=>{if(B.surahs[n])L.push(`R:${g}:${p}:N:${n}`)});return L};
 const relGen=g=>{const L=[];REL.D.forEach((d,i)=>{if(!EXCL.has(i)&&d[0]===g&&d[1]==="t"&&d[2]!=="o")L.push("d:"+i)});if(g===4)B.islamic.forEach((x,i)=>{if(!META.test(x.q))L.push("i4:"+i)});return L};
@@ -493,7 +493,7 @@ function startTimer(onEnd,lim){const L=(lim||exLimit(S.grade))*1000,t0=Date.now(
 function exams(){
  const g=S.grade;theme();
  app.innerHTML=`<h1>📝 الامتحانات الشهرية</h1><div class="sub">الصف ${GN[g]} الابتدائي · ${NQ} سؤالا من منهج الشهر فقط · ${exLimit(g)} ثانية لكل سؤال</div>
- ${g===4?`<div class="warn" style="margin:8px 0;padding:8px 10px;border-radius:12px;background:rgba(255,200,60,.18);border:1px solid rgba(255,200,60,.5);font-size:13px;line-height:1.7">ℹ <b>ملاحظة:</b> توزيع دروس التربية الدينية للصف الرابع على الأشهر مبني على خطة الأزهر الرسمية للعام الدراسي 2026/2027 .</div>`:""}
+ ${g===4?`<div class="warn" style="margin:8px 0;padding:8px 10px;border-radius:12px;background:rgba(255,200,60,.18);border:1px solid rgba(255,200,60,.5);font-size:13px;line-height:1.7">ℹ <b>ملاحظة:</b> توزيع دروس التربية الدينية للصف الرابع على الأشهر مبني على خطة الأزهر الرسمية للعام الدراسي 2026/2027.</div>`:""}
  ${EX().map(ex=>{const o=exOpen(ex),st=exStats(g,ex),c=exCounts(g,ex),p=st?Math.round(st.best/st.n*100):0;
   return `<button class="exb ${o?"open":"lock"}" ${o?`onclick="startExam('${ex.id}')"`:"disabled"}><span class="ic">${!o?"🔒":st?(starsOf(p)?"⭐":"📝"):"📝"}</span><span>${ex.t}<small>${o?(c.r?`قرآن + ${c.r>NQ?"":""}تربية دينية (${c.r} سؤال مباشر متاح)`:`قرآن فقط (لا أسئلة تربية دينية موثقة لهذا الشهر بعد)`):exLabel(ex)}${st?` · محاولات ${st.h.length}`:""}</small></span><span class="rt">${st?p+"%":o?"ابدأ":""}</span></button>`}).join("")}
  <div class="row"><button class="big" onclick="progress()">📈 تقدمي</button><button class="big" onclick="home()">الرئيسية</button></div>
