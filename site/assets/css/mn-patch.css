@@ -36,3 +36,49 @@
 html body.mn-premium .pm-welcome b,html[data-mgn-theme] body.mn-premium .pm-welcome b{color:#fff3cf!important}
 html body.mn-premium .pm-welcome span{color:#ffffff!important}
 html body.mn-premium header.hero a[href="#sections"]{color:#3b2a00!important}
+
+/* Font/clipping fixes from Ahmed phone screenshots 19 Dec (v85) */
+html{scroll-padding-bottom:118px}
+body{font-family:"Cairo","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+main{padding-bottom:128px!important}
+h1,h2,h3,.sec h2,.tile h3,.pm-welcome b,.today-entry b{line-height:1.55!important}
+button,a{-webkit-tap-highlight-color:transparent}
+/* daily question share: .share collided with hero share button class */
+#mbDaily .mbd{overflow:hidden}
+#mbDaily .share{position:static!important;width:auto!important;height:auto!important;display:flex!important;gap:8px;flex-wrap:wrap;margin-top:12px;background:none!important;border:0!important}
+#mbDaily .share a{flex:1 1 140px;text-align:center;color:#fff!important;font-weight:800;font-size:14px;line-height:1.6;padding:9px 12px;border-radius:12px;text-decoration:none;white-space:normal}
+#mbDaily .mn-quiz-share-bar{display:none!important}
+#mbDaily .q{color:#23443a!important;line-height:1.85!important}
+#mbDaily button.o{line-height:1.7!important;padding-top:10px!important;padding-bottom:10px!important;white-space:normal}
+/* cities row: full-width row under prow, no overlap with كل المواقيت */
+.prayer .prow{flex-wrap:wrap!important;row-gap:8px}
+.prayer .plink{white-space:nowrap;background:rgba(7,19,17,.62);color:#ffe9b0!important;padding:6px 12px;border-radius:999px;line-height:1.6}
+#mnCities{flex:1 1 100%!important;order:3;min-width:0;max-width:100%}
+.mn-city-chip{line-height:1.6;padding:.45rem .85rem}
+/* prayer countdown/readability over photo */
+.prayer .next .lbl{color:#fff8e7!important;text-shadow:0 1px 8px rgba(0,0,0,.85);font-weight:700}
+.prayer .next .nm{color:#fff!important;text-shadow:0 2px 10px rgba(0,0,0,.85)}
+.prayer .cd{color:#ffe9b0!important;background:rgba(7,19,17,.66);border:1px solid rgba(255,233,176,.35);border-radius:14px;padding:2px 12px;text-shadow:0 2px 8px rgba(0,0,0,.8)}
+.prayer .cdl{color:#fff8e7!important;text-shadow:0 1px 8px rgba(0,0,0,.9);font-weight:700;margin-top:6px}
+.prayer .times small,.prayer .times b{line-height:1.6!important}
+/* today entry small text was dark on dark */
+.today-entry.mn-live-bg small,.today-entry .ttx small{color:#eef7f2!important;text-shadow:0 1px 8px rgba(0,0,0,.85);line-height:1.8!important}
+.today-entry.mn-live-bg b{color:#ffe9b0!important;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+/* stations chips inside card, not clipped at top */
+.v7-stations{overflow:hidden!important}
+.v7-next{top:10px!important;left:12px!important;right:auto!important;max-width:58%;white-space:normal!important;text-align:center;line-height:1.6!important;padding:5px 12px!important;background:rgba(7,19,17,.72)!important}
+.v7-streak{top:10px!important;right:12px!important;max-width:38%;white-space:normal!important;text-align:center;line-height:1.6!important;background:rgba(7,19,17,.72)!important}
+.v7-stations .in{padding-top:52px!important}
+.v7-stop{line-height:1.55!important}
+.v7-stop b,.v7-stop span{line-height:1.55!important}
+/* welcome + cards text */
+.pm-welcome{overflow:visible!important}
+.pm-welcome span{line-height:1.8!important}
+.tile{gap:10px!important;padding:14px 12px!important}
+.tile .tx{min-width:0}
+.tile .tx p{line-height:1.75!important;-webkit-line-clamp:3}
+.tile .go{flex-direction:column;align-items:flex-end;gap:6px}
+.tile .chip{font-size:10px!important;line-height:1.6;padding:3px 8px}
+.mgn-quick b{line-height:1.6!important}
+.mgn-quick small{line-height:1.6!important}
+@media(max-width:380px){.v7-next{max-width:54%;font-size:10.5px!important}.v7-streak{font-size:10.5px!important}.tile .ic{width:44px!important;height:44px!important}}

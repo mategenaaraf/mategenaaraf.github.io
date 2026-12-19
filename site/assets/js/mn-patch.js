@@ -17,7 +17,7 @@
     while ((node = walker.nextNode())) {
       const v = node.nodeValue; if (!v) continue;
       const next = v.replace(/٣\s*لعبة/g, "3 ألعاب")
-        .replace(/ابدأ الآن\s*[—-]\s*جميع المحتويات مجانية 100%/g, "ابدأ رحلتك الآن");
+        .replace(/ابدأ الآن\s*[—-]\s*جميع المحتويات مجانية 100%/g, "ابدأ رحلتك الآن — مجاني 100% بدون تسجيل أو إعلانات");
       if (next !== v) node.nodeValue = next;
     }
     const msg = document.getElementById("secSearchMsg");
@@ -43,7 +43,7 @@
     });
     sel.addEventListener("change", sync);
     const host = sel.closest(".citywrap") || sel.parentElement;
-    if (host && host.parentElement) host.parentElement.insertBefore(row, host.nextSibling);
+    if (host && host.parentElement) var prow=host.closest(".prow"); if(prow&&prow.parentElement) prow.parentElement.insertBefore(row, prow.nextSibling); else if(host.parentElement) host.parentElement.insertBefore(row, host.nextSibling);
     sync();
   }
   function repairVideo() {
@@ -72,5 +72,5 @@
   function run() { fixTexts(); compactCities(); repairVideo(); attachQuizShare(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
   // daily question renders async; retry share attach briefly
-  let tries = 0; const t = setInterval(() => { attachQuizShare(); compactCities(); if (++tries > 10) clearInterval(t); }, 800);
+  let tries = 0; const t = setInterval(() => { fixTexts(); attachQuizShare(); compactCities(); if (++tries > 14) clearInterval(t); }, 800);
 })();
