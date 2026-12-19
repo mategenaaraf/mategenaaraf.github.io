@@ -1,0 +1,26 @@
+/* ماتيجي نعرف — premium live backgrounds (scoped, merge-safe) */
+:root{--mn-glass:rgba(12,27,24,.72);--mn-glass-border:rgba(255,255,255,.16);--mn-gold:#e5b557;--mn-text:#f4f7f6;--mn-muted:#d7e5df}
+@keyframes mnKenBurns{0%{transform:scale(1) translate3d(0,0,0)}50%{transform:scale(1.09) translate3d(-1.5%,-1%,0)}100%{transform:scale(1) translate3d(0,0,0)}}
+body.mn-premium .mn-live-bg{position:relative;overflow:hidden;isolation:isolate;border:1px solid var(--mn-glass-border)}
+body.mn-premium .mn-live-bg::before{content:"";position:absolute;inset:-8%;background-image:var(--bg-img,none);background-size:cover;background-position:center;animation:mnKenBurns 18s ease-in-out infinite;will-change:transform;z-index:0;opacity:.92}
+body.mn-premium .mn-live-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,19,17,.42),rgba(7,19,17,.9)),radial-gradient(circle at top right,rgba(229,181,87,.18),transparent 55%);z-index:1;pointer-events:none}
+body.mn-premium .mn-live-bg>*{position:relative;z-index:2}
+body.mn-premium .tile.mn-live-bg{min-height:128px;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+body.mn-premium .tile.mn-live-bg:hover,body.mn-premium .tile.mn-live-bg:focus-visible{transform:translateY(-3px);border-color:rgba(229,181,87,.6);box-shadow:0 18px 38px rgba(0,0,0,.38)}
+body.mn-premium .tile.mn-live-bg h3{color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.65)}
+body.mn-premium .tile.mn-live-bg p{color:var(--mn-muted);text-shadow:0 1px 8px rgba(0,0,0,.7)}
+body.mn-premium .mn-tool-stage{border-radius:24px;padding:20px;margin:.8rem 0;color:var(--mn-text);background:#0b1f1b;min-height:170px}
+body.mn-premium .mn-tool-stage h3{font-size:1.35rem;margin:.6rem 0 .25rem;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.65)}
+body.mn-premium .mn-tool-stage p{color:var(--mn-muted);margin:0}
+body.mn-premium .mn-chip{display:inline-flex;padding:4px 11px;border-radius:999px;background:var(--mn-glass);backdrop-filter:blur(10px);border:1px solid var(--mn-glass-border);color:var(--mn-gold);font-size:.8rem;font-weight:800}
+body.mn-premium .mn-tools-strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+body.mn-premium .mn-tool-pill{padding:8px 13px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff;text-decoration:none;font-weight:800;font-size:.88rem;backdrop-filter:blur(8px)}
+body.mn-premium .mn-tool-pill:hover,body.mn-premium .mn-tool-pill:focus-visible{border-color:var(--mn-gold);color:#ffe9b0}
+@media (prefers-reduced-motion:reduce){body.mn-premium .mn-live-bg::before{animation:none;transform:none}body.mn-premium .tile.mn-live-bg{transition:none}}
+
+/* Visible premium hero: live daily background at the very top (v81) */
+body.mn-premium .hero.mn-live-bg::before{opacity:1;filter:brightness(1.35) saturate(1.2)}
+body.mn-premium .hero.mn-live-bg::after{background:linear-gradient(180deg,rgba(7,19,17,.16),rgba(7,19,17,.58)),radial-gradient(circle at top right,rgba(229,181,87,.22),transparent 55%)}
+body.mn-premium .hero.mn-live-bg>*{position:relative;z-index:2}
+body.mn-premium .hero.mn-live-bg .pat{position:absolute;z-index:1}
+body.mn-premium .hero.mn-live-bg .wm b,body.mn-premium .hero.mn-live-bg .wm span,body.mn-premium .hero.mn-live-bg .slogan{text-shadow:0 2px 12px rgba(0,0,0,.72)}
