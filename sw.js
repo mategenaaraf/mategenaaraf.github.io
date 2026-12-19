@@ -1,4 +1,5 @@
-/* v89: خلفية المؤذن الحية بالتناوب بين الحرمين والأقصى.
+/* v92: كاش جديد بعد إضافة «الفوائد» (١٤ جزءًا · ١٠:٠٥:٢١) لصفحة الاستماع.
+   /* v89: خلفية المؤذن الحية بالتناوب بين الحرمين والأقصى.
    v88: المؤذن مع مواقيت الصلاة (site/muezzin.js) في الصفحة الرئيسية وصفحة المواقيت.
    v87: كاش جديد بعد إضافة كتب «أسرار الصلاة» و«كتاب التوبة» و«حادي الأرواح» في listen.html — الأجهزة اللي عندها نسخة قديمة متخزّنة كانت بتشوف الصفحة من غير الكروت لما الشبكة تتأخر عن ٢.٥ ثانية.
    ماتيجي نعرف — Service Worker واحد لجذر النطاق (scope: /) — v84 ترحيل أقوى: تفعيل لا ينتظر precache، وإعادة تحميل تلقائية لو الشبكة البطيئة قدّمت نسخة قديمة ثم وصلت الجديدة — بعد v79 دفع كاش بعد البريميوم والترقيع والتباين 18 ديسمبر 2026
@@ -6,8 +7,8 @@
    قبل أي نسخة محدّثة، ففضل الشكل القديم على موبايل مستر أحمد رغم التحديث.
    v69: تفعيل فوري، مسح كل الكاشات القديمة، network-first للتنقل وCSS/JS،
    مطابقة كاش مقصورة على كاشات النسخة الحالية، وإعادة تحميل الصفحات المفتوحة مرة عند الترقية. */
-const CACHE='mgn-v91';
-const RUNTIME='mgn-runtime-v89';
+const CACHE='mgn-v92';
+const RUNTIME='mgn-runtime-v92';
 const OFFLINE='/offline.html';
 const CORE=[OFFLINE,'/','/site/','/site/index.html','/site/offline.html','/site/nav.js','/site/muezzin.js','/site/install.js','/site/pwa.js','/site/theme.css','/site/theme.js','/site/v7.css','/site/v7.js','/site/manifest.webmanifest','/site/icons/icon-192.png','/site/icons/icon-512.png'];
 const SHELL=[OFFLINE,'/','/site/','/site/offline.html','/site/offline.js','/site/index.html','/site/today.html','/site/today.js','/site/nav.js','/site/muezzin.js','/site/install.js','/site/pwa.js','/site/continue-bar.js','/site/journey-progress.js','/site/daily.js','/site/daily-data.js','/site/counts-data.js','/site/ep-data.js','/site/theme.css','/site/theme.js','/site/v7.css','/site/v7.js','/site/v7-img-mosque.js','/site/v7-img-mushaf.js','/site/v7-img-lantern.js','/site/v7-img-kaaba.js','/site/v7-img-tools.js','/site/v7-img-episodes.js','/site/v7-img-stories.js','/site/v7-img-study.js','/site/v7-img-games.js','/site/premium.css','/site/premium-sections.css','/site/premium.js','/site/mategenaaraf-premium.css','/site/mategenaaraf-premium.js','/site/mn-patch.css','/site/mn-patch.js','/site/assets/css/mategenaaraf-premium.css','/site/assets/css/mn-patch.css','/site/assets/js/mategenaaraf-premium.js','/site/assets/js/mn-patch.js','/site/manifest.webmanifest','/site/icons/icon-192.png','/site/icons/icon-512.png','/site/icons/icon-maskable-192.png','/site/icons/icon-maskable-512.png','/site/icons/icon.svg','/site/icons/icon-maskable.svg','/site/icons/favicon.svg','/site/icons/sila-192.png','/site/icons/sila-512.png',
