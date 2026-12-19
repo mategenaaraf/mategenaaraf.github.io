@@ -1,10 +1,10 @@
-/* ماتيجي نعرف — Service Worker واحد لجذر النطاق (scope: /) — v83 ترحيل أقوى: تفعيل لا ينتظر precache، وإعادة تحميل تلقائية لو الشبكة البطيئة قدّمت نسخة قديمة ثم وصلت الجديدة — بعد v79 دفع كاش بعد البريميوم والترقيع والتباين 18 ديسمبر 2026
+/* ماتيجي نعرف — Service Worker واحد لجذر النطاق (scope: /) — v84 ترحيل أقوى: تفعيل لا ينتظر precache، وإعادة تحميل تلقائية لو الشبكة البطيئة قدّمت نسخة قديمة ثم وصلت الجديدة — بعد v79 دفع كاش بعد البريميوم والترقيع والتباين 18 ديسمبر 2026
    سبب v69: v68 كان cache-first للتنقل وcaches.match العام قدّم نسخة precache القديمة
    قبل أي نسخة محدّثة، ففضل الشكل القديم على موبايل مستر أحمد رغم التحديث.
    v69: تفعيل فوري، مسح كل الكاشات القديمة، network-first للتنقل وCSS/JS،
    مطابقة كاش مقصورة على كاشات النسخة الحالية، وإعادة تحميل الصفحات المفتوحة مرة عند الترقية. */
-const CACHE='mgn-v83';
-const RUNTIME='mgn-runtime-v83';
+const CACHE='mgn-v84';
+const RUNTIME='mgn-runtime-v84';
 const OFFLINE='/offline.html';
 const CORE=[OFFLINE,'/','/site/','/site/index.html','/site/offline.html','/site/nav.js','/site/install.js','/site/pwa.js','/site/theme.css','/site/theme.js','/site/v7.css','/site/v7.js','/site/manifest.webmanifest','/site/icons/icon-192.png','/site/icons/icon-512.png'];
 const SHELL=[OFFLINE,'/','/site/','/site/offline.html','/site/offline.js','/site/index.html','/site/today.html','/site/today.js','/site/nav.js','/site/install.js','/site/pwa.js','/site/continue-bar.js','/site/journey-progress.js','/site/daily.js','/site/daily-data.js','/site/counts-data.js','/site/ep-data.js','/site/theme.css','/site/theme.js','/site/v7.css','/site/v7.js','/site/v7-img-mosque.js','/site/v7-img-mushaf.js','/site/v7-img-lantern.js','/site/v7-img-kaaba.js','/site/v7-img-tools.js','/site/v7-img-episodes.js','/site/v7-img-stories.js','/site/v7-img-study.js','/site/v7-img-games.js','/site/premium.css','/site/premium-sections.css','/site/premium.js','/site/mategenaaraf-premium.css','/site/mategenaaraf-premium.js','/site/mn-patch.css','/site/mn-patch.js','/site/assets/css/mategenaaraf-premium.css','/site/assets/css/mn-patch.css','/site/assets/js/mategenaaraf-premium.js','/site/assets/js/mn-patch.js','/site/manifest.webmanifest','/site/icons/icon-192.png','/site/icons/icon-512.png','/site/icons/icon-maskable-192.png','/site/icons/icon-maskable-512.png','/site/icons/icon.svg','/site/icons/icon-maskable.svg','/site/icons/favicon.svg','/site/icons/sila-192.png','/site/icons/sila-512.png',
@@ -20,7 +20,7 @@ const NAV_TIMEOUT=2500;
 function precache(list){return caches.open(CACHE).then(c=>Promise.all(list.map(u=>c.add(new Request(u,{cache:'reload'})).catch(()=>null))));}
 self.addEventListener('install',e=>{
   /* skipWaiting فورًا: التفعيل لا ينتظر precache الكامل (كان بيعلّق الترقية) */
-  /* v83: لا نربط التفعيل بالـprecache أبدًا — على شبكة بطيئة كان يعلّق الترقية كلها */
+  /* v84: لا نربط التفعيل بالـprecache أبدًا — على شبكة بطيئة كان يعلّق الترقية كلها */
   e.waitUntil(self.skipWaiting());
   precache(CORE).catch(()=>null);
 });
@@ -31,7 +31,7 @@ self.addEventListener('activate',e=>{
     await Promise.all(ks.filter(k=>k!==CACHE&&k!==RUNTIME&&k.indexOf('mgn-pack-')!==0).map(k=>caches.delete(k)));
     await self.clients.claim();
     precache(SHELL).catch(()=>null); /* باقي الأساسي في الخلفية بعد التفعيل */
-    /* v83: لا client.navigate أثناء التفعيل — في محاكاة كروميوم علّق الصفحة ومنع
+    /* v84: لا client.navigate أثناء التفعيل — في محاكاة كروميوم علّق الصفحة ومنع
        ظهور الجديد. إعادة التحميل تتم من الصفحة عند controllerchange، والتنقل
        network-first يجلب الجديد في أول فتح أصلًا. hadOld محفوظ للتوثيق. */
   })());
@@ -71,7 +71,7 @@ self.addEventListener('fetch',e=>{
  if(url.origin!==self.location.origin&&!CDN.test(url.hostname))return;
  if(req.mode==='navigate'){
   /* network-first دائمًا: الصفحة الجديدة تصل في نفس التحديث، والكاش للانقطاع فقط.
-     v83: waitUntil تُستدعى متزامنًا وقت الحدث لا داخل async بعد await (كانت قد ترمي
+     v84: waitUntil تُستدعى متزامنًا وقت الحدث لا داخل async بعد await (كانت قد ترمي
      وتعلّق التنقل على الشبكة البطيئة فيبقى الشكل القديم). */
   let lateCheck=null;
   const responseP=(async()=>{
