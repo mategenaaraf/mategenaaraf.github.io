@@ -17,3 +17,10 @@ body.mn-premium .mn-tools-strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:1
 body.mn-premium .mn-tool-pill{padding:8px 13px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff;text-decoration:none;font-weight:800;font-size:.88rem;backdrop-filter:blur(8px)}
 body.mn-premium .mn-tool-pill:hover,body.mn-premium .mn-tool-pill:focus-visible{border-color:var(--mn-gold);color:#ffe9b0}
 @media (prefers-reduced-motion:reduce){body.mn-premium .mn-live-bg::before{animation:none;transform:none}body.mn-premium .tile.mn-live-bg{transition:none}}
+
+/* Visible premium hero: live daily background at the very top (v81) */
+body.mn-premium .hero.mn-live-bg::before{opacity:1;filter:brightness(1.35) saturate(1.2)}
+body.mn-premium .hero.mn-live-bg::after{background:linear-gradient(180deg,rgba(7,19,17,.16),rgba(7,19,17,.58)),radial-gradient(circle at top right,rgba(229,181,87,.22),transparent 55%)}
+body.mn-premium .hero.mn-live-bg>*{position:relative;z-index:2}
+body.mn-premium .hero.mn-live-bg .pat{position:absolute;z-index:1}
+body.mn-premium .hero.mn-live-bg .wm b,body.mn-premium .hero.mn-live-bg .wm span,body.mn-premium .hero.mn-live-bg .slogan{text-shadow:0 2px 12px rgba(0,0,0,.72)}
