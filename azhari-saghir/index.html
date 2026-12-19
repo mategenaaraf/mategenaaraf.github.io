@@ -493,7 +493,7 @@ function startTimer(onEnd,lim){const L=(lim||exLimit(S.grade))*1000,t0=Date.now(
 function exams(){
  const g=S.grade;theme();
  app.innerHTML=`<h1>📝 الامتحانات الشهرية</h1><div class="sub">الصف ${GN[g]} الابتدائي · ${NQ} سؤالا من منهج الشهر فقط · ${exLimit(g)} ثانية لكل سؤال</div>
- ${g===4?`<div class="warn" style="margin:8px 0;padding:8px 10px;border-radius:12px;background:rgba(255,200,60,.18);border:1px solid rgba(255,200,60,.5);font-size:13px;line-height:1.7">ℹ <b>ملاحظة:</b> توزيع دروس التربية الدينية للصف الرابع على الأشهر تقريبي (جدول الأزهر لا يبين الأشهر بوضوح) وسيُعدَّل عند توفر الجدول.</div>`:""}
+ ${g===4?`<div class="warn" style="margin:8px 0;padding:8px 10px;border-radius:12px;background:rgba(255,200,60,.18);border:1px solid rgba(255,200,60,.5);font-size:13px;line-height:1.7">ℹ <b>ملاحظة:</b> توزيع دروس التربية الدينية للصف الرابع على الأشهر مبني على خطة الأزهر الرسمية للعام الدراسي 2026/2027 (mtrl.azhar.gov.eg/education/curr-2026).</div>`:""}
  ${EX().map(ex=>{const o=exOpen(ex),st=exStats(g,ex),c=exCounts(g,ex),p=st?Math.round(st.best/st.n*100):0;
   return `<button class="exb ${o?"open":"lock"}" ${o?`onclick="startExam('${ex.id}')"`:"disabled"}><span class="ic">${!o?"🔒":st?(starsOf(p)?"⭐":"📝"):"📝"}</span><span>${ex.t}<small>${o?(c.r?`قرآن + ${c.r>NQ?"":""}تربية دينية (${c.r} سؤال مباشر متاح)`:`قرآن فقط (لا أسئلة تربية دينية موثقة لهذا الشهر بعد)`):exLabel(ex)}${st?` · محاولات ${st.h.length}`:""}</small></span><span class="rt">${st?p+"%":o?"ابدأ":""}</span></button>`}).join("")}
  <div class="row"><button class="big" onclick="progress()">📈 تقدمي</button><button class="big" onclick="home()">الرئيسية</button></div>
