@@ -919,6 +919,83 @@
   "kind": "january",
   "src": "../banks/january/sec3-tawhid-term1-azhar.js",
   "janKey": "sec3-tawhid-term1-azhar"
+ },
+ {
+ "id": "prep2-quran-term1-azhar",
+ "grade": "prep2",
+ "subject": "القرآن والتجويد",
+ "unit": "الترم الأول",
+ "scope": "azhar",
+ "n": 60,
+ "kind": "page",
+ "src": "../mozakra-belaaba/azhar-prep/prep2/quran/term1/index.html",
+ "legacyPath": "/mozakra-belaaba/azhar-prep/prep2/quran/term1/index.html"
+ },
+ {
+ "id": "prep2-english-term1",
+ "grade": "prep2",
+ "subject": "اللغة الإنجليزية",
+ "unit": "الترم الأول",
+ "scope": "azhar",
+ "n": 76,
+ "kind": "page",
+ "src": "../mozakra-belaaba/azhar-prep/prep2/english/term1/index.html",
+ "legacyPath": "/mozakra-belaaba/azhar-prep/prep2/english/term1/index.html"
+ },
+ {
+ "id": "prep2-ict-term1",
+ "grade": "prep2",
+ "subject": "الكمبيوتر",
+ "unit": "الترم الأول",
+ "scope": "azhar",
+ "n": 60,
+ "kind": "page",
+ "src": "../mozakra-belaaba/azhar-prep/prep2/ict/term1/index.html",
+ "legacyPath": "/mozakra-belaaba/azhar-prep/prep2/ict/term1/index.html"
+ },
+ {
+ "id": "prep3-quran-term1-azhar",
+ "grade": "prep3",
+ "subject": "القرآن والتجويد",
+ "unit": "الترم الأول",
+ "scope": "azhar",
+ "n": 47,
+ "kind": "page",
+ "src": "../mozakra-belaaba/azhar-prep/prep3/quran/term1/index.html",
+ "legacyPath": "/mozakra-belaaba/azhar-prep/prep3/quran/term1/index.html"
+ },
+ {
+ "id": "prep3-english-term1",
+ "grade": "prep3",
+ "subject": "اللغة الإنجليزية",
+ "unit": "الترم الأول",
+ "scope": "azhar",
+ "n": 48,
+ "kind": "page",
+ "src": "../mozakra-belaaba/azhar-prep/prep3/english/term1/index.html",
+ "legacyPath": "/mozakra-belaaba/azhar-prep/prep3/english/term1/index.html"
+ },
+ {
+ "id": "prep3-ict-term1",
+ "grade": "prep3",
+ "subject": "الكمبيوتر",
+ "unit": "الترم الأول",
+ "scope": "azhar",
+ "n": 62,
+ "kind": "page",
+ "src": "../mozakra-belaaba/azhar-prep/prep3/ict/term1/index.html",
+ "legacyPath": "/mozakra-belaaba/azhar-prep/prep3/ict/term1/index.html"
+ },
+ {
+ "id": "prep3-thaqafa-term1-azhar",
+ "grade": "prep3",
+ "subject": "الثقافة الإسلامية",
+ "unit": "الترم الأول",
+ "scope": "azhar",
+ "n": 38,
+ "kind": "page",
+ "src": "../mozakra-belaaba/azhar-prep/prep3/thaqafa/term1/index.html",
+ "legacyPath": "/mozakra-belaaba/azhar-prep/prep3/thaqafa/term1/index.html"
  }
 ];
   if (typeof module !== "undefined" && module.exports) module.exports = CATALOG;
