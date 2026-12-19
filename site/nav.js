@@ -245,7 +245,7 @@
    + ".mgn-bar .mgn-g{flex:1 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:34px;padding:5px 11px;border-radius:10px;font-size:12.5px;font-weight:800;color:#F8F0E0;border:1px solid rgba(248,240,224,.42);scroll-snap-align:center;box-sizing:border-box;background:rgba(248,240,224,.15);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"
    + ".mgn-bar .mgn-g[data-k=quran]{--gc:#065D69}.mgn-bar .mgn-g[data-k=study]{--gc:#065D69}"
    + ".mgn-bar .mgn-g[data-k=games]{--gc:#065D69}.mgn-bar .mgn-g[data-k=tools]{--gc:#065D69}"
-   + ".mgn-bar .mgn-g[data-k=stories]{--gc:#065D69}.mgn-bar .mgn-g[data-k=books]{--gc:#065D69}"
+   + ".mgn-bar .mgn-g[data-k=stories]{--gc:#065D69}.mgn-bar .mgn-g[data-k=books]{background:#6b2340;color:#ffe9b0;border-color:#e5b557}.mgn-bar .mgn-g[data-k=books].on{background:#ffe9b0;color:#4a172c}"
    + ".mgn-bar .mgn-g[data-k=episodes]{--gc:#065D69}.mgn-bar .mgn-g[data-k=audiobooks]{background:#3b1d5e;color:#ffe9b0;border-color:#c9a7eb}.mgn-bar .mgn-g[data-k=audiobooks].on{background:#ffe9b0;color:#2a1245}"
    + ".mgn-bar .mgn-g.on{background:#F8F0E0;color:#065D69;border-color:#D6B16F;box-shadow:none;font-weight:900}"
    + ".mgn-bar .mgn-g:not(.on){opacity:1}"
@@ -410,6 +410,7 @@
     ["games", "الألعاب", "/site/cards/games.html", '<path d="M7.5 7h9a5 5 0 0 1 5 5v1.5a3.5 3.5 0 0 1-6.2 2.2L14 14.3H10l-1.3 1.4A3.5 3.5 0 0 1 2.5 13.5V12a5 5 0 0 1 5-5z"/><path d="M7 10v4M5 12h4"/><circle cx="16" cy="10.5" r=".9" fill="currentColor" stroke="none"/><circle cx="18.2" cy="12.7" r=".9" fill="currentColor" stroke="none"/>'],
     ["tools", "الأدوات", "/site/cards/tools.html", '<path d="M15.2 5.6a4.6 4.6 0 0 0-6.1 6.1L3.4 17.4a2.1 2.1 0 1 0 3 3l5.7-5.7a4.6 4.6 0 0 0 6.1-6.1l-3.4 3.4-2.7-2.7z"/><path d="M19.5 3.2l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z" fill="currentColor" stroke="none"/>'],
     ["episodes", "الحلقات", "/site/cards/episodes.html", '<path d="M5 20V10a7 7 0 0 1 14 0v10"/><path d="M3.5 20h17"/><path d="M10 9.8l5 2.9-5 2.9z" fill="currentColor" stroke="none"/>'],
+    ["books", "كتب", "/site/cards/books.html", '<path d="M4 19.5v-13A2.5 2.5 0 0 1 6.5 4H20v13H6.5A2.5 2.5 0 0 0 4 19.5z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20v3H6.5A2.5 2.5 0 0 1 4 19.5z"/><path d="M8 7.5h7M8 10.5h5"/>'],
     ["audiobooks", "المسموعة", "/site/cards/audio-books.html", '<path d="M4.2 14.5v-2.2a7.8 7.8 0 0 1 15.6 0v2.2"/><rect x="2.4" y="13.4" width="4.4" height="7" rx="2.2"/><rect x="17.2" y="13.4" width="4.4" height="7" rx="2.2"/><path d="M19.4 20.4c0 1.2-1 2.1-2.4 2.1h-2.5"/>'],
     ["stories", "الحكايات", "/site/cards/stories.html", '<path d="M12 6.2C10 4.7 7.4 4.2 3.8 4.2v13.6c3.6 0 6.2.5 8.2 2 2-1.5 4.6-2 8.2-2V4.2c-3.6 0-6.2.5-8.2 2z"/><path d="M12 6.2v13.6"/><path d="M12 8.6l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z" fill="currentColor" stroke="none"/>']
   ];
@@ -420,6 +421,7 @@
     if (/cards\/tools|pdf-tools|remove-bg|id-photo|image-tools|ocr\.html|qr\.html|salary|invoice|debt|gold|hijri|mirath|spell|cv|utilities|offers|total-percent|meds|pregnancy|english-work|interview|skills|study-planner|zakat\.html/.test(p)) return "tools";
     if (/cards\/episodes|episodes\.html|search\.html/.test(p)) return "episodes";
     if (/cards\/audio-books|listen\.html|audio-lessons/.test(p)) return "audiobooks";
+    if (/cards\/books|asbab|daa\.html|feroo|kalimat|minhaj|nawawi|raheeq|riyad|tafsir|tawahhum|wabil|walad/.test(p)) return "books";
     if (/cards\/stories|stories\//.test(p)) return "stories";
     return "";
   }
@@ -432,12 +434,12 @@
     + ".mgn-unav a{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;color:#065d69;font-size:10.5px;font-weight:800;line-height:1.15;padding:6px 1px 5px;border-radius:19px;white-space:nowrap}"
     + ".mgn-unav .uic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#065d69;color:#f2c14e;border:1.5px solid #d9a441;box-shadow:0 4px 10px rgba(4,63,73,.25)}"
     + ".mgn-unav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.05;stroke-linecap:round;stroke-linejoin:round}"
-    + ".mgn-unav a.on{background:#065d69;color:#fdf6e0}.mgn-unav a[data-k=audiobooks] .uic{background:#3b1d5e;color:#ffe9b0;border-color:#c9a7eb}.mgn-unav a[data-k=audiobooks].on{background:#3b1d5e;color:#ffe9b0}.mgn-unav a{font-size:9.5px}"
+    + ".mgn-unav a.on{background:#065d69;color:#fdf6e0}.mgn-unav a[data-k=audiobooks] .uic{background:#3b1d5e;color:#ffe9b0;border-color:#c9a7eb}.mgn-unav a[data-k=audiobooks].on{background:#3b1d5e;color:#ffe9b0}.mgn-unav a[data-k=books] .uic{background:#6b2340;color:#ffe9b0;border-color:#e5b557}.mgn-unav a[data-k=books].on{background:#6b2340;color:#ffe9b0}.mgn-unav a{font-size:9.5px}"
     + ".mgn-unav a.on .uic{background:#f2c14e;color:#065d69;border-color:#fff3d6}"
     + ".mgn-back{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));inset-inline-start:10px;z-index:99991;display:inline-flex;align-items:center;gap:5px;background:#fffaf0;color:#065d69;border:1.5px solid #d9c48f;border-radius:50%;width:36px;height:36px;display:grid;place-items:center;padding:0;font-family:Cairo,system-ui,sans-serif;font-size:13px;font-weight:900;cursor:pointer;box-shadow:0 8px 20px rgba(4,63,73,.22)}"
     + ".mgn-back svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}"
     + "body:has(.mgn-bar) .mgn-back{top:calc(8px + env(safe-area-inset-top,0px))}body:has(.mgn-back) .mgn-b{margin-inline-start:88px}body:has(.mgn-back) .hero,body:has(.mgn-back) .chead{padding-inline-start:96px!important}@media(max-width:640px){body:has(.mgn-back) .hero,body:has(.mgn-back) .chead{padding-inline-start:88px!important}}"
-    + "@media(max-width:400px){.mgn-unav a{font-size:9px;padding-inline:0}.mgn-unav .uic{width:31px;height:31px}.mgn-unav svg{width:19px;height:19px}}@media(max-width:340px){.mgn-unav a{font-size:7.5px}.mgn-unav .uic{width:29px;height:29px}}"
+    + "@media(max-width:430px){.mgn-unav{gap:1px;padding-inline:4px}.mgn-unav a{font-size:8.5px;padding-inline:0}.mgn-unav .uic{width:30px;height:30px}.mgn-unav svg{width:18px;height:18px}}@media(max-width:340px){.mgn-unav a{font-size:7.5px}.mgn-unav .uic{width:29px;height:29px}}"
     + "@media print{.mgn-unav,.mgn-back{display:none!important}body{padding-bottom:0!important}}";
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
   var nav = document.createElement("nav"); nav.className = "mgn-unav"; nav.setAttribute("aria-label", "الأقسام الرئيسية");
