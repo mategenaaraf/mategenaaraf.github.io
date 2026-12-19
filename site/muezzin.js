@@ -1,17 +1,16 @@
 /* ماتيجي نعرف — المؤذن مع مواقيت الصلاة، بخلفية حية تتناوب بين المسجد الحرام والمسجد النبوي والمسجد الأقصى.
-   الأصوات كلها من مصادر مرخّصة بوضوح (روابط المصدر والترخيص داخل البطاقة).
-   لا نضيف تسجيلات مشهورة تاريخيًا (مصر/السعودية) إلا بإذن أو ترخيص واضح.
+   الأصوات الخمسة المطلوبة فقط. لا نشغّل تسجيلًا إلا بترخيص واضح أو انقضاء مدة الحماية؛
+   عبد الباسط والنقشبندي ظاهران في القائمة معطّلين حتى يصل إذن أو مصدر مرخّص.
    التنبيه والصوت يعملان أثناء فتح الموقع/التطبيق؛ المتصفح قد يمنع الصوت
    التلقائي قبل أول لمسة من المستخدم في الجلسة. */
 (function(){
 'use strict';
 var VOICES=[
- {id:'cairo-omar',label:'القاهرة — مسجد عمر مكرم',src:'https://api.repository.cam.ac.uk/server/api/core/bitstreams/e71f4998-5000-477a-9ae5-a19bc951db09/content',credit:'الشيخ أحمد — Voices and Faces of the Adhan: Cairo Collection, University of Cambridge',source:'https://www.repository.cam.ac.uk/items/2fbf4253-d3c7-47ae-a7a6-d904f6ec0159',license:'CC BY-NC-ND 3.0',licenseUrl:'https://creativecommons.org/licenses/by-nc-nd/3.0/'},
- {id:'cairo-sultan',label:'القاهرة — السلطان حسن',src:'https://api.repository.cam.ac.uk/server/api/core/bitstreams/01d10371-ced2-4f95-be08-17b22dbb3cb5/content',credit:'الشيخ سعيد — Voices and Faces of the Adhan: Cairo Collection, University of Cambridge',source:'https://www.repository.cam.ac.uk/items/73daed49-989e-40c0-92be-9b2602c25532',license:'CC BY-NC-ND 3.0',licenseUrl:'https://creativecommons.org/licenses/by-nc-nd/3.0/'},
- {id:'cairo-fajr',label:'فجر القاهرة — المحمودية',src:'https://api.repository.cam.ac.uk/server/api/core/bitstreams/89e27493-5010-4d23-a754-d60b4584b016/content',credit:'الشيخ حامد، أذان الفجر — Voices and Faces of the Adhan: Cairo Collection, University of Cambridge',source:'https://www.repository.cam.ac.uk/items/2d759342-ebf9-41d7-b1b2-313efeff8fa9',license:'CC BY-NC-ND 3.0',licenseUrl:'https://creativecommons.org/licenses/by-nc-nd/3.0/',fajr:true},
- {id:'makkah',label:'مكة — المسجد الحرام',src:'https://upload.wikimedia.org/wikipedia/commons/a/a7/Adhan%2C_Great_Mosque_of_Mecca_-_Jan_21%2C_2013.webm',credit:'Seyfula Islam — Wikimedia Commons (بدون تعديل)',source:'https://commons.wikimedia.org/wiki/File:Adhan,_Great_Mosque_of_Mecca_-_Jan_21,_2013.webm',license:'CC BY 3.0',licenseUrl:'https://creativecommons.org/licenses/by/3.0/'},
- {id:'madinah',label:'المدينة — المسجد النبوي',src:'https://upload.wikimedia.org/wikipedia/commons/transcoded/7/7c/33937_ejaz215_call-to-prayer-from-the-prophet-s-mo.ogg/33937_ejaz215_call-to-prayer-from-the-prophet-s-mo.ogg.mp3',credit:'ejaz215 — Wikimedia Commons (بدون تعديل)',source:'https://commons.wikimedia.org/wiki/File:33937_ejaz215_call-to-prayer-from-the-prophet-s-mo.ogg',license:'CC BY 3.0',licenseUrl:'https://creativecommons.org/licenses/by/3.0/'},
- {id:'general',label:'أذان عام هادئ',src:'https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b0/Beautiful_adhan.ogg/Beautiful_adhan.ogg.mp3',credit:'Adam-synagda — Wikimedia Commons (بدون تعديل)',source:'https://commons.wikimedia.org/wiki/File:Beautiful_adhan.ogg',license:'CC0 1.0',licenseUrl:'https://creativecommons.org/publicdomain/zero/1.0/'}
+ {id:'makkah',label:'المسجد الحرام',src:'https://upload.wikimedia.org/wikipedia/commons/a/a7/Adhan%2C_Great_Mosque_of_Mecca_-_Jan_21%2C_2013.webm',credit:'Seyfula Islam — Wikimedia Commons (بدون تعديل)',source:'https://commons.wikimedia.org/wiki/File:Adhan,_Great_Mosque_of_Mecca_-_Jan_21,_2013.webm',license:'CC BY 3.0',licenseUrl:'https://creativecommons.org/licenses/by/3.0/'},
+ {id:'madinah',label:'المسجد النبوي',src:'https://upload.wikimedia.org/wikipedia/commons/transcoded/7/7c/33937_ejaz215_call-to-prayer-from-the-prophet-s-mo.ogg/33937_ejaz215_call-to-prayer-from-the-prophet-s-mo.ogg.mp3',credit:'ejaz215 — Wikimedia Commons (بدون تعديل)',source:'https://commons.wikimedia.org/wiki/File:33937_ejaz215_call-to-prayer-from-the-prophet-s-mo.ogg',license:'CC BY 3.0',licenseUrl:'https://creativecommons.org/licenses/by/3.0/'},
+ {id:'mohamed-refaat',label:'الشيخ محمد رفعت',src:'https://archive.org/download/KuranDosyalarm/MuhammmedRifat-1.mp3',credit:'تسجيل تاريخي قبل وفاة الشيخ محمد رفعت سنة 1950 — Internet Archive',source:'https://archive.org/details/KuranDosyalarm',license:'ملكية عامة في مصر لانقضاء مدة الحماية',licenseUrl:'https://en.wikisource.org/wiki/Egyptian_Copyright_Law'},
+ {id:'abdelbaset',label:'الشيخ عبد الباسط عبد الصمد — بانتظار إذن الاستخدام',src:'',disabled:true,credit:'لم نجد ترخيصًا صريحًا يسمح بإعادة بث التسجيل داخل الموقع؛ لا يُشغَّل قبل إذن صاحب الحق أو مصدر مرخّص',source:'https://www.masrawy.com/news/news_egypt/details/2025/1/15/2709492',license:'بانتظار إذن/ترخيص صريح',licenseUrl:''},
+ {id:'naqshbandi',label:'الشيخ سيد النقشبندي — بانتظار إذن الاستخدام',src:'',disabled:true,credit:'لم نجد ترخيصًا صريحًا يسمح بإعادة بث التسجيل داخل الموقع؛ لا يُشغَّل قبل إذن صاحب الحق أو مصدر مرخّص',source:'https://www.masrawy.com/news/news_egypt/details/2025/1/15/2709492',license:'بانتظار إذن/ترخيص صريح',licenseUrl:''}
 ];
 
 var BACKGROUNDS=[
@@ -22,9 +21,9 @@ var BACKGROUNDS=[
 var CITIES=[["القاهرة",30.0444,31.2357],["الجيزة",30.0131,31.2089],["الإسكندرية",31.2001,29.9187],["بورسعيد",31.2653,32.3019],["السويس",29.9668,32.5498],["الإسماعيلية",30.5965,32.2715],["دمياط",31.4165,31.8133],["المنصورة",31.0409,31.3785],["الزقازيق",30.5877,31.502],["بنها",30.466,31.1848],["طنطا",30.7865,31.0004],["شبين الكوم",30.5972,30.9876],["دمنهور",31.0341,30.4682],["كفر الشيخ",31.1107,30.9388],["الفيوم",29.3084,30.8428],["بني سويف",29.0661,31.0994],["المنيا",28.1099,30.7503],["أسيوط",27.1809,31.1847],["سوهاج",26.5591,31.6957],["قنا",26.1551,32.716],["الأقصر",25.6872,32.6396],["أسوان",24.0889,32.8998],["الغردقة",27.2579,33.8116],["شرم الشيخ",27.9158,34.33],["العريش",31.1316,33.7984],["مرسى مطروح",31.3543,27.2373]];
 var NAMES=[["fajr","الفجر"],["dhuhr","الظهر"],["asr","العصر"],["maghrib","المغرب"],["isha","العشاء"]];
 var KEY='mgn_muezzin',FIRED='mgn_muezzin_fired';
-var settings={enabled:false,voice:'cairo-omar',volume:0.9,fajrVoice:true,notify:true};
+var settings={enabled:false,voice:'makkah',volume:0.9,notify:true};
 try{var saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved)for(var k in settings)if(k in saved)settings[k]=saved[k];}catch(e){}
-if(!VOICES.some(function(v){return v.id===settings.voice}))settings.voice='cairo-omar';
+if(!VOICES.some(function(v){return v.id===settings.voice&&!v.disabled&&v.src}))settings.voice='makkah';
 var audio=new Audio();audio.preload='none';audio.volume=Math.min(1,Math.max(0,+settings.volume||0.9));
 var primed=false,playingLabel='',statusHoldUntil=0;
 function save(){try{localStorage.setItem(KEY,JSON.stringify(settings));}catch(e){}}
@@ -93,6 +92,7 @@ function notify(prayer){
  }catch(e){}
 }
 function playVoice(voice,label){
+ if(!voice||voice.disabled||!voice.src){setStatus('هذا الصوت بانتظار إذن الاستخدام أو مصدر مرخّص.',20000);return;}
  audio.pause();audio.src=voice.src;audio.volume=Math.min(1,Math.max(0,+settings.volume||0.9));
  playingLabel=label;refreshStatus();
  var p=audio.play();
@@ -113,7 +113,7 @@ function checkPrayer(){
    var id=p.y+'-'+p.m+'-'+p.d+'-'+p.key+'-'+p.ci;
    if(firedMap()[id])continue;
    markFired(id);
-   var v=(p.key==='fajr'&&settings.fajrVoice)?voiceById('cairo-fajr'):voiceById(settings.voice);
+   var v=voiceById(settings.voice);
    notify(p);
    playVoice(v,'أذان '+p.name+' — '+v.label);
    return;
@@ -151,28 +151,28 @@ function build(){
  document.head.appendChild(style);
  var card=document.createElement('section');
  card.id='mgnMuezzin';card.setAttribute('aria-label','إعدادات المؤذن');
- var options=VOICES.map(function(v){return '<option value="'+v.id+'">'+v.label+'</option>';}).join('');
+ var options=VOICES.map(function(v){return '<option value="'+v.id+'"'+(v.disabled?' disabled':'')+'>'+v.label+'</option>';}).join('');
  var bgCredits=BACKGROUNDS.map(function(v){return '<li><b>خلفية '+v.label+'</b><br>'+v.credit+' — <a href="'+v.source+'" target="_blank" rel="noopener noreferrer">المصدر</a> · <a href="'+v.licenseUrl+'" target="_blank" rel="noopener noreferrer">'+v.license+'</a></li>';}).join('');
  var credits=VOICES.map(function(v){
-  return '<li><b>'+v.label+'</b><br>'+v.credit+' — <a href="'+v.source+'" target="_blank" rel="noopener noreferrer">المصدر</a> · <a href="'+v.licenseUrl+'" target="_blank" rel="noopener noreferrer">'+v.license+'</a></li>';
- }).join('');
+  var lic=v.licenseUrl?' · <a href="'+v.licenseUrl+'" target="_blank" rel="noopener noreferrer">'+v.license+'</a>':' · '+v.license;
+  return '<li><b>'+v.label+'</b><br>'+v.credit+' — <a href="'+v.source+'" target="_blank" rel="noopener noreferrer">المصدر</a>'+lic+'</li>';
+ }).join('')+bgCredits;
  var bgImgs=BACKGROUNDS.map(function(b,i){return '<img src="'+b.src+'" alt="" loading="'+(i?'lazy':'eager')+'" decoding="async" class="'+(i?'':'active')+'">';}).join('');
  var bgDots=BACKGROUNDS.map(function(b,i){return '<button type="button" class="mz-dot'+(i?'':' active')+'" data-bg-index="'+i+'" aria-label="عرض خلفية '+b.label+'"></button>';}).join('');
  card.innerHTML=
  '<div class="mz-bg" aria-hidden="true">'+bgImgs+'</div>'+
  '<div class="mz-bgbar"><span class="mz-bglabel" id="mzBgLabel">'+BACKGROUNDS[0].label+'</span><span class="mz-dots">'+bgDots+'</span></div>'+
- '<div class="mz-head"><span class="mz-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M19 14.5A8 8 0 1 1 9.5 5a6.5 6.5 0 0 0 9.5 9.5z"/><path d="M17.5 3.5v3M16 5h3"/></svg></span><div><h2>المؤذن مع مواقيت الصلاة</h2><p>اختر صوتًا من القاهرة أو الحرمين، وسيُرفع الأذان في وقته أثناء فتح الموقع.</p></div></div>'+
+ '<div class="mz-head"><span class="mz-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M19 14.5A8 8 0 1 1 9.5 5a6.5 6.5 0 0 0 9.5 9.5z"/><path d="M17.5 3.5v3M16 5h3"/></svg></span><div><h2>المؤذن مع مواقيت الصلاة</h2><p>الأصوات هي الحرمين ومحمد رفعت وعبد الباسط والنقشبندي فقط، وسيُرفع الأذان في وقته أثناء فتح الموقع.</p></div></div>'+
  '<label for="mzVoice">صوت المؤذن</label><select id="mzVoice">'+options+'</select>'+
  '<div class="mz-row"><label class="mz-switch"><input id="mzEnabled" type="checkbox"> تفعيل الأذان في وقته</label>'+
- '<label class="mz-switch"><input id="mzFajr" type="checkbox"> أذان فجر القاهرة للفجر</label>'+
- '<label class="mz-switch"><input id="mzNotify" type="checkbox"> تنبيه المتصفح</label></div>'+
+  '<label class="mz-switch"><input id="mzNotify" type="checkbox"> تنبيه المتصفح</label></div>'+
  '<div class="mz-row"><label for="mzVolume">مستوى الصوت</label><input id="mzVolume" type="range" min="0" max="100" step="5"></div>'+
  '<div class="mz-row"><button id="mzPreview" type="button">معاينة الصوت</button><button id="mzStop" type="button" class="secondary">إيقاف</button><button id="mzPermission" type="button" class="secondary">السماح بالتنبيهات</button></div>'+
  '<div id="mzStatus" role="status" aria-live="polite"></div>'+
- '<details><summary>مصادر الأصوات والصور وتراخيصها</summary><p>اخترنا تسجيلات مرخّصة بوضوح فقط. أصوات المشاهير التاريخيين في مصر والسعودية لا نضيفها إلا بإذن أو ترخيص صريح، حتى لا نستخدم تسجيلًا بغير حق.</p><ul>'+credits+'</ul></details>';
+ '<details><summary>مصادر الأصوات والصور وتراخيصها</summary><p>القائمة مقصورة على الأصوات الخمسة المطلوبة. الحرمين بترخيص CC BY، ومحمد رفعت تسجيل تاريخي انقضت مدة حمايته في مصر. عبد الباسط والنقشبندي لا يُشغَّلان حتى يصل إذن صريح أو مصدر مرخّص، حتى لا نستخدم تسجيلًا بغير حق.</p><ul>'+credits+'</ul></details>';
  anchor.parentNode.insertBefore(card,anchor.nextSibling);
- ui={voice:card.querySelector('#mzVoice'),enabled:card.querySelector('#mzEnabled'),fajr:card.querySelector('#mzFajr'),notify:card.querySelector('#mzNotify'),volume:card.querySelector('#mzVolume'),preview:card.querySelector('#mzPreview'),stop:card.querySelector('#mzStop'),permission:card.querySelector('#mzPermission'),status:card.querySelector('#mzStatus')};
- ui.voice.value=settings.voice;ui.enabled.checked=!!settings.enabled;ui.fajr.checked=settings.fajrVoice!==false;ui.notify.checked=settings.notify!==false;ui.volume.value=Math.round((+settings.volume||0.9)*100);
+ ui={voice:card.querySelector('#mzVoice'),enabled:card.querySelector('#mzEnabled'),notify:card.querySelector('#mzNotify'),volume:card.querySelector('#mzVolume'),preview:card.querySelector('#mzPreview'),stop:card.querySelector('#mzStop'),permission:card.querySelector('#mzPermission'),status:card.querySelector('#mzStatus')};
+ ui.voice.value=settings.voice;ui.enabled.checked=!!settings.enabled;ui.notify.checked=settings.notify!==false;ui.volume.value=Math.round((+settings.volume||0.9)*100);
  function syncPermission(){
   if(!('Notification' in window)){ui.permission.textContent='التنبيهات غير مدعومة';ui.permission.disabled=true;}
   else if(Notification.permission==='granted'){ui.permission.textContent='التنبيهات مسموحة';ui.permission.disabled=true;}
@@ -190,7 +190,6 @@ function build(){
    if(p&&p.then)p.then(function(){audio.pause();try{audio.currentTime=0;}catch(e){}audio.volume=+settings.volume||0.9;primed=true;refreshStatus();}).catch(function(){audio.volume=+settings.volume||0.9;refreshStatus();});
   }else refreshStatus();
  });
- ui.fajr.addEventListener('change',function(){settings.fajrVoice=ui.fajr.checked;save();});
  ui.notify.addEventListener('change',function(){settings.notify=ui.notify.checked;save();});
  ui.volume.addEventListener('input',function(){settings.volume=ui.volume.value/100;audio.volume=settings.volume;save();});
  ui.preview.addEventListener('click',function(){var v=voiceById(settings.voice);playVoice(v,'معاينة — '+v.label);});
