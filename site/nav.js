@@ -69,7 +69,7 @@
   } catch (e) {}
   try{var fx=document.createElement("style");fx.textContent=".mgn-unav a.on,.mgn-unav a.on *{color:#fdf6e0!important}.mgn-toast,.toast{pointer-events:none!important}";document.head.appendChild(fx);}catch(e){}
   var SO = document.documentElement.getAttribute("data-mgn") === "search";
-  var G = [["quran","قرآن وعبادات"],["study","ذاكر وراجع"],["games","ألعاب"],["tools","أدوات مجانية"],["stories","قصص وحكايات"],["books","كتب مقروءة"],["audiobooks","كتب مسموعة"],["episodes","حلقات تبسيط الفتاوى"]];
+  var G = [["quran","قرآن وعبادات"],["study","ذاكر وراجع"],["games","ألعاب"],["tools","أدوات مجانية"],["stories","قصص وحكايات"],["series","مسلسلات كرتونية"],["books","كتب مقروءة"],["audiobooks","كتب مسموعة"],["episodes","حلقات تبسيط الفتاوى"]];
   var P = [
 ["/site/adhkar.html","quran","أذكار الصباح والمساء من حصن المسلم","أذكار الصباح والمساء والأذكار اليومية من حصن المسلم بشكل سهل ومرتب، مع عداد لكل ذكر ومصدره"],
 ["/site/asbab.html","books","أسباب النزول","أسباب النزول للواحدي: النص كاملا مقسما على السور مع بحث."],
@@ -100,7 +100,7 @@
 ["/four-houses/","games","البيوت الأربعة","أسئلة سهلة ومتوسطة وصعبة في أربعة بيوت: العبادات والأخلاق، السيرة والقصص، الحديث، القرآن. "],
 ["/site/sila.html","quran","مذكّر صلة الرحم — مجانًا","مذكّر صلة الرحم: سجّل أحبابك، اختر قالب رسالة أو كارت تهنئة باسمهم، وخلّي تقويم موبايلك يف"],
 ["/site/siyam-ahkam.html","quran","أحكام الصيام — كروت بالشرح","شروط الصوم وواجباته ومكروهاته ومحرماته ومبطلاته، والأعذار اللي تبيح الفطر، في كروت قصيرة."],
-["/site/stories/","stories","ركن الحكايات — حكايات مصورة للأطفال","١٩ حكاية مصورة للأطفال بالصوت والصورة: الرحمة، الأمانة، الصدق، الوفاء، الإيثار، العطاء، ال"],
+["/site/cards/series.html","series","مسلسلات كرتونية موثوقة","قصص الإنسان والحيوان والنساء وكليم الله وحبيب الله وأنبياء الله وغزوات الرسول على يوتيوب."],["/site/stories/","stories","ركن الحكايات — حكايات مصورة للأطفال","١٩ حكاية مصورة للأطفال بالصوت والصورة: الرحمة، الأمانة، الصدق، الوفاء، الإيثار، العطاء، ال"],
 ["/site/stories/fil.html","stories","حكاية الفيل","حكاية مصورة للأطفال عن الرحمة"],
 ["/azhari-saghir/","study","رحلة الأزهري الصغير",""],
 ["/knowledge-ladder/","games","رحلة المعرفة",""],
@@ -127,7 +127,7 @@
 ["/site/privacy.html","home","سياسة الخصوصية","سياسة الخصوصية لخدمة التنبيهات التشغيلية الخاصة بمشروع Project Investigation For All."],
 ];
   var REL = {"/site/quran.html": ["/site/tafsir.html","/site/khatma.html","/site/kalimat.html"],"/site/tafsir.html": ["/site/quran.html","/site/asbab.html","/site/kalimat.html"],"/site/zakat.html": ["/site/debt.html","/site/salary.html","/site/invoice.html"],"/site/prayer.html": ["/site/adhkar.html","/site/worship.html","/site/imsakiya.html"],"/site/adhkar.html": ["/site/prayer.html","/site/worship.html","/site/nawawi.html"],"/site/juz.html": ["/site/horuf.html","/site/tuhfa.html","/site/stories/"],"/site/horuf.html": ["/site/juz.html","/site/tuhfa.html","/site/stories/"],"/site/tuhfa.html": ["/site/juz.html","/site/horuf.html","/site/nawawi.html"],"/site/hifz.html": ["/site/khatma.html","/site/juz.html","/mozakra-belaaba/"],"/site/listen.html": ["/site/quran.html","/site/tafsir.html","/site/episodes.html"],"/site/episodes.html": ["/site/listen.html","/site/","/site/quran.html"],"/site/salary.html": ["/site/invoice.html","/site/debt.html","/site/cv/"],"/site/invoice.html": ["/site/salary.html","/site/debt.html","/site/cv/"],"/site/debt.html": ["/site/zakat.html","/site/salary.html","/site/invoice.html"],"/site/stories/": ["/site/juz.html","/site/horuf.html","/four-houses/"],"/site/sila.html": ["/site/stories/","/four-houses/","/site/adhkar.html"],"/four-houses/": ["/site/stories/","/site/juz.html","/site/sila.html"],"/mozakra-belaaba/": ["/azhari-saghir/","/knowledge-ladder/","/site/hifz.html"],"/azhari-saghir/": ["/mozakra-belaaba/","/knowledge-ladder/","/site/stories/"],"/knowledge-ladder/": ["/mozakra-belaaba/","/azhari-saghir/","/site/hifz.html"]};
-  var GU = {audiobooks: "/site/cards/audio-books.html", quran: "/site/cards/quran.html", study: "/site/cards/study.html", games: "/site/cards/games.html", tools: "/site/cards/tools.html", stories: "/site/cards/stories.html", books: "/site/cards/books.html", episodes: "/site/cards/episodes.html"};
+  var GU = {audiobooks: "/site/cards/audio-books.html", quran: "/site/cards/quran.html", study: "/site/cards/study.html", games: "/site/cards/games.html", tools: "/site/cards/tools.html", stories: "/site/cards/stories.html", series: "/site/cards/series.html", books: "/site/cards/books.html", episodes: "/site/cards/episodes.html"};
   var p = location.pathname.replace(/\/index\.html$/, "/");
   if (p === "/site") p = "/site/";
   var cur = null, i, u;
@@ -137,7 +137,7 @@
   for (i = 0; i < G.length; i++) if (G[i][0] === gate) { glabel = G[i][1]; }
   function n(s) { return (s || "").replace(/[\u064B-\u0652\u0670\u0640]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه"); }
   /* ===== بحث موحد + مفضلة و«كمّل» (بيانات محلية فقط) ===== */
-  var GL = {home:"الرئيسية",quran:"قرآن وعبادات",study:"مذاكرة",games:"ألعاب",tools:"أدوات",stories:"حكايات",books:"كتب مقروءة",audiobooks:"كتب مسموعة",episodes:"حلقات ومواقف"};
+  var GL = {home:"الرئيسية",quran:"قرآن وعبادات",study:"مذاكرة",games:"ألعاب",tools:"أدوات",stories:"حكايات",series:"مسلسلات",books:"كتب مقروءة",audiobooks:"كتب مسموعة",episodes:"حلقات ومواقف"};
   var idxLoaded = false, idxLoading = false;
   function loadIndex(cb) {
     if (window.MGN_SEARCH_INDEX) { idxLoaded = true; cb && cb(); return; }
@@ -412,6 +412,7 @@
     ["episodes", "الحلقات", "/site/cards/episodes.html", '<path d="M5 20V10a7 7 0 0 1 14 0v10"/><path d="M3.5 20h17"/><path d="M10 9.8l5 2.9-5 2.9z" fill="currentColor" stroke="none"/>'],
     ["books", "كتب", "/site/cards/books.html", '<path d="M4 19.5v-13A2.5 2.5 0 0 1 6.5 4H20v13H6.5A2.5 2.5 0 0 0 4 19.5z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20v3H6.5A2.5 2.5 0 0 1 4 19.5z"/><path d="M8 7.5h7M8 10.5h5"/>'],
     ["audiobooks", "المسموعة", "/site/cards/audio-books.html", '<path d="M4.2 14.5v-2.2a7.8 7.8 0 0 1 15.6 0v2.2"/><rect x="2.4" y="13.4" width="4.4" height="7" rx="2.2"/><rect x="17.2" y="13.4" width="4.4" height="7" rx="2.2"/><path d="M19.4 20.4c0 1.2-1 2.1-2.4 2.1h-2.5"/>'],
+    ["series", "مسلسلات", "/site/cards/series.html", '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/>'],
     ["stories", "الحكايات", "/site/cards/stories.html", '<path d="M12 6.2C10 4.7 7.4 4.2 3.8 4.2v13.6c3.6 0 6.2.5 8.2 2 2-1.5 4.6-2 8.2-2V4.2c-3.6 0-6.2.5-8.2 2z"/><path d="M12 6.2v13.6"/><path d="M12 8.6l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z" fill="currentColor" stroke="none"/>']
   ];
   function active() {
@@ -422,6 +423,7 @@
     if (/cards\/episodes|episodes\.html|search\.html/.test(p)) return "episodes";
     if (/cards\/audio-books|listen\.html|audio-lessons/.test(p)) return "audiobooks";
     if (/cards\/books|asbab|daa\.html|feroo|kalimat|minhaj|nawawi|raheeq|riyad|tafsir|tawahhum|wabil|walad/.test(p)) return "books";
+    if (/cards\/series/.test(p)) return "series";
     if (/cards\/stories|stories\//.test(p)) return "stories";
     return "";
   }
@@ -434,7 +436,7 @@
     + ".mgn-unav a{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;color:#065d69;font-size:10.5px;font-weight:800;line-height:1.15;padding:6px 1px 5px;border-radius:19px;white-space:nowrap}"
     + ".mgn-unav .uic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#065d69;color:#f2c14e;border:1.5px solid #d9a441;box-shadow:0 4px 10px rgba(4,63,73,.25)}"
     + ".mgn-unav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.05;stroke-linecap:round;stroke-linejoin:round}"
-    + ".mgn-unav a.on{background:#065d69;color:#fdf6e0}.mgn-unav a[data-k=audiobooks] .uic{background:#3b1d5e;color:#ffe9b0;border-color:#c9a7eb}.mgn-unav a[data-k=audiobooks].on{background:#3b1d5e;color:#ffe9b0}.mgn-unav a[data-k=books] .uic{background:#6b2340;color:#ffe9b0;border-color:#e5b557}.mgn-unav a[data-k=books].on{background:#6b2340;color:#ffe9b0}.mgn-unav a{font-size:9.5px}"
+    + ".mgn-unav a.on{background:#065d69;color:#fdf6e0}.mgn-unav a[data-k=audiobooks] .uic{background:#3b1d5e;color:#ffe9b0;border-color:#c9a7eb}.mgn-unav a[data-k=audiobooks].on{background:#3b1d5e;color:#ffe9b0}.mgn-unav a[data-k=series] .uic{background:#7a1f2b;color:#ffe9b0;border-color:#e5b557}.mgn-unav a[data-k=series].on{background:#7a1f2b;color:#ffe9b0}.mgn-unav a[data-k=books] .uic{background:#6b2340;color:#ffe9b0;border-color:#e5b557}.mgn-unav a[data-k=books].on{background:#6b2340;color:#ffe9b0}.mgn-unav a{font-size:9.5px}"
     + ".mgn-unav a.on .uic{background:#f2c14e;color:#065d69;border-color:#fff3d6}"
     + ".mgn-back{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));inset-inline-start:10px;z-index:99991;display:inline-flex;align-items:center;gap:5px;background:#fffaf0;color:#065d69;border:1.5px solid #d9c48f;border-radius:50%;width:36px;height:36px;display:grid;place-items:center;padding:0;font-family:Cairo,system-ui,sans-serif;font-size:13px;font-weight:900;cursor:pointer;box-shadow:0 8px 20px rgba(4,63,73,.22)}"
     + ".mgn-back svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}"
