@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="/site/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="/site/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/site/icons/apple-touch-icon.png">
+<title>توقيع وختم وتعبئة PDF مجانًا — ارسم توقيعك وحط الختم والاسم والتاريخ | ماتيجي نعرف</title>
+<link rel="canonical" href="https://mategenaaraf.github.io/site/pdf-sign.html">
+<meta name="description" content="ارفع ملف PDF وارسم توقيعك بإصبعك، وحط صورة الختم والاسم والتاريخ في مكانهم بالسحب، ونزّل الملف جاهزًا — مجانًا وملفك لا يغادر جهازك. توقيع بصري وليس توقيعًا رقميًا قانونيًا.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ماتيجي نعرف"><meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="توقيع وختم وتعبئة PDF — ماتيجي نعرف"><meta property="og:description" content="وقّع وحط الختم والاسم والتاريخ على ملف PDF بالسحب، ونزّله — وملفك لا يغادر جهازك."><meta property="og:url" content="https://mategenaaraf.github.io/site/pdf-sign.html"><meta property="og:image" content="https://mategenaaraf.github.io/site/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://mategenaaraf.github.io/site/og.png">
+<meta name="theme-color" content="#0d4a3a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site/free-tools.css">
+<script src="/site/ga.js" defer></script></head>
+<body class="ft" data-mgn-free-tools="v101">
+<div class="ft-back"><a href="/site/cards/tools.html">→ الرجوع للأدوات المجانية</a></div>
+<header class="ft-hero"><div class="ft-hero-in">
+<span class="ft-chip">أداة مجانية · بدون تسجيل · ملفك لا يغادر جهازك</span>
+<h1>توقيع وختم وتعبئة PDF</h1>
+<p>ارفع الملف، ارسم توقيعك بإصبعك، وحط الختم والاسم والتاريخ في مكانهم بالسحب فوق الصفحة، وبعدين نزّل الملف جاهزًا.</p>
+</div></header>
+<main class="ft-main">
+<div class="ft-card">
+<div class="ft-priv"><b>ملفك لا يغادر جهازك.</b> المعاينة والتوقيع والختم والتجميع كلها بتتم داخل متصفحك نفسه، ومفيش أي ملف بيترفع على أي خادم.</div>
+<div class="ft-warn"><b>تنبيه مهم وبصراحة:</b> ده توقيع <b>بصري</b> — صورة توقيعك مرسومة فوق الصفحة — و<b>مش</b> توقيع رقمي قانوني بشهادة معتمدة، ومش بيمنع حد يعدّل الملف بعدك. لو الجهة طالبة توقيعًا رقميًا معتمدًا (زي التوقيع الإلكتروني الرسمي) لازم تستخدم وسيلتها المعتمدة، والأداة دي للاستمارات والإقرارات العادية اللي بتقبل صورة التوقيع.</div>
+<label class="ft-pick">ارفع ملف PDF اللي عايز توقّعه<input type="file" id="pdfIn" accept="application/pdf,.pdf"><small>هنعرض صفحاته هنا على جهازك عشان تحط كل عنصر في مكانه</small></label>
+<div class="ft-msg" id="msg" role="status"></div>
+
+<div id="work" style="display:none">
+<div class="ft-seg" style="align-items:center">
+<button type="button" class="ft-btn" id="prevPage">الصفحة اللي قبلها</button>
+<span class="ft-hint" id="pageInfo" style="flex:1;text-align:center;font-weight:800"></span>
+<button type="button" class="ft-btn" id="nextPage">الصفحة اللي بعدها</button>
+</div>
+<div class="ft-hint" style="margin-top:8px">اسحب أي عنصر فوق الصفحة عشان تحركه، أو اختاره من القائمة تحت واضغط على المكان اللي عايزه في الصفحة.</div>
+<div class="ft-stage"><div class="ft-signwrap" id="signWrap">
+<canvas id="pageCv" aria-label="معاينة صفحة الـPDF"></canvas>
+<div id="overlay" style="position:absolute;inset:0"></div>
+</div></div>
+
+<h3 style="margin-top:20px">١) ارسم توقيعك</h3>
+<canvas id="pad" class="ft-pad" width="900" height="380" aria-label="لوحة رسم التوقيع"></canvas>
+<div class="ft-seg">
+<button type="button" class="ft-btn" id="clearPad">امسح اللوحة</button>
+<button type="button" class="ft-btn" id="addSig">حط التوقيع على الصفحة</button>
+</div>
+
+<h3 style="margin-top:20px">٢) الختم (صورة)</h3>
+<label class="ft-pick" style="margin-top:6px">ارفع صورة الختم<input type="file" id="stampIn" accept="image/png,image/jpeg,image/webp"><small>الأفضل PNG بخلفية شفافة عشان الختم يبان طبيعي فوق النص</small></label>
+<div class="ft-seg"><button type="button" class="ft-btn" id="addStamp" disabled>حط الختم على الصفحة</button></div>
+
+<h3 style="margin-top:20px">٣) الاسم والتاريخ ونص إضافي</h3>
+<div class="ft-grid2">
+<div><label class="ft-lab" for="nameIn">الاسم</label><input type="text" id="nameIn" placeholder="مثال: أحمد محمد علي"></div>
+<div><label class="ft-lab" for="dateIn">التاريخ</label><input type="date" id="dateIn"></div>
+</div>
+<div class="ft-seg">
+<button type="button" class="ft-btn" id="addName">حط الاسم على الصفحة</button>
+<button type="button" class="ft-btn" id="addDate">حط التاريخ على الصفحة</button>
+</div>
+<label class="ft-lab" for="textIn">نص تعبئة إضافي (رقم قومي، عنوان، أي خانة فاضية)</label>
+<input type="text" id="textIn" placeholder="اكتب النص اللي عايز تحطه في خانة فاضية">
+<div class="ft-seg"><button type="button" class="ft-btn" id="addText">حط النص على الصفحة</button></div>
+
+<h3 style="margin-top:20px">العناصر اللي حطيتها</h3>
+<ul class="ft-list" id="elList"></ul>
+<div class="ft-hint" id="elHint">لسه مفيش عناصر. ارسم توقيعك أو حط الختم والاسم والتاريخ.</div>
+<button class="ft-go" id="exportBtn">نزّل الـPDF بعد التوقيع</button>
+</div>
+</div>
+
+<div class="ft-card">
+<h2>حدود الأداة — بصراحة</h2>
+<div class="ft-hint" style="font-size:14px">
+• التوقيع هنا صورة بصرية فوق الصفحة، مش توقيع رقمي معتمد بشهادة، ومفيش تشفير ولا منع تعديل — راجع التنبيه اللي فوق قبل ما تعتمد عليه رسميًا.<br>
+• الملفات المحمية بكلمة سر مش هتتفتح؛ فكّ حمايتها الأول من مصدرها.<br>
+• لو صفحات الملف مدوّرة أصلًا (اتجاهها ملفوف) ممكن مكان العنصر يطلع مزاح شوية — راجع النتيجة بعينك، ولو حصل عدّل مكان العنصر وجرّب تاني.<br>
+• خانات النماذج التفاعلية (AcroForm) مش بتتملي كخانات رسمية هنا؛ النص بيتحط كصورة فوق الصفحة في المكان اللي تختاره، وده بيكفي للطباعة والإرسال العادي.<br>
+• معاينة الصفحات بتستخدم مكتبة PDF.js من شبكة توصيل (CDN) أول مرة، لكن ملفك نفسه مبيتبعتش لأي مكان — المكتبة بتنزل لجهازك والشغل كله عنده.
+</div>
+</div>
+
+<div class="ft-card">
+<h3>أدوات تانية هتنفعك مع المستندات</h3>
+<div class="ft-cross">
+<a href="/site/doc-scanner.html"><b>ماسح المستندات</b><small>صوّر الورقة واجمع صفحاتها في PDF بدون علامة مائية</small></a>
+<a href="/site/privacy-shield.html"><b>درع الخصوصية</b><small>اطمس رقم البطاقة أو الوجه واحذف بيانات الصورة قبل الإرسال</small></a>
+<a href="/site/pdf-tools.html"><b>صندوق أدوات PDF</b><small>دمج وتقسيم وترقيم وعلامة مائية وصور إلى PDF</small></a>
+</div>
+</div>
+<div class="ft-card"><div class="ft-foot">مجانًا · من أدوات ماتيجي نعرف — ملفاتك محفوظة على جهازك فقط، ولا تغادره أبدًا</div></div>
+</main>
+
+<script src="/site/vendor/pdf-lib/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+(function(){
+'use strict';
+var pdfBytes=null,pdfName='document',pageCount=0,curPage=1,pageSizes=[],pdfjsDoc=null;
+var elements=[],selId=null,nextId=1,stampData=null;
+var msgEl=document.getElementById('msg');
+function msg(t,ok){msgEl.textContent=t;msgEl.className='ft-msg '+(ok?'ok':'err');}
+if(window.pdfjsLib){
+  pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+}
+document.getElementById('dateIn').value=new Date().toISOString().slice(0,10);
+
+document.getElementById('pdfIn').addEventListener('change',function(){
+  var f=this.files&&this.files[0];this.value='';
+  if(!f)return;
+  if(!window.PDFLib){msg('مكتبة الـPDF لسه محمّلتش — استنى ثواني أو حدّث الصفحة.',false);return;}
+  pdfName=(f.name||'document').replace(/\.pdf$/i,'');
+  f.arrayBuffer().then(function(buf){
+    pdfBytes=new Uint8Array(buf);
+    return PDFLib.PDFDocument.load(pdfBytes.slice());
+  }).then(function(doc){
+    pageCount=doc.getPageCount();
+    pageSizes=doc.getPages().map(function(p){var s=p.getSize();return {w:s.width,h:s.height,rot:p.getRotation().angle};});
+    curPage=1;elements=[];selId=null;
+    document.getElementById('work').style.display='';
+    renderList();
+    if(window.pdfjsLib){
+      return pdfjsLib.getDocument({data:pdfBytes.slice()}).promise.then(function(d){
+        pdfjsDoc=d;return renderPage();
+      }).catch(function(){pdfjsDoc=null;return renderPage();});
+    }
+    return renderPage();
+  }).then(function(){
+    msg('الملف جاهز وفيه '+pageCount+' صفحة. ارسم توقيعك وحط العناصر في مكانها.',true);
+    var rotated=pageSizes.some(function(s){return s.rot%360!==0;});
+    if(rotated)msg('الملف جاهز ('+pageCount+' صفحة)، بس في صفحات مدوّرة أصلًا — راجع مكان العناصر في النتيجة بعينك.',true);
+  }).catch(function(){
+    msg('تعذّر فتح الملف: ممكن يكون محميًا بكلمة سر أو تالفًا أو مش PDF أصلًا.',false);
+  });
+});
+function renderPage(){
+  document.getElementById('pageInfo').textContent='صفحة '+curPage+' من '+pageCount;
+  document.getElementById('prevPage').disabled=curPage<=1;
+  document.getElementById('nextPage').disabled=curPage>=pageCount;
+  var cv=document.getElementById('pageCv');
+  function done(){drawOverlay();}
+  if(pdfjsDoc){
+    return pdfjsDoc.getPage(curPage).then(function(page){
+      var base=page.getViewport({scale:1});
+      var scale=Math.min(2.2,880/base.width);
+      var vp=page.getViewport({scale:scale});
+      cv.width=Math.round(vp.width);cv.height=Math.round(vp.height);
+      return page.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;
+    }).then(done).catch(function(){placeholder(cv);done();});
+  }
+  placeholder(cv);done();return Promise.resolve();
+}
+function placeholder(cv){
+  var s=pageSizes[curPage-1]||{w:595,h:842};
+  var scale=Math.min(1.4,880/s.w);
+  cv.width=Math.round(s.w*scale);cv.height=Math.round(s.h*scale);
+  var c=cv.getContext('2d');
+  c.fillStyle='#fff';c.fillRect(0,0,c.width,c.height);
+  c.fillStyle='#64748b';c.font='700 20px Cairo,sans-serif';c.textAlign='center';
+  c.fillText('معاينة الصفحة مش متاحة دلوقتي',cv.width/2,cv.height/2-14);
+  c.font='400 16px Cairo,sans-serif';
+  c.fillText('لسه تقدر تحط العناصر بالنسبة المئوية وتنزّل الملف',cv.width/2,cv.height/2+18);
+}
+document.getElementById('prevPage').addEventListener('click',function(){if(curPage>1){curPage--;renderPage();}});
+document.getElementById('nextPage').addEventListener('click',function(){if(curPage<pageCount){curPage++;renderPage();}});
+
+/* عناصر فوق الصفحة */
+function drawOverlay(){
+  var ov=document.getElementById('overlay');ov.innerHTML='';
+  elements.filter(function(e){return e.page===curPage;}).forEach(function(e){
+    var d=document.createElement('div');
+    d.className='ft-el'+(e.id===selId?' sel':'');
+    d.style.left=e.x+'%';d.style.top=e.y+'%';d.style.width=e.wPct+'%';
+    var img=document.createElement('img');img.src=e.dataUrl;img.alt=e.label;
+    d.appendChild(img);
+    d.addEventListener('pointerdown',function(ev){
+      ev.preventDefault();ev.stopPropagation();select(e.id,false);
+      var wrap=document.getElementById('signWrap').getBoundingClientRect();
+      var startX=ev.clientX,startY=ev.clientY,ox=e.x,oy=e.y;
+      function move(mv){
+        e.x=Math.max(0,Math.min(98-e.wPct,ox+(mv.clientX-startX)*100/wrap.width));
+        e.y=Math.max(0,Math.min(97,oy+(mv.clientY-startY)*100/wrap.height));
+        d.style.left=e.x+'%';d.style.top=e.y+'%';
+      }
+      function up(){window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',up);renderList();}
+      window.addEventListener('pointermove',move);
+      window.addEventListener('pointerup',up);
+    });
+    ov.appendChild(d);
+  });
+}
+document.getElementById('overlay').addEventListener('pointerdown',function(ev){
+  if(ev.target!==this||selId===null)return;
+  var e=elements.find(function(x){return x.id===selId;});
+  if(!e||e.page!==curPage)return;
+  var r=this.getBoundingClientRect();
+  e.x=Math.max(0,Math.min(98-e.wPct,(ev.clientX-r.left)*100/r.width-e.wPct/2));
+  e.y=Math.max(0,Math.min(97,(ev.clientY-r.top)*100/r.height-3));
+  drawOverlay();renderList();
+});
+function select(id,redraw){selId=id;if(redraw!==false)drawOverlay();renderList();}
+function addElement(kind,label,dataUrl,aspect,wPct){
+  var e={id:nextId++,kind:kind,label:label,page:curPage,x:Math.max(2,50-wPct/2),y:72,
+    wPct:wPct,aspect:aspect,dataUrl:dataUrl};
+  elements.push(e);selId=e.id;drawOverlay();renderList();
+  msg('اتحط «'+label+'» على صفحة '+curPage+'. اسحبه للمكان الصح وظبّط حجمه من القائمة.',true);
+}
+function renderList(){
+  var ul=document.getElementById('elList');ul.innerHTML='';
+  document.getElementById('elHint').style.display=elements.length?'none':'';
+  elements.forEach(function(e){
+    var li=document.createElement('li');
+    if(e.id===selId)li.style.borderColor='#dc2626';
+    var nm=document.createElement('span');nm.className='nm';
+    nm.textContent=e.label+' — صفحة '+e.page;
+    var range=document.createElement('input');
+    range.type='range';range.min=6;range.max=80;range.value=e.wPct;
+    range.style.width='110px';range.setAttribute('aria-label','حجم '+e.label);
+    range.addEventListener('input',function(){e.wPct=+range.value;drawOverlay();});
+    var go=document.createElement('button');go.type='button';go.textContent='اختاره';
+    go.addEventListener('click',function(){curPage=e.page;selId=e.id;renderPage();renderList();});
+    var del=document.createElement('button');del.type='button';del.textContent='احذف';
+    del.addEventListener('click',function(){
+      elements=elements.filter(function(x){return x.id!==e.id;});
+      if(selId===e.id)selId=null;drawOverlay();renderList();
+    });
+    li.appendChild(nm);li.appendChild(range);li.appendChild(go);li.appendChild(del);
+    ul.appendChild(li);
+  });
+}
+/* لوحة التوقيع */
+var pad=document.getElementById('pad'),pctx=pad.getContext('2d'),drawing=false,hasInk=false,last=null;
+pctx.lineWidth=5;pctx.lineCap='round';pctx.lineJoin='round';pctx.strokeStyle='#123a6d';
+function padPos(e){
+  var r=pad.getBoundingClientRect();
+  return {x:(e.clientX-r.left)*pad.width/r.width,y:(e.clientY-r.top)*pad.height/r.height};
+}
+pad.addEventListener('pointerdown',function(e){
+  e.preventDefault();pad.setPointerCapture(e.pointerId);
+  drawing=true;last=padPos(e);
+  pctx.beginPath();pctx.arc(last.x,last.y,2.5,0,7);pctx.fillStyle='#123a6d';pctx.fill();hasInk=true;
+});
+pad.addEventListener('pointermove',function(e){
+  if(!drawing)return;var p=padPos(e);
+  pctx.beginPath();pctx.moveTo(last.x,last.y);pctx.lineTo(p.x,p.y);pctx.stroke();
+  last=p;
+});
+pad.addEventListener('pointerup',function(){drawing=false;});
+document.getElementById('clearPad').addEventListener('click',function(){
+  pctx.clearRect(0,0,pad.width,pad.height);hasInk=false;
+});
+function trimmedPad(){
+  var d=pctx.getImageData(0,0,pad.width,pad.height),a=d.data;
+  var minX=pad.width,minY=pad.height,maxX=0,maxY=0,found=false;
+  for(var y=0;y<pad.height;y++)for(var x=0;x<pad.width;x++){
+    if(a[(y*pad.width+x)*4+3]>10){found=true;
+      if(x<minX)minX=x;if(x>maxX)maxX=x;if(y<minY)minY=y;if(y>maxY)maxY=y;}
+  }
+  if(!found)return null;
+  var padPx=18;
+  minX=Math.max(0,minX-padPx);minY=Math.max(0,minY-padPx);
+  maxX=Math.min(pad.width-1,maxX+padPx);maxY=Math.min(pad.height-1,maxY+padPx);
+  var c=document.createElement('canvas');c.width=maxX-minX+1;c.height=maxY-minY+1;
+  c.getContext('2d').drawImage(pad,minX,minY,c.width,c.height,0,0,c.width,c.height);
+  return c;
+}
+document.getElementById('addSig').addEventListener('click',function(){
+  if(!hasInk){msg('ارسم توقيعك في اللوحة الأول.',false);return;}
+  var c=trimmedPad();if(!c){msg('ارسم توقيعك في اللوحة الأول.',false);return;}
+  addElement('signature','التوقيع',c.toDataURL('image/png'),c.width/c.height,34);
+});
+/* الختم */
+document.getElementById('stampIn').addEventListener('change',function(){
+  var f=this.files&&this.files[0];this.value='';
+  if(!f)return;
+  var reader=new FileReader();
+  reader.onload=function(){
+    var img=new Image();
+    img.onload=function(){
+      /* تطبيع الختم إلى PNG شفاف مهما كانت صيغته الأصلية */
+      var s=Math.min(1,1200/Math.max(img.naturalWidth,img.naturalHeight));
+      var c=document.createElement('canvas');
+      c.width=Math.max(1,Math.round(img.naturalWidth*s));
+      c.height=Math.max(1,Math.round(img.naturalHeight*s));
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      stampData={dataUrl:c.toDataURL('image/png'),aspect:c.width/c.height};
+      document.getElementById('addStamp').disabled=false;
+      msg('صورة الختم جاهزة — اضغط «حط الختم على الصفحة».',true);
+    };
+    img.onerror=function(){msg('تعذّر قراءة صورة الختم — جرّب PNG أو JPG.',false);};
+    img.src=reader.result;
+  };
+  reader.readAsDataURL(f);
+});
+document.getElementById('addStamp').addEventListener('click',function(){
+  if(stampData)addElement('stamp','الختم',stampData.dataUrl,stampData.aspect,30);
+});
+/* نص كصورة شفافة عشان العربي يطلع سليم الشكل */
+function textPng(text){
+  var font='700 72px Cairo,"Noto Sans Arabic",sans-serif';
+  var ready=(document.fonts&&document.fonts.load)?document.fonts.load(font,text):Promise.resolve();
+  return ready.then(function(){
+    var c=document.createElement('canvas'),x=c.getContext('2d');
+    x.font=font;
+    c.width=Math.ceil(x.measureText(text).width)+48;c.height=120;
+    x=c.getContext('2d');x.font=font;x.textAlign='center';x.textBaseline='middle';
+    x.fillStyle='#16302a';x.fillText(text,c.width/2,c.height/2+4);
+    return {dataUrl:c.toDataURL('image/png'),aspect:c.width/c.height};
+  });
+}
+document.getElementById('addName').addEventListener('click',function(){
+  var t=document.getElementById('nameIn').value.trim();
+  if(!t){msg('اكتب الاسم الأول.',false);return;}
+  textPng(t).then(function(r){addElement('name','الاسم: '+t,r.dataUrl,r.aspect,36);});
+});
+document.getElementById('addDate').addEventListener('click',function(){
+  var v=document.getElementById('dateIn').value;
+  if(!v){msg('اختار التاريخ الأول.',false);return;}
+  var d=new Date(v+'T12:00:00');
+  var t=d.toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'});
+  textPng(t).then(function(r){addElement('date','التاريخ: '+t,r.dataUrl,r.aspect,32);});
+});
+document.getElementById('addText').addEventListener('click',function(){
+  var t=document.getElementById('textIn').value.trim();
+  if(!t){msg('اكتب النص الأول.',false);return;}
+  textPng(t).then(function(r){addElement('text','نص: '+t,r.dataUrl,r.aspect,40);});
+});
+/* التصدير */
+function dataUrlBytes(u){
+  var b64=u.split(',')[1],bin=atob(b64),arr=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
+  return arr;
+}
+document.getElementById('exportBtn').addEventListener('click',function(){
+  if(!pdfBytes)return;
+  if(!elements.length){msg('حط عنصر واحد على الأقل (توقيع أو ختم أو اسم أو تاريخ) قبل التنزيل.',false);return;}
+  var btn=this;btn.disabled=true;btn.textContent='جارٍ تجهيز الملف على جهازك…';
+  PDFLib.PDFDocument.load(pdfBytes.slice()).then(function(doc){
+    var chain=Promise.resolve();
+    elements.forEach(function(e){
+      chain=chain.then(function(){
+        var bytes=dataUrlBytes(e.dataUrl);
+        var emb=/^data:image\/jpe?g/.test(e.dataUrl)?doc.embedJpg(bytes):doc.embedPng(bytes);
+        return emb.then(function(img){
+          var page=doc.getPage(e.page-1),s=page.getSize();
+          var w=s.width*e.wPct/100,h=w/e.aspect;
+          var x=s.width*e.x/100;
+          var y=s.height-(s.height*e.y/100)-h;
+          page.drawImage(img,{x:x,y:Math.max(0,y),width:w,height:h});
+        });
+      });
+    });
+    return chain.then(function(){return doc.save();});
+  }).then(function(bytes){
+    var blob=new Blob([bytes],{type:'application/pdf'});
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+    a.download=pdfName+'-signed.pdf';document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+    msg('تمام! نزل الملف بعد التوقيع. افتحه وراجع مكان كل عنصر بعينك قبل الإرسال.',true);
+  }).catch(function(e){
+    msg('حصلت مشكلة أثناء التجهيز ('+(e&&e.message||e)+'). جرّب تاني أو قلّل عدد العناصر.',false);
+  }).then(function(){btn.disabled=false;btn.textContent='نزّل الـPDF بعد التوقيع';});
+});
+})();
+</script>
+<script src="/site/nav.js" defer></script></body>
+</html>

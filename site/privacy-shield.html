@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="/site/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="/site/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/site/icons/apple-touch-icon.png">
+<title>درع الخصوصية — اطمس رقم البطاقة والوجه واحذف بيانات الصورة | ماتيجي نعرف</title>
+<link rel="canonical" href="https://mategenaaraf.github.io/site/privacy-shield.html">
+<meta name="description" content="قبل ما تبعت صورة بطاقتك أو أي مستند: ارسم مربعات طمس أو تسويد فوق الرقم والوجه والتوقيع، واحذف بيانات EXIF والموقع من الصورة — مجانًا، والصورة لا تغادر جهازك أبدًا.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ماتيجي نعرف"><meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="درع الخصوصية — ماتيجي نعرف"><meta property="og:description" content="اطمس أو سوّد الأجزاء الحساسة في صورتك واحذف بياناتها الخفية قبل الإرسال — وملفاتك لا تغادر جهازك."><meta property="og:url" content="https://mategenaaraf.github.io/site/privacy-shield.html"><meta property="og:image" content="https://mategenaaraf.github.io/site/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://mategenaaraf.github.io/site/og.png">
+<meta name="theme-color" content="#0d4a3a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site/free-tools.css">
+<script src="/site/ga.js" defer></script></head>
+<body class="ft" data-mgn-free-tools="v101">
+<div class="ft-back"><a href="/site/cards/tools.html">→ الرجوع للأدوات المجانية</a></div>
+<header class="ft-hero"><div class="ft-hero-in">
+<span class="ft-chip">أداة مجانية · بدون تسجيل · صورتك لا تغادر جهازك</span>
+<h1>درع الخصوصية</h1>
+<p>قبل ما تبعت صورة بطاقتك أو أي مستند لأي حد: غطِّ الرقم والوجه والتوقيع بمربعات طمس أو تسويد، واحذف البيانات الخفية والموقع من الصورة.</p>
+</div></header>
+<main class="ft-main">
+<div class="ft-card">
+<div class="ft-priv"><b>صورتك لا تغادر جهازك.</b> الطمس وحذف البيانات بيتمّوا داخل متصفحك نفسه، ومفيش أي صورة بتترفع على أي خادم. والنسخة اللي هتنزّلها صورة جديدة مرسومة من الصفر، فبيانات EXIF (الموقع والوقت ونوع الموبايل) مش موجودة فيها أصلًا.</div>
+<label class="ft-pick">ارفع الصورة اللي عايز تحميها<input type="file" id="fileIn" accept="image/*"><small>بطاقة، مستند، صورة شخصية… أي صورة حساسة</small></label>
+<div class="ft-hint" id="exifHint" style="margin-top:10px"></div>
+
+<div id="editor" style="display:none">
+<label class="ft-lab">نوع التغطية للمربع اللي هترسمه</label>
+<div class="ft-seg" role="group" aria-label="نوع التغطية">
+<button type="button" class="ft-btn on" id="modeBlur">طمس قوي (تمويه)</button>
+<button type="button" class="ft-btn" id="modeBlack">تسويد كامل (أسود)</button>
+</div>
+<div class="ft-hint" style="margin-top:8px">اسحب بإصبعك أو بالماوس فوق الجزء الحساس عشان ترسم مربع التغطية. تقدر ترسم مربعات كتير، وكل مربع بيتحفظ بنوعه.</div>
+<div class="ft-stage"><canvas id="cv" class="ft-touch" aria-label="الصورة — اسحب فوقها لرسم مربع تغطية"></canvas></div>
+<div class="ft-seg">
+<button type="button" class="ft-btn" id="undoBtn">تراجع عن آخر مربع</button>
+<button type="button" class="ft-btn" id="clearBtn">امسح كل المربعات</button>
+</div>
+<ul class="ft-list" id="boxList"></ul>
+<div class="ft-grid2">
+<div><label class="ft-lab" for="fmt">صيغة النسخة النظيفة</label>
+<select id="fmt"><option value="image/jpeg">JPG (أصغر حجمًا)</option><option value="image/png">PNG (جودة كاملة)</option></select></div>
+<div><label class="ft-lab" for="quality">جودة JPG: <span id="qVal">92٪</span></label>
+<input type="range" id="quality" min="60" max="98" value="92"></div>
+</div>
+<button class="ft-go" id="dlBtn">نزّل النسخة النظيفة</button>
+<div class="ft-warn"><b>راجع بعينك قبل الإرسال:</b> كبّر الصورة النازلة وتأكد إن كل رقم وكل حرف حساس متغطي بالكامل، وإن مفيش انعكاس أو نسخة تانية من الرقم باينة في حتة تانية من الصورة. التسويد الكامل أأمن من الطمس للأرقام.</div>
+</div>
+<div class="ft-msg" id="msg" role="status"></div>
+</div>
+
+<div class="ft-card">
+<h2>حدود الأداة — بصراحة</h2>
+<div class="ft-hint" style="font-size:14px">
+• الأداة مش بتكتشف الوجه أو الرقم تلقائيًا — انت اللي بترسم المربعات بنفسك، وده مقصود عشان مفيش حاجة تفلت منك.<br>
+• حذف EXIF بيحصل لأن النسخة النازلة صورة جديدة مرسومة في المتصفح؛ الصورة الأصلية على جهازك بتفضل زي ما هي ببياناتها، فابعت النسخة النظيفة بس.<br>
+• الطمس القوي هنا بيصغّر المنطقة ويكبّرها تاني فالتفاصيل بتضيع فعليًا، لكن للأرقام الحساسة جدًا اختار التسويد الكامل وريّح بالك.<br>
+• لو الصورة HEIC من آيفون والمتصفح مقدرش يقراها، حوّلها JPG الأول من إعدادات الكاميرا أو أي محوّل.
+</div>
+</div>
+
+<div class="ft-card">
+<h3>أدوات تانية هتنفعك مع المستندات</h3>
+<div class="ft-cross">
+<a href="/site/doc-scanner.html"><b>ماسح المستندات</b><small>صوّر الورقة واجمع صفحاتها في PDF بدون علامة مائية</small></a>
+<a href="/site/pdf-sign.html"><b>توقيع وختم PDF</b><small>وقّع وحط الختم والاسم والتاريخ على ملفك ونزّله</small></a>
+<a href="/site/image-tools.html"><b>ضغط الصور وتحويلها</b><small>اضغط أو حوّل بين JPG وPNG وWebP وغيّر الأبعاد</small></a>
+</div>
+</div>
+<div class="ft-card"><div class="ft-foot">مجانًا · من أدوات ماتيجي نعرف — ملفاتك محفوظة على جهازك فقط، ولا تغادره أبدًا</div></div>
+</main>
+
+<script>
+(function(){
+'use strict';
+var bmp=null,imgW=0,imgH=0,boxes=[],mode='blur',fileName='image';
+var cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+var msgEl=document.getElementById('msg');
+function msg(t,ok){msgEl.textContent=t;msgEl.className='ft-msg '+(ok?'ok':'err');}
+function loadImage(file){
+  if(window.createImageBitmap){
+    return createImageBitmap(file,{imageOrientation:'from-image'}).catch(function(){return createImageBitmap(file);});
+  }
+  return new Promise(function(res,rej){
+    var url=URL.createObjectURL(file),img=new Image();
+    img.onload=function(){URL.revokeObjectURL(url);res(img);};
+    img.onerror=function(){URL.revokeObjectURL(url);rej(new Error('bad'));};
+    img.src=url;
+  });
+}
+/* كشف وجود EXIF في JPEG من غير ما نقرأ قيمه: بندور على علامة APP1 وكلمة Exif */
+function detectExif(file){
+  return file.arrayBuffer().then(function(buf){
+    var b=new Uint8Array(buf);
+    if(b.length<4||b[0]!==0xFF||b[1]!==0xD8)return null; /* مش JPEG */
+    var i=2;
+    while(i+4<b.length){
+      if(b[i]!==0xFF)break;
+      var marker=b[i+1],len=(b[i+2]<<8)+b[i+3];
+      if(marker===0xE1&&len>8){
+        var s=String.fromCharCode(b[i+4],b[i+5],b[i+6],b[i+7]);
+        if(s==='Exif')return true;
+      }
+      if(marker===0xDA)break;
+      i+=2+len;
+    }
+    return false;
+  }).catch(function(){return null;});
+}
+document.getElementById('fileIn').addEventListener('change',function(){
+  var f=this.files&&this.files[0];this.value='';
+  if(!f)return;
+  fileName=(f.name||'image').replace(/\.[^.]+$/,'');
+  Promise.all([loadImage(f),detectExif(f)]).then(function(r){
+    bmp=r[0];imgW=bmp.width||bmp.naturalWidth;imgH=bmp.height||bmp.naturalHeight;boxes=[];
+    var hint=document.getElementById('exifHint');
+    if(r[1]===true)hint.textContent='تنبيه: الصورة الأصلية فيها بيانات EXIF خفية (ممكن تشمل الموقع والوقت ونوع الجهاز). النسخة اللي هتنزّلها من هنا هتكون من غيرها تمامًا.';
+    else if(r[1]===false)hint.textContent='الصورة الأصلية مفيهاش بيانات EXIF ظاهرة، والنسخة النازلة هتكون صورة جديدة نظيفة على أي حال.';
+    else hint.textContent='النسخة اللي هتنزّلها صورة جديدة مرسومة في متصفحك، فأي بيانات خفية في الأصلية مش هتكون فيها.';
+    document.getElementById('editor').style.display='';
+    fitCanvas();draw();renderList();
+    msg('الصورة جاهزة. اسحب فوق الأجزاء الحساسة لرسم مربعات التغطية.',true);
+  }).catch(function(){
+    msg('متقدرتش أقرأ الصورة دي. جرّب JPG أو PNG (صور HEIC من آيفون ممكن متتفتحش في بعض المتصفحات).',false);
+  });
+});
+function fitCanvas(){
+  var maxW=Math.min(880,document.querySelector('.ft-card').clientWidth-40);
+  var s=Math.min(1,maxW/imgW);
+  cv.width=Math.round(imgW*s);cv.height=Math.round(imgH*s);
+}
+/* رسم الصورة + المربعات على أي كانفس بمقاس معين (للمعاينة وللتصدير بنفس المنطق) */
+function paint(target,tw,th,preview){
+  var c=target.getContext('2d');
+  c.drawImage(bmp,0,0,tw,th);
+  var kx=tw/imgW,ky=th/imgH;
+  boxes.forEach(function(b){
+    var x=b.x*kx,y=b.y*ky,w=b.w*kx,h=b.h*ky;
+    if(b.mode==='black'){c.fillStyle='#000';c.fillRect(x,y,w,h);}
+    else{
+      /* طمس حقيقي: تصغير المنطقة لعدد بكسلات قليل جدًا ثم تكبيرها — التفاصيل بتضيع */
+      var small=document.createElement('canvas');
+      small.width=Math.max(2,Math.round(w/28));small.height=Math.max(2,Math.round(h/28));
+      var sc=small.getContext('2d');
+      sc.drawImage(target,x,y,w,h,0,0,small.width,small.height);
+      c.save();c.imageSmoothingEnabled=true;
+      try{c.filter='blur('+Math.max(2,Math.round(Math.min(w,h)/14))+'px)';}catch(e){}
+      c.drawImage(small,0,0,small.width,small.height,x,y,w,h);
+      c.restore();
+      /* طبقة تانية من التصغير عشان مفيش حرف يفضل مقروء */
+      var s2=document.createElement('canvas');
+      s2.width=Math.max(2,Math.round(w/40));s2.height=Math.max(2,Math.round(h/40));
+      s2.getContext('2d').drawImage(target,x,y,w,h,0,0,s2.width,s2.height);
+      c.save();c.imageSmoothingEnabled=true;
+      c.drawImage(s2,0,0,s2.width,s2.height,x,y,w,h);
+      c.restore();
+    }
+    if(preview){
+      c.save();c.strokeStyle='rgba(220,38,38,.9)';c.lineWidth=2;c.setLineDash([6,4]);
+      c.strokeRect(x+1,y+1,Math.max(0,w-2),Math.max(0,h-2));c.restore();
+    }
+  });
+}
+function draw(){if(bmp)paint(cv,cv.width,cv.height,true);}
+function renderList(){
+  var ul=document.getElementById('boxList');ul.innerHTML='';
+  boxes.forEach(function(b,i){
+    var li=document.createElement('li');
+    var nm=document.createElement('span');nm.className='nm';
+    nm.textContent='مربع '+(i+1)+' — '+(b.mode==='black'?'تسويد كامل':'طمس قوي');
+    var del=document.createElement('button');del.type='button';del.textContent='احذف';
+    del.addEventListener('click',function(){boxes.splice(i,1);draw();renderList();});
+    li.appendChild(nm);li.appendChild(del);ul.appendChild(li);
+  });
+  document.getElementById('undoBtn').disabled=!boxes.length;
+  document.getElementById('clearBtn').disabled=!boxes.length;
+}
+var modeBlur=document.getElementById('modeBlur'),modeBlack=document.getElementById('modeBlack');
+modeBlur.addEventListener('click',function(){mode='blur';modeBlur.classList.add('on');modeBlack.classList.remove('on');});
+modeBlack.addEventListener('click',function(){mode='black';modeBlack.classList.add('on');modeBlur.classList.remove('on');});
+document.getElementById('undoBtn').addEventListener('click',function(){boxes.pop();draw();renderList();});
+document.getElementById('clearBtn').addEventListener('click',function(){boxes=[];draw();renderList();});
+var q=document.getElementById('quality');
+q.addEventListener('input',function(){document.getElementById('qVal').textContent=q.value+'٪';});
+/* رسم المربعات بالسحب */
+var drag=null;
+function pos(e){
+  var r=cv.getBoundingClientRect();
+  return {x:(e.clientX-r.left)*imgW/r.width,y:(e.clientY-r.top)*imgH/r.height};
+}
+cv.addEventListener('pointerdown',function(e){
+  if(!bmp)return;e.preventDefault();cv.setPointerCapture(e.pointerId);
+  var p=pos(e);drag={x0:p.x,y0:p.y,x1:p.x,y1:p.y};
+});
+cv.addEventListener('pointermove',function(e){
+  if(!drag)return;var p=pos(e);drag.x1=p.x;drag.y1=p.y;
+  draw();
+  var kx=cv.width/imgW,ky=cv.height/imgH;
+  ctx.save();ctx.strokeStyle='#dc2626';ctx.lineWidth=2;ctx.setLineDash([6,4]);
+  ctx.strokeRect(Math.min(drag.x0,drag.x1)*kx,Math.min(drag.y0,drag.y1)*ky,
+    Math.abs(drag.x1-drag.x0)*kx,Math.abs(drag.y1-drag.y0)*ky);
+  ctx.restore();
+});
+cv.addEventListener('pointerup',function(e){
+  if(!drag)return;
+  var x=Math.min(drag.x0,drag.x1),y=Math.min(drag.y0,drag.y1);
+  var w=Math.abs(drag.x1-drag.x0),h=Math.abs(drag.y1-drag.y0);
+  drag=null;
+  if(w>8&&h>8){
+    boxes.push({x:Math.max(0,x),y:Math.max(0,y),
+      w:Math.min(w,imgW-Math.max(0,x)),h:Math.min(h,imgH-Math.max(0,y)),mode:mode});
+    renderList();
+  }
+  draw();
+});
+window.addEventListener('resize',function(){if(bmp){fitCanvas();draw();}});
+document.getElementById('dlBtn').addEventListener('click',function(){
+  if(!bmp)return;
+  var out=document.createElement('canvas');out.width=imgW;out.height=imgH;
+  paint(out,imgW,imgH,false);
+  var fmt=document.getElementById('fmt').value;
+  out.toBlob(function(blob){
+    if(!blob){msg('تعذّر تجهيز الصورة — جرّب صيغة تانية.',false);return;}
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+    a.download=fileName+'-clean.'+(fmt==='image/png'?'png':'jpg');
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+    msg('نزلت النسخة النظيفة'+(boxes.length?(' وفيها '+boxes.length+' مربع تغطية'):'')+'، ومن غير أي بيانات EXIF. راجعها بعينك قبل ما تبعتها.',true);
+  },fmt,fmt==='image/jpeg'?q.value/100:undefined);
+});
+renderList();
+})();
+</script>
+<script src="/site/nav.js" defer></script></body>
+</html>
