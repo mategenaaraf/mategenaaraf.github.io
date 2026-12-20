@@ -20,7 +20,9 @@
       '" aria-label="بحث"><button class="pm-go" type="submit" aria-label="ابحث">⌕</button></form>' +
       (isTools ? '' : '<div class="pm-welcome"><b>مرحباً! جاهز لرحلتك التعليمية اليوم؟</b><span>ابدأ الآن — جميع المحتويات مجانية 100%</span></div>') +
       '<p class="pm-none" id="pmNone">لا توجد نتائج مطابقة — جرّب كلمة أخرى.</p></div>');
-    anchor.insertBefore(wrap, anchor.firstChild);
+    var tasbihCard = isTools ? null : document.getElementById('mgnTasbihCard');
+    if (tasbihCard && tasbihCard.parentNode === anchor) anchor.insertBefore(wrap, tasbihCard.nextSibling);
+    else anchor.insertBefore(wrap, anchor.firstChild);
 
     var items = Array.prototype.slice.call(document.querySelectorAll(isTools ? '.list .row' : '.tiles .tile'));
     var input = wrap.querySelector('#pmQ'), none = wrap.querySelector('#pmNone');

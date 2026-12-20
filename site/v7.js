@@ -41,7 +41,8 @@ function home(){
    '<div class="v7-next">المحطة الجاية: '+next[2]+' '+next[1]+'</div>'+
    '<div class="in"><h2>محطات النهارده</h2><p>ابدأ يومك بالنور واختمه بالنور</p><div class="v7-stops">'+
    stops.map(function(x){return '<a class="v7-stop'+(x===next?' now':'')+'" href="cards/episodes.html"><b>'+x[1]+'</b>'+x[2]+'</a>'}).join('')+'</div></div>';
-  main.insertBefore(sec,main.firstChild);
+  var tasbih=document.getElementById('mgnTasbihCard');
+  if(tasbih&&tasbih.parentNode===main)main.insertBefore(sec,tasbih.nextSibling);else main.insertBefore(sec,main.firstChild);
   var bento=document.createElement('div');bento.className='v7-bento';
   function bc(img,cls,href,t,sub){return '<a class="v7-bc '+cls+'" href="'+href+'"><img loading="lazy" alt="" src="'+img+'"><span class="v7-lab"><b>'+t+'</b><small>'+sub+'</small></span></a>'}
   bento.innerHTML=bc(I.lantern,'tall','cards/episodes.html','الحلقات','٢٢٦ حلقة بمصادرها')+
