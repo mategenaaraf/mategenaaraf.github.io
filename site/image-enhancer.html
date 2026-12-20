@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="/site/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="/site/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/site/icons/apple-touch-icon.png">
+<title>تحسين الصورة مجانًا — تكبير 2× وإضاءة وحدة وإخفاء عنصر | ماتيجي نعرف</title>
+<link rel="canonical" href="https://mategenaaraf.github.io/site/image-enhancer.html">
+<meta name="description" content="كبّر صورتك ضعف مقاسها وحسّن الإضاءة والتباين والألوان والحدة، خفّف التشويش، واخفِ عنصرًا مزعجًا بفرشاة التمويه أو النسخ — مجانًا ومن متصفحك، وصورتك لا تغادر جهازك.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ماتيجي نعرف"><meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="تحسين الصورة مجانًا — ماتيجي نعرف"><meta property="og:description" content="تكبير 2× وإضاءة وحدة وتخفيف تشويش وفرشاة لإخفاء عنصر، بدون علامة مائية وبدون رفع صورتك لأي خادم."><meta property="og:url" content="https://mategenaaraf.github.io/site/image-enhancer.html"><meta property="og:image" content="https://mategenaaraf.github.io/site/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://mategenaaraf.github.io/site/og.png">
+<meta name="theme-color" content="#0d4a3a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site/free-tools.css">
+
+<style>
+.ie-ctl{display:grid;grid-template-columns:110px 1fr 52px;align-items:center;gap:10px;margin-top:10px}
+.ie-ctl label{font-weight:800;font-size:14px}
+.ie-ctl output{font-variant-numeric:tabular-nums;font-weight:800;text-align:center}
+.ie-canvas{max-width:100%;height:auto;border-radius:14px;border:1.5px solid var(--line,rgba(201,150,46,.5));box-shadow:0 10px 30px rgba(8,45,36,.2);background:repeating-conic-gradient(#e8e2d0 0 25%,#f7f2df 0 50%) 0 0/22px 22px}
+.ie-brush{touch-action:none;cursor:crosshair}
+@media(max-width:560px){.ie-ctl{grid-template-columns:86px 1fr 44px}}
+</style>
+</head>
+<body class="ft" data-mgn-free-tools="v101">
+<div class="ft-back"><a href="/site/cards/tools.html">→ الرجوع للأدوات المجانية</a></div>
+<header class="ft-hero"><div class="ft-hero-in">
+<span class="ft-chip">أداة مجانية · بدون تسجيل · بدون علامة مائية</span>
+<h1>تحسين الصورة</h1>
+<p>كبّر الصورة لضعف مقاسها، ظبّط الإضاءة والتباين والألوان والحدة، خفّف التشويش، واخفِ عنصرًا مزعجًا بفرشاة التمويه أو النسخ.</p>
+</div></header>
+<main class="ft-main">
+<div class="ft-card">
+<div class="ft-priv"><b>صورتك لا تغادر جهازك.</b> كل التحسين بيتم داخل متصفحك نفسه، ومفيش أي صورة بتترفع على أي خادم. تقدر تتأكد: افتح الصفحة، اقطع الإنترنت، وكمّل شغلك عادي.</div>
+<label class="ft-pick">ارفع صورة من جهازك<input type="file" id="fileIn" accept="image/*"><small>JPG أو PNG أو WebP — صورة منتج، مستند، أو صورة شخصية</small></label>
+<div class="ft-hint" id="metaHint" style="margin-top:10px">لسه مفيش صورة. ارفع أول صورة عشان تبدأ.</div>
+<div class="ft-stage" id="stage" hidden>
+<canvas class="ie-canvas" id="cv" aria-label="معاينة الصورة بعد التحسين"></canvas>
+</div>
+
+<div id="controls" hidden>
+<div class="ft-grid2">
+<div>
+<label class="ft-lab" for="scaleSel">تكبير المقاس</label>
+<select id="scaleSel">
+<option value="1">المقاس الأصلي 1×</option>
+<option value="2" selected>تكبير 2× (ضعف العرض والطول)</option>
+</select>
+</div>
+<div>
+<label class="ft-lab" for="fmtSel">صيغة التنزيل</label>
+<select id="fmtSel">
+<option value="png" selected>PNG — جودة كاملة وحجم أكبر</option>
+<option value="jpeg">JPG — حجم أصغر للمشاركة</option>
+</select>
+</div>
+</div>
+<div class="ft-hint" id="outHint" style="margin-top:8px"></div>
+
+<div id="sliders"></div>
+<div class="ft-seg">
+<button type="button" class="ft-btn" id="autoBtn">✨ تحسين تلقائي متوازن</button>
+<button type="button" class="ft-btn" id="resetAdjBtn">رجّع المنزلقات لصفر</button>
+<label class="ft-btn" style="display:inline-flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="beforeChk"> اعرض الأصلية للمقارنة</label>
+</div>
+
+<h3 style="margin-top:20px">فرشاة إخفاء عنصر</h3>
+<div class="ft-hint">اختار نوع الفرشاة وبعدين امسح بإصبعك أو الماوس فوق العنصر اللي عايز تخفيه (سلك، شخص في الخلفية، بقعة). «النسخ» بياخد نسيج من مكان تاني ويحطه فوق العنصر، وغالبًا نتيجته أنضف على الخلفيات المتكررة زي الحيطة والأرضية.</div>
+<div class="ft-seg" role="group" aria-label="نوع الفرشاة">
+<button type="button" class="ft-btn on" id="brushOffBtn">بدون فرشاة</button>
+<button type="button" class="ft-btn" id="brushBlurBtn">فرشاة تمويه</button>
+<button type="button" class="ft-btn" id="brushCloneBtn">فرشاة نسخ (ختم)</button>
+</div>
+<div class="ie-ctl">
+<label for="brushSize">حجم الفرشاة</label>
+<input type="range" id="brushSize" min="1" max="24" step="1" value="7">
+<output id="brushSizeOut">7٪</output>
+</div>
+<div class="ft-seg">
+<button type="button" class="ft-btn" id="cloneSrcBtn" disabled>حدّد نقطة النسخ بنقرة على الصورة</button>
+<button type="button" class="ft-btn" id="undoBtn" disabled>↩ تراجع عن آخر مسحة</button>
+<button type="button" class="ft-btn" id="resetEditBtn">امسح كل تعديلات الفرشاة</button>
+</div>
+<div class="ft-hint" id="brushHint" style="margin-top:8px"></div>
+
+<button class="ft-go" id="dlBtn">نزّل الصورة المحسّنة</button>
+</div>
+<div class="ft-msg" id="msg" role="status"></div>
+</div>
+
+<div class="ft-card">
+<h2>حدود الأداة — بصراحة</h2>
+<div class="ft-hint" style="font-size:14px">
+• التكبير 2× هنا <b>تكبير حسابي ناعم داخل المتصفح، مش ذكاء اصطناعي</b>: بيكبّر المقاس وينعّم الحواف، لكنه مش هيخترع تفاصيل مش موجودة في الصورة الأصلية. صورة ضبابية هتفضل ضبابية، بس أكبر.<br>
+• «تخفيف التشويش» نسخة خفيفة بتمزج نسخة مموهة من الصورة، فبيقلل الحبيبات على حساب شوية حدة — وازِن بينه وبين منزلق الحدة.<br>
+• فرشاة الإخفاء شغل يدوي: نتيجتها على قد صبرك، وأحسن ما تكون على خلفيات بسيطة. <b>الأداة لا تدّعي إزالة العلامات المائية</b>، والفرشاة معمولة لإخفاء عناصر من صورك أنت (سلك، مارّ في الخلفية، معلومة خاصة) — مش لأخذ شغل غيرك بدون حق.<br>
+• الصور الضخمة جدًا بتتقيّد تلقائيًا (أقصى ضلع ٨٠٠٠ بكسل وحوالي ٢٤ ميجابكسل) عشان ذاكرة الجهاز، وهنقولك المقاس الفعلي للنتيجة قبل التنزيل. التراجع بيحتفظ بآخر مسحات قليلة بس (لحد ١٠ للصور الصغيرة، وأقل للضخمة) لنفس السبب.
+</div>
+</div>
+
+<div class="ft-card">
+<h3>أدوات تانية هتنفعك مع الصور</h3>
+<div class="ft-cross">
+<a href="/site/privacy-shield.html"><b>درع الخصوصية</b><small>اطمس رقم البطاقة أو الوجه واحذف بيانات الصورة قبل ما تبعتها</small></a>
+<a href="/site/remove-bg.html"><b>إزالة خلفية الصورة</b><small>شيل الخلفية من صورة منتج أو شخصية</small></a>
+<a href="/site/doc-scanner.html"><b>ماسح المستندات</b><small>صوّر الورقة واجمعها PDF بدون علامة مائية</small></a>
+</div>
+</div>
+<div class="ft-card"><div class="ft-foot">مجانًا · من أدوات ماتيجي نعرف — ملفاتك محفوظة على جهازك فقط، ولا تغادره أبدًا</div></div>
+</main>
+
+<script>
+(function(){
+'use strict';
+/*PURE-START*/
+function fitScale(w,h,want,maxDim,maxPixels){
+  var s=want;
+  s=Math.min(s,maxDim/Math.max(w,h));
+  if(w*s*h*s>maxPixels)s=Math.sqrt(maxPixels/(w*h));
+  s=Math.max(0.05,s);
+  return {scale:s,w:Math.max(1,Math.round(w*s)),h:Math.max(1,Math.round(h*s))};
+}
+function sharpenKernel(amount){ /* amount 0..1 — مجموع المعاملات = 1 دائمًا */
+  var k=Math.max(0,Math.min(1,amount))*0.9;
+  return [0,-k,0,-k,1+4*k,-k,0,-k,0];
+}
+function clamp255(v){return v<0?0:(v>255?255:v);}
+/*PURE-END*/
+if(typeof window!=='undefined')window.MGNImage={fitScale:fitScale,sharpenKernel:sharpenKernel};
+
+var $=function(id){return document.getElementById(id);};
+var cv=$('cv'),ctx=cv.getContext('2d'),msgEl=$('msg');
+var src=null,srcW=0,srcH=0,fileName='image';
+var editCanvas=document.createElement('canvas');
+var tmpCanvas=document.createElement('canvas'),blurCanvas=document.createElement('canvas');
+var undoStack=[],brushMode='off',armCloneSrc=false,cloneOffset=null;
+var MAX_DIM=8000,MAX_PIXELS=24000000;
+
+var ADJ=[
+ {id:'bright',label:'الإضاءة',min:-100,max:100,val:0},
+ {id:'contrast',label:'التباين',min:-100,max:100,val:0},
+ {id:'sat',label:'تشبع الألوان',min:-100,max:100,val:0},
+ {id:'sharp',label:'الحدة',min:0,max:100,val:0},
+ {id:'denoise',label:'تخفيف التشويش',min:0,max:100,val:0}
+];
+var adj={};
+ADJ.forEach(function(a){
+  adj[a.id]=a.val;
+  var row=document.createElement('div');row.className='ie-ctl';
+  var lab=document.createElement('label');lab.htmlFor='adj-'+a.id;lab.textContent=a.label;
+  var r=document.createElement('input');r.type='range';r.id='adj-'+a.id;
+  r.min=a.min;r.max=a.max;r.step=1;r.value=a.val;
+  var out=document.createElement('output');out.id='out-'+a.id;out.textContent=a.val;
+  r.addEventListener('input',function(){adj[a.id]=+r.value;out.textContent=r.value;scheduleRender();});
+  row.appendChild(lab);row.appendChild(r);row.appendChild(out);
+  $('sliders').appendChild(row);
+});
+function setAdj(id,v){
+  adj[id]=v;$('adj-'+id).value=v;$('out-'+id).textContent=v;
+}
+function msg(t,ok){msgEl.textContent=t;msgEl.className='ft-msg '+(ok?'ok':'err');}
+function clearMsg(){msgEl.className='ft-msg';msgEl.textContent='';}
+
+function loadImage(file){
+  if(window.createImageBitmap){
+    return createImageBitmap(file,{imageOrientation:'from-image'})
+      .catch(function(){return createImageBitmap(file);});
+  }
+  return new Promise(function(res,rej){
+    var url=URL.createObjectURL(file),img=new Image();
+    img.onload=function(){URL.revokeObjectURL(url);res(img);};
+    img.onerror=function(){URL.revokeObjectURL(url);rej(new Error('bad image'));};
+    img.src=url;
+  });
+}
+$('fileIn').addEventListener('change',function(){
+  var f=this.files&&this.files[0];this.value='';
+  if(!f)return;
+  clearMsg();
+  loadImage(f).then(function(bmp){
+    src=bmp;srcW=bmp.width||bmp.naturalWidth;srcH=bmp.height||bmp.naturalHeight;
+    fileName=(f.name||'image').replace(/\.[^.]+$/,'')||'image';
+    $('stage').hidden=false;$('controls').hidden=false;
+    $('metaHint').textContent='الصورة الأصلية: '+srcW+'×'+srcH+' بكسل.';
+    rebuildBase();
+    msg('الصورة جاهزة. جرّب «تحسين تلقائي متوازن» أو حرّك المنزلقات بنفسك.',true);
+  }).catch(function(){
+    msg('معرفناش نقرا الصورة دي (ممكن تكون HEIC من آيفون والمتصفح مش بيدعمها) — حوّلها JPG الأول.',false);
+  });
+});
+function rebuildBase(){
+  if(!src)return;
+  var want=+$('scaleSel').value;
+  var fit=fitScale(srcW,srcH,want,MAX_DIM,MAX_PIXELS);
+  [editCanvas,tmpCanvas,blurCanvas,cv].forEach(function(c){c.width=fit.w;c.height=fit.h;});
+  var ectx=editCanvas.getContext('2d');
+  ectx.imageSmoothingEnabled=true;ectx.imageSmoothingQuality='high';
+  ectx.drawImage(src,0,0,fit.w,fit.h);
+  undoStack=[];cloneOffset=null;updateUndo();
+  var actual=fit.scale.toFixed(2).replace(/\.?0+$/,'');
+  $('outHint').textContent='مقاس النتيجة: '+fit.w+'×'+fit.h+' بكسل (تكبير فعلي '+actual+'×'+
+    (fit.scale<want-0.01?' — اتقيّد عشان حدود ذاكرة الجهاز':'')+'). تغيير مقاس التكبير بيمسح تعديلات الفرشاة.';
+  render();
+}
+$('scaleSel').addEventListener('change',function(){rebuildBase();msg('اتغيّر مقاس التكبير، وتعديلات الفرشاة اتمسحت عشان تبدأ على المقاس الجديد.',true);});
+
+/* خط المعالجة: إضاءة/تباين/تشبع ← تخفيف تشويش ← حدة */
+function pipeline(target){
+  var w=editCanvas.width,h=editCanvas.height;
+  target.width=w;target.height=h;
+  var t=target.getContext('2d');
+  t.filter='brightness('+(1+adj.bright/100)+') contrast('+(1+adj.contrast/100)+
+           ') saturate('+(1+adj.sat/100)+')';
+  t.drawImage(editCanvas,0,0);
+  t.filter='none';
+  if(adj.denoise>0){
+    blurCanvas.width=w;blurCanvas.height=h;
+    var b=blurCanvas.getContext('2d');
+    b.filter='blur('+Math.max(1,Math.round(Math.min(w,h)/400))+'px)';
+    b.drawImage(target,0,0);
+    t.globalAlpha=(adj.denoise/100)*0.7;
+    t.drawImage(blurCanvas,0,0);
+    t.globalAlpha=1;
+  }
+  if(adj.sharp>0)sharpen(t,w,h,adj.sharp/100);
+  return target;
+}
+function sharpen(t,w,h,amount){
+  var k=sharpenKernel(amount);
+  var srcData=t.getImageData(0,0,w,h),d=srcData.data;
+  var copy=new Uint8ClampedArray(d);
+  for(var y=1;y<h-1;y++){
+    for(var x=1;x<w-1;x++){
+      var i=(y*w+x)*4;
+      for(var c=0;c<3;c++){
+        var v=copy[i+c]*k[4]
+          +(copy[i-4+c]+copy[i+4+c]+copy[i-w*4+c]+copy[i+w*4+c])*k[1];
+        d[i+c]=clamp255(v);
+      }
+    }
+  }
+  t.putImageData(srcData,0,0);
+}
+var renderTimer=null;
+function scheduleRender(){
+  clearTimeout(renderTimer);
+  renderTimer=setTimeout(render,140);
+}
+function render(){
+  if(!src)return;
+  if($('beforeChk').checked){
+    ctx.filter='none';ctx.drawImage(src,0,0,cv.width,cv.height);return;
+  }
+  pipeline(tmpCanvas);
+  ctx.filter='none';ctx.drawImage(tmpCanvas,0,0);
+}
+$('beforeChk').addEventListener('change',render);
+$('autoBtn').addEventListener('click',function(){
+  setAdj('bright',6);setAdj('contrast',14);setAdj('sat',16);setAdj('sharp',35);setAdj('denoise',15);
+  render();msg('اتطبّق تحسين متوازن — عدّل أي منزلق بعده على ذوقك.',true);
+});
+$('resetAdjBtn').addEventListener('click',function(){
+  ADJ.forEach(function(a){setAdj(a.id,0);});render();
+});
+
+/* ---------- الفرشاة ---------- */
+function setBrush(mode){
+  brushMode=mode;armCloneSrc=false;
+  $('brushOffBtn').className='ft-btn'+(mode==='off'?' on':'');
+  $('brushBlurBtn').className='ft-btn'+(mode==='blur'?' on':'');
+  $('brushCloneBtn').className='ft-btn'+(mode==='clone'?' on':'');
+  $('cloneSrcBtn').disabled=mode!=='clone';
+  cv.className='ie-canvas'+(mode==='off'?'':' ie-brush');
+  $('brushHint').textContent=
+    mode==='blur'?'امسح فوق العنصر وهيموّه في الخلفية اللي حواليه.':
+    mode==='clone'?'الأحسن: اضغط «حدّد نقطة النسخ» وانقر على نسيج نضيف شبه الخلفية، وبعدين امسح فوق العنصر. لو مسحت على طول هننسخ من نقطة قريبة فوق الشمال.':
+    '';
+}
+$('brushOffBtn').addEventListener('click',function(){setBrush('off');});
+$('brushBlurBtn').addEventListener('click',function(){setBrush('blur');});
+$('brushCloneBtn').addEventListener('click',function(){setBrush('clone');});
+$('brushSize').addEventListener('input',function(){$('brushSizeOut').textContent=this.value+'٪';});
+$('cloneSrcBtn').addEventListener('click',function(){
+  armCloneSrc=true;
+  $('brushHint').textContent='انقر دلوقتي على المكان النضيف اللي هننسخ منه النسيج.';
+});
+function pushUndo(){
+  var snap=document.createElement('canvas');
+  snap.width=editCanvas.width;snap.height=editCanvas.height;
+  snap.getContext('2d').drawImage(editCanvas,0,0);
+  undoStack.push(snap);
+  var px=editCanvas.width*editCanvas.height;
+  var keep=px>12000000?3:(px>6000000?5:10);
+  while(undoStack.length>keep)undoStack.shift();
+  updateUndo();
+}
+function updateUndo(){$('undoBtn').disabled=!undoStack.length;}
+$('undoBtn').addEventListener('click',function(){
+  var snap=undoStack.pop();if(!snap)return;
+  editCanvas.getContext('2d').drawImage(snap,0,0);
+  updateUndo();render();
+});
+document.addEventListener('keydown',function(e){
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&undoStack.length){e.preventDefault();$('undoBtn').click();}
+});
+$('resetEditBtn').addEventListener('click',function(){
+  if(!src)return;
+  pushUndo();
+  var ectx=editCanvas.getContext('2d');
+  ectx.imageSmoothingEnabled=true;ectx.imageSmoothingQuality='high';
+  ectx.drawImage(src,0,0,editCanvas.width,editCanvas.height);
+  render();msg('اتمسحت تعديلات الفرشاة (تقدر تتراجع عن المسح ده بزر التراجع).',true);
+});
+
+var painting=false,lastPt=null,strokeSrc=null;
+function canvasPt(e){
+  var r=cv.getBoundingClientRect();
+  return {x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height};
+}
+function brushRadius(){return Math.max(4,cv.width*(+$('brushSize').value)/100/2);}
+function stamp(x,y){
+  var r=brushRadius(),d=Math.ceil(r*2);
+  var temp=document.createElement('canvas');temp.width=d;temp.height=d;
+  var t=temp.getContext('2d');
+  if(brushMode==='blur'){
+    t.filter='blur('+Math.max(2,Math.round(r/3))+'px)';
+    t.drawImage(strokeSrc,x-r,y-r,d,d,0,0,d,d);
+    t.filter='none';
+  }else{ /* clone */
+    var dx=cloneOffset?cloneOffset.x:-r*2.2, dy=cloneOffset?cloneOffset.y:-r*2.2;
+    t.drawImage(strokeSrc,x+dx-r,y+dy-r,d,d,0,0,d,d);
+  }
+  /* حافة ناعمة عشان الختم ميبانش كدايرة حادة */
+  var g=t.createRadialGradient(r,r,r*0.55,r,r,r);
+  g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(1,'rgba(0,0,0,0)');
+  t.globalCompositeOperation='destination-in';
+  t.fillStyle=g;t.fillRect(0,0,d,d);
+  editCanvas.getContext('2d').drawImage(temp,x-r,y-r);
+}
+function paintTo(pt){
+  var step=Math.max(2,brushRadius()/2);
+  var dist=Math.hypot(pt.x-lastPt.x,pt.y-lastPt.y);
+  var n=Math.max(1,Math.floor(dist/step));
+  for(var i=1;i<=n;i++){
+    stamp(lastPt.x+(pt.x-lastPt.x)*i/n,lastPt.y+(pt.y-lastPt.y)*i/n);
+  }
+  lastPt=pt;
+  /* معاينة سريعة أثناء المسح من غير حدة/تشويش، والمعالجة الكاملة عند رفع الإصبع */
+  ctx.filter='brightness('+(1+adj.bright/100)+') contrast('+(1+adj.contrast/100)+
+             ') saturate('+(1+adj.sat/100)+')';
+  ctx.drawImage(editCanvas,0,0);ctx.filter='none';
+}
+cv.addEventListener('pointerdown',function(e){
+  if(!src||brushMode==='off')return;
+  e.preventDefault();
+  var pt=canvasPt(e);
+  if(armCloneSrc){
+    cloneOffset=null;armCloneSrc=false;
+    /* نقطة النسخ بتتحسب كنسبة لبداية المسح الجاي */
+    pendingCloneSrc=pt;
+    $('brushHint').textContent='اتحددت نقطة النسخ. امسح دلوقتي فوق العنصر اللي عايز تخفيه.';
+    return;
+  }
+  if(pendingCloneSrc){cloneOffset={x:pendingCloneSrc.x-pt.x,y:pendingCloneSrc.y-pt.y};pendingCloneSrc=null;}
+  pushUndo();
+  strokeSrc=document.createElement('canvas');
+  strokeSrc.width=editCanvas.width;strokeSrc.height=editCanvas.height;
+  strokeSrc.getContext('2d').drawImage(editCanvas,0,0);
+  painting=true;lastPt=pt;
+  try{cv.setPointerCapture(e.pointerId);}catch(err){}
+  stamp(pt.x,pt.y);paintTo(pt);
+});
+var pendingCloneSrc=null;
+cv.addEventListener('pointermove',function(e){
+  if(painting)paintTo(canvasPt(e));
+});
+function endStroke(){
+  if(!painting)return;
+  painting=false;strokeSrc=null;render();
+}
+cv.addEventListener('pointerup',endStroke);
+cv.addEventListener('pointercancel',endStroke);
+
+$('dlBtn').addEventListener('click',function(){
+  if(!src){msg('ارفع صورة الأول.',false);return;}
+  var fmt=$('fmtSel').value;
+  var out=document.createElement('canvas');
+  pipeline(out);
+  if(fmt==='jpeg'){
+    var flat=document.createElement('canvas');flat.width=out.width;flat.height=out.height;
+    var f=flat.getContext('2d');f.fillStyle='#fff';f.fillRect(0,0,flat.width,flat.height);
+    f.drawImage(out,0,0);out=flat;
+  }
+  out.toBlob(function(b){
+    if(!b){msg('معرفناش نجهّز الملف — جرّب مقاس 1× أو صيغة تانية.',false);return;}
+    var url=URL.createObjectURL(b),a=document.createElement('a');
+    a.href=url;a.download=fileName+'-enhanced.'+(fmt==='jpeg'?'jpg':'png');
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(url);},4000);
+    msg('نزلت الصورة '+out.width+'×'+out.height+' بصيغة '+(fmt==='jpeg'?'JPG':'PNG')+'، من غير أي علامة مائية.',true);
+  },'image/'+fmt,0.92);
+});
+})();
+</script>
+<script src="/site/nav.js" defer></script></body>
+</html>

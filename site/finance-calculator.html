@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="/site/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="/site/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/site/icons/apple-touch-icon.png">
+<title>حاسبة التمويل والقروض — القسط وجدول السداد ومقارنة عرضين | ماتيجي نعرف</title>
+<link rel="canonical" href="https://mategenaaraf.github.io/site/finance-calculator.html">
+<meta name="description" content="احسب القسط الشهري وإجمالي تكلفة أي قرض أو تمويل، وشوف جدول السداد شهر بشهر، وقارن بين عرضين، واعرف الدفع المبكر الإضافي هيوفّر لك كام — مجانًا وعلى جهازك.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ماتيجي نعرف"><meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="حاسبة التمويل والقروض — ماتيجي نعرف"><meta property="og:description" content="القسط الشهري، إجمالي الفائدة والرسوم، جدول السداد، ومقارنة صريحة بين عرضين قبل ما توقّع."><meta property="og:url" content="https://mategenaaraf.github.io/site/finance-calculator.html"><meta property="og:image" content="https://mategenaaraf.github.io/site/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://mategenaaraf.github.io/site/og.png">
+<meta name="theme-color" content="#0d4a3a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site/free-tools.css">
+
+<style>
+.fc-offers{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fc-offer{border:1.5px solid var(--line,rgba(201,150,46,.5));border-radius:18px;padding:16px;background:var(--surface,rgba(255,253,244,.7))}
+html[data-theme="dark"] .fc-offer{background:#0b2f26}
+.fc-offer h3{margin:0}
+.fc-offer .ft-lab{margin-top:11px}
+.fc-check{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;font-weight:700;margin-top:12px;cursor:pointer}
+.fc-check input{width:18px;height:18px;flex:none;margin-top:3px;accent-color:#0d5c44}
+.fc-check small{display:block;font-weight:400;color:var(--muted,#5b6f68)}
+.fc-res{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.fc-rescard{border:1.5px solid var(--line,rgba(201,150,46,.5));border-radius:18px;padding:16px;background:var(--surface,rgba(255,253,244,.85));color:var(--ink,#16302a)}
+html[data-theme="dark"] .fc-rescard{background:#0b2f26;color:#eef6f1}
+.fc-rescard.win{border-color:#0d5c44;box-shadow:0 0 0 3px rgba(13,92,68,.25)}
+.fc-big{font-size:26px;font-weight:800;color:var(--ink,#0a3d2f);line-height:1.4}
+html[data-theme="dark"] .fc-big{color:#ffe9b0}
+.fc-line{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:5px 0;border-bottom:1px dashed var(--line,rgba(201,150,46,.4))}
+.fc-line b{white-space:nowrap}
+.fc-badge{display:inline-block;background:linear-gradient(135deg,#0e5a44,#082d24);color:#ffe9b0;border-radius:999px;padding:2px 12px;font-size:12.5px;font-weight:800}
+.fc-barwrap{margin-top:12px}
+.fc-barlab{font-size:13px;font-weight:800;margin-top:8px}
+.fc-bar{height:16px;border-radius:999px;background:rgba(201,150,46,.22);overflow:hidden}
+.fc-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#0e5a44,#2e9e78)}
+.fc-bar.b i{background:linear-gradient(90deg,#c9962e,#f2c14e)}
+.fc-scroll{overflow:auto;max-height:480px;margin-top:12px;border:1.5px solid var(--line,rgba(201,150,46,.5));border-radius:14px}
+.fc-scroll table{border-collapse:collapse;min-width:100%;font-size:13.5px}
+.fc-scroll th,.fc-scroll td{border-bottom:1px solid var(--line,rgba(201,150,46,.35));padding:7px 10px;text-align:right;white-space:nowrap}
+.fc-scroll th{background:rgba(13,92,68,.14);color:var(--ink,#0a3d2f);position:sticky;top:0}
+.fc-scroll td{color:var(--ink,#16302a)}
+@media(max-width:640px){.fc-offers,.fc-res{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="ft" data-mgn-free-tools="v101">
+<div class="ft-back"><a href="/site/cards/tools.html">→ الرجوع للأدوات المجانية</a></div>
+<header class="ft-hero"><div class="ft-hero-in">
+<span class="ft-chip">أداة مجانية · بدون تسجيل · بدون علامة مائية</span>
+<h1>حاسبة التمويل والقروض</h1>
+<p>قبل ما توقّع: اعرف قسطك الشهري، وإجمالي اللي هتدفعه فوق أصل المبلغ، وقارن بين عرضين، وشوف الدفع الإضافي كل شهر هيوفّر لك كام.</p>
+</div></header>
+<main class="ft-main">
+<div class="ft-card">
+<div class="ft-priv"><b>أرقامك على جهازك بس.</b> الحساب كله بيتم في متصفحك، ومفيش أي رقم بيتبعت لأي خادم أو جهة تمويل.</div>
+<div class="fc-offers" style="margin-top:14px">
+<section class="fc-offer" aria-label="العرض الأول">
+<h3>العرض الأول</h3>
+<label class="ft-lab" for="aAmount">مبلغ التمويل (جنيه)</label>
+<input type="number" id="aAmount" value="100000" min="0" step="any" inputmode="decimal">
+<label class="ft-lab" for="aRate">الفائدة السنوية (%)</label>
+<input type="number" id="aRate" value="24" min="0" step="any" inputmode="decimal">
+<label class="ft-lab" for="aType">نوع الفائدة</label>
+<select id="aType">
+<option value="declining">متناقصة على الرصيد المتبقي (الأشهر في البنوك)</option>
+<option value="flat">ثابتة / مقطوعة على أصل المبلغ كله</option>
+</select>
+<label class="ft-lab" for="aMonths">المدة (شهر)</label>
+<input type="number" id="aMonths" value="36" min="1" max="600" step="1" inputmode="numeric">
+<label class="ft-lab" for="aFees">رسوم مرة واحدة (إدارية / دراسة / تأمين مقدم)</label>
+<input type="number" id="aFees" value="1000" min="0" step="any" inputmode="decimal">
+<label class="fc-check"><input type="checkbox" id="aFeesFinanced"><span>الرسوم مضافة لأصل التمويل<small>يعني هتستلم المبلغ كاملًا والرسوم تتسدد بالأقساط بفائدة — لو الرسوم بتتخصم من المبلغ المستلم سيبها بدون علامة</small></span></label>
+<label class="ft-lab" for="aMonthlyFees">رسوم شهرية ثابتة (إن وجدت)</label>
+<input type="number" id="aMonthlyFees" value="0" min="0" step="any" inputmode="decimal">
+<label class="ft-lab" for="aExtra">دفع إضافي شهري فوق القسط (سداد مبكر)</label>
+<input type="number" id="aExtra" value="0" min="0" step="any" inputmode="decimal">
+</section>
+<section class="fc-offer" aria-label="العرض الثاني للمقارنة">
+<h3>العرض الثاني — للمقارنة</h3>
+<label class="ft-lab" for="bAmount">مبلغ التمويل (جنيه)</label>
+<input type="number" id="bAmount" value="100000" min="0" step="any" inputmode="decimal">
+<label class="ft-lab" for="bRate">الفائدة السنوية (%)</label>
+<input type="number" id="bRate" value="21" min="0" step="any" inputmode="decimal">
+<label class="ft-lab" for="bType">نوع الفائدة</label>
+<select id="bType">
+<option value="declining">متناقصة على الرصيد المتبقي (الأشهر في البنوك)</option>
+<option value="flat">ثابتة / مقطوعة على أصل المبلغ كله</option>
+</select>
+<label class="ft-lab" for="bMonths">المدة (شهر)</label>
+<input type="number" id="bMonths" value="48" min="1" max="600" step="1" inputmode="numeric">
+<label class="ft-lab" for="bFees">رسوم مرة واحدة (إدارية / دراسة / تأمين مقدم)</label>
+<input type="number" id="bFees" value="2500" min="0" step="any" inputmode="decimal">
+<label class="fc-check"><input type="checkbox" id="bFeesFinanced"><span>الرسوم مضافة لأصل التمويل<small>يعني هتستلم المبلغ كاملًا والرسوم تتسدد بالأقساط بفائدة — لو الرسوم بتتخصم من المبلغ المستلم سيبها بدون علامة</small></span></label>
+<label class="ft-lab" for="bMonthlyFees">رسوم شهرية ثابتة (إن وجدت)</label>
+<input type="number" id="bMonthlyFees" value="0" min="0" step="any" inputmode="decimal">
+<label class="ft-lab" for="bExtra">دفع إضافي شهري فوق القسط (سداد مبكر)</label>
+<input type="number" id="bExtra" value="0" min="0" step="any" inputmode="decimal">
+</section>
+</div>
+<div class="ft-msg" id="msg" role="status"></div>
+<div id="results"></div>
+</div>
+
+<div class="ft-card">
+<h2>جدول السداد شهر بشهر</h2>
+<div class="ft-seg" role="group" aria-label="اختيار العرض لجدول السداد">
+<button type="button" class="ft-btn on" id="schedA">جدول العرض الأول</button>
+<button type="button" class="ft-btn" id="schedB">جدول العرض الثاني</button>
+</div>
+<div class="fc-scroll"><table id="schedTable"></table></div>
+<div class="ft-hint" id="schedHint" style="margin-top:8px"></div>
+</div>
+
+<div class="ft-card">
+<h2>إزاي الحساب بيشتغل — وحدوده بصراحة</h2>
+<div class="ft-hint" style="font-size:14px">
+• <b>دي أرقام إرشادية للفهم والمقارنة، مش عرض ملزم.</b> شروط البنك أو جهة التمويل المكتوبة في العقد هي المعتمدة، والرقم النهائي ممكن يختلف بسبب تاريخ الصرف وأول قسط، والتأمين، والدمغات، وغرامات التأخير، وعمولة السداد المبكر.<br>
+• الفائدة <b>المتناقصة</b> بتتحسب كل شهر على الرصيد المتبقي، والقسط ثابت. الفائدة <b>الثابتة/المقطوعة</b> بتتحسب على أصل المبلغ كله طول المدة — عشان كده 15% ثابتة أغلى بكتير من 15% متناقصة. اسأل الجهة صراحة: «الفائدة متناقصة ولا ثابتة؟» قبل أي مقارنة.<br>
+• المقارنة العادلة بـ<b>إجمالي التكلفة</b> (كل اللي هتدفعه ناقص اللي استلمته فعلًا)، مش بالفائدة المعلنة ولا بالقسط وحده — مدة أطول يعني قسط أصغر لكن فائدة إجمالية أكبر غالبًا.<br>
+• الدفع الإضافي الشهري هنا بيروح كله لتقليل أصل الدين بعد قسط الشهر، وبيفترض إن الجهة بتقبله بدون عمولة سداد مبكر وبتعيد حساب الفائدة على الرصيد الأقل — جهات كتير بتفرض عمولة أو لا تعيد الجدولة، فاسأل الأول.<br>
+• الرسوم الشهرية بتتضاف لما تدفعه كل شهر لكنها لا تقلل أصل الدين. والرسوم المرة واحدة إما تُخصم من المستلم أو تُضاف للأصل حسب اختيارك فوق.<br>
+• الحاسبة لا تشمل تغيّر الفائدة المتغيرة مستقبلًا، ولا التأمين السنوي المتجدد، ولا أي مبالغ بالعملة الأجنبية.
+</div>
+</div>
+
+<div class="ft-card">
+<h3>أدوات تانية هتنفعك</h3>
+<div class="ft-cross">
+<a href="/site/csv-cleaner.html"><b>منظّف ملفات CSV وTSV</b><small>احذف التكرار ووحّد أرقام الموبايل المصرية</small></a>
+<a href="/site/timetable-maker.html"><b>صانع الجداول والورديات</b><small>جدول أسبوعي مع تنبيه للتعارضات وطباعة وCSV</small></a>
+<a href="/site/doc-scanner.html"><b>ماسح المستندات</b><small>صوّر الورقة وحوّلها PDF بدون علامة مائية</small></a>
+</div>
+</div>
+<div class="ft-card"><div class="ft-foot">مجانًا · من أدوات ماتيجي نعرف — أرقامك محفوظة على جهازك فقط، ولا تغادره أبدًا</div></div>
+</main>
+
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+var msgEl=$('msg'),resultsEl=$('results'),schedTable=$('schedTable'),schedHint=$('schedHint');
+var whichSched='a',computed={a:null,b:null};
+
+function fmt(n){
+  if(!isFinite(n))return '—';
+  return Math.round(n).toLocaleString('en-US')+' ج.م';
+}
+function num(id){var v=parseFloat($(id).value);return isFinite(v)?v:NaN;}
+
+/* ---------- حساب عرض واحد ----------
+   principal: ما يُسدد بالأقساط (المبلغ + الرسوم لو مموّلة)
+   received: ما يستلمه العميل فعلًا
+   totalCost: كل ما يدفعه − ما استلمه (فائدة + كل الرسوم) */
+function compute(o){
+  var principal=o.amount+(o.feesFinanced?o.fees:0);
+  var received=o.amount;
+  var r=o.rate/100/12,n=o.months;
+  var basePayment;
+  if(o.type==='flat'){
+    basePayment=(principal+principal*(o.rate/100)*(n/12))/n;
+  }else if(r>0){
+    basePayment=principal*r/(1-Math.pow(1+r,-n));
+  }else{
+    basePayment=principal/n;
+  }
+  function amortize(extra){
+    var balance=principal,rows=[],totalInterest=0,totalPaid=0,month=0;
+    var flatInterest=principal*(o.rate/100)/12;
+    while(balance>0.005&&month<1200){
+      month++;
+      var interest=o.type==='flat'?Math.min(flatInterest,balance+flatInterest):balance*r;
+      var principalPart=basePayment-interest;
+      if(principalPart<0)principalPart=0;
+      var pay=basePayment;
+      if(principalPart+extra>=balance){
+        principalPart=balance;
+        pay=balance+interest;
+        extra=0;
+      }else{
+        principalPart+=extra;
+        pay=basePayment+extra;
+      }
+      balance=Math.max(0,balance-principalPart);
+      var monthlyFee=balance>0||month<=n?o.monthlyFees:o.monthlyFees;
+      totalInterest+=interest;
+      totalPaid+=pay+monthlyFee;
+      rows.push({month:month,payment:pay,monthlyFee:monthlyFee,interest:interest,principal:principalPart,balance:balance});
+      if(month>=n&&extra===0&&balance>0.005&&o.type!=='flat'){
+        /* تقريب أخير: القسط الأخير يغطي الباقي */
+        var last=rows[rows.length-1];
+        last.principal+=balance;last.payment+=balance;totalPaid+=balance;last.balance=0;balance=0;
+      }
+    }
+    return {rows:rows,totalInterest:totalInterest,totalPaid:totalPaid,months:rows.length};
+  }
+  var withExtra=amortize(o.extra);
+  var noExtra=o.extra>0?amortize(0):withExtra;
+  var upfrontCash=o.feesFinanced?0:o.fees;
+  var totalOut=withExtra.totalPaid+upfrontCash;
+  return {
+    input:o,principal:principal,received:received,basePayment:basePayment,
+    monthlyOut:basePayment+o.monthlyFees+o.extra,
+    rows:withExtra.rows,payoffMonths:withExtra.months,
+    totalInterest:withExtra.totalInterest,
+    totalFees:o.fees+o.monthlyFees*withExtra.months,
+    totalOut:totalOut,totalCost:totalOut-received,
+    interestSaved:noExtra.totalInterest-withExtra.totalInterest,
+    monthsSaved:noExtra.months-withExtra.months,
+    costNoExtra:(noExtra.totalPaid+upfrontCash)-received
+  };
+}
+function readOffer(prefix){
+  return {
+    amount:num(prefix+'Amount'),rate:num(prefix+'Rate'),months:Math.round(num(prefix+'Months')),
+    fees:num(prefix+'Fees'),feesFinanced:$(prefix+'FeesFinanced').checked,
+    monthlyFees:num(prefix+'MonthlyFees'),extra:num(prefix+'Extra'),type:$(prefix+'Type').value
+  };
+}
+function valid(o){
+  return o.amount>0&&o.rate>=0&&o.rate<=200&&o.months>=1&&o.months<=600&&
+         o.fees>=0&&o.monthlyFees>=0&&o.extra>=0;
+}
+
+function el(tag,cls,text){
+  var e=document.createElement(tag);
+  if(cls)e.className=cls;
+  if(text!=null)e.textContent=text;
+  return e;
+}
+function line(parent,label,value){
+  var d=el('div','fc-line');
+  d.appendChild(el('span',null,label));
+  d.appendChild(el('b',null,value));
+  parent.appendChild(d);
+}
+function resultCard(title,res,isWinner){
+  var card=el('div','fc-rescard'+(isWinner?' win':''));
+  var h=el('h3',null,title+' ');
+  if(isWinner)h.appendChild(el('span','fc-badge','الأرخص إجمالًا'));
+  card.appendChild(h);
+  card.appendChild(el('div','ft-hint','القسط الشهري الأساسي'));
+  card.appendChild(el('div','fc-big',fmt(res.basePayment)));
+  if(res.input.monthlyFees>0||res.input.extra>0)
+    line(card,'اللي هيخرج من جيبك كل شهر (قسط + رسوم شهرية + إضافي)',fmt(res.monthlyOut));
+  line(card,'مدة السداد الفعلية',res.payoffMonths+' شهر');
+  line(card,'إجمالي الفائدة',fmt(res.totalInterest));
+  line(card,'إجمالي الرسوم (مرة واحدة + شهرية)',fmt(res.totalFees));
+  line(card,'إجمالي ما ستدفعه',fmt(res.totalOut));
+  line(card,'إجمالي التكلفة فوق ما استلمته',fmt(res.totalCost));
+  if(res.input.extra>0){
+    line(card,'الدفع الإضافي وفّر فائدة',fmt(Math.max(0,res.interestSaved)));
+    line(card,'وخلّصك بدري',res.monthsSaved+' شهر');
+  }
+  return card;
+}
+
+function render(){
+  var a=readOffer('a'),b=readOffer('b');
+  resultsEl.innerHTML='';schedTable.innerHTML='';schedHint.textContent='';
+  if(!valid(a)||!valid(b)){
+    msgEl.textContent='راجع الأرقام: المبلغ لازم يكون أكبر من صفر، والمدة من شهر لـ 600 شهر، والفائدة والرسوم والدفع الإضافي لا تكون بالسالب.';
+    msgEl.className='ft-msg err';computed={a:null,b:null};return;
+  }
+  msgEl.className='ft-msg';msgEl.textContent='';
+  computed.a=compute(a);computed.b=compute(b);
+  var A=computed.a,B=computed.b;
+  var winner=A.totalCost<B.totalCost-0.5?'a':(B.totalCost<A.totalCost-0.5?'b':null);
+
+  var verdict=el('div','ft-warn');
+  if(winner){
+    var w=winner==='a'?A:B,l=winner==='a'?B:A;
+    verdict.textContent='الخلاصة: '+(winner==='a'?'العرض الأول':'العرض الثاني')+' أرخص إجمالًا بفرق '+
+      fmt(Math.abs(A.totalCost-B.totalCost))+' في إجمالي التكلفة، وقسطه الأساسي '+fmt(w.basePayment)+
+      ' مقابل '+fmt(l.basePayment)+' — لكن بص على مدة السداد والسيولة الشهرية كمان، مش الإجمالي بس.';
+  }else{
+    verdict.textContent='الخلاصة: العرضان متقاربان جدًا في إجمالي التكلفة (الفرق أقل من جنيه) — اختار حسب القسط الشهري والمدة وشروط السداد المبكر.';
+  }
+  resultsEl.appendChild(verdict);
+
+  var grid=el('div','fc-res');
+  grid.appendChild(resultCard('العرض الأول',A,winner==='a'));
+  grid.appendChild(resultCard('العرض الثاني',B,winner==='b'));
+  resultsEl.appendChild(grid);
+
+  var bars=el('div','fc-barwrap');
+  var maxCost=Math.max(A.totalCost,B.totalCost,1);
+  [['إجمالي تكلفة العرض الأول: '+fmt(A.totalCost),A.totalCost,''],
+   ['إجمالي تكلفة العرض الثاني: '+fmt(B.totalCost),B.totalCost,' b']].forEach(function(item){
+    bars.appendChild(el('div','fc-barlab',item[0]));
+    var bar=el('div','fc-bar'+item[2]);
+    var fill=document.createElement('i');
+    fill.style.width=Math.max(2,Math.min(100,item[1]/maxCost*100))+'%';
+    bar.appendChild(fill);bars.appendChild(bar);
+  });
+  resultsEl.appendChild(bars);
+  renderSchedule();
+}
+
+function renderSchedule(){
+  var res=computed[whichSched];
+  $('schedA').classList.toggle('on',whichSched==='a');
+  $('schedB').classList.toggle('on',whichSched==='b');
+  schedTable.innerHTML='';schedHint.textContent='';
+  if(!res)return;
+  var head=document.createElement('tr');
+  ['الشهر','المدفوع','منه فائدة','منه أصل دين','رسوم شهرية','الرصيد المتبقي'].forEach(function(t){
+    head.appendChild(el('th',null,t));
+  });
+  schedTable.appendChild(head);
+  res.rows.forEach(function(r){
+    var tr=document.createElement('tr');
+    [String(r.month),fmt(r.payment),fmt(r.interest),fmt(r.principal),fmt(r.monthlyFee),fmt(r.balance)]
+      .forEach(function(t){tr.appendChild(el('td',null,t));});
+    schedTable.appendChild(tr);
+  });
+  schedHint.textContent='جدول '+(whichSched==='a'?'العرض الأول':'العرض الثاني')+': '+res.rows.length+
+    ' شهر، وآخر قسط ممكن يختلف قليلًا عن الأساسي بسبب التقريب أو الدفع الإضافي.';
+}
+
+['aAmount','aRate','aType','aMonths','aFees','aFeesFinanced','aMonthlyFees','aExtra',
+ 'bAmount','bRate','bType','bMonths','bFees','bFeesFinanced','bMonthlyFees','bExtra']
+ .forEach(function(id){$(id).addEventListener('input',render);$(id).addEventListener('change',render);});
+$('schedA').addEventListener('click',function(){whichSched='a';renderSchedule();});
+$('schedB').addEventListener('click',function(){whichSched='b';renderSchedule();});
+render();
+window.__mgnFinance={compute:compute};
+})();
+</script>
+<script src="/site/nav.js" defer></script></body>
+</html>

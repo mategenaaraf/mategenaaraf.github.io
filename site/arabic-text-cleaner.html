@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="/site/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="/site/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/site/icons/apple-touch-icon.png">
+<title>منظّف النص العربي والتفقيط — إزالة التشكيل وتحويل الرقم لكلمات | ماتيجي نعرف</title>
+<link rel="canonical" href="https://mategenaaraf.github.io/site/arabic-text-cleaner.html">
+<meta name="description" content="نظّف نصك العربي مجانًا: إزالة التشكيل والتطويل، توحيد الهمزات والألف المقصورة والتاء المربوطة، تحويل الأرقام العربية والإنجليزية، وضبط المسافات والترقيم — مع تفقيط أي مبلغ بالحروف والعملة.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ماتيجي نعرف"><meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="منظّف النص العربي والتفقيط — ماتيجي نعرف"><meta property="og:description" content="شيل التشكيل والتطويل، وحّد الهمزات والأرقام، وحوّل أي مبلغ لكلمات بالحروف — كله على جهازك."><meta property="og:url" content="https://mategenaaraf.github.io/site/arabic-text-cleaner.html"><meta property="og:image" content="https://mategenaaraf.github.io/site/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://mategenaaraf.github.io/site/og.png">
+<meta name="theme-color" content="#0d4a3a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site/free-tools.css">
+<style>
+.ft textarea{width:100%;padding:13px;font:inherit;font-size:16.5px;line-height:1.9;border:2px solid var(--line,rgba(201,150,46,.5));border-radius:13px;background:var(--surface,rgba(255,253,244,.92));color:var(--ink,#16302a);resize:vertical}
+html[data-theme="dark"] .ft textarea{background:#0b2f26;color:#eef6f1}
+.ft textarea:focus{outline:none;border-color:var(--gold,#c9962e);box-shadow:0 0 0 3px rgba(242,193,78,.35)}
+.clean-opts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.clean-opts label{display:flex;gap:9px;align-items:flex-start;background:var(--surface,rgba(255,253,244,.85));border:1.5px solid var(--line,rgba(201,150,46,.4));border-radius:13px;padding:11px 12px;cursor:pointer;color:var(--ink,#16302a);font-weight:700;font-size:14.5px}
+html[data-theme="dark"] .clean-opts label{background:#0b2f26;color:#eef6f1}
+.clean-opts small{display:block;font-weight:400;color:var(--muted,#5b6f68);font-size:12.5px}
+.clean-opts input{width:20px;height:20px;flex:none;margin-top:3px;accent-color:#0d5c44}
+.clean-radios{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.clean-radios label{flex:1 1 150px;display:flex;gap:8px;align-items:center;background:var(--surface,rgba(255,253,244,.85));border:1.5px solid var(--line,rgba(201,150,46,.4));border-radius:13px;padding:11px 12px;cursor:pointer;color:var(--ink,#16302a);font-weight:700;font-size:14.5px}
+html[data-theme="dark"] .clean-radios label{background:#0b2f26;color:#eef6f1}
+.clean-radios input{width:19px;height:19px;accent-color:#0d5c44}
+.tafq-out{margin-top:14px;padding:16px;border:1.5px solid var(--line,rgba(201,150,46,.55));border-radius:15px;background:linear-gradient(135deg,rgba(13,92,68,.1),rgba(242,193,78,.14));font-size:18px;font-weight:800;line-height:1.9;color:var(--ink,#0a3d2f);min-height:64px}
+@media(max-width:560px){.clean-opts{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="ft" data-mgn-free-tools="v101">
+<div class="ft-back"><a href="/site/cards/tools.html">→ الرجوع للأدوات المجانية</a></div>
+<header class="ft-hero"><div class="ft-hero-in">
+<span class="ft-chip">أداة مجانية · بدون تسجيل · بدون علامة مائية</span>
+<h1>منظّف النص العربي والتفقيط</h1>
+<p>الصق نصك وشيل منه التشكيل والتطويل، وحّد الهمزات والأرقام، وظبّط المسافات والترقيم — وبعدين انسخ النتيجة أو نزّلها. وتحت هتلاقي التفقيط: حوّل أي مبلغ لكتابة بالحروف مع العملة.</p>
+</div></header>
+<main class="ft-main">
+<div class="ft-card">
+<div class="ft-priv"><b>نصك لا يغادر جهازك.</b> التنظيف والتفقيط بيتموا داخل متصفحك نفسه، ومفيش أي نص بيتبعت لأي خادم.</div>
+
+<label class="ft-lab" for="inText">النص الأصلي</label>
+<textarea id="inText" rows="7" placeholder="الصق النص العربي هنا…"></textarea>
+<div class="ft-seg">
+<button class="ft-btn" id="sampleBtn" type="button">جرّب بمثال</button>
+<button class="ft-btn" id="clearBtn" type="button">امسح</button>
+</div>
+
+<div class="ft-hint" style="margin-top:16px;font-weight:800;color:var(--ink,#0a3d2f)">اختار اللي يتعمل في النص — النتيجة بتتحدث وانت بتختار:</div>
+<div class="clean-opts">
+<label><input type="checkbox" id="optDiac" checked><span>إزالة التشكيل<small>الفتحة والضمة والكسرة والشدة والتنوين وعلامات الضبط</small></span></label>
+<label><input type="checkbox" id="optTatweel" checked><span>إزالة التطويل (الكشيدة)<small>زي «العـــربية» تبقى «العربية»</small></span></label>
+<label><input type="checkbox" id="optHamza"><span>توحيد الهمزات<small>أ إ آ ٱ ← ا، وؤ ← و، وئ ← ي — مفيد للبحث، لكنه بيغيّر الإملاء الصحيح</small></span></label>
+<label><input type="checkbox" id="optYa"><span>الألف المقصورة إلى ياء<small>ى ← ي، زي «على» تبقى «علي» — للبحث والفهرسة بس</small></span></label>
+<label><input type="checkbox" id="optTa"><span>التاء المربوطة إلى هاء<small>ة ← ه، زي «مدرسة» تبقى «مدرسه» — للبحث والفهرسة بس</small></span></label>
+<label><input type="checkbox" id="optSpace" checked><span>ضبط المسافات والترقيم<small>مسافات زايدة، ومسافة قبل الفاصلة والنقطة، وسطور فاضية كتير</small></span></label>
+<label><input type="checkbox" id="optHidden" checked><span>إزالة المحارف الخفية<small>محارف اتجاه وعرض صفري بتتلصق من النسخ وتبوّظ البحث</small></span></label>
+<label><input type="checkbox" id="optLatinPunct"><span>ترقيم إنجليزي إلى عربي<small>الفاصلة , تبقى ، وعلامة الاستفهام ? تبقى ؟ والفاصلة المنقوطة ; تبقى ؛</small></span></label>
+</div>
+
+<label class="ft-lab">الأرقام</label>
+<div class="clean-radios" role="radiogroup" aria-label="تحويل الأرقام">
+<label><input type="radio" name="digits" value="keep" checked> سيبها زي ما هي</label>
+<label><input type="radio" name="digits" value="west"> إلى إنجليزية 123</label>
+<label><input type="radio" name="digits" value="arab"> إلى عربية ١٢٣</label>
+</div>
+
+<label class="ft-lab" for="outText">النص بعد التنظيف</label>
+<textarea id="outText" rows="7" readonly placeholder="النتيجة هتظهر هنا…"></textarea>
+<div class="ft-hint" id="stats" style="margin-top:6px"></div>
+<div class="ft-seg">
+<button class="ft-btn" id="copyBtn" type="button">انسخ النتيجة</button>
+<button class="ft-btn" id="dlBtn" type="button">نزّل TXT</button>
+<button class="ft-btn" id="useBtn" type="button">خلّي النتيجة هي الأصل وكمل عليها</button>
+</div>
+<div class="ft-msg" id="msg" role="status"></div>
+</div>
+
+<div class="ft-card">
+<h2>التفقيط — الرقم بالحروف</h2>
+<div class="ft-hint">اكتب المبلغ بالأرقام (عربي أو إنجليزي، وبكسور عشرية لو عايز) واختار العملة، وهيتكتب بالحروف زي ما بيتحط في الشيكات والعقود والإيصالات.</div>
+<div class="ft-grid2">
+<div>
+<label class="ft-lab" for="amountIn">المبلغ بالأرقام</label>
+<input type="text" id="amountIn" inputmode="decimal" dir="ltr" style="text-align:left" placeholder="1250.75">
+</div>
+<div>
+<label class="ft-lab" for="curSel">العملة</label>
+<select id="curSel">
+<option value="EGP" selected>جنيه مصري — قرش</option>
+<option value="SAR">ريال سعودي — هللة</option>
+<option value="AED">درهم إماراتي — فلس</option>
+<option value="KWD">دينار كويتي — فلس (الألف)</option>
+<option value="USD">دولار أمريكي — سنت</option>
+<option value="EUR">يورو — سنت</option>
+<option value="NONE">بدون عملة — رقم بس</option>
+</select>
+</div>
+</div>
+<div class="clean-opts" style="grid-template-columns:1fr">
+<label><input type="checkbox" id="optCheque" checked><span>صيغة الشيك<small>«فقط … لا غير» في أول المبلغ وآخره</small></span></label>
+</div>
+<div class="tafq-out" id="tafqOut" aria-live="polite">اكتب مبلغًا فوق وهيظهر مكتوبًا بالحروف هنا…</div>
+<div class="ft-seg">
+<button class="ft-btn" id="copyTafqBtn" type="button">انسخ التفقيط</button>
+</div>
+<div class="ft-msg" id="tafqMsg" role="status"></div>
+<div class="ft-hint" style="margin-top:10px">أمثلة: ١٢٥٠٫٧٥ جنيه، أو 3000000 ريال، أو 0.5 درهم. أكبر مبلغ مدعوم أقل من كوادريليون (١٥ خانة قبل العلامة العشرية).</div>
+</div>
+
+<div class="ft-card">
+<h2>حدود الأداة — بصراحة</h2>
+<div class="ft-hint" style="font-size:14px">
+• الأداة <b>مش بتحط تشكيل</b> على النص ولا بتصحح إملاء أو نحو — هي بتشيل وتوحّد بس. لو عايز تشكيلًا كاملًا لنص ديني أو تعليمي، ده محتاج مراجعة بشرية أو أداة تشكيل متخصصة، ومتعتمدش على أي تشكيل آلي من غير مراجعة.<br>
+• توحيد الهمزات و«ى ← ي» و«ة ← ه» بيبوّظ الإملاء الصحيح وبيغيّر كلمات («على» و«علي» مش زي بعض)؛ دول معمولين للبحث والفهرسة ومقارنة النصوص، مش للنشر.<br>
+• ضبط الترقيم بيصلّح المسافات حوالين العلامات، لكنه مش بيضيف علامات ناقصة ولا بيقسم الجمل.<br>
+• التفقيط بيكتب المبلغ بصيغة عربية فصحى معروفة للشيكات، لكن صيغ الجهات والبنوك ممكن تختلف في كلمة أو اتنين — راجع النتيجة بعينك قبل ما تحطها في مستند رسمي، خصوصًا مع الكسور والعملات اللي وحدتها الصغرى بألف زي الدينار الكويتي.
+</div>
+</div>
+
+<div class="ft-card">
+<h3>أدوات تانية هتنفعك مع النص العربي</h3>
+<div class="ft-cross">
+<a href="/site/arabic-dictation.html"><b>الإملاء الصوتي بالعربية</b><small>تكلّم وكلامك يتكتب مقطعًا مقطعًا مع التوقيت، وينزل TXT أو SRT</small></a>
+<a href="/site/certificate-maker.html"><b>صانع الشهادات والتصاميم</b><small>شهادة تقدير أو منشور أو ستوري باسمك، وتنزيل PNG</small></a>
+<a href="/site/pdf-tools.html"><b>صندوق أدوات PDF</b><small>دمج وتقسيم وترقيم وعلامة مائية وصور إلى PDF</small></a>
+</div>
+</div>
+<div class="ft-card"><div class="ft-foot">مجانًا · من أدوات ماتيجي نعرف — نصك ومبالغك على جهازك فقط، ولا تغادره أبدًا</div></div>
+</main>
+
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+var inText=$('inText'),outText=$('outText'),stats=$('stats'),msgEl=$('msg'),tafqMsg=$('tafqMsg');
+function showMsg(el,t,ok){el.textContent=t;el.className='ft-msg '+(ok?'ok':'err');}
+
+/* ---------- دوال نقية: تنظيف النص ---------- */
+/*PURE-CLEAN-START*/
+function cleanArabicText(text,opts){
+  var t=String(text==null?'':text);
+  if(opts.hidden){
+    t=t.replace(/[\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF\u00AD]/g,'');
+  }
+  if(opts.diacritics){
+    t=t.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g,'');
+  }
+  if(opts.tatweel){
+    t=t.replace(/ـ/g,'');
+  }
+  if(opts.hamza){
+    t=t.replace(/[أإآٱ]/g,'ا').replace(/ؤ/g,'و').replace(/ئ/g,'ي');
+  }
+  if(opts.ya){
+    t=t.replace(/ى/g,'ي');
+  }
+  if(opts.ta){
+    t=t.replace(/ة/g,'ه');
+  }
+  if(opts.latinPunct){
+    t=t.replace(/,/g,'،').replace(/\?/g,'؟').replace(/;/g,'؛');
+  }
+  if(opts.digits==='west'){
+    t=t.replace(/[٠-٩]/g,function(d){return String(d.charCodeAt(0)-0x660);})
+       .replace(/[۰-۹]/g,function(d){return String(d.charCodeAt(0)-0x6F0);});
+  }else if(opts.digits==='arab'){
+    t=t.replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.charAt(+d);});
+  }
+  if(opts.spaces){
+    t=t.replace(/\r\n?/g,'\n');
+    t=t.replace(/[ \t\u00A0]+/g,' ');
+    t=t.replace(/ +\n/g,'\n').replace(/\n +/g,'\n');
+    t=t.replace(/\n{3,}/g,'\n\n');
+    /* مسافة قبل علامات الترقيم تتشال، وبعدها مسافة واحدة لو بعدها حرف */
+    t=t.replace(/ +([،؛؟!.:»)\]])/g,'$1');
+    t=t.replace(/([،؛؟!])(?=[^\s\d])/g,'$1 ');
+    t=t.replace(/([«(\[]) +/g,'$1');
+    t=t.replace(/،{2,}/g,'،').replace(/؛{2,}/g,'؛');
+    t=t.replace(/^ +| +$/gm,'');
+    t=t.trim();
+  }
+  return t;
+}
+/*PURE-CLEAN-END*/
+
+/* ---------- دوال نقية: التفقيط ---------- */
+/*PURE-TAFQEET-START*/
+var ONES_M=['','واحد','اثنان','ثلاثة','أربعة','خمسة','ستة','سبعة','ثمانية','تسعة'];
+var ONES_F=['','واحدة','اثنتان','ثلاث','أربع','خمس','ست','سبع','ثمانٍ','تسع'];
+var TEENS_M=['عشرة','أحد عشر','اثنا عشر','ثلاثة عشر','أربعة عشر','خمسة عشر','ستة عشر','سبعة عشر','ثمانية عشر','تسعة عشر'];
+var TEENS_F=['عشر','إحدى عشرة','اثنتا عشرة','ثلاث عشرة','أربع عشرة','خمس عشرة','ست عشرة','سبع عشرة','ثماني عشرة','تسع عشرة'];
+var TENS=['','','عشرون','ثلاثون','أربعون','خمسون','ستون','سبعون','ثمانون','تسعون'];
+var HUNDREDS=['','مائة','مائتان','ثلاثمائة','أربعمائة','خمسمائة','ستمائة','سبعمائة','ثمانمائة','تسعمائة'];
+var SCALES=[
+  null,
+  {one:'ألف',two:'ألفان',few:'آلاف',acc:'ألفًا'},
+  {one:'مليون',two:'مليونان',few:'ملايين',acc:'مليونًا'},
+  {one:'مليار',two:'ملياران',few:'مليارات',acc:'مليارًا'},
+  {one:'تريليون',two:'تريليونان',few:'تريليونات',acc:'تريليونًا'}
+];
+function below100(n,fem){
+  if(n===0)return '';
+  if(n<10)return fem?ONES_F[n]:ONES_M[n];
+  if(n<20)return fem?TEENS_F[n-10]:TEENS_M[n-10];
+  var u=n%10,t=Math.floor(n/10);
+  if(u===0)return TENS[t];
+  var unit=fem?(u===1?'إحدى':u===2?'اثنتان':ONES_F[u]):ONES_M[u];
+  return unit+' و'+TENS[t];
+}
+function below1000(n,fem,construct){
+  var h=Math.floor(n/100),r=n%100,parts=[];
+  if(h){
+    var hw=HUNDREDS[h];
+    if(construct&&h===2&&r===0)hw='مائتا';
+    parts.push(hw);
+  }
+  if(r)parts.push(below100(r,fem));
+  return parts.join(' و');
+}
+function numberToWords(n,fem){
+  n=Math.floor(Math.abs(n));
+  if(n===0)return 'صفر';
+  var groups=[];
+  while(n>0){groups.push(n%1000);n=Math.floor(n/1000);}
+  var parts=[];
+  for(var i=groups.length-1;i>=0;i--){
+    var g=groups[i];
+    if(!g)continue;
+    if(i===0){
+      parts.push(below1000(g,!!fem,false));
+    }else{
+      var sc=SCALES[i];
+      if(g===1)parts.push(sc.one);
+      else if(g===2)parts.push(sc.two);
+      else if(g>=3&&g<=10)parts.push(below1000(g,false,false)+' '+sc.few);
+      else if(g>=11&&g<=99)parts.push(below1000(g,false,false)+' '+sc.acc);
+      else parts.push(below1000(g,false,true)+' '+sc.one);
+    }
+  }
+  return parts.join(' و');
+}
+/* مبلغ + اسم وحدة: one/two/few/acc بأشكال المعدود، وfem لو الوحدة مؤنثة */
+function amountPhrase(n,unit){
+  if(n===0)return 'صفر '+unit.one;
+  if(n===1)return unit.one+' '+(unit.fem?'واحدة':'واحد');
+  if(n===2)return unit.two;
+  var r=n%100;
+  if(r===1&&n>100){
+    /* مائة وجنيه واحد */
+    return numberToWords(n-1,unit.fem)+' و'+unit.one+' '+(unit.fem?'واحدة':'واحد');
+  }
+  if(r===2&&n>100){
+    return numberToWords(n-2,unit.fem)+' و'+unit.two;
+  }
+  var words=numberToWords(n,unit.fem);
+  if(r>=3&&r<=10)return words+' '+unit.few;
+  if(r>=11&&r<=99)return words+' '+unit.acc;
+  return words+' '+unit.one;
+}
+var CURRENCIES={
+  EGP:{main:{one:'جنيه',two:'جنيهان',few:'جنيهات',acc:'جنيهًا',fem:false},
+       sub:{one:'قرش',two:'قرشان',few:'قروش',acc:'قرشًا',fem:false},div:100},
+  SAR:{main:{one:'ريال',two:'ريالان',few:'ريالات',acc:'ريالًا',fem:false},
+       sub:{one:'هللة',two:'هللتان',few:'هللات',acc:'هللة',fem:true},div:100},
+  AED:{main:{one:'درهم',two:'درهمان',few:'دراهم',acc:'درهمًا',fem:false},
+       sub:{one:'فلس',two:'فلسان',few:'فلوس',acc:'فلسًا',fem:false},div:100},
+  KWD:{main:{one:'دينار',two:'ديناران',few:'دنانير',acc:'دينارًا',fem:false},
+       sub:{one:'فلس',two:'فلسان',few:'فلوس',acc:'فلسًا',fem:false},div:1000},
+  USD:{main:{one:'دولار',two:'دولاران',few:'دولارات',acc:'دولارًا',fem:false},
+       sub:{one:'سنت',two:'سنتان',few:'سنتات',acc:'سنتًا',fem:false},div:100},
+  EUR:{main:{one:'يورو',two:'يوروان',few:'يوروهات',acc:'يورو',fem:false},
+       sub:{one:'سنت',two:'سنتان',few:'سنتات',acc:'سنتًا',fem:false},div:100},
+  NONE:null
+};
+function tafqeet(amountStr,curCode,cheque){
+  var s=String(amountStr==null?'':amountStr).trim();
+  if(!s)return {error:'اكتب المبلغ بالأرقام الأول.'};
+  s=s.replace(/[٠-٩]/g,function(d){return String(d.charCodeAt(0)-0x660);})
+     .replace(/[۰-۹]/g,function(d){return String(d.charCodeAt(0)-0x6F0);})
+     .replace(/[٫]/g,'.').replace(/[٬,\s]/g,'');
+  var neg=false;
+  if(s.charAt(0)==='-'||s.charAt(0)==='−'){neg=true;s=s.slice(1);}
+  if(!/^\d+(\.\d+)?$/.test(s)){
+    return {error:'المبلغ مش مفهوم — اكتبه أرقام بس، وبنقطة للكسور زي 1250.75'};
+  }
+  var dot=s.indexOf('.');
+  var intPart=dot<0?s:s.slice(0,dot);
+  var fracPart=dot<0?'':s.slice(dot+1);
+  intPart=intPart.replace(/^0+(?=\d)/,'');
+  if(intPart.length>15){
+    return {error:'المبلغ أكبر من اللي الأداة تدعمه (١٥ خانة قبل العلامة العشرية).'};
+  }
+  var cur=CURRENCIES[curCode]||null;
+  var div=cur?cur.div:100;
+  var whole=parseInt(intPart,10);
+  var sub=0;
+  if(fracPart){
+    var scaled=Math.round(parseFloat('0.'+fracPart)*div);
+    if(scaled>=div){whole+=Math.floor(scaled/div);sub=scaled%div;}
+    else sub=scaled;
+  }
+  var phrase;
+  if(!cur){
+    phrase=numberToWords(whole,false);
+    if(sub)phrase+=' و'+numberToWords(sub,false)+' من '+(div===100?'مائة':'ألف');
+  }else if(whole===0&&sub>0){
+    phrase=amountPhrase(sub,cur.sub);
+  }else{
+    phrase=amountPhrase(whole,cur.main);
+    if(sub)phrase+=' و'+amountPhrase(sub,cur.sub);
+  }
+  if(neg&&(whole||sub))phrase='سالب '+phrase;
+  if(cheque)phrase='فقط '+phrase+' لا غير';
+  return {text:phrase};
+}
+/*PURE-TAFQEET-END*/
+
+function currentOpts(){
+  var digits='keep';
+  var radios=document.getElementsByName('digits');
+  for(var i=0;i<radios.length;i++)if(radios[i].checked)digits=radios[i].value;
+  return {
+    diacritics:$('optDiac').checked,
+    tatweel:$('optTatweel').checked,
+    hamza:$('optHamza').checked,
+    ya:$('optYa').checked,
+    ta:$('optTa').checked,
+    spaces:$('optSpace').checked,
+    hidden:$('optHidden').checked,
+    latinPunct:$('optLatinPunct').checked,
+    digits:digits
+  };
+}
+function countWords(t){return t.trim()?t.trim().split(/\s+/).length:0;}
+function refresh(){
+  var src=inText.value;
+  var out=cleanArabicText(src,currentOpts());
+  outText.value=out;
+  stats.textContent=src
+    ?('الأصل: '+src.length.toLocaleString('ar-EG')+' حرف و'+countWords(src).toLocaleString('ar-EG')+' كلمة · بعد التنظيف: '+out.length.toLocaleString('ar-EG')+' حرف و'+countWords(out).toLocaleString('ar-EG')+' كلمة')
+    :'';
+}
+inText.addEventListener('input',refresh);
+['optDiac','optTatweel','optHamza','optYa','optTa','optSpace','optHidden','optLatinPunct'].forEach(function(id){
+  $(id).addEventListener('change',refresh);
+});
+Array.prototype.forEach.call(document.getElementsByName('digits'),function(r){
+  r.addEventListener('change',refresh);
+});
+$('sampleBtn').addEventListener('click',function(){
+  inText.value='السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ ٱللَّهِ وَبَرَكَاتُهُ ، أهلًا بكم في «ماتيجي نعرف» .\n' +
+    'هٰذا نصٌّ تجريبيٌّ فيهِ تشكيلٌ وتطويــــلٌ وأرقامٌ عربية ١٢٣٤٥٦٧٨٩٠ ومسافات   زايدة قبل الترقيم ؟\n\n\n' +
+    'جرّب توحيد الهمزات والألف المقصورة والتاء المربوطة على كلمات زي: الإيمان، على، مدرسة.';
+  refresh();
+});
+$('clearBtn').addEventListener('click',function(){
+  inText.value='';refresh();inText.focus();
+});
+$('useBtn').addEventListener('click',function(){
+  if(!outText.value){showMsg(msgEl,'مفيش نتيجة لسه — الصق نص الأول.',false);return;}
+  inText.value=outText.value;refresh();
+  showMsg(msgEl,'بقت النتيجة هي النص الأصلي، وتقدر تكمل عليها بخيارات تانية.',true);
+});
+function copyText(t,el,emptyHint){
+  if(!t||!t.trim()){showMsg(el,emptyHint,false);return;}
+  function done(){showMsg(el,'اتنسخ. الصقه في أي مكان بـCtrl+V أو الضغط المطوّل.',true);}
+  function fallback(){
+    var ta=document.createElement('textarea');
+    ta.value=t;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');done();}
+    catch(e){showMsg(el,'النسخ التلقائي منفعش في المتصفح ده — حدّد النص وانسخه بإيدك.',false);}
+    ta.remove();
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(done,fallback);
+  }else fallback();
+}
+$('copyBtn').addEventListener('click',function(){
+  copyText(outText.value,msgEl,'مفيش نتيجة لسه عشان تتنسخ — الصق نص الأول.');
+});
+$('dlBtn').addEventListener('click',function(){
+  if(!outText.value.trim()){showMsg(msgEl,'مفيش نتيجة لسه عشان تنزل — الصق نص الأول.',false);return;}
+  var blob=new Blob(['\uFEFF'+outText.value+'\n'],{type:'text/plain;charset=utf-8'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='mategenaaraf-clean-text.txt';document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+  showMsg(msgEl,'نزل ملف النص بعد التنظيف TXT.',true);
+});
+
+/* التفقيط */
+var amountIn=$('amountIn'),curSel=$('curSel'),tafqOut=$('tafqOut');
+var lastTafq='';
+function refreshTafq(){
+  if(!amountIn.value.trim()){
+    lastTafq='';
+    tafqOut.textContent='اكتب مبلغًا فوق وهيظهر مكتوبًا بالحروف هنا…';
+    tafqMsg.className='ft-msg';tafqMsg.textContent='';
+    return;
+  }
+  var res=tafqeet(amountIn.value,curSel.value,$('optCheque').checked);
+  if(res.error){
+    lastTafq='';
+    tafqOut.textContent='…';
+    showMsg(tafqMsg,res.error,false);
+  }else{
+    lastTafq=res.text;
+    tafqOut.textContent=res.text;
+    tafqMsg.className='ft-msg';tafqMsg.textContent='';
+  }
+}
+amountIn.addEventListener('input',refreshTafq);
+curSel.addEventListener('change',refreshTafq);
+$('optCheque').addEventListener('change',refreshTafq);
+$('copyTafqBtn').addEventListener('click',function(){
+  copyText(lastTafq,tafqMsg,'اكتب مبلغًا صحيحًا الأول عشان التفقيط يتنسخ.');
+});
+refresh();
+})();
+</script>
+<script src="/site/nav.js" defer></script></body>
+</html>

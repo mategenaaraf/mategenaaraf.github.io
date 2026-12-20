@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="/site/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="/site/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/site/icons/apple-touch-icon.png">
+<title>منظّف ملفات CSV وTSV — تكرار وأرقام موبايل مصرية وأرقام عربية | ماتيجي نعرف</title>
+<link rel="canonical" href="https://mategenaaraf.github.io/site/csv-cleaner.html">
+<meta name="description" content="نظّف ملف CSV أو TSV مجانًا على جهازك: احذف الصفوف المكررة والفاضية، وحّد أرقام الموبايل المصرية بصيغة +20 أو 0، وحوّل الأرقام العربية والمشرقية، ونزّل ملفًا نظيفًا يفتح في Excel بالعربي صح.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ماتيجي نعرف"><meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="منظّف ملفات CSV وTSV — ماتيجي نعرف"><meta property="og:description" content="صفوف مكررة؟ أرقام موبايل بصيغ مختلفة؟ نظّف جدولك في ثوانٍ ونزّله CSV نظيفًا — وبياناتك لا تغادر جهازك."><meta property="og:url" content="https://mategenaaraf.github.io/site/csv-cleaner.html"><meta property="og:image" content="https://mategenaaraf.github.io/site/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://mategenaaraf.github.io/site/og.png">
+<meta name="theme-color" content="#0d4a3a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site/free-tools.css">
+
+<style>
+.cc-ta{width:100%;min-height:130px;padding:12px;font:inherit;font-size:14px;border:2px solid var(--line,rgba(201,150,46,.5));border-radius:13px;background:var(--surface,rgba(255,253,244,.92));color:var(--ink,#16302a);direction:ltr;text-align:left;resize:vertical}
+html[data-theme="dark"] .cc-ta{background:#0b2f26;color:#eef6f1}
+.cc-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin-top:12px}
+.cc-opts label{display:flex;gap:8px;align-items:flex-start;font-size:14px;font-weight:700;cursor:pointer}
+.cc-opts input[type=checkbox]{width:19px;height:19px;flex:none;margin-top:3px;accent-color:#0d5c44}
+.cc-opts small{display:block;font-weight:400;color:var(--muted,#5b6f68);font-size:12.5px}
+.cc-stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.cc-stat{background:var(--surface,rgba(255,253,244,.85));border:1.5px solid var(--line,rgba(201,150,46,.45));border-radius:12px;padding:7px 12px;font-size:13px;font-weight:800;color:var(--ink,#0a3d2f)}
+html[data-theme="dark"] .cc-stat{background:#0b2f26;color:#eef6f1}
+.cc-scroll{overflow:auto;max-height:440px;margin-top:12px;border:1.5px solid var(--line,rgba(201,150,46,.5));border-radius:14px}
+.cc-scroll table{border-collapse:collapse;min-width:100%;font-size:13.5px}
+.cc-scroll th,.cc-scroll td{border-bottom:1px solid var(--line,rgba(201,150,46,.35));border-inline-end:1px solid var(--line,rgba(201,150,46,.35));padding:7px 10px;text-align:right;white-space:nowrap;max-width:320px;overflow:hidden;text-overflow:ellipsis}
+.cc-scroll th{background:rgba(13,92,68,.14);color:var(--ink,#0a3d2f);position:sticky;top:0}
+.cc-scroll td{color:var(--ink,#16302a)}
+.cc-num{color:var(--muted,#5b6f68);font-weight:800;background:rgba(242,193,78,.12)}
+@media(max-width:560px){.cc-opts{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="ft" data-mgn-free-tools="v101">
+<div class="ft-back"><a href="/site/cards/tools.html">→ الرجوع للأدوات المجانية</a></div>
+<header class="ft-hero"><div class="ft-hero-in">
+<span class="ft-chip">أداة مجانية · بدون تسجيل · بدون علامة مائية</span>
+<h1>منظّف ملفات CSV وTSV</h1>
+<p>جدول فيه صفوف مكررة ومسافات زايدة وأرقام موبايل كل واحد بصيغة؟ ارفع الملف أو الصق النص، اختار التنظيف، وعاين النتيجة قبل ما تنزّلها.</p>
+</div></header>
+<main class="ft-main">
+<div class="ft-card">
+<div class="ft-priv"><b>بياناتك لا تغادر جهازك.</b> القراءة والتنظيف والتنزيل كلها بتتم داخل متصفحك، ومفيش أي ملف بيترفع على أي خادم — مهم خصوصًا لو الجدول فيه أسماء وأرقام ناس.</div>
+<label class="ft-pick">ارفع ملف CSV أو TSV أو TXT<input type="file" id="fileIn" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values,text/plain"><small>الأداة بتقرأ CSV وTSV والنص المفصول بفواصل — لكنها لا تقرأ ملفات Excel ‏(XLSX)؛ من Excel اختار «حفظ باسم ← CSV» الأول</small></label>
+<label class="ft-lab" for="pasteIn">أو الصق الجدول هنا</label>
+<textarea class="cc-ta" id="pasteIn" placeholder="name,phone&#10;أحمد,0100 123 4567&#10;سارة,+20 111-234-5678" spellcheck="false"></textarea>
+<div class="ft-grid2">
+<div><label class="ft-lab" for="delimSel">الفاصل بين الأعمدة</label>
+<select id="delimSel">
+<option value="auto">اكتشاف تلقائي (الأفضل غالبًا)</option>
+<option value=",">فاصلة , ‏(CSV)</option>
+<option value=";">فاصلة منقوطة ;</option>
+<option value="tab">تاب Tab ‏(TSV — لصق من Excel)</option>
+<option value="|">خط عمودي |</option>
+</select></div>
+<div><label class="ft-lab" for="phoneSel">صيغة أرقام الموبايل المصرية بعد التوحيد</label>
+<select id="phoneSel">
+<option value="intl">+201012345678 — دولية بـ +20</option>
+<option value="local">01012345678 — محلية بصفر</option>
+<option value="wa">201012345678 — بدون + (واتساب وروابط)</option>
+<option value="off">لا توحّد الأرقام</option>
+</select></div>
+<div><label class="ft-lab" for="digitsSel">تحويل الأرقام (الأعداد)</label>
+<select id="digitsSel">
+<option value="off">سيبها زي ما هي</option>
+<option value="west">٠١٢٣٤٥٦٧٨٩ ← 0123456789 (عربية مشرقية إلى غربية)</option>
+<option value="east">0123456789 ← ٠١٢٣٤٥٦٧٨٩ (غربية إلى عربية مشرقية)</option>
+</select></div>
+<div><label class="ft-lab" for="outName">اسم الملف النظيف</label>
+<input type="text" id="outName" value="cleaned.csv" dir="ltr"></div>
+</div>
+<div class="cc-opts">
+<label><input type="checkbox" id="optTrim" checked><span>قصّ المسافات الزايدة<small>من أول وآخر كل خلية، وتوحيد المسافات الداخلية المتكررة لمسافة واحدة</small></span></label>
+<label><input type="checkbox" id="optDedupe" checked><span>حذف الصفوف المكررة<small>الصف المطابق تمامًا لصف قبله (بعد التنظيف) يتحذف، والأول يفضل</small></span></label>
+<label><input type="checkbox" id="optEmptyRows" checked><span>حذف الصفوف الفاضية<small>أي صف كل خلاياه فاضية</small></span></label>
+<label><input type="checkbox" id="optEmptyCols"><span>حذف الأعمدة الفاضية<small>أي عمود كل خلاياه فاضية (بما فيها العنوان)</small></span></label>
+<label><input type="checkbox" id="optHeader" checked><span>أول صف هو عناوين الأعمدة<small>يظهر مميزًا في المعاينة، ولا يدخل في حذف التكرار</small></span></label>
+</div>
+<div class="ft-seg">
+<button type="button" class="ft-btn" id="sampleBtn">جرّب بمثال جاهز</button>
+<button type="button" class="ft-btn" id="clearBtn">امسح الكل</button>
+</div>
+<div class="cc-stats" id="stats" aria-live="polite"></div>
+<div class="cc-scroll" id="previewWrap" hidden><table id="preview"></table></div>
+<div class="ft-hint" id="previewHint" style="margin-top:8px"></div>
+<button class="ft-go" id="dlBtn" disabled>نزّل الملف النظيف CSV</button>
+<div class="ft-hint" style="margin-top:8px">الملف المنزّل بترميز UTF-8 مع علامة BOM وبفواصل عادية (,) القياسية، عشان Excel يفتح العربي صح من أول مرة.</div>
+<div class="ft-msg" id="msg" role="status"></div>
+</div>
+
+<div class="ft-card">
+<h2>إزاي التنظيف بيشتغل — وحدوده بصراحة</h2>
+<div class="ft-hint" style="font-size:14px">
+• <b>CSV وTSV بس:</b> الأداة لا تفتح ملفات XLSX أو XLS. من Excel أو Google Sheets صدّر الجدول CSV الأول، وبعد التنظيف افتح الناتج في أي برنامج جداول.<br>
+• الخلايا المحاطة بعلامات تنصيص بتتقرأ صح، بما فيها الفواصل والأسطر الجديدة جواها، وعلامة التنصيص المضاعفة ‏""‏ بتتحول لعلامة واحدة.<br>
+• <b>توحيد الموبايل</b> بيشتغل على الخلية اللي كلها رقم موبايل مصري (010/011/012/015) بأي صيغة: ‏0100 123 4567‏ أو ‏+20 100-123-4567‏ أو ‏00201001234567‏ — وبيتجاهل الأرقام الأرضية وأي رقم جوه جملة، عشان ما يبوّظش أكواد أو أرقام قومية. الرقم الناقص أو الغلط بيفضل زي ما هو.<br>
+• تحويل الأرقام بيغيّر كل الأعداد في الجدول، بما فيها الأكواد والأرقام القومية — فعّله بس لو ده مقصود. ولاحظ: لو حوّلت لغربية الأول، توحيد الموبايل هيتعرف على الرقم المكتوب بأرقام مشرقية كمان.<br>
+• حذف التكرار للمطابق التام فقط؛ «أحمد محمد» و«احمد محمد» مش تكرار عند الأداة. والصفوف القصيرة بتتكمّل بخلايا فاضية لحد أعرض صف.<br>
+• المعاينة بتعرض أول 100 صف بس عشان الصفحة ما تتقلش، لكن التنزيل بيشمل الجدول كله. الملفات الضخمة جدًا (مئات آلاف الصفوف) على حسب ذاكرة جهازك.<br>
+• لو ملفك العربي طالع بحروف غريبة في برامج تانية، الأداة بتحاول تقرأه بترميز Windows-1256 الشائع في ملفات Excel العربية القديمة، والناتج دايمًا UTF-8 سليم.
+</div>
+</div>
+
+<div class="ft-card">
+<h3>أدوات تانية هتنفعك</h3>
+<div class="ft-cross">
+<a href="/site/timetable-maker.html"><b>صانع الجداول والورديات</b><small>جدول أسبوعي قابل للتعديل مع تنبيه للتعارضات وطباعة وCSV</small></a>
+<a href="/site/finance-calculator.html"><b>حاسبة التمويل والقروض</b><small>قسط شهري وجدول سداد ومقارنة بين عرضين</small></a>
+<a href="/site/doc-scanner.html"><b>ماسح المستندات</b><small>صوّر الورقة وحوّلها PDF بدون علامة مائية</small></a>
+</div>
+</div>
+<div class="ft-card"><div class="ft-foot">مجانًا · من أدوات ماتيجي نعرف — ملفاتك محفوظة على جهازك فقط، ولا تغادره أبدًا</div></div>
+</main>
+
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+var pasteIn=$('pasteIn'),msgEl=$('msg'),dlBtn=$('dlBtn'),statsEl=$('stats'),
+    preview=$('preview'),previewWrap=$('previewWrap'),previewHint=$('previewHint');
+var rawText='',sourceName='';
+var cleaned=[],report=null;
+
+function msg(t,ok){msgEl.textContent=t;msgEl.className='ft-msg '+(ok?'ok':'err');}
+function clearMsg(){msgEl.className='ft-msg';msgEl.textContent='';}
+
+/* ---------- تحويل الأرقام ---------- */
+var EAST='٠١٢٣٤٥٦٧٨٩',PERS='۰۱۲۳۴۵۶۷۸۹';
+function toWest(s){return s.replace(/[٠-٩۰-۹]/g,function(ch){var i=EAST.indexOf(ch);return i>=0?String(i):String(PERS.indexOf(ch));});}
+function toEast(s){return s.replace(/[0-9۰-۹]/g,function(ch){var i=PERS.indexOf(ch);return EAST[i>=0?i:+ch];});}
+
+/* ---------- توحيد الموبايل المصري ----------
+   الخلية كلها رقم موبايل: 01[0125] + 8 أرقام، ببادئة 0 أو 20 أو +20 أو 0020 أو بدون،
+   وبفواصل مسافات/شرطات/أقواس اختيارية. أي حاجة تانية ترجع زي ما هي. */
+function normalizePhone(cell,mode){
+  if(mode==='off')return null;
+  var s=toWest(cell).trim();
+  if(!/^\+?[\d\s\-()]+$/.test(s))return null;
+  var d=s.replace(/[\s\-()]/g,'');
+  var m=d.match(/^(?:\+20|0020|20|0)?(1[0125]\d{8})$/);
+  if(!m)return null;
+  var local='0'+m[1];
+  if(mode==='intl')return '+20'+m[1];
+  if(mode==='wa')return '20'+m[1];
+  return local;
+}
+
+/* ---------- قراءة CSV/TSV مع علامات التنصيص ---------- */
+function detectDelim(text){
+  var candidates=[',',';','\t','|'],best=',',bestScore=-1;
+  var lines=text.split(/\r\n|\r|\n/).filter(function(l){return l.trim()!=='';}).slice(0,10);
+  candidates.forEach(function(d){
+    var counts=lines.map(function(l){
+      var n=0,inQ=false;
+      for(var i=0;i<l.length;i++){
+        var c=l[i];
+        if(c==='"'){if(inQ&&l[i+1]==='"')i++;else inQ=!inQ;}
+        else if(c===d&&!inQ)n++;
+      }
+      return n;
+    });
+    var total=counts.reduce(function(a,b){return a+b;},0);
+    if(!total)return;
+    var same=counts.filter(function(n){return n===counts[0];}).length;
+    var score=total+same*3; /* فاصل ثابت العدد في كل سطر أرجح */
+    if(score>bestScore){bestScore=score;best=d;}
+  });
+  return best;
+}
+function parseDelimited(text,delim){
+  var rows=[],row=[],cell='',inQ=false,i,c;
+  text=text.replace(/^\uFEFF/,'');
+  for(i=0;i<text.length;i++){
+    c=text[i];
+    if(inQ){
+      if(c==='"'){
+        if(text[i+1]==='"'){cell+='"';i++;}
+        else inQ=false;
+      }else cell+=c;
+    }else if(c==='"'&&cell===''){
+      inQ=true;
+    }else if(c===delim){
+      row.push(cell);cell='';
+    }else if(c==='\r'||c==='\n'){
+      if(c==='\r'&&text[i+1]==='\n')i++;
+      row.push(cell);cell='';rows.push(row);row=[];
+    }else cell+=c;
+  }
+  if(cell!==''||row.length){row.push(cell);rows.push(row);}
+  return rows;
+}
+
+/* ---------- التنظيف ---------- */
+function clean(rows,opts){
+  var rep={inRows:rows.length,trimmed:0,phones:0,digitCells:0,emptyRows:0,dupRows:0,emptyCols:0};
+  var width=rows.reduce(function(a,r){return Math.max(a,r.length);},0);
+  var out=rows.map(function(r){
+    var nr=[];
+    for(var i=0;i<width;i++)nr.push(r[i]==null?'':String(r[i]));
+    return nr;
+  });
+  out=out.map(function(r){return r.map(function(cell){
+    var v=cell;
+    if(opts.trim){
+      var t=v.trim().replace(/[ \t\u00A0]{2,}/g,' ');
+      if(t!==v)rep.trimmed++;
+      v=t;
+    }
+    if(opts.digits==='west'){var w=toWest(v);if(w!==v)rep.digitCells++;v=w;}
+    else if(opts.digits==='east'){var e=toEast(v);if(e!==v)rep.digitCells++;v=e;}
+    var ph=normalizePhone(v,opts.phone);
+    if(ph!==null&&ph!==v){rep.phones++;v=ph;}
+    else if(ph!==null)v=ph;
+    return v;
+  });});
+  if(opts.emptyRows){
+    var before=out.length;
+    out=out.filter(function(r){return r.some(function(c){return c.trim()!=='';});});
+    rep.emptyRows=before-out.length;
+  }
+  if(opts.dedupe&&out.length){
+    var seen={},res=[],start=opts.header?1:0;
+    for(var i=0;i<out.length;i++){
+      if(i<start){res.push(out[i]);continue;}
+      var key=JSON.stringify(out[i]);
+      if(seen[key])rep.dupRows++;
+      else{seen[key]=1;res.push(out[i]);}
+    }
+    out=res;
+  }
+  if(opts.emptyCols&&out.length){
+    var keep=[];
+    for(var col=0;col<width;col++){
+      var any=out.some(function(r){return (r[col]||'').trim()!=='';});
+      if(any)keep.push(col);else rep.emptyCols++;
+    }
+    out=out.map(function(r){return keep.map(function(c){return r[c];});});
+  }
+  rep.outRows=out.length;
+  rep.outCols=out.length?out[0].length:0;
+  return {rows:out,report:rep};
+}
+
+function currentOpts(){
+  return {
+    trim:$('optTrim').checked,dedupe:$('optDedupe').checked,
+    emptyRows:$('optEmptyRows').checked,emptyCols:$('optEmptyCols').checked,
+    header:$('optHeader').checked,phone:$('phoneSel').value,digits:$('digitsSel').value
+  };
+}
+
+function stat(txt){
+  var s=document.createElement('span');s.className='cc-stat';s.textContent=txt;statsEl.appendChild(s);
+}
+function render(){
+  statsEl.innerHTML='';preview.innerHTML='';
+  cleaned=[];report=null;dlBtn.disabled=true;
+  previewWrap.hidden=true;previewHint.textContent='';
+  if(!rawText.trim()){
+    previewHint.textContent='ارفع ملفًا أو الصق جدولًا، وهتظهر المعاينة والنتيجة هنا على طول.';
+    return;
+  }
+  var sel=$('delimSel').value;
+  var delim=sel==='auto'?detectDelim(rawText):(sel==='tab'?'\t':sel);
+  var parsed=parseDelimited(rawText,delim);
+  var opts=currentOpts();
+  var res=clean(parsed,opts);
+  cleaned=res.rows;report=res.report;
+  var delimName=delim==='\t'?'تاب (TSV)':delim===';'?'فاصلة منقوطة ;':delim==='|'?'خط عمودي |':'فاصلة ,';
+  stat('الفاصل: '+delimName);
+  stat('قبل: '+report.inRows+' صف');
+  stat('بعد: '+report.outRows+' صف × '+report.outCols+' عمود');
+  if(report.dupRows)stat('مكرر اتحذف: '+report.dupRows);
+  if(report.emptyRows)stat('صفوف فاضية اتحذفت: '+report.emptyRows);
+  if(report.emptyCols)stat('أعمدة فاضية اتحذفت: '+report.emptyCols);
+  if(report.trimmed)stat('خلايا اتقصّت مسافاتها: '+report.trimmed);
+  if(report.phones)stat('أرقام موبايل اتوحّدت: '+report.phones);
+  if(report.digitCells)stat('خلايا اتحوّلت أرقامها: '+report.digitCells);
+  if(!cleaned.length){previewHint.textContent='مفيش صفوف بعد التنظيف — راجع الخيارات أو النص الملصوق.';return;}
+  var show=Math.min(cleaned.length,100);
+  for(var i=0;i<show;i++){
+    var tr=document.createElement('tr');
+    var num=document.createElement(opts.header&&i===0?'th':'td');
+    num.className='cc-num';num.textContent=opts.header&&i===0?'#':String(opts.header?i:i+1);
+    tr.appendChild(num);
+    cleaned[i].forEach(function(cell){
+      var td=document.createElement(opts.header&&i===0?'th':'td');
+      td.textContent=cell;td.title=cell;
+      tr.appendChild(td);
+    });
+    preview.appendChild(tr);
+  }
+  previewWrap.hidden=false;
+  previewHint.textContent=cleaned.length>show?
+    ('المعاينة لأول '+show+' صف من '+cleaned.length+' — التنزيل بيشمل الكل.'):
+    ('دي المعاينة الكاملة: '+cleaned.length+' صف.');
+  dlBtn.disabled=false;
+}
+
+/* ---------- إدخال ---------- */
+pasteIn.addEventListener('input',function(){rawText=pasteIn.value;sourceName='';clearMsg();render();});
+$('fileIn').addEventListener('change',function(){
+  var f=this.files&&this.files[0];this.value='';
+  if(!f)return;
+  if(/\.(xlsx|xls|ods)$/i.test(f.name)){
+    msg('ده ملف Excel ('+f.name+') والأداة لا تقرأ XLSX. افتحه في Excel واختر «حفظ باسم ← CSV UTF-8» وبعدين ارفع ملف الـCSV هنا.',false);
+    return;
+  }
+  f.arrayBuffer().then(function(buf){
+    var text;
+    try{text=new TextDecoder('utf-8',{fatal:true}).decode(buf);}
+    catch(e){
+      try{text=new TextDecoder('windows-1256').decode(buf);}
+      catch(e2){text=new TextDecoder('utf-8').decode(buf);}
+    }
+    rawText=text;sourceName=f.name;
+    pasteIn.value=text.length<=200000?text:'';
+    $('outName').value=f.name.replace(/\.[^.]+$/,'')+'-clean.csv';
+    clearMsg();render();
+    msg('اتقرأ «'+f.name+'» على جهازك. راجع المعاينة والخيارات، وبعدين نزّل النظيف.',true);
+  }).catch(function(){msg('معرفناش نقرأ الملف ده — جرّب ملف CSV أو TSV تاني.',false);});
+});
+['delimSel','phoneSel','digitsSel','optTrim','optDedupe','optEmptyRows','optEmptyCols','optHeader']
+  .forEach(function(id){$(id).addEventListener('change',render);});
+$('sampleBtn').addEventListener('click',function(){
+  pasteIn.value='الاسم,الموبايل,المحافظة,ملحوظة\n'+
+    '  أحمد محمد  ,0100 123 4567,القاهرة,"بيحب الاتصال بعد ٦ مساءً"\n'+
+    'سارة علي,+20 111-234-5678,الجيزة,\n'+
+    'أحمد محمد,00201001234567,القاهرة,بيحب الاتصال بعد 6 مساءً\n'+
+    '\n'+
+    'منى حسن,٠١٢٢٣٤٥٦٧٨٩,الإسكندرية,رقم بأرقام مشرقية\n'+
+    'سارة علي,+201112345678,الجيزة,\n';
+  rawText=pasteIn.value;sourceName='';clearMsg();render();
+  msg('ده مثال فيه تكرار ومسافات وأرقام بصيغ مختلفة — بدّل الخيارات وشوف النتيجة بتتغير إزاي.',true);
+});
+$('clearBtn').addEventListener('click',function(){
+  rawText='';pasteIn.value='';sourceName='';clearMsg();render();
+});
+
+/* ---------- تنزيل ---------- */
+function csvEscape(v){
+  v=String(v);
+  return /[",\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;
+}
+dlBtn.addEventListener('click',function(){
+  if(!cleaned.length)return;
+  var body=cleaned.map(function(r){return r.map(csvEscape).join(',');}).join('\r\n')+'\r\n';
+  var blob=new Blob(['\uFEFF'+body],{type:'text/csv;charset=utf-8'});
+  var name=($('outName').value||'cleaned.csv').trim().replace(/[\\/:*?"<>|]/g,'-');
+  if(!/\.csv$/i.test(name))name+='.csv';
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+  msg('تمام! نزل «'+name+'» فيه '+cleaned.length+' صف نظيف، وبيفتح في Excel بالعربي صح.',true);
+});
+render();
+
+/* للاختبار الآلي فقط */
+window.__mgnCsv={parseDelimited:parseDelimited,detectDelim:detectDelim,clean:clean,normalizePhone:normalizePhone,toWest:toWest,toEast:toEast,csvEscape:csvEscape};
+})();
+</script>
+<script src="/site/nav.js" defer></script></body>
+</html>
