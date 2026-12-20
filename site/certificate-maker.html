@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="/site/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="/site/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/site/icons/apple-touch-icon.png">
+<title>صانع الشهادات والتصاميم المجاني — شهادة تقدير ومنشور وستوري PNG | ماتيجي نعرف</title>
+<link rel="canonical" href="https://mategenaaraf.github.io/site/certificate-maker.html">
+<meta name="description" content="اصنع شهادة تقدير أو منشورًا مربعًا أو ستوري بالعربية مجانًا: اكتب الاسم والعنوان والجهة والتاريخ، اختر قالبًا وألوانًا، ونزّل التصميم صورة PNG عالية الجودة بدون علامة مائية.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ماتيجي نعرف"><meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="صانع الشهادات والتصاميم — ماتيجي نعرف"><meta property="og:description" content="شهادة تقدير أو منشور أو ستوري بالعربية في دقيقة، وتنزيل PNG بدون علامة مائية."><meta property="og:url" content="https://mategenaaraf.github.io/site/certificate-maker.html"><meta property="og:image" content="https://mategenaaraf.github.io/site/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://mategenaaraf.github.io/site/og.png">
+<meta name="theme-color" content="#0d4a3a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site/free-tools.css">
+<style>
+.ft textarea{width:100%;padding:13px;font:inherit;font-size:16.5px;line-height:1.9;border:2px solid var(--line,rgba(201,150,46,.5));border-radius:13px;background:var(--surface,rgba(255,253,244,.92));color:var(--ink,#16302a);resize:vertical}
+html[data-theme="dark"] .ft textarea{background:#0b2f26;color:#eef6f1}
+.ft textarea:focus{outline:none;border-color:var(--gold,#c9962e);box-shadow:0 0 0 3px rgba(242,193,78,.35)}
+.cert-colors{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+.cert-colors label{display:block;font-weight:800;font-size:13.5px;color:var(--ink,#0a3d2f);text-align:center}
+.cert-colors input[type=color]{width:100%;height:48px;margin-top:5px;padding:3px;border:2px solid var(--line,rgba(201,150,46,.5));border-radius:12px;background:var(--surface,rgba(255,253,244,.92));cursor:pointer}
+.cert-stage canvas{max-height:72vh;width:auto;max-width:100%}
+@media(max-width:560px){.cert-colors{grid-template-columns:1fr 1fr 1fr;gap:7px}}
+</style>
+</head>
+<body class="ft" data-mgn-free-tools="v101">
+<div class="ft-back"><a href="/site/cards/tools.html">→ الرجوع للأدوات المجانية</a></div>
+<header class="ft-hero"><div class="ft-hero-in">
+<span class="ft-chip">أداة مجانية · بدون تسجيل · بدون علامة مائية</span>
+<h1>صانع الشهادات والتصاميم</h1>
+<p>اكتب الاسم والعنوان والجهة والتاريخ، اختر القالب والألوان والمقاس — شهادة أفقية، منشور مربع، أو ستوري — وشوف النتيجة قدامك ونزّلها صورة PNG عالية الجودة.</p>
+</div></header>
+<main class="ft-main">
+<div class="ft-card">
+<div class="ft-priv"><b>تصميمك لا يغادر جهازك.</b> الرسم كله بيتم داخل متصفحك، ومفيش اسم أو نص بيترفع لأي خادم. القوالب والزخارف اللي هنا أصلية من عندنا، مرسومة بالكود مش منقولة من أي جهة.</div>
+
+<label class="ft-lab">المقاس</label>
+<div class="ft-seg" id="sizeSeg" role="group" aria-label="مقاس التصميم">
+<button class="ft-btn on" type="button" data-size="cert">شهادة أفقية 1600×1131</button>
+<button class="ft-btn" type="button" data-size="post">منشور مربع 1080×1080</button>
+<button class="ft-btn" type="button" data-size="story">ستوري 1080×1920</button>
+</div>
+
+<label class="ft-lab">القالب</label>
+<div class="ft-seg" id="tplSeg" role="group" aria-label="قالب التصميم">
+<button class="ft-btn on" type="button" data-tpl="emerald">زمردي ملكي</button>
+<button class="ft-btn" type="button" data-tpl="ivory">عاجي كلاسيك</button>
+<button class="ft-btn" type="button" data-tpl="night">ليلي برونزي</button>
+<button class="ft-btn" type="button" data-tpl="teal">فيروزي بسيط</button>
+</div>
+
+<div class="ft-grid2">
+<div>
+<label class="ft-lab" for="orgIn">جهة الإصدار</label>
+<input type="text" id="orgIn" value="ماتيجي نعرف" maxlength="60">
+</div>
+<div>
+<label class="ft-lab" for="titleIn">العنوان</label>
+<input type="text" id="titleIn" value="شهادة تقدير" maxlength="60">
+</div>
+</div>
+<label class="ft-lab" for="nameIn">اسم صاحب الشهادة</label>
+<input type="text" id="nameIn" value="" placeholder="مثال: أحمد محمد علي" maxlength="70">
+<label class="ft-lab" for="bodyIn">نص الشهادة</label>
+<textarea id="bodyIn" rows="3" maxlength="320">تُمنح هذه الشهادة تقديرًا للجهد المتميز والمشاركة الفعّالة، مع أطيب التمنيات بدوام التوفيق والنجاح.</textarea>
+<div class="ft-grid2">
+<div>
+<label class="ft-lab" for="dateIn">التاريخ</label>
+<input type="text" id="dateIn" value="" placeholder="مثال: ٢٠ ديسمبر ٢٠٢٦" maxlength="40">
+</div>
+<div>
+<label class="ft-lab" for="signerIn">التوقيع / الصفة (اختياري)</label>
+<input type="text" id="signerIn" value="" placeholder="مثال: إدارة ماتيجي نعرف" maxlength="60">
+</div>
+</div>
+
+<label class="ft-lab">الألوان — تقدر تغيّرها عن ألوان القالب</label>
+<div class="cert-colors">
+<label>الخلفية<input type="color" id="bgColor" value="#fdf6e0"></label>
+<label>الإطار والزخرفة<input type="color" id="accentColor" value="#0d5c44"></label>
+<label>النص<input type="color" id="textColor" value="#16302a"></label>
+</div>
+<div class="ft-hint" style="margin-top:8px">لون التمييز الذهبي بييجي من القالب نفسه. لو غيّرت القالب، الألوان هترجع لألوانه الأصلية.</div>
+
+<div class="ft-stage cert-stage"><canvas id="cv" width="1600" height="1131" role="img" aria-label="معاينة الشهادة أو التصميم"></canvas></div>
+<button class="ft-go" id="dlBtn" type="button">نزّل التصميم PNG</button>
+<div class="ft-msg" id="msg" role="status"></div>
+</div>
+
+<div class="ft-card">
+<h2>حدود الأداة — بصراحة</h2>
+<div class="ft-hint" style="font-size:14px">
+• الشهادة اللي بتطلع من هنا تصميم تقديري للتشجيع والمشاركة، <b>مش وثيقة رسمية ولا ختم معتمد</b> من أي جهة — النجمة الزخرفية اللي في التصميم مجرد زينة، مش ختم جهة.<br>
+• راجع الاسم والتاريخ حرف حرف قبل التنزيل والمشاركة؛ الأداة بترسم اللي كتبته زي ما هو ومش بتصحح إملاء.<br>
+• النص الطويل جدًا بيتصغّر خطه أو بيتقص من الآخر عشان يفضل جوه الإطار — اختصر النص لو لقيته اتقص في المعاينة.<br>
+• التنزيل صورة PNG بالمقاس المكتوب على الزر؛ لو عايز تطبع الشهادة على ورق A4 اطبع الصورة الأفقية على مقاس الصفحة من إعدادات الطابعة.
+</div>
+</div>
+
+<div class="ft-card">
+<h3>أدوات تانية هتنفعك</h3>
+<div class="ft-cross">
+<a href="/site/arabic-dictation.html"><b>الإملاء الصوتي بالعربية</b><small>تكلّم وكلامك يتكتب مقطعًا مقطعًا مع التوقيت، وينزل TXT أو SRT</small></a>
+<a href="/site/arabic-text-cleaner.html"><b>منظّف النص العربي والتفقيط</b><small>شيل التشكيل والتطويل، وحّد الهمزات والأرقام، وحوّل الرقم لكلمات</small></a>
+<a href="/site/image-tools.html"><b>أدوات الصور</b><small>ضغط وتغيير مقاس وتحويل صيغ الصور على جهازك</small></a>
+</div>
+</div>
+<div class="ft-card"><div class="ft-foot">مجانًا · من أدوات ماتيجي نعرف — تصميمك على جهازك فقط، ولا يغادره أبدًا</div></div>
+</main>
+
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+var cv=$('cv'),ctx=cv.getContext('2d'),msgEl=$('msg');
+function msg(t,ok){msgEl.textContent=t;msgEl.className='ft-msg '+(ok?'ok':'err');}
+
+var SIZES={
+  cert:{w:1600,h:1131,label:'شهادة أفقية'},
+  post:{w:1080,h:1080,label:'منشور مربع'},
+  story:{w:1080,h:1920,label:'ستوري'}
+};
+/* قوالب أصلية: ألوان وزخرفة هندسية مرسومة بالكود */
+var TEMPLATES={
+  emerald:{bg:'#fdf6e0',accent:'#0d5c44',text:'#16302a',gold:'#c9962e',dark:false,orn:'corners'},
+  ivory:{bg:'#fffdf4',accent:'#8a6d2f',text:'#3d3423',gold:'#c9962e',dark:false,orn:'diamond'},
+  night:{bg:'#0b2420',accent:'#d9a441',text:'#f3e9cf',gold:'#f2c14e',dark:true,orn:'corners'},
+  teal:{bg:'#e6f4f1',accent:'#0e7490',text:'#123a42',gold:'#d9a441',dark:false,orn:'circles'}
+};
+var state={size:'cert',tpl:'emerald'};
+
+function hexToRgba(hex,a){
+  var h=String(hex).replace('#','');
+  if(h.length===3)h=h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+  var n=parseInt(h,16);
+  if(isNaN(n))return 'rgba(13,92,68,'+a+')';
+  return 'rgba('+((n>>16)&255)+','+((n>>8)&255)+','+(n&255)+','+a+')';
+}
+function font(weight,px){return weight+' '+Math.round(px)+'px Cairo,"Noto Kufi Arabic","Segoe UI",Tahoma,sans-serif';}
+function fitFont(text,weight,px,maxW){
+  var size=px;
+  ctx.font=font(weight,size);
+  while(size>14&&ctx.measureText(text).width>maxW){
+    size-=2;ctx.font=font(weight,size);
+  }
+  return size;
+}
+function wrapText(text,maxW){
+  var words=String(text).replace(/\s+/g,' ').trim().split(' ').filter(Boolean);
+  var lines=[],line='';
+  words.forEach(function(w){
+    var trial=line?line+' '+w:w;
+    if(ctx.measureText(trial).width<=maxW||!line){line=trial;}
+    else{lines.push(line);line=w;}
+  });
+  if(line)lines.push(line);
+  return lines;
+}
+function star8(cx,cy,r,rot){
+  ctx.beginPath();
+  for(var i=0;i<16;i++){
+    var rad=i%2===0?r:r*0.55;
+    var a=rot+i*Math.PI/8;
+    var x=cx+Math.cos(a)*rad,y=cy+Math.sin(a)*rad;
+    if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+  }
+  ctx.closePath();
+}
+function diamond(cx,cy,r){
+  ctx.beginPath();
+  ctx.moveTo(cx,cy-r);ctx.lineTo(cx+r,cy);ctx.lineTo(cx,cy+r);ctx.lineTo(cx-r,cy);
+  ctx.closePath();
+}
+function drawOrnaments(tpl,W,H,accent,gold){
+  var m=Math.min(W,H)*0.045;
+  ctx.save();
+  /* إطار مزدوج */
+  ctx.strokeStyle=accent;ctx.lineWidth=Math.max(3,Math.min(W,H)*0.006);
+  ctx.strokeRect(m,m,W-2*m,H-2*m);
+  ctx.strokeStyle=gold;ctx.lineWidth=Math.max(1.5,Math.min(W,H)*0.0025);
+  var m2=m+Math.min(W,H)*0.016;
+  ctx.strokeRect(m2,m2,W-2*m2,H-2*m2);
+  var corners=[[m,m],[W-m,m],[m,H-m],[W-m,H-m]];
+  if(tpl.orn==='corners'){
+    corners.forEach(function(c){
+      ctx.fillStyle=gold;star8(c[0],c[1],Math.min(W,H)*0.028,Math.PI/8);ctx.fill();
+      ctx.fillStyle=accent;star8(c[0],c[1],Math.min(W,H)*0.015,0);ctx.fill();
+    });
+  }else if(tpl.orn==='diamond'){
+    var step=Math.min(W,H)*0.09,r=Math.min(W,H)*0.011;
+    ctx.fillStyle=gold;
+    for(var x=m+step;x<W-m-step/2;x+=step){
+      diamond(x,m,r);ctx.fill();diamond(x,H-m,r);ctx.fill();
+    }
+    for(var y=m+step;y<H-m-step/2;y+=step){
+      diamond(m,y,r);ctx.fill();diamond(W-m,y,r);ctx.fill();
+    }
+    corners.forEach(function(c){
+      ctx.fillStyle=accent;diamond(c[0],c[1],Math.min(W,H)*0.022);ctx.fill();
+    });
+  }else{ /* circles */
+    corners.forEach(function(c){
+      ctx.strokeStyle=gold;ctx.lineWidth=Math.max(2,Math.min(W,H)*0.004);
+      ctx.beginPath();ctx.arc(c[0],c[1],Math.min(W,H)*0.026,0,Math.PI*2);ctx.stroke();
+      ctx.fillStyle=accent;
+      ctx.beginPath();ctx.arc(c[0],c[1],Math.min(W,H)*0.011,0,Math.PI*2);ctx.fill();
+    });
+    /* دوائر شفافة كبيرة في الخلفية */
+    ctx.fillStyle=hexToRgba(accent,0.07);
+    ctx.beginPath();ctx.arc(W*0.08,H*0.1,Math.min(W,H)*0.24,0,Math.PI*2);ctx.fill();
+    ctx.beginPath();ctx.arc(W*0.94,H*0.92,Math.min(W,H)*0.28,0,Math.PI*2);ctx.fill();
+  }
+  ctx.restore();
+}
+function divider(cx,y,w,accent,gold){
+  ctx.save();
+  ctx.strokeStyle=gold;ctx.lineWidth=2.5;
+  ctx.beginPath();ctx.moveTo(cx-w/2,y);ctx.lineTo(cx-26,y);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(cx+26,y);ctx.lineTo(cx+w/2,y);ctx.stroke();
+  ctx.fillStyle=accent;diamond(cx,y,13);ctx.fill();
+  ctx.fillStyle=gold;diamond(cx-34,y,6);ctx.fill();diamond(cx+34,y,6);ctx.fill();
+  ctx.restore();
+}
+function drawSeal(cx,cy,r,accent,gold,bg){
+  ctx.save();
+  ctx.fillStyle=hexToRgba(gold,0.16);
+  ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle=gold;ctx.lineWidth=3;
+  ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.stroke();
+  ctx.strokeStyle=accent;ctx.lineWidth=1.8;
+  ctx.beginPath();ctx.arc(cx,cy,r*0.8,0,Math.PI*2);ctx.stroke();
+  ctx.fillStyle=accent;star8(cx,cy,r*0.52,Math.PI/8);ctx.fill();
+  ctx.fillStyle=bg;star8(cx,cy,r*0.3,0);ctx.fill();
+  ctx.fillStyle=gold;
+  ctx.beginPath();ctx.arc(cx,cy,r*0.13,0,Math.PI*2);ctx.fill();
+  ctx.restore();
+}
+
+function draw(){
+  var size=SIZES[state.size],tpl=TEMPLATES[state.tpl];
+  var W=size.w,H=size.h;
+  if(cv.width!==W)cv.width=W;
+  if(cv.height!==H)cv.height=H;
+  var bg=$('bgColor').value,accent=$('accentColor').value,text=$('textColor').value,gold=tpl.gold;
+  var org=$('orgIn').value.trim(),title=$('titleIn').value.trim()||'شهادة تقدير',
+      name=$('nameIn').value.trim(),body=$('bodyIn').value.trim(),
+      date=$('dateIn').value.trim(),signer=$('signerIn').value.trim();
+
+  ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+  /* توهج هادئ في الخلفية */
+  var grad=ctx.createRadialGradient(W/2,H*0.32,10,W/2,H*0.32,Math.max(W,H)*0.75);
+  grad.addColorStop(0,hexToRgba(gold,tpl.dark?0.14:0.12));
+  grad.addColorStop(1,hexToRgba(gold,0));
+  ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
+  drawOrnaments(tpl,W,H,accent,gold);
+
+  var u=Math.min(W,H)/1080; /* وحدة قياس نسبية */
+  var cx=W/2,maxW=W*0.8;
+  var portrait=H>=W;
+  var y=H*(portrait?0.13:0.15);
+  ctx.textAlign='center';ctx.textBaseline='middle';
+
+  if(org){
+    ctx.fillStyle=accent;
+    fitFont(org,'800',44*u,maxW);
+    ctx.fillText(org,cx,y);
+    y+=58*u;
+  }
+  divider(cx,y,Math.min(W*0.42,460*u),accent,gold);
+  y+=66*u;
+
+  ctx.fillStyle=text;
+  fitFont(title,'800',(portrait?76:84)*u,maxW);
+  ctx.fillText(title,cx,y);
+  y+=(portrait?86:96)*u;
+
+  ctx.fillStyle=hexToRgba(text,0.75);
+  ctx.font=font('600',34*u);
+  ctx.fillText('تُمنح إلى',cx,y);
+  y+=72*u;
+
+  ctx.fillStyle=accent;
+  var nameText=name||'اسم صاحب الشهادة';
+  var nameSize=fitFont(nameText,'800',92*u,maxW);
+  if(!name)ctx.fillStyle=hexToRgba(accent,0.45);
+  ctx.fillText(nameText,cx,y);
+  /* خط ذهبي تحت الاسم */
+  var nameW=Math.min(ctx.measureText(nameText).width,maxW);
+  ctx.strokeStyle=gold;ctx.lineWidth=3.5;
+  ctx.beginPath();
+  ctx.moveTo(cx-nameW/2-30*u,y+nameSize*0.72);
+  ctx.lineTo(cx+nameW/2+30*u,y+nameSize*0.72);
+  ctx.stroke();
+  y+=nameSize*0.72+58*u;
+
+  if(body){
+    ctx.fillStyle=text;
+    var bodySize=40*u;
+    ctx.font=font('400',bodySize);
+    var lines=wrapText(body,maxW*0.92);
+    var maxLines=portrait?7:4;
+    while(lines.length>maxLines&&bodySize>24*u){
+      bodySize-=3*u;ctx.font=font('400',bodySize);
+      lines=wrapText(body,maxW*0.92);
+    }
+    if(lines.length>maxLines){
+      lines=lines.slice(0,maxLines);
+      lines[maxLines-1]=lines[maxLines-1].replace(/\s*\S*$/,'')+'…';
+    }
+    var lh=bodySize*1.75;
+    lines.forEach(function(line,i){
+      ctx.fillText(line,cx,y+i*lh);
+    });
+    y+=lines.length*lh+18*u;
+  }
+
+  /* الشريط السفلي: التاريخ يمين، الختم الزخرفي وسط، التوقيع شمال (في RTL يمين = بداية) */
+  var footY=H-(portrait?H*0.12:118*u);
+  var sealR=(portrait?86:72)*u;
+  drawSeal(cx,footY-10*u,sealR,accent,gold,bg);
+  var sideX=W*0.24;
+  ctx.fillStyle=text;
+  if(date){
+    ctx.font=font('700',32*u);
+    ctx.fillText('التاريخ',sideX,footY-44*u);
+    ctx.fillStyle=hexToRgba(text,0.85);
+    fitFont(date,'600',34*u,W*0.34);
+    ctx.fillText(date,sideX,footY+2*u);
+    ctx.fillStyle=text;
+  }
+  if(signer){
+    ctx.strokeStyle=hexToRgba(text,0.5);ctx.lineWidth=2;
+    ctx.beginPath();ctx.moveTo(W-sideX-W*0.15,footY-30*u);ctx.lineTo(W-sideX+W*0.15,footY-30*u);ctx.stroke();
+    fitFont(signer,'700',32*u,W*0.34);
+    ctx.fillText(signer,W-sideX,footY+14*u);
+  }
+}
+
+function segWire(id,attr,apply){
+  var seg=$(id);
+  seg.addEventListener('click',function(ev){
+    var btn=ev.target.closest?ev.target.closest('button[data-'+attr+']'):null;
+    if(!btn)return;
+    Array.prototype.forEach.call(seg.querySelectorAll('button'),function(b){
+      b.classList.toggle('on',b===btn);
+    });
+    apply(btn.getAttribute('data-'+attr));
+    draw();
+  });
+}
+segWire('sizeSeg','size',function(v){state.size=v;});
+segWire('tplSeg','tpl',function(v){
+  state.tpl=v;
+  var tpl=TEMPLATES[v];
+  $('bgColor').value=tpl.bg;
+  $('accentColor').value=tpl.accent;
+  $('textColor').value=tpl.text;
+});
+['orgIn','titleIn','nameIn','bodyIn','dateIn','signerIn','bgColor','accentColor','textColor'].forEach(function(id){
+  $(id).addEventListener('input',draw);
+});
+$('dlBtn').addEventListener('click',function(){
+  draw();
+  var name=$('nameIn').value.trim();
+  var safe=name.replace(/[\\/:*?"<>|]+/g,'').replace(/\s+/g,'-').slice(0,50);
+  var file='mategenaaraf-'+state.size+(safe?'-'+safe:'')+'.png';
+  function save(blob){
+    if(!blob){msg('حصلت مشكلة في تجهيز الصورة — جرّب تاني أو قلّل طول النص.',false);return;}
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+    a.download=file;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+    msg('نزل التصميم PNG بمقاس '+SIZES[state.size].w+'×'+SIZES[state.size].h+'. راجع الاسم والتاريخ قبل المشاركة.',true);
+  }
+  if(cv.toBlob)cv.toBlob(save,'image/png');
+  else{
+    try{
+      var a=document.createElement('a');a.href=cv.toDataURL('image/png');
+      a.download=file;document.body.appendChild(a);a.click();a.remove();
+      msg('نزل التصميم PNG.',true);
+    }catch(e){msg('التنزيل منفعش في المتصفح ده — جرّب كروم أو إيدج.',false);}
+  }
+});
+draw();
+if(document.fonts&&document.fonts.ready){
+  document.fonts.ready.then(draw);
+}
+})();
+</script>
+<script src="/site/nav.js" defer></script></body>
+</html>

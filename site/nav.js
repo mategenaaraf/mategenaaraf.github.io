@@ -126,6 +126,15 @@
 ["/site/doc-scanner.html","tools","ماسح المستندات — صوّر وحوّل إلى PDF","صوّر الورقة بكاميرا موبايلك وقصّ وحسّن كل صفحة واجمعها في PDF واحد بدون علامة مائية، وملفاتك لا تغادر جهازك."],
 ["/site/privacy-shield.html","tools","درع الخصوصية — اطمس واحذف بيانات الصورة","غطِّ رقم البطاقة والوجه بمربعات طمس أو تسويد واحذف بيانات EXIF والموقع قبل ما تبعت صورتك، وهي لا تغادر جهازك."],
 ["/site/pdf-sign.html","tools","توقيع وختم وتعبئة PDF","ارسم توقيعك وحط الختم والاسم والتاريخ على ملف PDF بالسحب ونزّله، وملفك لا يغادر جهازك. توقيع بصري وليس رقميًا قانونيًا."],
+["/site/arabic-dictation.html","tools","الإملاء الصوتي العربي","اتكلم بالعربي وخليه يكتب، راجع ونزّل النص أو SRT."],
+["/site/arabic-text-cleaner.html","tools","منقّح النص العربي","شيل التشكيل والتطويل ووحّد الأرقام وفقيط المبالغ بالحروف."],
+["/site/certificate-maker.html","tools","صانع الشهادات والمنشورات","شهادات تقدير ومنشورات وستوري عربية جاهزة للتنزيل."],
+["/site/video-trimmer.html","tools","محرر الفيديو القصير","قصّ الفيديو وخفّف حجمه والتقط صورة منه — على جهازك."],
+["/site/image-enhancer.html","tools","تحسين وتكبير الصور","كبّر الصورة وحسّن إضاءتها وحدّتها واخفي عنصرًا صغيرًا."],
+["/site/barcode-labels.html","tools","باركود وملصقات أسعار","اعمل باركود منتجات وملصقات أسعار واطبعها."],
+["/site/csv-cleaner.html","tools","منظّف جداول CSV","شيل التكرار ووحّد أرقام الموبايل ونزّل جدولًا نظيفًا."],
+["/site/timetable-maker.html","tools","صانع جداول الحصص والمناوبات","رتّب حصصك أو وردياتك واكتشف التعارض واطبع الجدول."],
+["/site/finance-calculator.html","tools","حاسبة التمويل والتقسيط","القسط وجدول السداد ومقارنة عرضين والسداد المبكر."],
 ["/site/search.html","episodes","ابحث بموقفك","اكتب موقفك بالعامية وهنقرّبك لأقرب حلقة بمصدرها"],
 ["/site/privacy.html","home","سياسة الخصوصية","سياسة الخصوصية لخدمة التنبيهات التشغيلية الخاصة بمشروع Project Investigation For All."],
 ];
@@ -370,7 +379,7 @@
     if(window.__mgnGA) return;
     if(document.querySelector('script[src="/site/ga.js"]')) return;
     /* خصوصية: أدوات الملفات المحلية (ماسح المستندات · درع الخصوصية · توقيع PDF) بلا أي تتبّع */
-    if(!/^\/site\/(doc-scanner|privacy-shield|pdf-sign)\.html$/.test(location.pathname)){
+    if(!/^\/site\/(doc-scanner|privacy-shield|pdf-sign|arabic-dictation|arabic-text-cleaner|certificate-maker|video-trimmer|image-enhancer|barcode-labels|csv-cleaner|timetable-maker|finance-calculator)\.html$/.test(location.pathname)){
       window.__mgnGA = 1;
       var s=document.createElement('script');
       s.async=true; s.src='/site/ga.js';
@@ -425,7 +434,7 @@
     if (/cards\/quran|quran\.html|adhkar|prayer|worship|khatma|hifz|juz|tafsir|hajj|siyam|zakat-ahkam|imsakiya|sila/.test(p)) return "quran";
     if (/cards\/study|azhari-saghir|mozakra|knowledge-ladder|tuhfa|worksheets|flashcards|passport/.test(p)) return "study";
     if (/cards\/games|crossword|true-false|complete-text|family-challenge|order-events|who-am-i|four-houses|horuf|games\.html/.test(p)) return "games";
-    if (/cards\/tools|pdf-tools|doc-scanner|privacy-shield|pdf-sign|remove-bg|id-photo|image-tools|ocr\.html|qr\.html|salary|invoice|debt|gold|hijri|mirath|spell|cv|utilities|offers|total-percent|meds|pregnancy|english-work|interview|skills|study-planner|zakat\.html/.test(p)) return "tools";
+    if (/cards\/tools|pdf-tools|doc-scanner|privacy-shield|pdf-sign|arabic-dictation|arabic-text-cleaner|certificate-maker|video-trimmer|image-enhancer|barcode-labels|csv-cleaner|timetable-maker|finance-calculator|remove-bg|id-photo|image-tools|ocr\.html|qr\.html|salary|invoice|debt|gold|hijri|mirath|spell|cv|utilities|offers|total-percent|meds|pregnancy|english-work|interview|skills|study-planner|zakat\.html/.test(p)) return "tools";
     if (/cards\/episodes|episodes\.html|search\.html/.test(p)) return "episodes";
     if (/cards\/audio-books|listen\.html|audio-lessons/.test(p)) return "audiobooks";
     if (/cards\/books|asbab|daa\.html|feroo|kalimat|minhaj|nawawi|raheeq|riyad|tafsir|tawahhum|wabil|walad/.test(p)) return "books";

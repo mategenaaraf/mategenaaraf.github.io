@@ -1,3 +1,4 @@
+/* v103: بقية الأدوات المجانية التسع (إملاء/نص/شهادات/فيديو/صور/باركود/CSV/جداول/تمويل) + بريكاش صفحاتها. */
 /* v102: كاش جديد بعد إزالة أناليتكس GA من doc-scanner/privacy-shield/pdf-sign وتوطين PDF.js.
 /* v101: حزمة أدوات مجانية جديدة — ماسح مستندات + درع خصوصية + توقيع وختم PDF (داخل المتصفح، ملفات المستخدم لا تغادر جهازه) + بريكاش صفحاتها وتنسيقها ومكتبة pdf-lib.
 /* v100: كاش جديد بعد إضافة «الزهد والفقر» (جزآن · ٣٧:٣٨) لرف listen.html وصفحة قسم كتب مسموعة.
@@ -17,8 +18,8 @@
    قبل أي نسخة محدّثة، ففضل الشكل القديم على موبايل مستر أحمد رغم التحديث.
    v69: تفعيل فوري، مسح كل الكاشات القديمة، network-first للتنقل وCSS/JS،
    مطابقة كاش مقصورة على كاشات النسخة الحالية، وإعادة تحميل الصفحات المفتوحة مرة عند الترقية. */
-const CACHE='mgn-v102';
-const RUNTIME='mgn-runtime-v102';
+const CACHE='mgn-v103';
+const RUNTIME='mgn-runtime-v103';
 const OFFLINE='/offline.html';
 const CORE=[OFFLINE,'/','/site/','/site/index.html','/site/offline.html','/site/nav.js','/site/muezzin.js','/site/install.js','/site/pwa.js','/site/theme.css','/site/theme.js','/site/v7.css','/site/v7.js','/site/manifest.webmanifest','/site/icons/icon-192.png','/site/icons/icon-512.png'];
 const SHELL=[OFFLINE,'/','/site/','/site/offline.html','/site/offline.js','/site/index.html','/site/today.html','/site/today.js','/site/nav.js','/site/muezzin.js','/site/install.js','/site/pwa.js','/site/continue-bar.js','/site/journey-progress.js','/site/daily.js','/site/daily-data.js','/site/counts-data.js','/site/ep-data.js','/site/theme.css','/site/theme.js','/site/v7.css','/site/v7.js','/site/v7-img-mosque.js','/site/v7-img-mushaf.js','/site/v7-img-lantern.js','/site/v7-img-kaaba.js','/site/v7-img-tools.js','/site/v7-img-episodes.js','/site/v7-img-stories.js','/site/v7-img-study.js','/site/v7-img-games.js','/site/premium.css','/site/premium-sections.css','/site/premium.js','/site/mategenaaraf-premium.css','/site/mategenaaraf-premium.js','/site/mn-patch.css','/site/mn-patch.js','/site/assets/css/mategenaaraf-premium.css','/site/assets/css/mn-patch.css','/site/assets/js/mategenaaraf-premium.js','/site/assets/js/mn-patch.js','/site/manifest.webmanifest','/site/icons/icon-192.png','/site/icons/icon-512.png','/site/icons/icon-maskable-192.png','/site/icons/icon-maskable-512.png','/site/icons/icon.svg','/site/icons/icon-maskable.svg','/site/icons/favicon.svg','/site/icons/sila-192.png','/site/icons/sila-512.png',
@@ -29,7 +30,7 @@ const SHELL=[OFFLINE,'/','/site/','/site/offline.html','/site/offline.js','/site
 '/four-houses/data.js','/four-houses/extra.js','/four-houses/batch02.js','/four-houses/batch04.js','/four-houses/batch05.js','/four-houses/batch06.js','/four-houses/batch07.js','/four-houses/batch08.js','/site/games-rotation.js',
 '/site/find.html','/site/my.html','/site/mawqif.html','/site/search-index.js','/site/qr-lib.js','/site/share-card.js',
 '/site/ideas.css','/site/ideas.js','/site/hasad.html','/site/challenge.html','/site/reminders.html','/site/mategenaaraf-reminders.ics','/site/mistakes.html','/site/exam.html','/site/poster.html','/site/family-sheet.html','/site/rajab.html','/site/topic.html','/site/stickers.html',
-'/site/remove-bg.html','/site/id-photo.html','/site/passport.html','/site/flashcards.html','/site/pdf-tools.html','/site/doc-scanner.html','/site/privacy-shield.html','/site/pdf-sign.html','/site/free-tools.css','/site/vendor/pdf-lib/pdf-lib.min.js','/site/image-tools.html','/site/ocr.html','/site/qr.html','/site/worksheets.html','/sitemap.xml'];
+'/site/remove-bg.html','/site/id-photo.html','/site/passport.html','/site/flashcards.html','/site/pdf-tools.html','/site/doc-scanner.html','/site/privacy-shield.html','/site/pdf-sign.html','/site/arabic-dictation.html','/site/arabic-text-cleaner.html','/site/certificate-maker.html','/site/video-trimmer.html','/site/image-enhancer.html','/site/barcode-labels.html','/site/csv-cleaner.html','/site/timetable-maker.html','/site/finance-calculator.html','/site/free-tools.css','/site/vendor/pdf-lib/pdf-lib.min.js','/site/image-tools.html','/site/ocr.html','/site/qr.html','/site/worksheets.html','/sitemap.xml'];
 const NAV_TIMEOUT=2500;
 function precache(list){return caches.open(CACHE).then(c=>Promise.all(list.map(u=>c.add(new Request(u,{cache:'reload'})).catch(()=>null))));}
 self.addEventListener('install',e=>{

@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="/site/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="/site/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/site/icons/apple-touch-icon.png">
+<title>الإملاء الصوتي بالعربية — تكلّم واكتب مجانًا | ماتيجي نعرف</title>
+<link rel="canonical" href="https://mategenaaraf.github.io/site/arabic-dictation.html">
+<meta name="description" content="أملِ بصوتك بالعربية المصرية أو الفصحى وحوّل كلامك إلى نص مكتوب مع توقيت كل مقطع، وأضف علامات الترقيم ثم انسخ النص أو نزّله TXT أو ملف ترجمة SRT — مجانًا وبدون تسجيل.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ماتيجي نعرف"><meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="الإملاء الصوتي بالعربية — ماتيجي نعرف"><meta property="og:description" content="تكلّم بالعربية وخلي كلامك يتكتب قدامك مقطعًا مقطعًا مع التوقيت، ونزّله نصًا أو SRT."><meta property="og:url" content="https://mategenaaraf.github.io/site/arabic-dictation.html"><meta property="og:image" content="https://mategenaaraf.github.io/site/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://mategenaaraf.github.io/site/og.png">
+<meta name="theme-color" content="#0d4a3a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site/free-tools.css">
+<style>
+.ft textarea{width:100%;padding:13px;font:inherit;font-size:16.5px;line-height:1.9;border:2px solid var(--line,rgba(201,150,46,.5));border-radius:13px;background:var(--surface,rgba(255,253,244,.92));color:var(--ink,#16302a);resize:vertical}
+html[data-theme="dark"] .ft textarea{background:#0b2f26;color:#eef6f1}
+.ft textarea:focus{outline:none;border-color:var(--gold,#c9962e);box-shadow:0 0 0 3px rgba(242,193,78,.35)}
+.dict-live{min-height:58px;margin-top:12px;padding:12px 14px;border:1.5px dashed var(--gold,#c9962e);border-radius:14px;font-size:16px;color:var(--muted,#5b6f68);background:rgba(242,193,78,.08)}
+.dict-live b{color:var(--ink,#0a3d2f)}
+.dict-status{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:12px;font-weight:800;color:var(--ink,#0a3d2f)}
+.dict-dot{width:13px;height:13px;border-radius:50%;background:#9ca3af;flex:none}
+.dict-dot.on{background:#dc2626;box-shadow:0 0 0 5px rgba(220,38,38,.18)}
+.dict-punct{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.dict-punct button{min-width:46px;padding:9px 10px;font-size:16px}
+.dict-segs{width:100%;border-collapse:collapse;margin-top:12px;font-size:14.5px}
+.dict-segs th,.dict-segs td{border:1.5px solid var(--line,rgba(201,150,46,.4));padding:8px 10px;text-align:right;vertical-align:top;color:var(--ink,#16302a)}
+.dict-segs th{background:rgba(13,92,68,.1)}
+.dict-segs td.tm{white-space:nowrap;font-weight:800;direction:ltr;text-align:center;width:86px}
+.dict-segs td.del{width:44px;text-align:center}
+.dict-segs td.del button{border:1.5px solid var(--line,rgba(201,150,46,.55));background:transparent;color:inherit;border-radius:9px;width:34px;height:34px;font:inherit;cursor:pointer}
+@media(max-width:560px){.dict-segs td.tm{width:70px;font-size:12.5px}}
+</style>
+</head>
+<body class="ft" data-mgn-free-tools="v101">
+<div class="ft-back"><a href="/site/cards/tools.html">→ الرجوع للأدوات المجانية</a></div>
+<header class="ft-hero"><div class="ft-hero-in">
+<span class="ft-chip">أداة مجانية · بدون تسجيل · بدون علامة مائية</span>
+<h1>الإملاء الصوتي بالعربية</h1>
+<p>اضغط زر التسجيل وتكلّم بالعربية، وكلامك هيتكتب قدامك مقطعًا مقطعًا مع توقيت كل مقطع. راجعه وعدّله، وبعدين انسخه أو نزّله ملف نص أو ترجمة SRT.</p>
+</div></header>
+<main class="ft-main">
+<div class="ft-card">
+<div class="ft-warn" style="margin-top:0"><b>تنبيه خصوصية مهم — بصراحة:</b> الصفحة دي نفسها مش بترفع صوتك ولا بتخزّن أي حاجة عندنا، لكن التعرف على الكلام بيتم بتقنية المتصفح (Web Speech API)، وفي متصفحات زي جوجل كروم الصوت بيتبعت لخوادم الشركة صاحبة المتصفح عشان يتحول لنص، ومتصفحات تانية ممكن تعالجه على الجهاز أو عندها حسب سياستها. فلو هتملي كلام حسّاس، راجع سياسة خصوصية متصفحك الأول أو اكتبه بإيدك.</div>
+<div class="ft-warn" id="unsupported" hidden><b>متصفحك مش بيدعم الإملاء الصوتي.</b> الأداة محتاجة متصفح بيدعم Web Speech API زي جوجل كروم أو مايكروسوفت إيدج على الكمبيوتر أو أندرويد، مع إذن استخدام الميكروفون. جرّب تفتح الصفحة من كروم وهتلاقي زر التسجيل اشتغل. تقدر برضه تكتب أو تلصق نصك في المربع اللي تحت وتستخدم أزرار الترقيم والنسخ والتنزيل عادي.</div>
+
+<label class="ft-lab" for="langSel">لغة ولهجة الإملاء</label>
+<select id="langSel">
+<option value="ar-EG" selected>العربية — مصر (عامية مصرية وفصحى)</option>
+<option value="ar-SA">العربية — السعودية</option>
+<option value="ar-AE">العربية — الإمارات</option>
+<option value="ar">العربية — عام</option>
+</select>
+<div class="ft-hint" style="margin-top:6px">اختيار اللهجة الأقرب لكلامك بيحسّن الدقة. التبديل أثناء التسجيل بيطبّق من المقطع اللي بعده.</div>
+
+<div class="dict-status"><span class="dict-dot" id="dot" aria-hidden="true"></span><span id="statusTxt">جاهز. اضغط «ابدأ الإملاء» واسمح للمتصفح باستخدام الميكروفون.</span><span class="ft-hint" id="timer" dir="ltr">00:00</span></div>
+<button class="ft-go" id="toggleBtn" type="button">🎙 ابدأ الإملاء</button>
+
+<div class="dict-live" id="liveBox" aria-live="polite">الكلام اللي لسه بيتسمع هيظهر هنا أول بأول قبل ما يثبت في النص…</div>
+
+<label class="ft-lab" for="finalText">النص النهائي — تقدر تعدّل فيه بإيدك في أي وقت</label>
+<textarea id="finalText" rows="8" placeholder="النص اللي هتمليه هيتجمع هنا…"></textarea>
+<div class="ft-hint" id="countHint" style="margin-top:6px">٠ كلمة</div>
+
+<div class="ft-hint" style="margin-top:12px;font-weight:800;color:var(--ink,#0a3d2f)">أزرار الترقيم — بتتحط عند مكان المؤشر في النص:</div>
+<div class="dict-punct" id="punctRow">
+<button class="ft-btn" type="button" data-ins="، ">، فاصلة</button>
+<button class="ft-btn" type="button" data-ins=". ">. نقطة</button>
+<button class="ft-btn" type="button" data-ins="؟ ">؟ استفهام</button>
+<button class="ft-btn" type="button" data-ins="! ">! تعجب</button>
+<button class="ft-btn" type="button" data-ins="؛ ">؛ فاصلة منقوطة</button>
+<button class="ft-btn" type="button" data-ins=": ">: نقطتان</button>
+<button class="ft-btn" type="button" data-ins="«">« فتح اقتباس</button>
+<button class="ft-btn" type="button" data-ins="» ">» قفل اقتباس</button>
+<button class="ft-btn" type="button" data-ins="&#10;">↵ سطر جديد</button>
+<button class="ft-btn" type="button" data-ins="&#10;&#10;">فقرة جديدة</button>
+</div>
+
+<div class="ft-seg">
+<button class="ft-btn" id="copyBtn" type="button">انسخ النص</button>
+<button class="ft-btn" id="txtBtn" type="button">نزّل TXT</button>
+<button class="ft-btn" id="srtBtn" type="button">نزّل SRT بالتوقيت</button>
+<button class="ft-btn" id="clearBtn" type="button">امسح الكل</button>
+</div>
+<div class="ft-msg" id="msg" role="status"></div>
+</div>
+
+<div class="ft-card">
+<h2>المقاطع المثبتة وتوقيتها</h2>
+<div class="ft-hint">كل جملة بتثبت بتتسجل هنا بوقت بدايتها من أول ما بدأت الإملاء، وهي دي اللي بتتبني منها ترجمة الـSRT. حذف مقطع من هنا بيحذفه من الـSRT بس، مش من مربع النص اللي فوق.</div>
+<table class="dict-segs" id="segTable" hidden>
+<thead><tr><th>الوقت</th><th>المقطع</th><th aria-label="حذف"></th></tr></thead>
+<tbody id="segBody"></tbody>
+</table>
+<div class="ft-hint" id="segEmpty" style="margin-top:10px">لسه مفيش مقاطع مثبتة. ابدأ الإملاء واتكلم جملة كاملة واستنى لحظة لحد ما تثبت.</div>
+</div>
+
+<div class="ft-card">
+<h2>حدود الأداة — بصراحة</h2>
+<div class="ft-hint" style="font-size:14px">
+• الأداة دي إملاء مباشر من الميكروفون بس — <b>مش بتفرّغ ملفات صوت أو فيديو مسجلة</b>، ومفيش رفع ملفات هنا أصلًا.<br>
+• الدقة بتتوقف على متصفحك وميكروفونك والهدوء حواليك ووضوح نطقك؛ الأسماء والأرقام والكلمات الأجنبية ممكن تتكتب غلط، فراجع النص قبل ما تعتمد عليه.<br>
+• علامات الترقيم مش بتتحط تلقائيًا بشكل يعتمد عليه — استخدم أزرار الترقيم أو عدّل بإيدك.<br>
+• المتصفح ممكن يوقف الاستماع لوحده بعد سكوت طويل أو لو النت قطع (في المتصفحات اللي بتعالج الصوت على خوادمها)؛ الأداة بتحاول تكمل لوحدها، ولو وقفت اضغط «ابدأ الإملاء» تاني ونصك اللي فات محفوظ في الصفحة.<br>
+• النص والمقاطع عايشين في الصفحة دي بس؛ لو حدّثتها أو قفلتها من غير ما تنسخ أو تنزّل، اللي كتبته هيضيع.
+</div>
+</div>
+
+<div class="ft-card">
+<h3>أدوات تانية هتنفعك مع النص العربي</h3>
+<div class="ft-cross">
+<a href="/site/arabic-text-cleaner.html"><b>منظّف النص العربي والتفقيط</b><small>شيل التشكيل والتطويل، وحّد الهمزات والأرقام، وحوّل الرقم لكلمات</small></a>
+<a href="/site/certificate-maker.html"><b>صانع الشهادات والتصاميم</b><small>شهادة تقدير أو منشور أو ستوري باسمك، وتنزيل PNG</small></a>
+<a href="/site/doc-scanner.html"><b>ماسح المستندات</b><small>صوّر الورقة واجمعها في PDF بدون علامة مائية</small></a>
+</div>
+</div>
+<div class="ft-card"><div class="ft-foot">مجانًا · من أدوات ماتيجي نعرف — إملاء صوتي بالعربية من متصفحك مباشرة، مع تنبيه الخصوصية اللي فوق</div></div>
+</main>
+
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+var toggleBtn=$('toggleBtn'),statusTxt=$('statusTxt'),dot=$('dot'),timerEl=$('timer'),
+    liveBox=$('liveBox'),finalText=$('finalText'),langSel=$('langSel'),msgEl=$('msg'),
+    segTable=$('segTable'),segBody=$('segBody'),segEmpty=$('segEmpty'),countHint=$('countHint');
+function msg(t,ok){msgEl.textContent=t;msgEl.className='ft-msg '+(ok?'ok':'err');}
+function clearMsg(){msgEl.className='ft-msg';msgEl.textContent='';}
+
+/* ---------- دوال نقية: التوقيت وSRT ---------- */
+/*PURE-START*/
+function pad2(n){return (n<10?'0':'')+n;}
+function fmtClock(sec){
+  sec=Math.max(0,Math.floor(sec));
+  var h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;
+  return (h?pad2(h)+':':'')+pad2(m)+':'+pad2(s);
+}
+function fmtSrtTime(sec){
+  sec=Math.max(0,sec);
+  var ms=Math.round((sec-Math.floor(sec))*1000);
+  var t=Math.floor(sec);
+  if(ms===1000){ms=0;t++;}
+  var h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;
+  return pad2(h)+':'+pad2(m)+':'+pad2(s)+','+(ms<100?(ms<10?'00':'0'):'')+ms;
+}
+function buildSrt(segments){
+  var out=[],prevEnd=0;
+  segments.forEach(function(seg,i){
+    var start=Math.max(seg.start,prevEnd);
+    var end=Math.max(seg.end,start+0.8);
+    prevEnd=end;
+    out.push(String(i+1));
+    out.push(fmtSrtTime(start)+' --> '+fmtSrtTime(end));
+    out.push(seg.text.replace(/\s*\n\s*/g,' ').trim());
+    out.push('');
+  });
+  return out.join('\n');
+}
+/*PURE-END*/
+
+var segments=[]; /* {text,start,end} بالثواني من بداية جلسة الإملاء */
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+var rec=null,listening=false,wantListening=false;
+var sessionStart=0,elapsedBase=0,timerInt=null,interimStart=null,lastFinalEnd=0;
+
+function elapsed(){
+  return elapsedBase+(listening&&sessionStart?(Date.now()-sessionStart)/1000:0);
+}
+function tick(){timerEl.textContent=fmtClock(elapsed());}
+function setStatus(t,on){statusTxt.textContent=t;dot.className='dict-dot'+(on?' on':'');}
+
+function updateCount(){
+  var words=finalText.value.trim()?finalText.value.trim().split(/\s+/).length:0;
+  countHint.textContent=words.toLocaleString('ar-EG')+' كلمة · '+segments.length.toLocaleString('ar-EG')+' مقطع مثبت';
+}
+function renderSegments(){
+  segBody.innerHTML='';
+  segments.forEach(function(seg,i){
+    var tr=document.createElement('tr');
+    var tdT=document.createElement('td');tdT.className='tm';tdT.textContent=fmtClock(seg.start);
+    var tdX=document.createElement('td');tdX.textContent=seg.text;
+    var tdD=document.createElement('td');tdD.className='del';
+    var b=document.createElement('button');b.type='button';b.textContent='✕';
+    b.setAttribute('aria-label','احذف المقطع '+(i+1));
+    b.addEventListener('click',function(){segments.splice(i,1);renderSegments();updateCount();});
+    tdD.appendChild(b);
+    tr.appendChild(tdT);tr.appendChild(tdX);tr.appendChild(tdD);
+    segBody.appendChild(tr);
+  });
+  segTable.hidden=!segments.length;
+  segEmpty.hidden=!!segments.length;
+}
+function appendFinal(text,start,end){
+  text=text.replace(/\s+/g,' ').trim();
+  if(!text)return;
+  segments.push({text:text,start:start,end:end});
+  lastFinalEnd=end;
+  var cur=finalText.value;
+  finalText.value=cur+(cur&&!/[\s\n]$/.test(cur)?' ':'')+text;
+  finalText.scrollTop=finalText.scrollHeight;
+  renderSegments();updateCount();
+}
+function showInterim(text){
+  liveBox.innerHTML='';
+  if(text){
+    var b=document.createElement('b');b.textContent='بيسمعك دلوقتي: ';
+    liveBox.appendChild(b);
+    liveBox.appendChild(document.createTextNode(text));
+  }else{
+    liveBox.textContent=listening?'بيسمعك… اتكلم، والكلام هيظهر هنا قبل ما يثبت.':
+      'الكلام اللي لسه بيتسمع هيظهر هنا أول بأول قبل ما يثبت في النص…';
+  }
+}
+
+function makeRec(){
+  var r=new SR();
+  r.lang=langSel.value;
+  r.continuous=true;
+  r.interimResults=true;
+  r.maxAlternatives=1;
+  r.onresult=function(ev){
+    var interim='';
+    for(var i=ev.resultIndex;i<ev.results.length;i++){
+      var res=ev.results[i];
+      var txt=res[0]&&res[0].transcript?res[0].transcript:'';
+      if(res.isFinal){
+        var end=elapsed();
+        var start=interimStart!==null?interimStart:Math.max(lastFinalEnd,end-2);
+        appendFinal(txt,Math.min(start,end),end);
+        interimStart=null;
+      }else{
+        if(interimStart===null)interimStart=elapsed();
+        interim+=txt;
+      }
+    }
+    showInterim(interim.trim());
+  };
+  r.onerror=function(ev){
+    var code=ev.error||'';
+    if(code==='no-speech'||code==='aborted'){return;} /* onend هيتعامل */
+    wantListening=false;
+    var friendly={
+      'not-allowed':'المتصفح رفض إذن الميكروفون. اسمح بالميكروفون من أيقونة القفل جنب عنوان الصفحة، وبعدين اضغط «ابدأ الإملاء» تاني.',
+      'service-not-allowed':'خدمة التعرف على الكلام مش متاحة في المتصفح ده أو ممنوعة من إعداداته. جرّب جوجل كروم أو مايكروسوفت إيدج.',
+      'audio-capture':'مش لاقي ميكروفون شغال. وصّل ميكروفون أو اتأكد إنه مش مستخدم في تطبيق تاني، وحاول تاني.',
+      'network':'خدمة التعرف على الكلام محتاجة إنترنت في المتصفح ده والاتصال وقع. اتأكد من النت وحاول تاني — نصك اللي فات محفوظ.',
+      'language-not-supported':'اللغة المختارة مش مدعومة في متصفحك. جرّب «العربية — عام» أو متصفح تاني.'
+    }[code]||('حصلت مشكلة في الإملاء ('+code+'). حاول تاني، ولو اتكررت جرّب متصفح كروم.');
+    msg(friendly,false);
+    setStatus('وقف الإملاء بسبب مشكلة. نصك اللي فات محفوظ في الصفحة.',false);
+  };
+  r.onend=function(){
+    listening=false;
+    elapsedBase=elapsedBase+(sessionStart?(Date.now()-sessionStart)/1000:0);
+    sessionStart=0;
+    interimStart=null;
+    showInterim('');
+    if(wantListening){
+      /* المتصفح بيوقف لوحده بعد سكوت — نكمل من نفس النقطة */
+      setTimeout(function(){
+        if(!wantListening)return;
+        try{rec.lang=langSel.value;rec.start();listening=true;sessionStart=Date.now();setStatus('بيسمعك دلوقتي… اتكلم بالعربية، واضغط «أوقف الإملاء» لما تخلص.',true);}
+        catch(e){wantListening=false;syncToggle();}
+      },350);
+    }else{
+      syncToggle();
+      if(segments.length)setStatus('وقف الإملاء. راجع النص وعدّله، أو اضغط «ابدأ الإملاء» عشان تكمل من مكانك.',false);
+    }
+    tick();
+  };
+  return r;
+}
+function syncToggle(){
+  toggleBtn.textContent=wantListening?'⏹ أوقف الإملاء':'🎙 ابدأ الإملاء';
+  if(!wantListening&&timerInt){clearInterval(timerInt);timerInt=null;}
+}
+function startDictation(){
+  clearMsg();
+  if(!rec)rec=makeRec();
+  rec.lang=langSel.value;
+  wantListening=true;
+  try{rec.start();}
+  catch(e){/* كان شغال أصلًا */}
+  listening=true;sessionStart=Date.now();
+  setStatus('بيسمعك دلوقتي… اتكلم بالعربية، واضغط «أوقف الإملاء» لما تخلص.',true);
+  showInterim('');
+  if(!timerInt)timerInt=setInterval(tick,500);
+  syncToggle();
+}
+function stopDictation(){
+  wantListening=false;
+  if(rec){try{rec.stop();}catch(e){}}
+  setStatus('بيوقف…',false);
+  syncToggle();
+}
+toggleBtn.addEventListener('click',function(){
+  if(wantListening)stopDictation();else startDictation();
+});
+langSel.addEventListener('change',function(){
+  if(rec)rec.lang=langSel.value;
+  if(wantListening)msg('اتغيرت اللغة، وهتطبق من المقطع اللي جاي. لو المتصفح كمّل بالقديمة، أوقف الإملاء وابدأه تاني.',true);
+});
+
+if(!SR){
+  $('unsupported').hidden=false;
+  toggleBtn.disabled=true;
+  toggleBtn.textContent='الإملاء الصوتي مش مدعوم في المتصفح ده';
+  setStatus('المتصفح ده مش بيدعم التعرف على الكلام. جرّب جوجل كروم أو مايكروسوفت إيدج.',false);
+}
+
+/* أزرار الترقيم: إدخال عند المؤشر، ولو في آخر النص تلحق بآخر مقطع عشان الـSRT */
+$('punctRow').addEventListener('click',function(ev){
+  var btn=ev.target.closest?ev.target.closest('button[data-ins]'):null;
+  if(!btn)return;
+  var ins=btn.getAttribute('data-ins');
+  var start=finalText.selectionStart,end=finalText.selectionEnd;
+  if(start===null||start===undefined){start=end=finalText.value.length;}
+  var before=finalText.value.slice(0,start).replace(/[ \t]+$/,'');
+  var after=finalText.value.slice(end).replace(/^[ \t]+/,'');
+  var atEnd=!after.trim();
+  finalText.value=before+ins+after;
+  var pos=(before+ins).length;
+  finalText.focus();
+  try{finalText.setSelectionRange(pos,pos);}catch(e){}
+  if(atEnd&&segments.length&&ins.trim()){
+    var last=segments[segments.length-1];
+    if(last.text.slice(-ins.trim().length)!==ins.trim()){
+      last.text+=ins.trim();
+      renderSegments();
+    }
+  }
+  updateCount();
+});
+finalText.addEventListener('input',updateCount);
+
+function download(name,content,type){
+  var blob=new Blob([content],{type:type});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+}
+$('copyBtn').addEventListener('click',function(){
+  var t=finalText.value.trim();
+  if(!t){msg('مفيش نص لسه عشان يتنسخ — املِ أو اكتب الأول.',false);return;}
+  function done(){msg('اتنسخ النص. الصقه في أي مكان بـCtrl+V أو الضغط المطوّل.',true);}
+  function fallback(){
+    finalText.focus();finalText.select();
+    try{document.execCommand('copy');done();}
+    catch(e){msg('النسخ التلقائي منفعش — النص متحدد دلوقتي، انسخه بإيدك.',false);}
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(done,fallback);
+  }else fallback();
+});
+$('txtBtn').addEventListener('click',function(){
+  var t=finalText.value.trim();
+  if(!t){msg('مفيش نص لسه عشان ينزل — املِ أو اكتب الأول.',false);return;}
+  download('mategenaaraf-dictation.txt','\uFEFF'+t+'\n','text/plain;charset=utf-8');
+  msg('نزل ملف النص TXT.',true);
+});
+$('srtBtn').addEventListener('click',function(){
+  if(!segments.length){msg('مفيش مقاطع مثبتة بالتوقيت لسه — املِ جملة واستنى تثبت الأول. (النص المكتوب بإيدك ملوش توقيت.)',false);return;}
+  download('mategenaaraf-dictation.srt','\uFEFF'+buildSrt(segments),'text/plain;charset=utf-8');
+  msg('نزل ملف الترجمة SRT فيه '+segments.length+' مقطع بتوقيته.',true);
+});
+$('clearBtn').addEventListener('click',function(){
+  if(wantListening)stopDictation();
+  segments=[];lastFinalEnd=0;elapsedBase=0;interimStart=null;
+  finalText.value='';
+  renderSegments();updateCount();tick();showInterim('');
+  setStatus('اتمسح كل حاجة. جاهز تبدأ من الأول.',false);
+  clearMsg();
+});
+renderSegments();updateCount();
+})();
+</script>
+<script src="/site/nav.js" defer></script></body>
+</html>

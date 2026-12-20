@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="/site/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="/site/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/site/icons/apple-touch-icon.png">
+<title>صانع الجداول الأسبوعية والورديات — تنبيه تعارض وطباعة وCSV | ماتيجي نعرف</title>
+<link rel="canonical" href="https://mategenaaraf.github.io/site/timetable-maker.html">
+<meta name="description" content="اعمل جدول حصص أو ورديات أسبوعي مجانًا: أكتر من فصل أو مجموعة، أيام وحصص قابلة للتعديل، وتنبيه فوري لو نفس المدرس أو الموظف اتحجز في مكانين في نفس اليوم والحصة، مع حفظ تلقائي وطباعة وتنزيل CSV.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ماتيجي نعرف"><meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="صانع الجداول الأسبوعية والورديات — ماتيجي نعرف"><meta property="og:description" content="جداول فصول وورديات بدون تعارض: الأداة تنبّهك لو نفس الشخص في مكانين في نفس الحصة، وتطبع وتنزّل CSV."><meta property="og:url" content="https://mategenaaraf.github.io/site/timetable-maker.html"><meta property="og:image" content="https://mategenaaraf.github.io/site/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://mategenaaraf.github.io/site/og.png">
+<meta name="theme-color" content="#0d4a3a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site/free-tools.css">
+
+<style>
+.tt-days{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tt-days label{display:flex;align-items:center;gap:6px;border:1.5px solid var(--line,rgba(201,150,46,.55));background:var(--surface,rgba(255,253,244,.9));color:var(--ink,#0a3d2f);border-radius:999px;padding:7px 13px;font-weight:800;font-size:13.5px;cursor:pointer}
+html[data-theme="dark"] .tt-days label{background:#0b2f26;color:#eef6f1}
+.tt-days input{width:17px;height:17px;accent-color:#0d5c44}
+.tt-periods{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.tt-period{display:flex;align-items:center;gap:5px}
+.tt-period input{width:118px;padding:8px 10px!important;font-size:14px!important}
+.tt-period button,.tt-sched-head button{border:1.5px solid var(--line,rgba(201,150,46,.55));background:transparent;color:var(--ink,#0a3d2f);border-radius:9px;min-width:34px;height:36px;font:inherit;cursor:pointer;padding:0 8px}
+html[data-theme="dark"] .tt-period button,html[data-theme="dark"] .tt-sched-head button{color:#eef6f1}
+.tt-sched-head{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tt-sched-head input{flex:1 1 200px;font-weight:800}
+.tt-scroll{overflow:auto;margin-top:12px;border:1.5px solid var(--line,rgba(201,150,46,.5));border-radius:14px}
+.tt-scroll table{border-collapse:collapse;min-width:100%}
+.tt-scroll th,.tt-scroll td{border-bottom:1px solid var(--line,rgba(201,150,46,.35));border-inline-end:1px solid var(--line,rgba(201,150,46,.35));padding:5px;min-width:128px}
+.tt-scroll th{background:rgba(13,92,68,.14);color:var(--ink,#0a3d2f);font-size:14px;padding:9px 6px}
+.tt-scroll th.tt-pname,.tt-scroll td.tt-pname{min-width:104px;background:rgba(242,193,78,.13);font-weight:800;color:var(--ink,#0a3d2f);font-size:13.5px;text-align:center}
+.tt-cell{width:100%;padding:9px 8px;font:inherit;font-size:14px;border:1.5px solid transparent;border-radius:9px;background:transparent;color:var(--ink,#16302a);text-align:center}
+.tt-cell:hover{border-color:var(--line,rgba(201,150,46,.5))}
+.tt-cell:focus{outline:none;border-color:var(--gold,#c9962e);background:var(--surface,rgba(255,253,244,.95));box-shadow:0 0 0 3px rgba(242,193,78,.3)}
+html[data-theme="dark"] .tt-cell:focus{background:#0b2f26;color:#eef6f1}
+td.tt-conflict{background:rgba(220,38,38,.16)!important;box-shadow:inset 0 0 0 2px rgba(220,38,38,.75)}
+td.tt-conflict .tt-cell{color:#991b1b;font-weight:800}
+html[data-theme="dark"] td.tt-conflict .tt-cell{color:#fecaca}
+.tt-conflicts{margin-top:12px;border-radius:14px;padding:12px 14px;font-size:14px;display:none}
+.tt-conflicts.bad{display:block;background:rgba(220,38,38,.1);border:1.5px solid rgba(220,38,38,.5);color:var(--ink,#991b1b)}
+.tt-conflicts.good{display:block;background:rgba(13,92,68,.12);border:1.5px solid rgba(13,92,68,.45);color:var(--ink,#134e3a)}
+.tt-conflicts ul{margin:6px 0 0;padding-inline-start:20px}
+.tt-print-title{display:none}
+@media print{
+  body{background:#fff!important}
+  .ft-back,.ft-hero,.tt-noprint,.ft-cross-card{display:none!important}
+  .ft-main{max-width:none;margin:0;padding:0}
+  .ft-card{box-shadow:none;border:0;backdrop-filter:none;padding:6px;margin-bottom:10px;background:#fff!important;page-break-inside:avoid}
+  .tt-print-title{display:block;text-align:center;font-size:20px;font-weight:800;color:#000;margin:4px 0 10px}
+  .tt-scroll{overflow:visible;border:1.5px solid #333;border-radius:0}
+  .tt-scroll th,.tt-scroll td{border:1px solid #666;min-width:0}
+  .tt-scroll th{background:#e8f0ec!important;color:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .tt-scroll td.tt-pname{background:#f5ecd2!important;color:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  td.tt-conflict{background:#fbd5d5!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .tt-cell{color:#000}
+  .tt-sched-head input{border:0!important;font-size:17px;color:#000;background:transparent!important}
+  .tt-sched-head button{display:none}
+}
+</style>
+</head>
+<body class="ft" data-mgn-free-tools="v101">
+<div class="ft-back"><a href="/site/cards/tools.html">→ الرجوع للأدوات المجانية</a></div>
+<header class="ft-hero"><div class="ft-hero-in">
+<span class="ft-chip">أداة مجانية · بدون تسجيل · بدون علامة مائية</span>
+<h1>صانع الجداول والورديات</h1>
+<p>اعمل جدول حصص لكل فصل أو ورديات لكل مجموعة، والأداة تنبّهك فورًا لو نفس المدرس أو الموظف اتحجز في مكانين في نفس اليوم والحصة.</p>
+</div></header>
+<main class="ft-main">
+<div class="tt-print-title" id="printTitle"></div>
+
+<div class="ft-card tt-noprint">
+<div class="ft-priv"><b>جدولك محفوظ على جهازك بس.</b> كل تعديل بيتحفظ تلقائيًا في متصفحك (localStorage) ويرجع زي ما هو لما تفتح الصفحة تاني، ومفيش حاجة بتتبعت لأي خادم.</div>
+<label class="ft-lab" for="ttTitle">عنوان الجدول (بيظهر في الطباعة)</label>
+<input type="text" id="ttTitle" placeholder="مثال: جدول حصص الفصل الدراسي الأول">
+<label class="ft-lab">أيام الأسبوع اللي هتظهر</label>
+<div class="tt-days" id="dayToggles"></div>
+<label class="ft-lab">الحصص / فترات الوردية (الاسم أو الوقت — عدّله براحتك)</label>
+<div class="tt-periods" id="periodEditor"></div>
+<div class="ft-warn"><b>عشان تنبيه التعارض يشتغل صح:</b> اكتب الخلية بصيغة «المادة — اسم الشخص» زي <b>رياضيات — أ. أحمد</b>، والأداة تعتبر اللي بعد الشرطة هو الاسم. لو الخلية اسم بس (زي ورديات: <b>أحمد</b>) تعتبرها كلها الاسم. ولو في شخصين في نفس الخلية افصل بينهم بـ + زي «معمل — أحمد + سارة». التعارض يعني نفس الاسم في جدولين مختلفين في نفس اليوم ونفس الحصة — الخلايا المتعارضة بتتلوّن أحمر وتتشرح تحت.</div>
+<div class="tt-conflicts" id="conflictBox" aria-live="polite"></div>
+</div>
+
+<div id="schedules"></div>
+
+<div class="ft-card tt-noprint">
+<div class="ft-seg">
+<button type="button" class="ft-btn" id="addSchedBtn">＋ أضف جدولًا (فصل / مجموعة)</button>
+<button type="button" class="ft-btn" id="sampleBtn">مثال جاهز فيه تعارض</button>
+<button type="button" class="ft-btn" id="clearCellsBtn">فضّي كل الخلايا</button>
+<button type="button" class="ft-btn" id="resetBtn">ابدأ من الصفر</button>
+</div>
+<button class="ft-go" id="printBtn">اطبع الجداول (أو احفظها PDF)</button>
+<div class="ft-seg">
+<button type="button" class="ft-btn" id="csvBtn">نزّل CSV (يفتح في Excel)</button>
+</div>
+<div class="ft-msg" id="msg" role="status"></div>
+</div>
+
+<div class="ft-card tt-noprint">
+<h2>حدود الأداة — بصراحة</h2>
+<div class="ft-hint" style="font-size:14px">
+• الأداة <b>تنبّه للتعارض بس، مش بتوزّع الجدول تلقائيًا</b> — التوزيع والحل عليك، وهي تحرسك من حجز نفس الشخص مرتين في نفس الحصة.<br>
+• مطابقة الأسماء بعد توحيد المسافات والتشكيل وهمزات الألف، لكن «أحمد» و«أ. أحمد» و«أحمد محمد» أسماء مختلفة عندها — وحّد كتابة الاسم في كل الجداول.<br>
+• كل الجداول بتشارك نفس الأيام والحصص (ده شرط اكتشاف التعارض أصلًا)؛ لو فصل حصصه بأوقات مختلفة تمامًا اعمله في مرة تانية بعد ما تنزّل CSV.<br>
+• الحفظ في متصفح الجهاز ده بس: لو مسحت بيانات المتصفح أو غيّرت الجهاز، الجدول مش هيتنقل — نزّل CSV أو اطبع PDF كنسخة احتياطية.<br>
+• الطباعة بتطبع كل الجداول ورا بعض؛ من نافذة الطباعة تقدر تختار «حفظ كـ PDF» واتجاه أفقي لو الأيام كتير.
+</div>
+</div>
+
+<div class="ft-card ft-cross-card">
+<h3>أدوات تانية هتنفعك</h3>
+<div class="ft-cross">
+<a href="/site/csv-cleaner.html"><b>منظّف ملفات CSV وTSV</b><small>احذف التكرار ووحّد أرقام الموبايل المصرية</small></a>
+<a href="/site/finance-calculator.html"><b>حاسبة التمويل والقروض</b><small>قسط شهري وجدول سداد ومقارنة بين عرضين</small></a>
+<a href="/site/doc-scanner.html"><b>ماسح المستندات</b><small>صوّر الورقة وحوّلها PDF بدون علامة مائية</small></a>
+</div>
+</div>
+<div class="ft-card tt-noprint"><div class="ft-foot">مجانًا · من أدوات ماتيجي نعرف — بياناتك محفوظة على جهازك فقط، ولا تغادره أبدًا</div></div>
+</main>
+
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+var DAYS=['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'];
+var KEY='mgn-timetable-v1';
+var msgEl=$('msg');
+function msg(t,ok){msgEl.textContent=t;msgEl.className='ft-msg '+(ok?'ok':'err');}
+
+function defaultState(){
+  return {
+    title:'',
+    days:[true,true,true,true,true,false,false],
+    periods:['الحصة 1','الحصة 2','الحصة 3','الحصة 4','الحصة 5','الحصة 6'],
+    schedules:[
+      {name:'فصل ١/أ',cells:{}},
+      {name:'فصل ١/ب',cells:{}}
+    ]
+  };
+}
+var state=defaultState();
+try{
+  var saved=JSON.parse(localStorage.getItem(KEY)||'null');
+  if(saved&&saved.schedules&&saved.periods&&saved.days)state=saved;
+}catch(e){}
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
+  $('printTitle').textContent=state.title||'الجدول الأسبوعي';
+}
+function cellKey(p,d){return p+'|'+d;}
+function activeDays(){
+  var out=[];DAYS.forEach(function(name,i){if(state.days[i])out.push(i);});return out;
+}
+
+/* ---------- استخراج أسماء الأشخاص من الخلية ----------
+   «مادة — اسم» أو «مادة - اسم» أو «مادة / اسم»: الاسم بعد آخر فاصل.
+   بدون فاصل: الخلية كلها اسم. + أو ، تفصل أكثر من شخص. */
+function personsIn(text){
+  var t=(text||'').trim();
+  if(!t)return [];
+  var parts=t.split(/\s[—–\-/]\s/);
+  var who=parts.length>1?parts[parts.length-1]:t;
+  return who.split(/\s*[+،]\s*/).map(function(s){return s.trim();}).filter(Boolean);
+}
+function normName(s){
+  return s.replace(/[\u064B-\u065F\u0670\u0640]/g,'')
+          .replace(/[إأآ]/g,'ا').replace(/ى/g,'ي')
+          .replace(/\s+/g,' ').trim().toLowerCase();
+}
+/* التعارض: نفس الشخص في جدولين مختلفين، نفس اليوم ونفس الحصة */
+function findConflicts(){
+  var map={},conflicts=[];
+  state.schedules.forEach(function(sch,si){
+    state.periods.forEach(function(_,p){
+      activeDays().forEach(function(d){
+        personsIn(sch.cells[cellKey(p,d)]).forEach(function(person){
+          var k=p+'|'+d+'|'+normName(person);
+          if(!map[k])map[k]={person:person,p:p,d:d,places:[]};
+          if(map[k].places.indexOf(si)<0)map[k].places.push(si);
+        });
+      });
+    });
+  });
+  Object.keys(map).forEach(function(k){
+    if(map[k].places.length>1)conflicts.push(map[k]);
+  });
+  conflicts.sort(function(a,b){return a.d-b.d||a.p-b.p;});
+  return conflicts;
+}
+function conflictCellSet(conflicts){
+  var set={};
+  conflicts.forEach(function(c){
+    c.places.forEach(function(si){set[si+'|'+c.p+'|'+c.d]=1;});
+  });
+  return set;
+}
+function refreshConflicts(){
+  var conflicts=findConflicts(),set=conflictCellSet(conflicts);
+  document.querySelectorAll('td[data-cell]').forEach(function(td){
+    td.classList.toggle('tt-conflict',!!set[td.getAttribute('data-cell')]);
+  });
+  var box=$('conflictBox');box.innerHTML='';
+  var anyText=state.schedules.some(function(s){return Object.keys(s.cells).some(function(k){return (s.cells[k]||'').trim();});});
+  if(conflicts.length){
+    box.className='tt-conflicts bad';
+    var head=document.createElement('b');
+    head.textContent='تنبيه: '+conflicts.length+' تعارض — نفس الشخص محجوز في أكتر من جدول في نفس الحصة:';
+    box.appendChild(head);
+    var ul=document.createElement('ul');
+    conflicts.forEach(function(c){
+      var li=document.createElement('li');
+      li.textContent=c.person+' — يوم '+DAYS[c.d]+'، '+state.periods[c.p]+'، في: '+
+        c.places.map(function(si){return state.schedules[si].name||('جدول '+(si+1));}).join(' و');
+      ul.appendChild(li);
+    });
+    box.appendChild(ul);
+  }else if(anyText){
+    box.className='tt-conflicts good';
+    box.textContent='مفيش تعارضات: مفيش شخص محجوز في جدولين في نفس اليوم والحصة.';
+  }else{
+    box.className='tt-conflicts';
+  }
+  return conflicts;
+}
+
+/* ---------- البناء ---------- */
+function buildControls(){
+  $('ttTitle').value=state.title||'';
+  var dt=$('dayToggles');dt.innerHTML='';
+  DAYS.forEach(function(name,i){
+    var lab=document.createElement('label');
+    var cb=document.createElement('input');cb.type='checkbox';cb.checked=!!state.days[i];
+    cb.addEventListener('change',function(){
+      if(!cb.checked&&activeDays().length<=1){cb.checked=true;msg('لازم يفضل يوم واحد على الأقل ظاهر.',false);return;}
+      state.days[i]=cb.checked;save();buildSchedules();
+    });
+    lab.appendChild(cb);lab.appendChild(document.createTextNode(name));
+    dt.appendChild(lab);
+  });
+  var pe=$('periodEditor');pe.innerHTML='';
+  state.periods.forEach(function(name,p){
+    var wrap=document.createElement('span');wrap.className='tt-period';
+    var inp=document.createElement('input');inp.type='text';inp.value=name;
+    inp.setAttribute('aria-label','اسم الحصة '+(p+1));
+    inp.addEventListener('input',function(){
+      state.periods[p]=inp.value;save();
+      document.querySelectorAll('[data-pname="'+p+'"]').forEach(function(el){el.textContent=inp.value;});
+      refreshConflicts();
+    });
+    var del=document.createElement('button');del.type='button';del.textContent='✕';
+    del.title='احذف الحصة دي من كل الجداول';
+    del.setAttribute('aria-label','حذف '+name);
+    del.addEventListener('click',function(){
+      if(state.periods.length<=1){msg('لازم تفضل حصة واحدة على الأقل.',false);return;}
+      state.periods.splice(p,1);
+      state.schedules.forEach(function(sch){
+        var nc={};
+        Object.keys(sch.cells).forEach(function(k){
+          var parts=k.split('|'),pp=+parts[0];
+          if(pp<p)nc[k]=sch.cells[k];
+          else if(pp>p)nc[(pp-1)+'|'+parts[1]]=sch.cells[k];
+        });
+        sch.cells=nc;
+      });
+      save();buildControls();buildSchedules();
+      msg('اتحذفت الحصة من كل الجداول.',true);
+    });
+    wrap.appendChild(inp);wrap.appendChild(del);pe.appendChild(wrap);
+  });
+  var add=document.createElement('button');add.type='button';add.className='ft-btn';
+  add.textContent='＋ أضف حصة / فترة';
+  add.addEventListener('click',function(){
+    state.periods.push('الحصة '+(state.periods.length+1));
+    save();buildControls();buildSchedules();
+  });
+  pe.appendChild(add);
+}
+
+function buildSchedules(){
+  var host=$('schedules');host.innerHTML='';
+  var days=activeDays();
+  state.schedules.forEach(function(sch,si){
+    var card=document.createElement('div');card.className='ft-card';
+    var head=document.createElement('div');head.className='tt-sched-head';
+    var nameIn=document.createElement('input');nameIn.type='text';nameIn.value=sch.name;
+    nameIn.placeholder='اسم الفصل / المجموعة / الوردية';
+    nameIn.setAttribute('aria-label','اسم الجدول '+(si+1));
+    nameIn.addEventListener('input',function(){sch.name=nameIn.value;save();refreshConflicts();});
+    head.appendChild(nameIn);
+    var dup=document.createElement('button');dup.type='button';dup.textContent='انسخ الجدول';
+    dup.addEventListener('click',function(){
+      state.schedules.splice(si+1,0,{name:(sch.name||'جدول')+' (نسخة)',cells:JSON.parse(JSON.stringify(sch.cells))});
+      save();buildSchedules();msg('اتنسخ الجدول — عدّل النسخة براحتك، وخلي بالك إن النسخ المطابق هيعمل تعارضات لحد ما تعدّله.',true);
+    });
+    head.appendChild(dup);
+    var del=document.createElement('button');del.type='button';del.textContent='احذف الجدول';
+    del.addEventListener('click',function(){
+      if(state.schedules.length<=1){msg('لازم يفضل جدول واحد على الأقل.',false);return;}
+      state.schedules.splice(si,1);save();buildSchedules();msg('اتحذف الجدول.',true);
+    });
+    head.appendChild(del);
+    card.appendChild(head);
+
+    var scroll=document.createElement('div');scroll.className='tt-scroll';
+    var table=document.createElement('table');
+    var thead=document.createElement('tr');
+    var corner=document.createElement('th');corner.className='tt-pname';corner.textContent='الحصة \\ اليوم';
+    thead.appendChild(corner);
+    days.forEach(function(d){
+      var th=document.createElement('th');th.textContent=DAYS[d];thead.appendChild(th);
+    });
+    table.appendChild(thead);
+    state.periods.forEach(function(pname,p){
+      var tr=document.createElement('tr');
+      var pn=document.createElement('td');pn.className='tt-pname';
+      pn.setAttribute('data-pname',p);pn.textContent=pname;tr.appendChild(pn);
+      days.forEach(function(d){
+        var td=document.createElement('td');
+        td.setAttribute('data-cell',si+'|'+p+'|'+d);
+        var inp=document.createElement('input');inp.type='text';inp.className='tt-cell';
+        inp.value=sch.cells[cellKey(p,d)]||'';
+        inp.placeholder='مادة — الاسم';
+        inp.setAttribute('aria-label',(sch.name||'جدول')+'، '+DAYS[d]+'، '+pname);
+        inp.addEventListener('input',function(){
+          if(inp.value)sch.cells[cellKey(p,d)]=inp.value;
+          else delete sch.cells[cellKey(p,d)];
+          save();refreshConflicts();
+        });
+        td.appendChild(inp);tr.appendChild(td);
+      });
+      table.appendChild(tr);
+    });
+    scroll.appendChild(table);card.appendChild(scroll);
+    host.appendChild(card);
+  });
+  refreshConflicts();
+}
+
+/* ---------- أزرار ---------- */
+$('ttTitle').addEventListener('input',function(){state.title=this.value;save();});
+$('addSchedBtn').addEventListener('click',function(){
+  state.schedules.push({name:'جدول '+(state.schedules.length+1),cells:{}});
+  save();buildSchedules();
+  msg('اتضاف جدول جديد تحت — سمّيه واملأ خلاياه.',true);
+});
+$('clearCellsBtn').addEventListener('click',function(){
+  state.schedules.forEach(function(s){s.cells={};});
+  save();buildSchedules();msg('اتفضّت كل الخلايا، والجداول والأيام والحصص زي ما هي.',true);
+});
+$('resetBtn').addEventListener('click',function(){
+  state=defaultState();save();buildControls();buildSchedules();
+  msg('بدأنا من الصفر: جدولان، خمسة أيام، ست حصص.',true);
+});
+$('sampleBtn').addEventListener('click',function(){
+  state=defaultState();
+  state.title='جدول حصص — مثال';
+  state.schedules[0].cells={'0|0':'رياضيات — أ. أحمد','1|0':'عربي — أ. سارة','0|1':'إنجليزي — أ. منى','2|2':'علوم — أ. أحمد'};
+  state.schedules[1].cells={'0|0':'رياضيات — أ. أحمد','1|0':'دين — أ. خالد','0|1':'عربي — أ. سارة'};
+  save();buildControls();buildSchedules();
+  msg('المثال فيه تعارض مقصود: أ. أحمد في الفصلين يوم السبت الحصة الأولى — شوف التلوين الأحمر والتنبيه فوق، وغيّر اسمًا وهيختفي.',true);
+});
+$('printBtn').addEventListener('click',function(){window.print();});
+function csvEscape(v){v=String(v==null?'':v);return /[",\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
+$('csvBtn').addEventListener('click',function(){
+  var days=activeDays(),lines=[];
+  state.schedules.forEach(function(sch){
+    lines.push(csvEscape(sch.name||'جدول'));
+    lines.push(['الحصة'].concat(days.map(function(d){return DAYS[d];})).map(csvEscape).join(','));
+    state.periods.forEach(function(pname,p){
+      lines.push([pname].concat(days.map(function(d){return sch.cells[cellKey(p,d)]||'';})).map(csvEscape).join(','));
+    });
+    lines.push('');
+  });
+  var blob=new Blob(['\uFEFF'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='timetable.csv';
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+  msg('نزل ملف timetable.csv فيه كل الجداول، وبيفتح في Excel بالعربي صح.',true);
+});
+
+save();buildControls();buildSchedules();
+window.__mgnTimetable={personsIn:personsIn,normName:normName,findConflicts:function(s){var keep=state;if(s)state=s;var r=findConflicts();state=keep;return r;}};
+})();
+</script>
+<script src="/site/nav.js" defer></script></body>
+</html>
