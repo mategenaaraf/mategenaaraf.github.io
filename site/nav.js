@@ -378,8 +378,11 @@
   try{
     if(window.__mgnGA) return;
     if(document.querySelector('script[src="/site/ga.js"]')) return;
-    /* خصوصية: أدوات الملفات المحلية (ماسح المستندات · درع الخصوصية · توقيع PDF) بلا أي تتبّع */
-    if(!/^\/site\/(doc-scanner|privacy-shield|pdf-sign|arabic-dictation|arabic-text-cleaner|certificate-maker|video-trimmer|image-enhancer|barcode-labels|csv-cleaner|timetable-maker|finance-calculator)\.html$/.test(location.pathname)){
+    /* خصوصية: مسارات ممنوع عليها أي تتبّع —
+       (١) أدوات الملفات المحلية (٢) صفحات الصحة: الأدوية والحمل.
+       قاعدة دائمة: أي تعديل في هذا الملف أو في theme.js لازم يمرّ بفحص انحدار
+       لكل المسارات دي قبل النشر (صفر googletagmanager/google-analytics/cloudflareinsights). */
+    if(!/^\/site\/(meds|pregnancy|doc-scanner|privacy-shield|pdf-sign|arabic-dictation|arabic-text-cleaner|certificate-maker|video-trimmer|image-enhancer|barcode-labels|csv-cleaner|timetable-maker|finance-calculator)\.html$/.test(location.pathname)){
       window.__mgnGA = 1;
       var s=document.createElement('script');
       s.async=true; s.src='/site/ga.js';

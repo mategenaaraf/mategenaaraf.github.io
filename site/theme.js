@@ -21,7 +21,7 @@
 (function(){try{var t=localStorage.getItem('mgn-theme-v7');document.documentElement.setAttribute('data-mgn-theme',(t==='ivory'||t==='bronze')?t:'emerald')}catch(e){document.documentElement.setAttribute('data-mgn-theme','emerald')}
 if(!document.querySelector('link[href*="v7.css"]')){var l=document.createElement('link');l.rel='stylesheet';l.href='/site/v7.css?v=8';(document.head||document.documentElement).appendChild(l)}})();
 /* Cloudflare Web Analytics — عدّاد زيارات الموقع (توكن قياس عام) */
-(function(){try{if(/^\/site\/(doc-scanner|privacy-shield|pdf-sign)\.html$/.test(location.pathname))return;if(document.querySelector('script[src*="cloudflareinsights.com/beacon"]'))return;var s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "6bbdffa6444a4c1c90c95396f30be16f"}');(document.head||document.documentElement).appendChild(s);}catch(e){}})();
+(function(){try{if(/^\/site\/(meds|pregnancy|doc-scanner|privacy-shield|pdf-sign|arabic-dictation|arabic-text-cleaner|certificate-maker|video-trimmer|image-enhancer|barcode-labels|csv-cleaner|timetable-maker|finance-calculator)\.html$/.test(location.pathname))return;if(document.querySelector('script[src*="cloudflareinsights.com/beacon"]'))return;var s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "6bbdffa6444a4c1c90c95396f30be16f"}');(document.head||document.documentElement).appendChild(s);}catch(e){}})();
 /* ماتيجي نعرف — تبديل الوضع المظلم/النهاري.
    بيتحفظ في المتصفح، وأول زيارة بتمشي على إعداد الجهاز.
    الزر بيتحط في الشريط العلوي (صفحات الكروت) أو جنب زر المشاركة (الرئيسية)،
