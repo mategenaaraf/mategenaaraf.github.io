@@ -123,6 +123,9 @@
 ["/site/my.html","home","مفضلتي وكمّل من حيث وقفت","صفحاتك المفضلة وآخر ما فتحته وتكملة مذاكرتك وتحدي ٧ أيام — على جهازك فقط"],
 ["/site/mawqif.html","episodes","مواقف من حياتنا","حلقات مجمعة حسب الموقف اليومي بالعامية، كل حلقة بمصدرها من دار الإفتاء"],
 ["/site/worksheets.html","tools","أوراق عمل ووضع المعلم","ورقة عمل للطباعة ومفتاح إجابة للمعلم وQR يفتح نفس الأسئلة كلعبة فصل"],
+["/site/doc-scanner.html","tools","ماسح المستندات — صوّر وحوّل إلى PDF","صوّر الورقة بكاميرا موبايلك وقصّ وحسّن كل صفحة واجمعها في PDF واحد بدون علامة مائية، وملفاتك لا تغادر جهازك."],
+["/site/privacy-shield.html","tools","درع الخصوصية — اطمس واحذف بيانات الصورة","غطِّ رقم البطاقة والوجه بمربعات طمس أو تسويد واحذف بيانات EXIF والموقع قبل ما تبعت صورتك، وهي لا تغادر جهازك."],
+["/site/pdf-sign.html","tools","توقيع وختم وتعبئة PDF","ارسم توقيعك وحط الختم والاسم والتاريخ على ملف PDF بالسحب ونزّله، وملفك لا يغادر جهازك. توقيع بصري وليس رقميًا قانونيًا."],
 ["/site/search.html","episodes","ابحث بموقفك","اكتب موقفك بالعامية وهنقرّبك لأقرب حلقة بمصدرها"],
 ["/site/privacy.html","home","سياسة الخصوصية","سياسة الخصوصية لخدمة التنبيهات التشغيلية الخاصة بمشروع Project Investigation For All."],
 ];
@@ -419,7 +422,7 @@
     if (/cards\/quran|quran\.html|adhkar|prayer|worship|khatma|hifz|juz|tafsir|hajj|siyam|zakat-ahkam|imsakiya|sila/.test(p)) return "quran";
     if (/cards\/study|azhari-saghir|mozakra|knowledge-ladder|tuhfa|worksheets|flashcards|passport/.test(p)) return "study";
     if (/cards\/games|crossword|true-false|complete-text|family-challenge|order-events|who-am-i|four-houses|horuf|games\.html/.test(p)) return "games";
-    if (/cards\/tools|pdf-tools|remove-bg|id-photo|image-tools|ocr\.html|qr\.html|salary|invoice|debt|gold|hijri|mirath|spell|cv|utilities|offers|total-percent|meds|pregnancy|english-work|interview|skills|study-planner|zakat\.html/.test(p)) return "tools";
+    if (/cards\/tools|pdf-tools|doc-scanner|privacy-shield|pdf-sign|remove-bg|id-photo|image-tools|ocr\.html|qr\.html|salary|invoice|debt|gold|hijri|mirath|spell|cv|utilities|offers|total-percent|meds|pregnancy|english-work|interview|skills|study-planner|zakat\.html/.test(p)) return "tools";
     if (/cards\/episodes|episodes\.html|search\.html/.test(p)) return "episodes";
     if (/cards\/audio-books|listen\.html|audio-lessons/.test(p)) return "audiobooks";
     if (/cards\/books|asbab|daa\.html|feroo|kalimat|minhaj|nawawi|raheeq|riyad|tafsir|tawahhum|wabil|walad/.test(p)) return "books";

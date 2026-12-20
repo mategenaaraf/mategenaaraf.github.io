@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="/site/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="/site/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/site/icons/apple-touch-icon.png">
+<title>ماسح المستندات المجاني — صوّر وحوّل إلى PDF بدون علامة مائية | ماتيجي نعرف</title>
+<link rel="canonical" href="https://mategenaaraf.github.io/site/doc-scanner.html">
+<meta name="description" content="امسح مستنداتك بكاميرا الموبايل أو ارفع صورها: قصّ ودوّر وحسّن كل صفحة واجمعها في PDF واحد مجانًا وبدون علامة مائية — وملفاتك لا تغادر جهازك أبدًا.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ماتيجي نعرف"><meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="ماسح المستندات المجاني — ماتيجي نعرف"><meta property="og:description" content="صوّر المستند، قصّه وحسّنه، ونزّله PDF متعدد الصفحات بدون علامة مائية — وملفاتك لا تغادر جهازك."><meta property="og:url" content="https://mategenaaraf.github.io/site/doc-scanner.html"><meta property="og:image" content="https://mategenaaraf.github.io/site/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://mategenaaraf.github.io/site/og.png">
+<meta name="theme-color" content="#0d4a3a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site/free-tools.css">
+<script src="/site/ga.js" defer></script></head>
+<body class="ft" data-mgn-free-tools="v101">
+<div class="ft-back"><a href="/site/cards/tools.html">→ الرجوع للأدوات المجانية</a></div>
+<header class="ft-hero"><div class="ft-hero-in">
+<span class="ft-chip">أداة مجانية · بدون تسجيل · بدون علامة مائية</span>
+<h1>ماسح المستندات</h1>
+<p>صوّر الورقة بكاميرا موبايلك أو ارفع صورها، قصّ كل صفحة ودوّرها وحسّنها، وبعدين اجمعها كلها في ملف PDF واحد نظيف.</p>
+</div></header>
+<main class="ft-main">
+<div class="ft-card">
+<div class="ft-priv"><b>ملفاتك لا تغادر جهازك.</b> التصوير والقص والتحسين وتجميع الـPDF كلها بتتم داخل متصفحك نفسه، ومفيش أي صورة بتترفع على أي خادم. تقدر تتأكد بنفسك: افتح الصفحة، اقطع الإنترنت، وكمّل شغلك عادي.</div>
+<div class="ft-rowbtns">
+<label class="ft-pick">صوّر بالكاميرا<input type="file" id="camIn" accept="image/*" capture="environment"><small>هيفتح كاميرا الموبايل على طول، وكل صورة تبقى صفحة</small></label>
+<label class="ft-pick">ارفع صور من جهازك<input type="file" id="fileIn" accept="image/*" multiple><small>تقدر تختار أكتر من صورة مرة واحدة</small></label>
+</div>
+<div class="ft-hint" id="countHint" style="margin-top:10px">لسه مفيش صفحات. صوّر أو ارفع أول صفحة.</div>
+<div class="ft-pages" id="pages"></div>
+<button class="ft-go" id="exportBtn" disabled>اجمع الصفحات ونزّل PDF</button>
+<div class="ft-msg" id="msg" role="status"></div>
+</div>
+
+<div class="ft-card">
+<h2>حدود الأداة — بصراحة</h2>
+<div class="ft-hint" style="font-size:14px">
+• القص هنا يدوي بمنزلقات من الأربع جهات، ومفيش اكتشاف تلقائي لحواف الورقة ولا تصحيح منظور — صوّر الورقة مستقيمة على قد ما تقدر وهتطلع نتيجتك أحسن.<br>
+• التحسين بيظبط الإضاءة والتباين، لكنه مش هيصلّح صورة مهزوزة أو ضبابية.<br>
+• الأداة مش بتقرأ النص (OCR) — لو عايز تستخرج النص العربي من صورة جرّب أداة استخراج النص عندنا.<br>
+• الصفحات الكبيرة جدًا بتتوقف على ذاكرة جهازك لأن الشغل كله بيحصل عنده؛ لو المتصفح علّق قلّل عدد الصفحات أو حجمها.
+</div>
+</div>
+
+<div class="ft-card">
+<h3>أدوات تانية هتنفعك مع المستندات</h3>
+<div class="ft-cross">
+<a href="/site/privacy-shield.html"><b>درع الخصوصية</b><small>اطمس رقم البطاقة أو الوجه واحذف بيانات الصورة قبل ما تبعتها</small></a>
+<a href="/site/pdf-sign.html"><b>توقيع وختم PDF</b><small>وقّع وحط الختم والاسم والتاريخ على ملفك ونزّله</small></a>
+<a href="/site/pdf-tools.html"><b>صندوق أدوات PDF</b><small>دمج وتقسيم وترقيم وعلامة مائية وصور إلى PDF</small></a>
+</div>
+</div>
+<div class="ft-card"><div class="ft-foot">مجانًا · من أدوات ماتيجي نعرف — ملفاتك محفوظة على جهازك فقط، ولا تغادره أبدًا</div></div>
+</main>
+
+<script src="/site/vendor/pdf-lib/pdf-lib.min.js"></script>
+<script>
+(function(){
+'use strict';
+var pages=[]; // {bmp,w,h,name,rot,mode,crop:{t,b,l,r}}
+var pagesEl=document.getElementById('pages'),msgEl=document.getElementById('msg'),
+    exportBtn=document.getElementById('exportBtn'),countHint=document.getElementById('countHint');
+function msg(t,ok){msgEl.textContent=t;msgEl.className='ft-msg '+(ok?'ok':'err');}
+function clearMsg(){msgEl.className='ft-msg';msgEl.textContent='';}
+function loadImage(file){
+  if(window.createImageBitmap){
+    return createImageBitmap(file,{imageOrientation:'from-image'}).catch(function(){return createImageBitmap(file);});
+  }
+  return new Promise(function(res,rej){
+    var url=URL.createObjectURL(file),img=new Image();
+    img.onload=function(){URL.revokeObjectURL(url);res(img);};
+    img.onerror=function(){URL.revokeObjectURL(url);rej(new Error('bad image'));};
+    img.src=url;
+  });
+}
+function addFiles(files){
+  var list=[].slice.call(files||[]).filter(function(f){return /^image\//.test(f.type)||/\.(jpe?g|png|webp|heic|heif)$/i.test(f.name);});
+  if(!list.length){msg('اختار صور بس (JPG أو PNG أو WebP).',false);return;}
+  clearMsg();
+  var chain=Promise.resolve(),added=0,failed=0;
+  list.forEach(function(f){
+    chain=chain.then(function(){return loadImage(f).then(function(bmp){
+      pages.push({bmp:bmp,w:bmp.width||bmp.naturalWidth,h:bmp.height||bmp.naturalHeight,
+        name:f.name,rot:0,mode:'doc',crop:{t:0,b:0,l:0,r:0}});
+      added++;
+    }).catch(function(){failed++;});});
+  });
+  chain.then(function(){
+    render();
+    if(added)msg('اتضافت '+added+' صفحة. ظبّط كل صفحة من تحت صورتها، وبعدين نزّل الـPDF.',true);
+    if(failed)msg('في '+failed+' صورة متقرتش (ممكن تكون HEIC من آيفون والمتصفح مش بيدعمها) — حوّلها JPG الأول.',false);
+  });
+}
+document.getElementById('camIn').addEventListener('change',function(){addFiles(this.files);this.value='';});
+document.getElementById('fileIn').addEventListener('change',function(){addFiles(this.files);this.value='';});
+
+/* رسم صفحة واحدة بعد القص والتدوير والتحسين، بحد أقصى لأطول ضلع */
+function renderPage(p,maxDim){
+  var sx=p.w*p.crop.l/100, sy=p.h*p.crop.t/100;
+  var sw=Math.max(10,p.w*(100-p.crop.l-p.crop.r)/100), sh=Math.max(10,p.h*(100-p.crop.t-p.crop.b)/100);
+  var scale=Math.min(1,maxDim/Math.max(sw,sh));
+  var cw=Math.round(sw*scale), ch=Math.round(sh*scale);
+  var rot=((p.rot%360)+360)%360, swap=(rot===90||rot===270);
+  var c=document.createElement('canvas'); c.width=swap?ch:cw; c.height=swap?cw:ch;
+  var ctx=c.getContext('2d');
+  ctx.fillStyle='#fff'; ctx.fillRect(0,0,c.width,c.height);
+  ctx.save();
+  ctx.translate(c.width/2,c.height/2); ctx.rotate(rot*Math.PI/180);
+  if(p.mode==='color')ctx.filter='brightness(1.06) contrast(1.14) saturate(1.18)';
+  else if(p.mode==='doc')ctx.filter='grayscale(1) contrast(1.25) brightness(1.08)';
+  ctx.drawImage(p.bmp,sx,sy,sw,sh,-cw/2,-ch/2,cw,ch);
+  ctx.restore();
+  if(p.mode==='doc'){
+    /* تبييض خلفية الورقة: دفع الفاتح للأبيض وتغميق الحبر، من غير ما نمسح الخطوط الرفيعة */
+    try{
+      var d=ctx.getImageData(0,0,c.width,c.height),a=d.data;
+      for(var i=0;i<a.length;i+=4){
+        var v=a[i]*0.299+a[i+1]*0.587+a[i+2]*0.114;
+        v=v<110? v*0.72 : Math.min(255,(v-110)*1.9+110);
+        a[i]=a[i+1]=a[i+2]=v;
+      }
+      ctx.putImageData(d,0,0);
+    }catch(e){}
+  }
+  return c;
+}
+function refreshPreview(i){
+  var holder=pagesEl.children[i]; if(!holder)return;
+  var old=holder.querySelector('canvas'),fresh=renderPage(pages[i],720);
+  fresh.setAttribute('aria-label','معاينة الصفحة '+(i+1));
+  holder.replaceChild(fresh,old);
+}
+function render(){
+  pagesEl.innerHTML='';
+  pages.forEach(function(p,i){
+    var box=document.createElement('div');box.className='ft-page';
+    var cv=renderPage(p,720);cv.setAttribute('aria-label','معاينة الصفحة '+(i+1));
+    box.appendChild(cv);
+    var title=document.createElement('div');
+    title.innerHTML='<b>صفحة '+(i+1)+'</b> <span class="ft-hint"></span>';
+    title.querySelector('span').textContent=p.name||'';
+    box.appendChild(title);
+    var sel=document.createElement('select');
+    sel.innerHTML='<option value="doc">تحسين مستند (أبيض وأسود واضح)</option>'+
+      '<option value="color">تحسين ملوّن (إضاءة وألوان)</option>'+
+      '<option value="orig">الصورة الأصلية زي ما هي</option>';
+    sel.value=p.mode;
+    sel.addEventListener('change',function(){p.mode=sel.value;refreshPreview(i);});
+    box.appendChild(sel);
+    var crop=document.createElement('div');crop.className='crop';
+    [['t','قص من فوق'],['b','قص من تحت'],['l','قص من الشمال'],['r','قص من اليمين']].forEach(function(pair){
+      var lab=document.createElement('label');
+      lab.appendChild(document.createTextNode(pair[1]));
+      var r=document.createElement('input');r.type='range';r.min=0;r.max=45;r.step=1;r.value=p.crop[pair[0]];
+      r.setAttribute('aria-label',pair[1]+' للصفحة '+(i+1));
+      r.addEventListener('input',function(){p.crop[pair[0]]=+r.value;refreshPreview(i);});
+      lab.appendChild(r);crop.appendChild(lab);
+    });
+    box.appendChild(crop);
+    var tools=document.createElement('div');tools.className='tools';
+    function btn(txt,fn,dis){
+      var b=document.createElement('button');b.type='button';b.className='ft-btn';b.textContent=txt;
+      if(dis)b.disabled=true; b.addEventListener('click',fn); tools.appendChild(b);
+    }
+    btn('دوّر ⟳',function(){p.rot=(p.rot+90)%360;refreshPreview(i);});
+    btn('قدّم ↑',function(){var t=pages[i-1];pages[i-1]=pages[i];pages[i]=t;render();},i===0);
+    btn('أخّر ↓',function(){var t=pages[i+1];pages[i+1]=pages[i];pages[i]=t;render();},i===pages.length-1);
+    btn('احذف',function(){pages.splice(i,1);render();});
+    box.appendChild(tools);
+    pagesEl.appendChild(box);
+  });
+  exportBtn.disabled=!pages.length;
+  countHint.textContent=pages.length?('عندك '+pages.length+' صفحة جاهزة. تقدر تصوّر أو ترفع صفحات تانية وتكمل.'):
+    'لسه مفيش صفحات. صوّر أو ارفع أول صفحة.';
+}
+exportBtn.addEventListener('click',function(){
+  if(!pages.length)return;
+  if(!window.PDFLib){msg('مكتبة الـPDF لسه محمّلتش — استنى ثواني أو حدّث الصفحة.',false);return;}
+  exportBtn.disabled=true;exportBtn.textContent='جارٍ تجميع الـPDF على جهازك…';
+  var chain=Promise.resolve(),canvases=[];
+  pages.forEach(function(p){chain=chain.then(function(){canvases.push(renderPage(p,2200));});});
+  chain.then(function(){
+    return Promise.all(canvases.map(function(c){
+      return new Promise(function(res,rej){
+        c.toBlob(function(b){b?b.arrayBuffer().then(res,rej):rej(new Error('encode'));},'image/jpeg',0.88);
+      });
+    }));
+  }).then(function(bufs){
+    return PDFLib.PDFDocument.create().then(function(doc){
+      var c2=Promise.resolve();
+      bufs.forEach(function(buf,idx){
+        c2=c2.then(function(){return doc.embedJpg(buf);}).then(function(img){
+          var landscape=img.width>img.height;
+          var W=landscape?841.89:595.28,H=landscape?595.28:841.89,margin=28;
+          var s=Math.min((W-margin*2)/img.width,(H-margin*2)/img.height);
+          var w=img.width*s,h=img.height*s;
+          var page=doc.addPage([W,H]);
+          page.drawImage(img,{x:(W-w)/2,y:(H-h)/2,width:w,height:h});
+        });
+      });
+      return c2.then(function(){
+        doc.setTitle('مستند ممسوح — ماتيجي نعرف');
+        doc.setProducer('ماتيجي نعرف — ماسح المستندات');
+        return doc.save();
+      });
+    });
+  }).then(function(bytes){
+    var blob=new Blob([bytes],{type:'application/pdf'});
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+    a.download='mategenaaraf-scan.pdf';document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+    msg('تمام! نزل ملف PDF فيه '+pages.length+' صفحة، من غير أي علامة مائية.',true);
+  }).catch(function(e){
+    msg('حصلت مشكلة أثناء التجميع ('+(e&&e.message||e)+'). جرّب صفحات أقل أو أصغر.',false);
+  }).then(function(){
+    exportBtn.disabled=!pages.length;exportBtn.textContent='اجمع الصفحات ونزّل PDF';
+  });
+});
+render();
+})();
+</script>
+<script src="/site/nav.js" defer></script></body>
+</html>
