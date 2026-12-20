@@ -381,8 +381,11 @@
     /* خصوصية: ٢٣ مسارًا ممنوع عليها أي تتبّع — (١) أدوات الملفات المحلية اللي بتوعد
        إن الملف/الصورة/البيانات ما بتغادرش الجهاز (٢) صفحات الصحة: الأدوية والحمل.
        نفس القائمة بالحرف في theme.js (عدّاد Cloudflare).
-       قاعدة دائمة: أي تعديل في هذا الملف أو في theme.js لازم يمرّ بفحص انحدار
-       لكل المسارات الـ٢٣ قبل النشر (صفر googletagmanager/google-analytics/cloudflareinsights). */
+       قاعدة دائمة (١): أي تعديل في هذا الملف أو في theme.js لازم يمرّ بفحص انحدار
+       لكل المسارات الـ٢٣ قبل النشر (صفر googletagmanager/google-analytics/cloudflareinsights).
+       قاعدة دائمة (٢): أي صفحة جديدة فيها وعد صريح («لا تغادر جهازك» / «مفيش رفع لخادم» /
+       «على جهازك فقط») تدخل القائمة دي في نفس الكوميت اللي بتنزل فيه، مش بعده.
+       (اللي بيقول «بيتحفظ على جهازك» = كلام عن مكان التخزين، مش وعد بعدم الإرسال — مبيتضمّش.) */
     if(!/^\/site\/(meds|pregnancy|doc-scanner|privacy-shield|pdf-sign|arabic-dictation|arabic-text-cleaner|certificate-maker|video-trimmer|image-enhancer|barcode-labels|csv-cleaner|timetable-maker|finance-calculator|pdf-tools|ocr|image-tools|remove-bg|cv-checker|debt|invoice|salary|qr)\.html$/.test(location.pathname)){
       window.__mgnGA = 1;
       var s=document.createElement('script');
