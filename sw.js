@@ -1,4 +1,5 @@
-/* v98: كاش جديد بعد إضافة «الرجاء والخوف» (جزآن · ٥٣:٢١) لرف listen.html وصفحة قسم كتب مسموعة.
+/* v99: سبحة إلكترونية بشكل جديد وألوان اختيارية واهتزاز لمسي.
+   v98: كاش جديد بعد إضافة «الرجاء والخوف» (جزآن · ٥٣:٢١) لرف listen.html وصفحة قسم كتب مسموعة.
    /* v97: إصلاح روابط المسلسلات (حبيب الله ١ وصحبة الآيات قوائم كاملة، الصالحين تتر بتسمية صريحة).
    v96: أصوات المؤذن الخمسة فقط (الحرمين ومحمد رفعت وعبد الباسط والنقشبندي بانتظار إذن).
    v95: قسم «مسلسلات كرتونية» منفصل + غزوات/أنبياء الله يوتيوب. */
@@ -13,8 +14,8 @@
    قبل أي نسخة محدّثة، ففضل الشكل القديم على موبايل مستر أحمد رغم التحديث.
    v69: تفعيل فوري، مسح كل الكاشات القديمة، network-first للتنقل وCSS/JS،
    مطابقة كاش مقصورة على كاشات النسخة الحالية، وإعادة تحميل الصفحات المفتوحة مرة عند الترقية. */
-const CACHE='mgn-v98';
-const RUNTIME='mgn-runtime-v98';
+const CACHE='mgn-v99';
+const RUNTIME='mgn-runtime-v99';
 const OFFLINE='/offline.html';
 const CORE=[OFFLINE,'/','/site/','/site/index.html','/site/offline.html','/site/nav.js','/site/muezzin.js','/site/install.js','/site/pwa.js','/site/theme.css','/site/theme.js','/site/v7.css','/site/v7.js','/site/manifest.webmanifest','/site/icons/icon-192.png','/site/icons/icon-512.png'];
 const SHELL=[OFFLINE,'/','/site/','/site/offline.html','/site/offline.js','/site/index.html','/site/today.html','/site/today.js','/site/nav.js','/site/muezzin.js','/site/install.js','/site/pwa.js','/site/continue-bar.js','/site/journey-progress.js','/site/daily.js','/site/daily-data.js','/site/counts-data.js','/site/ep-data.js','/site/theme.css','/site/theme.js','/site/v7.css','/site/v7.js','/site/v7-img-mosque.js','/site/v7-img-mushaf.js','/site/v7-img-lantern.js','/site/v7-img-kaaba.js','/site/v7-img-tools.js','/site/v7-img-episodes.js','/site/v7-img-stories.js','/site/v7-img-study.js','/site/v7-img-games.js','/site/premium.css','/site/premium-sections.css','/site/premium.js','/site/mategenaaraf-premium.css','/site/mategenaaraf-premium.js','/site/mn-patch.css','/site/mn-patch.js','/site/assets/css/mategenaaraf-premium.css','/site/assets/css/mn-patch.css','/site/assets/js/mategenaaraf-premium.js','/site/assets/js/mn-patch.js','/site/manifest.webmanifest','/site/icons/icon-192.png','/site/icons/icon-512.png','/site/icons/icon-maskable-192.png','/site/icons/icon-maskable-512.png','/site/icons/icon.svg','/site/icons/icon-maskable.svg','/site/icons/favicon.svg','/site/icons/sila-192.png','/site/icons/sila-512.png',
