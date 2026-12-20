@@ -1,0 +1,4 @@
+PDF.js 3.11.174 (build ce8716740) — Mozilla Foundation
+Source: https://github.com/mozilla/pdf.js (release v3.11.174)
+License: Apache License 2.0 (full notice embedded at the top of pdf.min.js and pdf.worker.min.js)
+Files: pdf.min.js, pdf.worker.min.js — hosted locally so /site/pdf-sign.html makes no third-party request.

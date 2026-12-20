@@ -369,10 +369,13 @@
   try{
     if(window.__mgnGA) return;
     if(document.querySelector('script[src="/site/ga.js"]')) return;
-    window.__mgnGA = 1;
-    var s=document.createElement('script');
-    s.async=true; s.src='/site/ga.js';
-    document.head.appendChild(s);
+    /* خصوصية: أدوات الملفات المحلية (ماسح المستندات · درع الخصوصية · توقيع PDF) بلا أي تتبّع */
+    if(!/^\/site\/(doc-scanner|privacy-shield|pdf-sign)\.html$/.test(location.pathname)){
+      window.__mgnGA = 1;
+      var s=document.createElement('script');
+      s.async=true; s.src='/site/ga.js';
+      document.head.appendChild(s);
+    }
   }catch(e){}
   /* Service Worker واحد لجذر النطاق — بيفتح الموقع أوفلاين بعد أول زيارة.
      بنشيل تسجيل /site/sw.js القديم عشان ما يبقاش فيه اتنين. */

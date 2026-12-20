@@ -13,10 +13,10 @@
 <meta property="og:title" content="توقيع وختم وتعبئة PDF — ماتيجي نعرف"><meta property="og:description" content="وقّع وحط الختم والاسم والتاريخ على ملف PDF بالسحب، ونزّله — وملفك لا يغادر جهازك."><meta property="og:url" content="https://mategenaaraf.github.io/site/pdf-sign.html"><meta property="og:image" content="https://mategenaaraf.github.io/site/og.png">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://mategenaaraf.github.io/site/og.png">
 <meta name="theme-color" content="#0d4a3a">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/site/fonts/cairo.css">
 <link rel="stylesheet" href="/site/free-tools.css">
-<script src="/site/ga.js" defer></script></head>
+</head>
 <body class="ft" data-mgn-free-tools="v101">
 <div class="ft-back"><a href="/site/cards/tools.html">→ الرجوع للأدوات المجانية</a></div>
 <header class="ft-hero"><div class="ft-hero-in">
@@ -97,7 +97,7 @@
 </main>
 
 <script src="/site/vendor/pdf-lib/pdf-lib.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="/site/vendor/pdfjs/pdf.min.js"></script>
 <script>
 (function(){
 'use strict';
@@ -106,7 +106,7 @@ var elements=[],selId=null,nextId=1,stampData=null;
 var msgEl=document.getElementById('msg');
 function msg(t,ok){msgEl.textContent=t;msgEl.className='ft-msg '+(ok?'ok':'err');}
 if(window.pdfjsLib){
-  pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  pdfjsLib.GlobalWorkerOptions.workerSrc='/site/vendor/pdfjs/pdf.worker.min.js';
 }
 document.getElementById('dateIn').value=new Date().toISOString().slice(0,10);
 
