@@ -1,4 +1,4 @@
-/* v111: كاش جديد بعد تصحيح سطر مصدر كارت «الداء والدواء» في listen.html.
+/* v112: كاش جديد بعد إعادة توليد عدّادات الموقع (counts-data.js).
 /* v110: كاش جديد بعد ضم ٩ مسارات محلية إضافية لقائمة منع التتبّع (٢٣ مسارًا في nav.js وtheme.js).
 /* v109: كاش جديد بعد رجوع استثناءات الأناليتكس لصفحتَي الأدوية والحمل في nav.js وtheme.js.
 /* v108: ترتيب الرئيسية فعليًا — بعد كارت اسم الموقع: مواقيت الصلاة ثم المؤذن ثم السبحة، والمحطات والبحث والترحيب بعد السبحة (كانت تُحقن أول main فتسبق الصلاة). */
@@ -26,8 +26,8 @@
    قبل أي نسخة محدّثة، ففضل الشكل القديم على موبايل مستر أحمد رغم التحديث.
    v69: تفعيل فوري، مسح كل الكاشات القديمة، network-first للتنقل وCSS/JS،
    مطابقة كاش مقصورة على كاشات النسخة الحالية، وإعادة تحميل الصفحات المفتوحة مرة عند الترقية. */
-const CACHE='mgn-v111';
-const RUNTIME='mgn-runtime-v111';
+const CACHE='mgn-v112';
+const RUNTIME='mgn-runtime-v112';
 const OFFLINE='/offline.html';
 const CORE=[OFFLINE,'/','/site/','/site/index.html','/site/offline.html','/site/nav.js','/site/muezzin.js','/site/install.js','/site/pwa.js','/site/theme.css','/site/theme.js','/site/v7.css','/site/v7.js','/site/manifest.webmanifest','/site/icons/icon-192.png','/site/icons/icon-512.png'];
 const SHELL=[OFFLINE,'/','/site/','/site/offline.html','/site/offline.js','/site/index.html','/site/today.html','/site/today.js','/site/nav.js','/site/muezzin.js','/site/install.js','/site/pwa.js','/site/continue-bar.js','/site/journey-progress.js','/site/daily.js','/site/daily-data.js','/site/counts-data.js','/site/ep-data.js','/site/theme.css','/site/theme.js','/site/v7.css','/site/v7.js','/site/v7-img-mosque.js','/site/v7-img-mushaf.js','/site/v7-img-lantern.js','/site/v7-img-kaaba.js','/site/v7-img-tools.js','/site/v7-img-episodes.js','/site/v7-img-stories.js','/site/v7-img-study.js','/site/v7-img-games.js','/site/premium.css','/site/premium-sections.css','/site/premium.js','/site/mategenaaraf-premium.css','/site/mategenaaraf-premium.js','/site/mn-patch.css','/site/mn-patch.js','/site/assets/css/mategenaaraf-premium.css','/site/assets/css/mn-patch.css','/site/assets/js/mategenaaraf-premium.js','/site/assets/js/mn-patch.js','/site/manifest.webmanifest','/site/icons/icon-192.png','/site/icons/icon-512.png','/site/icons/icon-maskable-192.png','/site/icons/icon-maskable-512.png','/site/icons/icon.svg','/site/icons/icon-maskable.svg','/site/icons/favicon.svg','/site/icons/sila-192.png','/site/icons/sila-512.png',
