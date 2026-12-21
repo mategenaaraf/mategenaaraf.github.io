@@ -378,15 +378,15 @@
   try{
     if(window.__mgnGA) return;
     if(document.querySelector('script[src="/site/ga.js"]')) return;
-    /* خصوصية: ٢٣ مسارًا ممنوع عليها أي تتبّع — (١) أدوات الملفات المحلية اللي بتوعد
+    /* خصوصية: ٢٤ مسارًا ممنوع عليها أي تتبّع — (١) أدوات الملفات المحلية اللي بتوعد
        إن الملف/الصورة/البيانات ما بتغادرش الجهاز (٢) صفحات الصحة: الأدوية والحمل.
        نفس القائمة بالحرف في theme.js (عدّاد Cloudflare).
        قاعدة دائمة (١): أي تعديل في هذا الملف أو في theme.js لازم يمرّ بفحص انحدار
-       لكل المسارات الـ٢٣ قبل النشر (صفر googletagmanager/google-analytics/cloudflareinsights).
+       لكل المسارات الـ٢٤ قبل النشر (صفر googletagmanager/google-analytics/cloudflareinsights).
        قاعدة دائمة (٢): أي صفحة جديدة فيها وعد صريح («لا تغادر جهازك» / «مفيش رفع لخادم» /
        «على جهازك فقط») تدخل القائمة دي في نفس الكوميت اللي بتنزل فيه، مش بعده.
        (اللي بيقول «بيتحفظ على جهازك» = كلام عن مكان التخزين، مش وعد بعدم الإرسال — مبيتضمّش.) */
-    if(!/^\/site\/(meds|pregnancy|doc-scanner|privacy-shield|pdf-sign|arabic-dictation|arabic-text-cleaner|certificate-maker|video-trimmer|image-enhancer|barcode-labels|csv-cleaner|timetable-maker|finance-calculator|pdf-tools|ocr|image-tools|remove-bg|cv-checker|debt|invoice|salary|qr)\.html$/.test(location.pathname)){
+    if(!/^\/site\/(meds|pregnancy|kanz|doc-scanner|privacy-shield|pdf-sign|arabic-dictation|arabic-text-cleaner|certificate-maker|video-trimmer|image-enhancer|barcode-labels|csv-cleaner|timetable-maker|finance-calculator|pdf-tools|ocr|image-tools|remove-bg|cv-checker|debt|invoice|salary|qr)\.html$/.test(location.pathname)){
       window.__mgnGA = 1;
       var s=document.createElement('script');
       s.async=true; s.src='/site/ga.js';
@@ -441,7 +441,7 @@
     if (/cards\/quran|quran\.html|adhkar|prayer|worship|khatma|hifz|juz|tafsir|hajj|siyam|zakat-ahkam|imsakiya|sila/.test(p)) return "quran";
     if (/cards\/study|azhari-saghir|mozakra|knowledge-ladder|tuhfa|worksheets|flashcards|passport/.test(p)) return "study";
     if (/cards\/games|crossword|true-false|complete-text|family-challenge|order-events|who-am-i|four-houses|horuf|games\.html/.test(p)) return "games";
-    if (/cards\/tools|pdf-tools|doc-scanner|privacy-shield|pdf-sign|arabic-dictation|arabic-text-cleaner|certificate-maker|video-trimmer|image-enhancer|barcode-labels|csv-cleaner|timetable-maker|finance-calculator|remove-bg|id-photo|image-tools|ocr\.html|qr\.html|salary|invoice|debt|gold|hijri|mirath|spell|cv|utilities|offers|total-percent|meds|pregnancy|english-work|interview|skills|study-planner|zakat\.html/.test(p)) return "tools";
+    if (/kanz\.html|cards\/tools|pdf-tools|doc-scanner|privacy-shield|pdf-sign|arabic-dictation|arabic-text-cleaner|certificate-maker|video-trimmer|image-enhancer|barcode-labels|csv-cleaner|timetable-maker|finance-calculator|remove-bg|id-photo|image-tools|ocr\.html|qr\.html|salary|invoice|debt|gold|hijri|mirath|spell|cv|utilities|offers|total-percent|meds|pregnancy|english-work|interview|skills|study-planner|zakat\.html/.test(p)) return "tools";
     if (/cards\/episodes|episodes\.html|search\.html/.test(p)) return "episodes";
     if (/cards\/audio-books|listen\.html|audio-lessons/.test(p)) return "audiobooks";
     if (/cards\/books|asbab|daa\.html|feroo|kalimat|minhaj|nawawi|raheeq|riyad|tafsir|tawahhum|wabil|walad/.test(p)) return "books";
