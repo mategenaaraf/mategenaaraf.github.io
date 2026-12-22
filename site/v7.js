@@ -22,7 +22,7 @@ function picker(){
  render();ov.addEventListener('click',function(e){if(e.target===ov)ov.classList.remove('open')});
  document.body.appendChild(ov);return ov;
 }
-function loadImg(keys,cb){window.MGN_V7_IMG=window.MGN_V7_IMG||{};var left=keys.filter(function(k){return !window.MGN_V7_IMG[k]});if(!left.length)return cb(window.MGN_V7_IMG);var done=0;left.forEach(function(k){var s=document.createElement('script');s.src='/site/v7-img-'+k+'.js';s.onload=s.onerror=function(){if(++done===left.length)cb(window.MGN_V7_IMG)};document.head.appendChild(s)})}
+function loadImg(keys,cb){window.MGN_V7_IMG=window.MGN_V7_IMG||{};var left=keys.filter(function(k){return !window.MGN_V7_IMG[k]});if(!left.length)return cb(window.MGN_V7_IMG);var done=0;left.forEach(function(k){var s=document.createElement('script');s.src='/site/v7-img-'+k+'.js?v=122';s.async=true;s.onload=s.onerror=function(){if(++done===left.length)cb(window.MGN_V7_IMG)};document.head.appendChild(s)})}
 function streak(){
  try{var k='mgn-streak-v1',today=new Date();today.setHours(0,0,0,0);
  var s=JSON.parse(localStorage.getItem(k)||'{"d":0,"n":0}');var day=today.getTime(),diff=Math.round((day-s.d)/864e5);
@@ -32,11 +32,12 @@ function home(){
  if(!/^\/(site\/?(index\.html)?)?$/.test(location.pathname))return;
  if(document.querySelector('.v7-stations'))return;
  var main=document.querySelector('main');if(!main)return;
- loadImg(['mosque','lantern','kaaba','mushaf'],function(I){var h=new Date().getHours();
+ /* صور base64 (~215KB) لا تُحمّل إلا قرب ظهور المحطات: أول رسم أخف بلا لاج */
+ var start=function(){loadImg(['mosque','lantern','kaaba','mushaf'],function(I){var h=new Date().getHours();
   var stops=[[7,'٧ ص','آية اليوم'],[9,'٩ ص','كلمة من القرآن'],[16,'٤ ع','غلطة بنعملها'],[20,'٨ م','حديث اليوم']];
   var next=stops.find(function(x){return h<x[0]})||stops[0];
   var sec=document.createElement('section');sec.className='v7-stations';sec.setAttribute('aria-label','محطات النهارده');
-  sec.innerHTML='<img class="bg" alt="" src="'+(I.mosque||'')+'"><div class="shade"></div>'+
+  sec.innerHTML='<img class="bg" decoding="async" alt="" src="'+(I.mosque||'')+'"><div class="shade"></div>'+
    '<div class="v7-streak">🔥 '+streak()+' أيام متابعة</div>'+
    '<div class="v7-next">المحطة الجاية: '+next[2]+' '+next[1]+'</div>'+
    '<div class="in"><h2>محطات النهارده</h2><p>ابدأ يومك بالنور واختمه بالنور</p><div class="v7-stops">'+
@@ -44,14 +45,16 @@ function home(){
   var tasbih=document.getElementById('mgnTasbihCard');
   if(tasbih&&tasbih.parentNode===main)main.insertBefore(sec,tasbih.nextSibling);else main.insertBefore(sec,main.firstChild);
   var bento=document.createElement('div');bento.className='v7-bento';
-  function bc(img,cls,href,t,sub){return '<a class="v7-bc '+cls+'" href="'+href+'"><img loading="lazy" alt="" src="'+img+'"><span class="v7-lab"><b>'+t+'</b><small>'+sub+'</small></span></a>'}
+  function bc(img,cls,href,t,sub){return '<a class="v7-bc '+cls+'" href="'+href+'"><img loading="lazy" decoding="async" alt="" src="'+img+'"><span class="v7-lab"><b>'+t+'</b><small>'+sub+'</small></span></a>'}
   bento.innerHTML=bc(I.lantern,'tall','cards/episodes.html','الحلقات','٢٢٦ حلقة بمصادرها')+
    bc(I.kaaba,'wide','cards/quran.html','القرآن والحديث','آية وكلمة وحديث كل يوم')+
    bc(I.mushaf,'rnd','cards/tools.html','الأدوات','٢٩ أداة مجانية')+
    bc(I.mosque,'rnd','cards/games.html','الألعاب','ألعاب للعائلة');
   var tiles=document.querySelector('.tiles');
   if(tiles&&tiles.parentNode)tiles.parentNode.insertBefore(bento,tiles);
- });
+ });};
+ var anchor=document.getElementById('mgnTasbihCard')||main;
+ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){io.disconnect();start()}},{rootMargin:'600px'});io.observe(anchor)}else start();
 }
 function prayer(){
  var pr=document.querySelector('.prayer'),ims=/imsakiya/.test(location.pathname);
