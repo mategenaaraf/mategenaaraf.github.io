@@ -44,6 +44,21 @@
     sel.addEventListener("change", sync);
     const host = sel.closest(".citywrap") || sel.parentElement;
     if (host && host.parentElement) var prow=host.closest(".prow"); if(prow&&prow.parentElement) prow.parentElement.insertBefore(row, prow.nextSibling); else if(host.parentElement) host.parentElement.insertBefore(row, host.nextSibling);
+    // External-pack idea integrated safely: expand/collapse the existing
+    // horizontal governorate strip instead of adding a second strip/observer.
+    if (row.parentElement && !document.getElementById("mnCitiesToggle")) {
+      const toggle = document.createElement("button");
+      toggle.type = "button"; toggle.id = "mnCitiesToggle"; toggle.className = "mn-cities-toggle";
+      toggle.textContent = "عرض كل المحافظات";
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-controls", "mnCities");
+      toggle.addEventListener("click", () => {
+        const expanded = row.classList.toggle("mn-cities-expanded");
+        toggle.setAttribute("aria-expanded", expanded ? "true" : "false");
+        toggle.textContent = expanded ? "طيّ المحافظات" : "عرض كل المحافظات";
+      });
+      row.parentElement.insertBefore(toggle, row.nextSibling);
+    }
     sync();
   }
   function repairVideo() {
@@ -54,7 +69,10 @@
       host.dataset.mnPatched = "1";
       host.innerHTML = '<div class="mn-video-fallback-card"><strong>الموقع في دقيقة</strong>' +
         '<p style="margin:0;color:#bfd0ca;font-size:.92rem">تعذّر تشغيل المعاينة المضمّنة داخل المتصفح حاليًا. افتح الفيديو التعريفي مباشرة على يوتيوب بدون انقطاع.</p>' +
-        '<div class="mn-video-fallback-actions"><a class="mn-video-fallback-btn" href="' + YT_URL + '" target="_blank" rel="noopener noreferrer">مشاهدة على يوتيوب</a></div></div>';
+        '<div class="mn-video-fallback-actions"><a class="mn-video-fallback-btn" href="' + YT_URL + '" target="_blank" rel="noopener noreferrer">مشاهدة على يوتيوب</a>' +
+        '<button type="button" class="mn-video-fallback-btn mn-video-fallback-btn--ghost" data-mn-video-retry>إعادة المحاولة</button></div></div>';
+      const retry = host.querySelector("[data-mn-video-retry]");
+      if (retry) retry.addEventListener("click", () => location.reload());
     });
   }
   function attachQuizShare() {
