@@ -1,44 +1,13 @@
-/* ترحيل قسري v70: فحص تحديث فوري + إعادة تحميل مرة واحدة عند تغيّر المتحكم */
-(function(){try{
-  if(!('serviceWorker' in navigator))return;
-  var hadController=!!navigator.serviceWorker.controller;
-  navigator.serviceWorker.addEventListener('controllerchange',function(){
-    if(!hadController)return;
-    try{
-      if(sessionStorage.getItem('mgn-sw-v80'))return;
-      sessionStorage.setItem('mgn-sw-v80','1');
-    }catch(e){}
-    location.reload();
-  });
-  navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(function(r){
-    function kick(){try{r.update()}catch(e){}
-      try{if(r.waiting)r.waiting.postMessage({type:'SKIP_WAITING'})}catch(e){}}
-    kick();
-    try{r.addEventListener('updatefound',function(){
-      var w=r.installing;if(!w)return;
-      w.addEventListener('statechange',function(){
-        if(w.state==='installed'&&navigator.serviceWorker.controller){
-          try{w.postMessage({type:'SKIP_WAITING'})}catch(e){}
-        }});
-    })}catch(e){}
-    document.addEventListener('visibilitychange',function(){
-      if(document.visibilityState==='visible')kick();
-    });
-    window.addEventListener('pageshow',kick);
-    setInterval(function(){if(document.visibilityState==='visible')kick()},60000);
-  }).catch(function(){});
-}catch(e){}})();
 /* ماتيجي نعرف — شريط تثبيت الموقع على الموبايل + تسجيل الـservice worker
    نسخة 2: الشريط فوق الصفحة أول ما تفتح، وبيوضح الخطوات لو المتصفح مش بيدعم التثبيت
    (متصفحات التطبيقات زي فيسبوك وواتساب، أو آيفون). ملف مستقل بدون أي مكتبات. */
 (function () {
   'use strict';
 
-  // 1) تسجيل الـservice worker (تثبيت + فتح بدون نت)
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', function () {
-      navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(function(r){try{r.update()}catch(e){}}).catch(function () {});
-    });
+  // 1) تسجيل الـservice worker من المصدر الوحيد sw-register.js
+  if ('serviceWorker' in navigator && !document.querySelector('script[src*="sw-register.js"]')) {
+    var swr=document.createElement('script'); swr.src='/site/sw-register.js?v=121'; swr.defer=true;
+    document.head.appendChild(swr);
   }
 
   var standalone =

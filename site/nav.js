@@ -1,33 +1,3 @@
-/* ترحيل قسري v70: فحص تحديث فوري + إعادة تحميل مرة واحدة عند تغيّر المتحكم */
-(function(){try{
-  if(!('serviceWorker' in navigator))return;
-  var hadController=!!navigator.serviceWorker.controller;
-  navigator.serviceWorker.addEventListener('controllerchange',function(){
-    if(!hadController)return;
-    try{
-      if(sessionStorage.getItem('mgn-sw-v80'))return;
-      sessionStorage.setItem('mgn-sw-v80','1');
-    }catch(e){}
-    location.reload();
-  });
-  navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(function(r){
-    function kick(){try{r.update()}catch(e){}
-      try{if(r.waiting)r.waiting.postMessage({type:'SKIP_WAITING'})}catch(e){}}
-    kick();
-    try{r.addEventListener('updatefound',function(){
-      var w=r.installing;if(!w)return;
-      w.addEventListener('statechange',function(){
-        if(w.state==='installed'&&navigator.serviceWorker.controller){
-          try{w.postMessage({type:'SKIP_WAITING'})}catch(e){}
-        }});
-    })}catch(e){}
-    document.addEventListener('visibilitychange',function(){
-      if(document.visibilityState==='visible')kick();
-    });
-    window.addEventListener('pageshow',kick);
-    setInterval(function(){if(document.visibilityState==='visible')kick()},60000);
-  }).catch(function(){});
-}catch(e){}})();
 /* ===== ماتيجي نعرف — الشريط الموحّد (ملف واحد) =====
    الاستخدام: سطر واحد في كل صفحة قبل </body>:
    <script src="/site/nav.js" defer></script>
@@ -46,24 +16,30 @@
       document.head.appendChild(md);
     }
     if (!document.querySelector('script[src*="install.js"]')) {
-      var is = document.createElement("script"); is.src = "/site/install.js?v=71"; is.defer = true;
+      var is = document.createElement("script"); is.src = "/site/install.js?v=121"; is.defer = true;
       document.head.appendChild(is);
     }
     if (!document.querySelector('link[href*="theme.css"]')) {
-      var tc = document.createElement("link"); tc.rel = "stylesheet"; tc.href = "/site/theme.css?v=71";
+      var tc = document.createElement("link"); tc.rel = "stylesheet"; tc.href = "/site/theme.css?v=121";
       document.head.appendChild(tc);
     }
     if (!document.querySelector('script[src*="theme.js"]')) {
-      var tj = document.createElement("script"); tj.src = "/site/theme.js?v=71"; tj.defer = true;
+      var tj = document.createElement("script"); tj.src = "/site/theme.js?v=121"; tj.defer = true;
       document.head.appendChild(tj);
     }
     try{var _t=localStorage.getItem('mgn-theme-v7');document.documentElement.setAttribute('data-mgn-theme',(_t==='ivory'||_t==='bronze')?_t:'emerald')}catch(e){}
     if (!document.querySelector('link[href*="v7.css"]')) {
-      var vc = document.createElement("link"); vc.rel = "stylesheet"; vc.href = "/site/v7.css?v=8";
-      document.head.appendChild(vc);
+      var vc = document.createElement("link"); vc.rel = "stylesheet"; vc.href = "/site/v7.css?v=121";
+      var themeLink = document.querySelector('link[href*="theme.css"]');
+      if (themeLink && themeLink.parentNode) themeLink.parentNode.insertBefore(vc, themeLink.nextSibling);
+      else document.head.insertBefore(vc, document.head.firstChild);
+    }
+    if (!/^\/(azhari-saghir|four-houses|knowledge-ladder|games|install-preview)\//.test(location.pathname) && location.pathname.indexOf('/site/preview/')!==0 && !document.querySelector('script[src*="sw-register.js"]')) {
+      var swr = document.createElement("script"); swr.src = "/site/sw-register.js?v=121"; swr.defer = true;
+      document.head.appendChild(swr);
     }
     if (!document.querySelector('script[src*="v7.js"]')) {
-      var v7 = document.createElement("script"); v7.src = "/site/v7.js?v=7"; v7.defer = true;
+      var v7 = document.createElement("script"); v7.src = "/site/v7.js?v=121"; v7.defer = true;
       document.head.appendChild(v7);
     }
   } catch (e) {}
@@ -393,33 +369,6 @@
       document.head.appendChild(s);
     }
   }catch(e){}
-  /* Service Worker واحد لجذر النطاق — بيفتح الموقع أوفلاين بعد أول زيارة.
-     بنشيل تسجيل /site/sw.js القديم عشان ما يبقاش فيه اتنين. */
-  try {
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', function () {
-        try {
-          navigator.serviceWorker.getRegistrations().then(function (rs) {
-            rs.forEach(function (r) {
-              if (r.scope === location.origin + '/site/') { try { r.unregister(); } catch (e) {} }
-            });
-          }).catch(function () {});
-          var hadController = !!navigator.serviceWorker.controller;
-          navigator.serviceWorker.addEventListener('controllerchange', function () {
-            if (!hadController) return;
-            try {
-              if (sessionStorage.getItem('mgn-sw-reloaded')) return;
-              sessionStorage.setItem('mgn-sw-reloaded', '1');
-            } catch (e) {}
-            location.reload();
-          });
-          navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' })
-            .then(function (r) { try { r.update(); } catch (e) {} })
-            .catch(function () {});
-        } catch (e) {}
-      });
-    }
-  } catch (e) {}
 })();
 
 /* ===== الشريط السفلي الموحّد + زر الرجوع + زخرفة إسلامية (صور مستر أحمد 14 ديسمبر) ===== */

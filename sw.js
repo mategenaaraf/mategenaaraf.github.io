@@ -1,3 +1,4 @@
+/* v121: توحيد تسجيل SW في sw-register.js وترتيب CSS ثابت وحذف نسخ مكررة. */
 /* v120: مراجعة احترافية — حذف كاشات mgn القديمة فقط دون مسح كاشات التطبيقات الفرعية، وبريكاش أخف. */
 /* v119: كاش جديد بعد تبديل توكن Cloudflare Web Analytics لحساب مستر أحمد (theme.js). */
 /* v118: كاش جديد بعد حزمة الحكايات ١٠٧–١١٨ (١٢ فيديو + ١٢ بوستر) وcounts-data stories=119. */
@@ -34,19 +35,10 @@
    قبل أي نسخة محدّثة، ففضل الشكل القديم على موبايل مستر أحمد رغم التحديث.
    v69: تفعيل فوري، مسح كل الكاشات القديمة، network-first للتنقل وCSS/JS،
    مطابقة كاش مقصورة على كاشات النسخة الحالية، وإعادة تحميل الصفحات المفتوحة مرة عند الترقية. */
-const CACHE='mgn-v120';
-const RUNTIME='mgn-runtime-v120';
+const CACHE='mgn-v121';
+const RUNTIME='mgn-runtime-v121';
 const OFFLINE='/offline.html';
-const CORE=[OFFLINE,'/','/site/','/site/index.html','/site/offline.html','/site/nav.js','/site/muezzin.js','/site/install.js','/site/pwa.js','/site/theme.css','/site/theme.js','/site/v7.css','/site/v7.js','/site/manifest.webmanifest','/site/icons/icon-192.png','/site/icons/icon-512.png'];
-const SHELL=[OFFLINE,'/','/site/','/site/offline.html','/site/offline.js','/site/index.html','/site/today.html','/site/today.js','/site/nav.js','/site/muezzin.js','/site/install.js','/site/pwa.js','/site/continue-bar.js','/site/journey-progress.js','/site/daily.js','/site/daily-data.js','/site/counts-data.js','/site/ep-data.js','/site/theme.css','/site/theme.js','/site/v7.css','/site/v7.js','/site/v7-img-mosque.js','/site/v7-img-mushaf.js','/site/v7-img-lantern.js','/site/v7-img-kaaba.js','/site/v7-img-tools.js','/site/v7-img-episodes.js','/site/v7-img-stories.js','/site/v7-img-study.js','/site/v7-img-games.js','/site/premium.css','/site/premium-sections.css','/site/premium.js','/site/mategenaaraf-premium.css','/site/mategenaaraf-premium.js','/site/mn-patch.css','/site/mn-patch.js','/site/assets/css/mategenaaraf-premium.css','/site/assets/css/mn-patch.css','/site/assets/js/mategenaaraf-premium.js','/site/assets/js/mn-patch.js','/site/manifest.webmanifest','/site/icons/icon-192.png','/site/icons/icon-512.png','/site/icons/icon-maskable-192.png','/site/icons/icon-maskable-512.png','/site/icons/icon.svg','/site/icons/icon-maskable.svg','/site/icons/favicon.svg','/site/icons/sila-192.png','/site/icons/sila-512.png',
-'/site/kanz.html','/site/cards/quran.html','/site/cards/study.html','/site/cards/games.html','/site/cards/tools.html','/site/cards/episodes.html','/site/cards/stories.html','/site/cards/series.html','/site/cards/books.html','/site/cards/audio-books.html','/site/listen.html',
-'/site/quran.html','/site/adhkar.html','/site/tasbih.html','/site/prayer.html','/site/worship.html','/site/search.html','/site/episodes.html','/site/imsakiya.html','/site/sources.html','/site/privacy.html','/site/sila.html',
-'/mozakra-belaaba/index.html','/mozakra-belaaba/azhar-prep/index.html','/mozakra-belaaba/azhar/index.html','/azhari-saghir/index.html',
-'/site/crossword.html','/site/true-false.html','/site/who-am-i.html','/site/order-events.html','/site/family-challenge.html','/site/complete-text.html',
-'/four-houses/data.js','/four-houses/extra.js','/four-houses/batch02.js','/four-houses/batch04.js','/four-houses/batch05.js','/four-houses/batch06.js','/four-houses/batch07.js','/four-houses/batch08.js','/site/games-rotation.js',
-'/site/find.html','/site/my.html','/site/mawqif.html','/site/search-index.js','/site/qr-lib.js','/site/share-card.js',
-'/site/ideas.css','/site/ideas.js','/site/hasad.html','/site/challenge.html','/site/reminders.html','/site/mategenaaraf-reminders.ics','/site/mistakes.html','/site/exam.html','/site/poster.html','/site/family-sheet.html','/site/rajab.html','/site/topic.html','/site/stickers.html',
-'/site/remove-bg.html','/site/id-photo.html','/site/passport.html','/site/flashcards.html','/site/pdf-tools.html','/site/doc-scanner.html','/site/privacy-shield.html','/site/pdf-sign.html','/site/arabic-dictation.html','/site/arabic-text-cleaner.html','/site/certificate-maker.html','/site/video-trimmer.html','/site/image-enhancer.html','/site/barcode-labels.html','/site/csv-cleaner.html','/site/timetable-maker.html','/site/finance-calculator.html','/site/free-tools.css','/site/vendor/pdf-lib/pdf-lib.min.js','/site/image-tools.html','/site/ocr.html','/site/qr.html','/site/worksheets.html','/sitemap.xml'];
+const CORE=[OFFLINE,'/','/site/','/site/index.html','/site/offline.html','/site/nav.js','/site/muezzin.js','/site/install.js','/site/pwa.js','/site/theme.css','/site/theme.js','/site/v7.css','/site/v7.js','/site/sw-register.js','/site/premium.css','/site/premium.js','/site/assets/css/mategenaaraf-premium.css','/site/assets/css/mn-patch.css','/site/assets/js/mategenaaraf-premium.js','/site/assets/js/mn-patch.js','/site/manifest.webmanifest','/site/icons/icon-192.png','/site/icons/icon-512.png'];
 const NAV_TIMEOUT=2500;
 function precache(list){return caches.open(CACHE).then(c=>Promise.all([...new Set(list)].map(u=>c.match(u).then(h=>h||c.add(u)).catch(()=>null))));}
 self.addEventListener('install',e=>{
@@ -74,22 +66,30 @@ async function matchCurrent(req,opts){
   for(const name of [RUNTIME,CACHE]){
     try{const c=await caches.open(name);const hit=await c.match(req,opts);if(hit)return hit;}catch(_){}
   }
+  /* حزم الأوفلاين بعد الكاش الحالي فقط: تخدم عند الانقطاع ولا تظلّل الجديد أونلاين */
+  try{const ks=await caches.keys();for(const name of ks.filter(k=>k.indexOf('mgn-pack-')===0)){
+    const c=await caches.open(name);const hit=await c.match(req,opts);if(hit)return hit;}}catch(_){}
   return null;
 }
 function timeout(ms){return new Promise(r=>setTimeout(r,ms));}
 const CDN=/(^|\.)(fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net|unpkg\.com|cdnjs\.cloudflare\.com)$/;
-const CRITICAL='<script>try{var t=localStorage.getItem("mgn-theme-v7");document.documentElement.setAttribute("data-mgn-theme",(t==="ivory"||t==="bronze")?t:"emerald");var d=localStorage.getItem("mbtheme:v1");if(d)document.documentElement.setAttribute("data-theme",d)}catch(e){}</'+'script><link rel="stylesheet" href="/site/v7.css?v=9"><style>html{background:#fdf6e0}html[data-mgn-theme="bronze"],html[data-theme="dark"]{background:#10182e}</style>';
+const CRITICAL='<script>try{var t=localStorage.getItem("mgn-theme-v7");document.documentElement.setAttribute("data-mgn-theme",(t==="ivory"||t==="bronze")?t:"emerald");var d=localStorage.getItem("mbtheme:v1");if(d)document.documentElement.setAttribute("data-theme",d)}catch(e){}</'+'script><style>html{background:#fdf6e0}html[data-mgn-theme="bronze"],html[data-theme="dark"]{background:#10182e}</style>';
+const V7LINK='<link rel="stylesheet" href="/site/v7.css?v=121">';
 async function withCritical(res){
  try{
   if(!res||!res.ok)return res;
   const ct=res.headers.get('content-type')||'';
   if(ct.indexOf('text/html')<0)return res;
   let html=await res.clone().text();
-  if(html.indexOf('mgn-theme-v7')>=0&&html.indexOf('v7.css?v=9')>=0)return res;
   const i=html.search(/<head[^>]*>/i);
   if(i<0)return res;
   const j=html.indexOf('>',i)+1;
   html=html.slice(0,j)+CRITICAL+html.slice(j);
+  if(html.indexOf('v7.css')<0){
+    const themeLink=html.match(/<link[^>]+href="[^"]*theme\.css[^"]*"[^>]*>/i);
+    if(themeLink){const k=html.indexOf(themeLink[0])+themeLink[0].length;html=html.slice(0,k)+V7LINK+html.slice(k);}
+    else{const j2=html.indexOf('>',html.search(/<head[^>]*>/i))+1;html=html.slice(0,j2)+V7LINK+html.slice(j2);}
+  }
   const h=new Headers(res.headers);h.delete('content-length');h.delete('content-encoding');
   return new Response(html,{status:res.status,statusText:res.statusText,headers:h});
  }catch(_){return res;}

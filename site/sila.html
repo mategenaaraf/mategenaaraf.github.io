@@ -301,7 +301,7 @@ async function disablePush(){
   document.getElementById("pushOff").style.display="none";pMsg("الإشعارات اتوقفت",true);
  }catch(e){pMsg("حصلت مشكلة — جرّب تاني")}
 }
-if("serviceWorker" in navigator){navigator.serviceWorker.register("/sw.js").catch(()=>{})}
+if(!document.querySelector('script[src*="sw-register.js"]')){var s=document.createElement("script");s.src="/site/sw-register.js?v=121";s.defer=true;document.head.appendChild(s)}
 /* مواعيد المنبّه */
 function getTimes(){const t=[...document.querySelectorAll("#timesWrap input[type=time]")].map(i=>i.value).filter(Boolean);return[...new Set(t)].sort()}
 function addTime(v){const w=document.getElementById("timesWrap");if(!w||w.querySelectorAll(".trow").length>=3)return;const r=document.createElement("div");r.className="trow";r.style.cssText="display:flex;gap:8px;margin-top:8px";r.innerHTML='<input type="time" value="'+(v||"10:00")+'" style="flex:1;margin:0;padding:10px;border:1px solid #d8cba8;border-radius:10px;font-family:inherit;font-size:15px"><button type="button" onclick="this.parentNode.remove();saveTimes()" style="flex:0 0 auto;background:#fde8e8;border:1px solid #e5a0a0;color:#8a2b2b;border-radius:10px;padding:0 12px;cursor:pointer">✖</button>';w.appendChild(r);saveTimes()}

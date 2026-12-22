@@ -278,7 +278,7 @@ async function disablePush(){
   document.getElementById("pushOff").style.display="none";pMsg("الإشعارات اتوقفت",true);
  }catch(e){pMsg("حصلت مشكلة — جرّب تاني")}
 }
-if("serviceWorker" in navigator){navigator.serviceWorker.register("/site/sw.js").catch(()=>{})}
+if("serviceWorker" in navigator){navigator.serviceWorker.register("/sw.js",{updateViaCache:"none"}).catch(()=>{})}
 /* اقتراح التسطيب على الشاشة الرئيسية */
 let deferredPrompt=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;const b=document.getElementById("pushBtn");if(b)b.textContent="📲 سطّب الأداة وفعّل الإشعارات";});
