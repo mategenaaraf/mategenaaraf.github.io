@@ -276,3 +276,24 @@ body[data-sec="episodes"] .ic{border-radius:22px 6px 22px 6px!important}
 .mgn-unav a:nth-child(6) .uic{color:#1d5c8a}
 html[data-mgn-theme="bronze"] .mgn-unav .uic,html[data-theme="dark"] .mgn-unav .uic{color:#e8cf8f!important}
 .mgn-unav a.on .uic{color:#2e2000!important}
+
+/* v120 (22 Dec 2026) — professional contrast pass: dark/bronze page-local cards.
+   Root cause: theme ink turned light while prayer/adhkar/tasbih/episode/search/
+   offline/listen cards stayed light. Force readable surfaces+ink together. */
+html[data-theme="dark"] .mgn-crumb,html[data-mgn-theme="bronze"] .mgn-crumb{background:#10182e!important;color:#e8dcc0!important}
+html[data-theme="dark"] .mgn-crumb a,html[data-mgn-theme="bronze"] .mgn-crumb a{color:#ffe9b0!important}
+html[data-mgn-theme="ivory"] .mgn-bar .mgn-b,html[data-mgn-theme="ivory"] .mgn-b{color:#fff8e7!important}
+html[data-theme="dark"] table,html[data-mgn-theme="bronze"] table{background:#0e2a22!important;color:#eef6f1!important}
+html[data-theme="dark"] table td,html[data-theme="dark"] table th,html[data-mgn-theme="bronze"] table td,html[data-mgn-theme="bronze"] table th{background:#12362b!important;color:#eef6f1!important;border-color:rgba(255,233,176,.35)!important}
+html[data-theme="dark"] table .nm,html[data-mgn-theme="bronze"] table .nm,html[data-theme="dark"] table .time,html[data-mgn-theme="bronze"] table .time{color:#ffe9b0!important}
+html[data-theme="dark"] .card,html[data-mgn-theme="bronze"] .card,html[data-theme="dark"] .pill,html[data-mgn-theme="bronze"] .pill,html[data-theme="dark"] .src,html[data-mgn-theme="bronze"] .src{background:#12362b!important;color:#eef6f1!important}
+html[data-theme="dark"] .card a,html[data-mgn-theme="bronze"] .card a,html[data-theme="dark"] .pill a,html[data-mgn-theme="bronze"] .pill a{color:#ffe9b0!important}
+html[data-theme="dark"] .card .muted,html[data-mgn-theme="bronze"] .card .muted,html[data-theme="dark"] .note,html[data-mgn-theme="bronze"] .note{color:#cfe3d8!important}
+html[data-theme="dark"] select,html[data-mgn-theme="bronze"] select,html[data-theme="dark"] input,html[data-mgn-theme="bronze"] input{background:#0e2a22!important;color:#eef6f1!important;border-color:rgba(255,233,176,.5)!important}
+html[data-theme="dark"] select::placeholder,html[data-mgn-theme="bronze"] select::placeholder,html[data-theme="dark"] input::placeholder,html[data-mgn-theme="bronze"] input::placeholder{color:#cfe3d8!important;opacity:1}
+/* gold surfaces always take dark ink */
+.btn-gold,.gold-btn,.all,.cnt,.chip.on,.mgn-unav a.on{color:#2e2000!important}
+.mgn-unav a{font-size:10px!important}
+@media(max-width:340px){.mgn-unav a{font-size:9.5px!important}}
+.mgn-bar .mgn-g{font-size:11.5px!important;white-space:normal!important;text-align:center}
+@media(prefers-reduced-transparency:reduce){.mgn-unav,.card{backdrop-filter:none!important}}

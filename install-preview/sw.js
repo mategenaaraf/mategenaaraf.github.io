@@ -1,7 +1,7 @@
 /* ماتيجي نعرف — service worker
    بيدير تلات حاجات: تثبيت الموقع على الموبايل، فتح الصفحات بدون نت، وإشعارات مذكّر صلة الرحم.
    لو حصل تعديل في الملف ده، غيّر رقم النسخة في CACHE. */
-const CACHE = 'site-v9';
+const CACHE = 'site-v10';
 const SHELL = [
   '/site/',
   '/site/index.html',
@@ -33,7 +33,7 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys()
-      .then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then((ks) => Promise.all(ks.filter((k) => k.indexOf('site-v')===0 && k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });

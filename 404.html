@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#04211a">
 <meta name="robots" content="noindex">
 <title>الصفحة اتغيّرت — ماتيجي نعرف</title>
-<meta http-equiv="refresh" content="4;url=https://mategenaaraf.github.io/mozakra-belaaba/">
+<meta http-equiv="refresh" content="4;url=https://mategenaaraf.github.io/site/">
 <style>
   :root{--bg:#04211a;--bg2:#0a3327;--gold:#e6b95c;--mint:#7ee0c0;--ink:#eaf5ef}
   *{box-sizing:border-box}
@@ -29,8 +29,8 @@
   <div class="card">
     <div class="mark">☾</div>
     <h1>الصفحة اتغيّرت</h1>
-    <p id="msg">اللينك اللي فتحته قديم أو مش موجود. اختار صفك من صفحة المواد وهتلاقي كل حاجة في مكانها.</p>
-    <a class="btn" id="go" href="https://mategenaaraf.github.io/mozakra-belaaba/">اختار صفك</a>
+    <p id="msg">اللينك اللي فتحته قديم أو مش موجود. ارجع للصفحة الرئيسية وهتلاقي كل الأقسام في مكانها.</p>
+    <a class="btn" id="go" href="https://mategenaaraf.github.io/site/">الصفحة الرئيسية</a>
     <div class="small" id="path"></div>
   </div>
 <script>
@@ -43,7 +43,7 @@
   else if (/^\/(site\/)?pv-/.test(P)) dest = "/mozakra-belaaba/";
   else if (/^\/games\/games(\/|$)/.test(P)) dest = "/games/";
   else if (/^\/(primary|azhar|ministry)(\/|$)/.test(P)) dest = "/mozakra-belaaba/" + P.replace(/^\//,"");
-  var full = "https://mategenaaraf.github.io" + (dest || "/mozakra-belaaba/");
+  var full = "https://mategenaaraf.github.io" + (dest || "/site/");
   try{
     var m = document.querySelector('meta[http-equiv="refresh"]');
     if (m) m.setAttribute('content', '2;url=' + full);

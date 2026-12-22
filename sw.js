@@ -1,3 +1,4 @@
+/* v120: مراجعة احترافية — حذف كاشات mgn القديمة فقط دون مسح كاشات التطبيقات الفرعية، وبريكاش أخف. */
 /* v119: كاش جديد بعد تبديل توكن Cloudflare Web Analytics لحساب مستر أحمد (theme.js). */
 /* v118: كاش جديد بعد حزمة الحكايات ١٠٧–١١٨ (١٢ فيديو + ١٢ بوستر) وcounts-data stories=119. */
 /* v117: كاش جديد بعد حزمة الحكايات ١٠١–١٠٦ (٦ فيديو + ٦ بوستر) وcounts-data stories=107. */
@@ -33,8 +34,8 @@
    قبل أي نسخة محدّثة، ففضل الشكل القديم على موبايل مستر أحمد رغم التحديث.
    v69: تفعيل فوري، مسح كل الكاشات القديمة، network-first للتنقل وCSS/JS،
    مطابقة كاش مقصورة على كاشات النسخة الحالية، وإعادة تحميل الصفحات المفتوحة مرة عند الترقية. */
-const CACHE='mgn-v119';
-const RUNTIME='mgn-runtime-v119';
+const CACHE='mgn-v120';
+const RUNTIME='mgn-runtime-v120';
 const OFFLINE='/offline.html';
 const CORE=[OFFLINE,'/','/site/','/site/index.html','/site/offline.html','/site/nav.js','/site/muezzin.js','/site/install.js','/site/pwa.js','/site/theme.css','/site/theme.js','/site/v7.css','/site/v7.js','/site/manifest.webmanifest','/site/icons/icon-192.png','/site/icons/icon-512.png'];
 const SHELL=[OFFLINE,'/','/site/','/site/offline.html','/site/offline.js','/site/index.html','/site/today.html','/site/today.js','/site/nav.js','/site/muezzin.js','/site/install.js','/site/pwa.js','/site/continue-bar.js','/site/journey-progress.js','/site/daily.js','/site/daily-data.js','/site/counts-data.js','/site/ep-data.js','/site/theme.css','/site/theme.js','/site/v7.css','/site/v7.js','/site/v7-img-mosque.js','/site/v7-img-mushaf.js','/site/v7-img-lantern.js','/site/v7-img-kaaba.js','/site/v7-img-tools.js','/site/v7-img-episodes.js','/site/v7-img-stories.js','/site/v7-img-study.js','/site/v7-img-games.js','/site/premium.css','/site/premium-sections.css','/site/premium.js','/site/mategenaaraf-premium.css','/site/mategenaaraf-premium.js','/site/mn-patch.css','/site/mn-patch.js','/site/assets/css/mategenaaraf-premium.css','/site/assets/css/mn-patch.css','/site/assets/js/mategenaaraf-premium.js','/site/assets/js/mn-patch.js','/site/manifest.webmanifest','/site/icons/icon-192.png','/site/icons/icon-512.png','/site/icons/icon-maskable-192.png','/site/icons/icon-maskable-512.png','/site/icons/icon.svg','/site/icons/icon-maskable.svg','/site/icons/favicon.svg','/site/icons/sila-192.png','/site/icons/sila-512.png',
@@ -47,7 +48,7 @@ const SHELL=[OFFLINE,'/','/site/','/site/offline.html','/site/offline.js','/site
 '/site/ideas.css','/site/ideas.js','/site/hasad.html','/site/challenge.html','/site/reminders.html','/site/mategenaaraf-reminders.ics','/site/mistakes.html','/site/exam.html','/site/poster.html','/site/family-sheet.html','/site/rajab.html','/site/topic.html','/site/stickers.html',
 '/site/remove-bg.html','/site/id-photo.html','/site/passport.html','/site/flashcards.html','/site/pdf-tools.html','/site/doc-scanner.html','/site/privacy-shield.html','/site/pdf-sign.html','/site/arabic-dictation.html','/site/arabic-text-cleaner.html','/site/certificate-maker.html','/site/video-trimmer.html','/site/image-enhancer.html','/site/barcode-labels.html','/site/csv-cleaner.html','/site/timetable-maker.html','/site/finance-calculator.html','/site/free-tools.css','/site/vendor/pdf-lib/pdf-lib.min.js','/site/image-tools.html','/site/ocr.html','/site/qr.html','/site/worksheets.html','/sitemap.xml'];
 const NAV_TIMEOUT=2500;
-function precache(list){return caches.open(CACHE).then(c=>Promise.all(list.map(u=>c.add(new Request(u,{cache:'reload'})).catch(()=>null))));}
+function precache(list){return caches.open(CACHE).then(c=>Promise.all([...new Set(list)].map(u=>c.match(u).then(h=>h||c.add(u)).catch(()=>null))));}
 self.addEventListener('install',e=>{
   /* skipWaiting فورًا: التفعيل لا ينتظر precache الكامل (كان بيعلّق الترقية) */
   /* v84: لا نربط التفعيل بالـprecache أبدًا — على شبكة بطيئة كان يعلّق الترقية كلها */
@@ -57,10 +58,10 @@ self.addEventListener('install',e=>{
 self.addEventListener('activate',e=>{
   e.waitUntil((async()=>{
     const ks=await caches.keys();
-    const hadOld=ks.some(k=>k!==CACHE&&k!==RUNTIME&&k.indexOf('mgn-pack-')!==0);
-    await Promise.all(ks.filter(k=>k!==CACHE&&k!==RUNTIME&&k.indexOf('mgn-pack-')!==0).map(k=>caches.delete(k)));
+    const hadOld=ks.some(k=>(k.indexOf('mgn-v')===0||k.indexOf('mgn-runtime-v')===0)&&k!==CACHE&&k!==RUNTIME);
+    await Promise.all(ks.filter(k=>(k.indexOf('mgn-v')===0||k.indexOf('mgn-runtime-v')===0)&&k!==CACHE&&k!==RUNTIME).map(k=>caches.delete(k)));
     await self.clients.claim();
-    precache(SHELL).catch(()=>null); /* باقي الأساسي في الخلفية بعد التفعيل */
+    /* v120: لا بريكاش 135 ملفًا عند كل ترقية؛ CORE فقط والباقي runtime عند الزيارة، فيقل اللاج واستهلاك البيانات. */
     /* v84: لا client.navigate أثناء التفعيل — في محاكاة كروميوم علّق الصفحة ومنع
        ظهور الجديد. إعادة التحميل تتم من الصفحة عند controllerchange، والتنقل
        network-first يجلب الجديد في أول فتح أصلًا. hadOld محفوظ للتوثيق. */
@@ -77,14 +78,14 @@ async function matchCurrent(req,opts){
 }
 function timeout(ms){return new Promise(r=>setTimeout(r,ms));}
 const CDN=/(^|\.)(fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net|unpkg\.com|cdnjs\.cloudflare\.com)$/;
-const CRITICAL='<script>try{var t=localStorage.getItem("mgn-theme-v7");document.documentElement.setAttribute("data-mgn-theme",(t==="ivory"||t==="bronze")?t:"emerald");var d=localStorage.getItem("mbtheme:v1");if(d)document.documentElement.setAttribute("data-theme",d)}catch(e){}</'+'script><link rel="stylesheet" href="/site/v7.css?v=8"><style>html{background:#fdf6e0}html[data-mgn-theme="bronze"],html[data-theme="dark"]{background:#10182e}</style>';
+const CRITICAL='<script>try{var t=localStorage.getItem("mgn-theme-v7");document.documentElement.setAttribute("data-mgn-theme",(t==="ivory"||t==="bronze")?t:"emerald");var d=localStorage.getItem("mbtheme:v1");if(d)document.documentElement.setAttribute("data-theme",d)}catch(e){}</'+'script><link rel="stylesheet" href="/site/v7.css?v=9"><style>html{background:#fdf6e0}html[data-mgn-theme="bronze"],html[data-theme="dark"]{background:#10182e}</style>';
 async function withCritical(res){
  try{
   if(!res||!res.ok)return res;
   const ct=res.headers.get('content-type')||'';
   if(ct.indexOf('text/html')<0)return res;
   let html=await res.clone().text();
-  if(html.indexOf('mgn-theme-v7')>=0&&html.indexOf('v7.css?v=8')>=0)return res;
+  if(html.indexOf('mgn-theme-v7')>=0&&html.indexOf('v7.css?v=9')>=0)return res;
   const i=html.search(/<head[^>]*>/i);
   if(i<0)return res;
   const j=html.indexOf('>',i)+1;
