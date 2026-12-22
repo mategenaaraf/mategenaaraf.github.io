@@ -16,30 +16,30 @@
       document.head.appendChild(md);
     }
     if (!document.querySelector('script[src*="install.js"]')) {
-      var is = document.createElement("script"); is.src = "/site/install.js?v=71"; is.defer = true;
+      var is = document.createElement("script"); is.src = "/site/install.js?v=121"; is.defer = true;
       document.head.appendChild(is);
     }
     if (!document.querySelector('link[href*="theme.css"]')) {
-      var tc = document.createElement("link"); tc.rel = "stylesheet"; tc.href = "/site/theme.css?v=71";
+      var tc = document.createElement("link"); tc.rel = "stylesheet"; tc.href = "/site/theme.css?v=121";
       document.head.appendChild(tc);
     }
     if (!document.querySelector('script[src*="theme.js"]')) {
-      var tj = document.createElement("script"); tj.src = "/site/theme.js?v=71"; tj.defer = true;
+      var tj = document.createElement("script"); tj.src = "/site/theme.js?v=121"; tj.defer = true;
       document.head.appendChild(tj);
     }
     try{var _t=localStorage.getItem('mgn-theme-v7');document.documentElement.setAttribute('data-mgn-theme',(_t==='ivory'||_t==='bronze')?_t:'emerald')}catch(e){}
     if (!document.querySelector('link[href*="v7.css"]')) {
-      var vc = document.createElement("link"); vc.rel = "stylesheet"; vc.href = "/site/v7.css?v=8";
-      var anchor = document.querySelector('link[href*="premium.css"],link[href*="mategenaaraf-premium"],link[href*="mn-patch"]');
-      if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(vc, anchor);
-      else document.head.appendChild(vc);
+      var vc = document.createElement("link"); vc.rel = "stylesheet"; vc.href = "/site/v7.css?v=121";
+      var themeLink = document.querySelector('link[href*="theme.css"]');
+      if (themeLink && themeLink.parentNode) themeLink.parentNode.insertBefore(vc, themeLink.nextSibling);
+      else document.head.insertBefore(vc, document.head.firstChild);
     }
-    if (!document.querySelector('script[src*="sw-register.js"]')) {
+    if (!/^\/(azhari-saghir|four-houses|knowledge-ladder|games|install-preview)\//.test(location.pathname) && location.pathname.indexOf('/site/preview/')!==0 && !document.querySelector('script[src*="sw-register.js"]')) {
       var swr = document.createElement("script"); swr.src = "/site/sw-register.js?v=121"; swr.defer = true;
       document.head.appendChild(swr);
     }
     if (!document.querySelector('script[src*="v7.js"]')) {
-      var v7 = document.createElement("script"); v7.src = "/site/v7.js?v=7"; v7.defer = true;
+      var v7 = document.createElement("script"); v7.src = "/site/v7.js?v=121"; v7.defer = true;
       document.head.appendChild(v7);
     }
   } catch (e) {}
