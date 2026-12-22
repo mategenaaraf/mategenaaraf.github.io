@@ -67,7 +67,7 @@
       document.head.appendChild(v7);
     }
   } catch (e) {}
-  try{var fx=document.createElement("style");fx.textContent=".mgn-unav a.on,.mgn-unav a.on *{color:#fdf6e0!important}.mgn-toast,.toast{pointer-events:none!important}";document.head.appendChild(fx);}catch(e){}
+  try{var fx=document.createElement("style");fx.textContent=".mgn-unav a.on,.mgn-unav a.on *{color:#2e2000!important}.mgn-toast,.toast{pointer-events:none!important}";document.head.appendChild(fx);}catch(e){}
   var SO = document.documentElement.getAttribute("data-mgn") === "search";
   var G = [["quran","قرآن وعبادات"],["study","ذاكر وراجع"],["games","ألعاب"],["tools","أدوات مجانية"],["stories","قصص وحكايات"],["series","مسلسلات كرتونية"],["books","كتب مقروءة"],["audiobooks","كتب مسموعة"],["episodes","حلقات تبسيط الفتاوى"]];
   var P = [
@@ -232,7 +232,7 @@
    + ".mgn-gs{order:3;display:flex;align-items:center;gap:2px;flex:1 0 100%;justify-content:space-between;overflow-x:auto;scrollbar-width:none}"
    + ".mgn-gs::-webkit-scrollbar{display:none}"
    + ".mgn-s{order:2;flex:none;margin-inline-start:4px;background:#ffffff22;color:#fff;border-radius:6px;padding:3px 6px;font-size:13px;line-height:1.1}"
-   + ".mgn-crumb{order:4;flex:1 0 100%;font-size:10.5px;color:#6b7280;font-family:Cairo,system-ui,sans-serif;padding:7px 10px;background:#f6f3ea;border-top:1px solid #d9e5dd}"
+   + ".mgn-crumb{order:4;flex:1 0 100%;font-size:11.5px;color:#334155;font-family:Cairo,system-ui,sans-serif;padding:7px 10px;background:#f6f3ea;border-top:1px solid #d9e5dd}"
    + ".mgn-crumb a{color:#0d4a3a;text-decoration:none;font-weight:700}"
    + ".mgn-rel,.mgn-why{max-width:1040px;margin:0 auto;padding:22px 14px 12px;font-family:Cairo,system-ui,sans-serif}"
    + ".mgn-rel{margin:26px auto 30px}"
@@ -261,7 +261,7 @@
    + ".mgn-bar .mgn-g[data-k=episodes]{--gc:#065D69}.mgn-bar .mgn-g[data-k=audiobooks]{background:#3b1d5e;color:#ffe9b0;border-color:#c9a7eb}.mgn-bar .mgn-g[data-k=audiobooks].on{background:#ffe9b0;color:#2a1245}"
    + ".mgn-bar .mgn-g.on{background:#F8F0E0;color:#065D69;border-color:#D6B16F;box-shadow:none;font-weight:900}"
    + ".mgn-bar .mgn-g:not(.on){opacity:1}"
-   + "@media(max-width:520px){.mgn-bar .mgn-gs{flex-wrap:wrap;overflow:visible;scroll-snap-type:none}.mgn-bar .mgn-g{flex:1 1 calc(25% - 6px);font-size:10.5px;padding:5px 6px}}"
+   + "@media(max-width:520px){.mgn-bar .mgn-gs{flex-wrap:wrap;overflow:visible;scroll-snap-type:none}.mgn-bar .mgn-g{flex:1 1 calc(25% - 6px);font-size:11.5px;white-space:normal;text-align:center;padding:5px 6px}}"
    + "@media(max-width:360px){.mgn-bar .mgn-g{flex:1 1 calc(25% - 6px);font-size:10px;padding:4px 3px;line-height:1.15}}";
   css += ".mgn-end{max-width:1040px;margin:0 auto;padding:6px 14px 30px}"
    + ".mgn-end .navend{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:18px}"
@@ -463,7 +463,7 @@
     + ".mgn-back{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));inset-inline-start:10px;z-index:99991;display:inline-flex;align-items:center;gap:5px;background:#fffaf0;color:#065d69;border:1.5px solid #d9c48f;border-radius:50%;width:36px;height:36px;display:grid;place-items:center;padding:0;font-family:Cairo,system-ui,sans-serif;font-size:13px;font-weight:900;cursor:pointer;box-shadow:0 8px 20px rgba(4,63,73,.22)}"
     + ".mgn-back svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}"
     + "body:has(.mgn-bar) .mgn-back{top:calc(8px + env(safe-area-inset-top,0px))}body:has(.mgn-back) .mgn-b{margin-inline-start:88px}body:has(.mgn-back) .hero,body:has(.mgn-back) .chead{padding-inline-start:96px!important}@media(max-width:640px){body:has(.mgn-back) .hero,body:has(.mgn-back) .chead{padding-inline-start:88px!important}}"
-    + "@media(max-width:430px){.mgn-unav{gap:1px;padding-inline:4px}.mgn-unav a{font-size:8.5px;padding-inline:0}.mgn-unav .uic{width:30px;height:30px}.mgn-unav svg{width:18px;height:18px}}@media(max-width:340px){.mgn-unav a{font-size:7.5px}.mgn-unav .uic{width:29px;height:29px}}"
+    + "@media(max-width:430px){.mgn-unav{gap:1px;padding-inline:4px}.mgn-unav a{font-size:10px;letter-spacing:-.2px;padding-inline:0}.mgn-unav .uic{width:30px;height:30px}.mgn-unav svg{width:18px;height:18px}}@media(max-width:340px){.mgn-unav a{font-size:9.5px}.mgn-unav .uic{width:29px;height:29px}}"
     + "@media print{.mgn-unav,.mgn-back{display:none!important}body{padding-bottom:0!important}}";
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
   var nav = document.createElement("nav"); nav.className = "mgn-unav"; nav.setAttribute("aria-label", "الأقسام الرئيسية");

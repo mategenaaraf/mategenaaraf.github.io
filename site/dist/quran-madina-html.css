@@ -158,8 +158,8 @@ quran-madina-html-line:has(.quran-madina-html-sura-start)::before{
   position: absolute;
   inset: 0;
   background-color: currentColor;
-  -webkit-mask-image: url(../assets/img/sura_border_sym4.svg);
-  mask-image: url(../assets/img/sura_border_sym4.svg);
+  -webkit-mask-image: url(../../assets/img/sura_border_sym4.svg);
+  mask-image: url(../../assets/img/sura_border_sym4.svg);
   -webkit-mask-size: 95% 100%;
   mask-size: 95% 100%;
   -webkit-mask-position: center;
