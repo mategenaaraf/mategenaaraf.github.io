@@ -1,25 +1,6 @@
-/* ترحيل قسري v70: فحص تحديث فوري + إعادة تحميل مرة واحدة عند تغيّر المتحكم */
-(function(){try{
-  if(!('serviceWorker' in navigator))return;
-  var hadController=!!navigator.serviceWorker.controller;
-  navigator.serviceWorker.addEventListener('controllerchange',function(){
-    if(!hadController)return;
-    try{
-      if(sessionStorage.getItem('mgn-sw-v71'))return;
-      sessionStorage.setItem('mgn-sw-v71','1');
-    }catch(e){}
-    location.reload();
-  });
-  navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(function(r){
-    try{r.update()}catch(e){}
-    document.addEventListener('visibilitychange',function(){
-      if(document.visibilityState==='visible'){try{r.update()}catch(e){}}
-    });
-  }).catch(function(){});
-}catch(e){}})();
 /* إصلاح وميض الشكل القديم: الثيم المحفوظ وv7.css قبل أول رسم */
 (function(){try{var t=localStorage.getItem('mgn-theme-v7');document.documentElement.setAttribute('data-mgn-theme',(t==='ivory'||t==='bronze')?t:'emerald')}catch(e){document.documentElement.setAttribute('data-mgn-theme','emerald')}
-if(!document.querySelector('link[href*="v7.css"]')){var l=document.createElement('link');l.rel='stylesheet';l.href='/site/v7.css?v=8';(document.head||document.documentElement).appendChild(l)}})();
+})();
 /* Cloudflare Web Analytics — عدّاد زيارات الموقع (توكن قياس عام) */
 (function(){try{if(/^\/site\/(meds|pregnancy|kanz|doc-scanner|privacy-shield|pdf-sign|arabic-dictation|arabic-text-cleaner|certificate-maker|video-trimmer|image-enhancer|barcode-labels|csv-cleaner|timetable-maker|finance-calculator|pdf-tools|id-photo|ocr|image-tools|remove-bg|cv-checker|debt|invoice|salary|qr)\.html$/.test(location.pathname)||/^\/site\/cv\//.test(location.pathname))return;if(document.querySelector('script[src*="cloudflareinsights.com/beacon"]'))return;var s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "77d28fb727dd4c6aaf0447bdf8125d7d"}');(document.head||document.documentElement).appendChild(s);}catch(e){}})();
 /* ماتيجي نعرف — تبديل الوضع المظلم/النهاري.

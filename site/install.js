@@ -1,22 +1,3 @@
-/* ترحيل قسري v70: فحص تحديث فوري + إعادة تحميل مرة واحدة عند تغيّر المتحكم */
-(function(){try{
-  if(!('serviceWorker' in navigator))return;
-  var hadController=!!navigator.serviceWorker.controller;
-  navigator.serviceWorker.addEventListener('controllerchange',function(){
-    if(!hadController)return;
-    try{
-      if(sessionStorage.getItem('mgn-sw-v71'))return;
-      sessionStorage.setItem('mgn-sw-v71','1');
-    }catch(e){}
-    location.reload();
-  });
-  navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(function(r){
-    try{r.update()}catch(e){}
-    document.addEventListener('visibilitychange',function(){
-      if(document.visibilityState==='visible'){try{r.update()}catch(e){}}
-    });
-  }).catch(function(){});
-}catch(e){}})();
 /* ماتيجي نعرف — زر تثبيت واضح على الموبايل (ملف مستقل، من غير أي مكتبات)
    الاستخدام في أي صفحة، سطر واحد قبل </body>:
      <script src="/site/install.js" defer data-app="ماتيجي نعرف"></script>
@@ -99,7 +80,9 @@
   }
   function ensureSW() {
     if (!('serviceWorker' in navigator)) return;
-    try { navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).then(function (r) { try { r.update(); } catch (e) {} }).catch(function () {}); } catch (e) {}
+    if (document.querySelector('script[src*="sw-register.js"]')) return;
+    var s = document.createElement('script'); s.src = '/site/sw-register.js?v=121'; s.defer = true;
+    document.head.appendChild(s);
   }
 
   /* ---------- 2) الشكل ---------- */
