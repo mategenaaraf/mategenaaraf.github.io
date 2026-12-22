@@ -43,6 +43,23 @@ main{position:relative;max-width:620px;margin:-48px auto 0;padding:0 12px 26px}
 .citywrap svg{flex:none}
 .citywrap select{border:0;background:transparent;font:inherit;font-weight:700;color:var(--g);appearance:none;padding:0 2px;max-width:9em}
 .plink{font-size:12px;font-weight:700;color:#1a6b54}
+/* ---------- شريط المحافظات: صف مضغوط + عرض الكل ---------- */
+#mnCities.mgn-cities{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;margin:9px 0 0;padding:2px 1px 4px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+#mnCities.mgn-cities.is-open{flex-wrap:wrap;overflow:visible;padding-bottom:2px}
+.mgn-city{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--g);border-radius:999px;padding:5px 11px;font:inherit;font-size:12px;font-weight:700;line-height:1.7;cursor:pointer;white-space:nowrap}
+.mgn-city[aria-pressed="true"]{background:var(--g);border-color:var(--g);color:var(--gold)}
+.mgn-cities-toggle{display:block;width:max-content;max-width:100%;margin:3px auto 1px;border:0;background:#f2ecdb;color:#7a6531;border-radius:999px;padding:7px 18px;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+.mgn-cities-toggle:after{content:" \2304";font-size:12px;line-height:1}
+.mgn-cities-toggle[aria-expanded="true"]:after{content:" \2303"}
+/* ---------- بديل خطأ فيديو «الموقع في دقيقة» ---------- */
+.vplayer{position:absolute;inset:0;background:#000}
+.vplayer iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vfall{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px;text-align:center;padding:22px;background:linear-gradient(160deg,#0d4a3a,#082d24);color:#f5edd8}
+.vfall[hidden]{display:none}
+.vfall img{width:84px;height:84px;border-radius:20px}
+.vfall b{font-size:16.5px;color:#e8c877;line-height:1.5}
+.vfall span{font-size:12.5px;line-height:1.85;color:#d8e6dc}
+.vfall-btn{display:inline-block;background:#c0392b;color:#fff;font-weight:900;font-size:13.5px;border-radius:999px;padding:.6rem 1.25rem;margin-top:2px}
 .next{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:10px}
 .next .lbl{font-size:11.5px;color:var(--muted);display:block}
 .next .nm{font-size:25px;font-weight:800;color:var(--g);line-height:1.25}
@@ -173,6 +190,8 @@ main{position:relative;max-width:620px;margin:-48px auto 0;padding:0 12px 26px}
     <label class="citywrap"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><select id="city" aria-label="اختر المدينة"></select></label>
     <a class="plink" href="prayer.html">كل المواقيت ←</a>
   </div>
+  <div id="mnCities" class="mgn-cities" role="group" aria-label="اختر المحافظة"></div>
+  <button type="button" id="mnCitiesToggle" class="mgn-cities-toggle" aria-expanded="false" aria-controls="mnCities">عرض كل المحافظات</button>
   <div class="next">
     <div><span class="lbl">الصلاة الجاية</span><span class="nm" id="pn">—</span></div>
     <div style="text-align:left"><span class="cd" id="cd">--:--:--</span><span class="cdl">متبقّي · <span id="pt">—</span></span></div>
@@ -217,12 +236,40 @@ html[data-theme=dark] .mgn-quick small{color:#a9c2b8}
   <div id="mbDaily"><span id="daily"></span></div>
   <div class="sec"><span class="dot"></span><h2>الموقع في دقيقة</h2><span class="n">فيديو تعريفي</span></div>
   <div class="vid">
-    <div class="vframe" id="introFrame"><div class="voff"><img src="/site/og.png" alt="معاينة موقع ماتيجي نعرف" style="max-width:100%;border-radius:14px"><b>الموقع في دقيقة — كنز في إيدك</b><span>شاهد الفيديو التعريفي على يوتيوب، أو كمّل تصفح الموقع عادي.</span><a href="https://www.youtube.com/watch?v=7WNh_EORdZQ" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#c0392b;color:#fff;text-decoration:none;font-weight:900;border-radius:999px;padding:.55rem 1.1rem;margin-top:.4rem">▶ شاهد على يوتيوب</a></div><iframe data-src="https://www.youtube-nocookie.com/embed/7WNh_EORdZQ?rel=0&amp;modestbranding=1" title="ماتيجي نعرف… كنز في إيدك" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+    <div class="vframe" id="introFrame">
+      <div class="vplayer" id="ytPlayer"><div id="ytHost"></div></div>
+      <div class="voff"><img src="/site/og.png" alt="معاينة موقع ماتيجي نعرف" style="max-width:100%;border-radius:14px"><b>الموقع في دقيقة — كنز في إيدك</b><span>شاهد الفيديو التعريفي على يوتيوب، أو كمّل تصفح الموقع عادي.</span><a href="https://www.youtube.com/watch?v=7WNh_EORdZQ" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#c0392b;color:#fff;text-decoration:none;font-weight:900;border-radius:999px;padding:.55rem 1.1rem;margin-top:.4rem">▶ شاهد على يوتيوب</a></div>
+      <div class="vfall" id="vFallback" hidden><img src="/site/og.png" alt="" width="84" height="84"><b>الفيديو مش شغال هنا</b><span>يوتيوب رفض تشغيل المعاينة داخل الصفحة. اتفرّج على الفيديو التعريفي مباشرة بدون انقطاع.</span><a class="vfall-btn" href="https://www.youtube.com/watch?v=7WNh_EORdZQ" target="_blank" rel="noopener noreferrer">▶ شاهد على يوتيوب</a></div>
+    </div>
     <div class="vtxt"><p class="vcap">الموقع كله في دقيقة: قرآن وعبادات، مذاكرة وألعاب، كتب وحكايات، وأدوات مجانية — من غير تسجيل ولا إعلانات.</p>
     <a class="vbtn" href="https://www.youtube.com/@mategenaarafeg" target="_blank" rel="noopener noreferrer">القناة على يوتيوب</a>
     </div>
   </div>
-<script>(function(){var f=document.getElementById("introFrame");if(!f)return;var fr=f.querySelector("iframe");function upd(){if(navigator.onLine){f.classList.remove("offline");if(fr&&!fr.src)fr.src=fr.getAttribute("data-src");}else{f.classList.add("offline");}}window.addEventListener("online",upd);window.addEventListener("offline",upd);upd();})();</script>
+<script>(function(){
+  var frame=document.getElementById("introFrame"),box=document.getElementById("ytPlayer"),host=document.getElementById("ytHost"),fb=document.getElementById("vFallback");
+  if(!frame||!box||!host||!fb)return;
+  var VID="7WNh_EORdZQ",failed=false,tries=0,timer=null,pl=null;
+  function fit(p){try{var r=box.getBoundingClientRect();if(r.width>0&&r.height>0)p.setSize(Math.round(r.width),Math.round(r.height));}catch(e){}}
+  window.addEventListener("resize",function(){if(pl&&pl.setSize)fit(pl);});
+  function fail(){if(failed)return;failed=true;if(timer){clearTimeout(timer);timer=null;}frame.classList.remove("offline");box.style.display="none";fb.hidden=false;}
+  function ok(){if(failed)return;fb.hidden=true;box.style.display="";}
+  function create(){
+    if(failed)return;
+    if(!(window.YT&&window.YT.Player)){if(++tries>60){fail();}else{setTimeout(create,200);}return;}
+    try{
+      pl=new YT.Player(host,{videoId:VID,host:"https://www.youtube-nocookie.com",playerVars:{rel:0,modestbranding:1},events:{onReady:function(e){ok();fit(e.target);},onError:fail}});
+    }
+    catch(e){fail();return;}
+    timer=setTimeout(function(){if(!box.querySelector("iframe"))fail();},20000);
+  }
+  if(!navigator.onLine){frame.classList.add("offline");}
+  else{
+    var s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";s.onerror=function(){fail();};document.head.appendChild(s);
+    create();
+  }
+  window.addEventListener("offline",function(){frame.classList.add("offline");});
+  window.addEventListener("online",function(){frame.classList.remove("offline");});
+})();</script>
   <div class="sec" id="sections"><span class="dot"></span><h2>ابدأ من هنا</h2><span class="n">٨ أقسام</span></div>
 <div style="margin:.4rem 0 .8rem"><label for="secSearch" style="font-weight:800;display:block;margin-bottom:.35rem">بحث سريع في الأقسام</label><input id="secSearch" type="search" placeholder="اكتب: ألعاب، كتب، أدوات…" autocomplete="off" style="width:100%;box-sizing:border-box;padding:.8rem 1rem;border-radius:999px;border:2px solid #c9962e;font:inherit;background:#fffdf8;color:#123"><p id="secSearchMsg" aria-live="polite" style="margin:.35rem .2rem 0;font-size:.85rem"></p></div>
 <script>(function(){var i=document.getElementById('secSearch');if(!i)return;var tiles=[].slice.call(document.querySelectorAll('.tiles .tile'));var m=document.getElementById('secSearchMsg');i.addEventListener('input',function(){var q=i.value.trim();var n=0;tiles.forEach(function(a){var hit=!q||a.textContent.indexOf(q)>-1;a.style.display=hit?'':'none';if(hit)n++});m.textContent=q?(n?('ظهر '+n+' قسم مطابق'):'مفيش قسم مطابق، جرّب كلمة تانية'):'';});})();</script>
@@ -337,6 +384,39 @@ tick();setInterval(tick,1000);
 <script>
 document.getElementById('sh').onclick=function(){var u='https://mategenaaraf.github.io/site/';if(navigator.share){navigator.share({title:'ماتيجي نعرف',url:u}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(u)}};
 </script>
+<script>(function(){
+  var sel=document.getElementById("city"),row=document.getElementById("mnCities"),tg=document.getElementById("mnCitiesToggle");
+  if(!sel||!row||!tg)return;
+  function sync(){
+    var act=null;
+    [].forEach.call(row.children,function(c){
+      var on=c.getAttribute("data-v")===sel.value;
+      c.setAttribute("aria-pressed",on?"true":"false");
+      if(on)act=c;
+    });
+    if(act&&!row.classList.contains("is-open")){try{row.scrollLeft=Math.max(0,act.offsetLeft-row.clientWidth/2+act.offsetWidth/2);}catch(e){}}
+  }
+  function build(){
+    row.innerHTML="";
+    [].forEach.call(sel.options,function(o){
+      var b=document.createElement("button");
+      b.type="button";b.className="mgn-city";b.setAttribute("data-v",o.value);b.textContent=o.textContent;
+      b.addEventListener("click",function(){sel.value=o.value;sel.dispatchEvent(new Event("change",{bubbles:true}));sync();});
+      row.appendChild(b);
+    });
+    sync();
+  }
+  sel.addEventListener("change",sync);
+  tg.addEventListener("click",function(){
+    var open=row.classList.toggle("is-open");
+    tg.setAttribute("aria-expanded",open?"true":"false");
+    tg.textContent=open?"طيّ المحافظات":"عرض كل المحافظات";
+    if(open){sync();}
+  });
+  if(sel.options.length)build();
+  else{var n=0,t=setInterval(function(){if(sel.options.length){clearInterval(t);build();}else if(++n>20){clearInterval(t);}},200);}
+})();</script>
+
 <script src="/site/install.js?v=69" defer data-app="ماتيجي نعرف"></script>
 <script src="/site/nav.js?v=121" defer></script><script src="/site/muezzin.js?v=96" defer></script><script src="./assets/js/mategenaaraf-premium.js?v=121" defer></script><script src="./assets/js/mn-patch.js?v=126" defer></script>
 <script>

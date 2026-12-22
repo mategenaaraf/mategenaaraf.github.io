@@ -1,3 +1,4 @@
+/* v130: كاش جديد بعد تحديث الصفحة الرئيسية: شريط المحافظات المضغوط + بديل خطأ الفيديو عبر YouTube IFrame API. */
 /* v129: كاش جديد بعد رفع يناير إعدادي أزهري ٣ (قرآن/إنجليزي/كمبيوتر/ثقافة) — ٤ بنوك + كارت يناير في ٤ صفحات. */
 /* v128: سبحة — تباين زري الرجوع والموقع العلويين على الكريمي في كل الثيمات. */
 /* v127: سبحة — هدف ٩٩ ومفتوح وتأكيد قبل تصفير الجولة. */
@@ -43,8 +44,8 @@
    قبل أي نسخة محدّثة، ففضل الشكل القديم على موبايل مستر أحمد رغم التحديث.
    v69: تفعيل فوري، مسح كل الكاشات القديمة، network-first للتنقل وCSS/JS،
    مطابقة كاش مقصورة على كاشات النسخة الحالية، وإعادة تحميل الصفحات المفتوحة مرة عند الترقية. */
-const CACHE='mgn-v129';
-const RUNTIME='mgn-runtime-v129';
+const CACHE='mgn-v130';
+const RUNTIME='mgn-runtime-v130';
 const OFFLINE='/offline.html';
 const CORE=[OFFLINE,'/','/site/','/site/index.html','/site/offline.html','/site/nav.js','/site/muezzin.js','/site/install.js','/site/pwa.js','/site/theme.css','/site/theme.js','/site/v7.css','/site/v7.js','/site/sw-register.js','/site/premium.css','/site/premium.js','/site/assets/css/mategenaaraf-premium.css','/site/assets/css/mn-patch.css','/site/assets/js/mategenaaraf-premium.js','/site/assets/js/mn-patch.js','/site/manifest.webmanifest','/site/icons/icon-192.png','/site/icons/icon-512.png'];
 const NAV_TIMEOUT=2500;
