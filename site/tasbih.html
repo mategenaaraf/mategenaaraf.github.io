@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://mategenaaraf.github.io/site/tasbih.html">
 <meta name="description" content="سبحة إلكترونية بشكل جديد وألوان اختيارية: شاشة وزر عدّ كبير واهتزاز لمسي وحلقة تقدم وجولات، وأذكار مأثورة بمصادرها، تعمل دون إنترنت وتحفظ عدّك على جهازك.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="ماتيجي نعرف"><meta property="og:locale" content="ar_AR">
-<meta property="og:image" content="https://mategenaaraf.github.io/site/og.png"><meta property="og:title" content="السبحة الإلكترونية | ماتيجي نعرف"><meta property="og:description" content="اختر لون سبحتك والمس زر العدّ وعدّ ذكرك، بأهداف ٣٣ و١٠٠ أو هدفك الخاص."><meta property="og:url" content="https://mategenaaraf.github.io/site/tasbih.html">
+<meta property="og:image" content="https://mategenaaraf.github.io/site/og.png"><meta property="og:title" content="السبحة الإلكترونية | ماتيجي نعرف"><meta property="og:description" content="اختر لون سبحتك والمس زر العدّ وعدّ ذكرك، بأهداف ٣٣ و٩٩ و١٠٠ أو هدف مفتوح أو خاص."><meta property="og:url" content="https://mategenaaraf.github.io/site/tasbih.html">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}body{font-family:Cairo,system-ui,sans-serif;background:linear-gradient(165deg,#06301f,#0b4a37 55%,#073f46);color:#f8f4e8;min-height:100vh;padding-bottom:24px}
@@ -63,7 +63,7 @@ label.tgl{display:inline-flex;gap:.35rem;align-items:center;font-weight:800;colo
 </section>
 <section class="card">
 <h2 style="text-align:center;color:#0b3d2e">هدف الجولة</h2>
-<div class="opts" id="goals"><button data-g="33">٣٣</button><button data-g="100">١٠٠</button><button data-g="500">٥٠٠</button><button data-g="1000">١٠٠٠</button></div>
+<div class="opts" id="goals"><button data-g="33">٣٣</button><button data-g="99">٩٩</button><button data-g="100">١٠٠</button><button data-g="0">مفتوح</button><button data-g="500">٥٠٠</button><button data-g="1000">١٠٠٠</button></div>
 <div class="row"><label for="custom">هدف خاص</label><input id="custom" type="number" min="1" max="100000" inputmode="numeric" placeholder="مثال ٧٠"><button class="btn gold" id="setCustom">ثبّت الهدف</button></div>
 <div class="row"><label class="tgl"><input type="checkbox" id="vib" checked> اهتزاز لمسي</label><label class="tgl"><input type="checkbox" id="snd"> صوت خفيف</label></div>
 <div class="row"><button class="btn alt" id="undo">تراجع واحدة</button><button class="btn alt" id="reset">تصفير الجولة</button><button class="btn" id="next">الذكر اللي بعده ←</button></div>
@@ -97,9 +97,9 @@ COLORS.forEach(function(c){var b=document.createElement('button');b.type='button
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
 function render(){
  $('dhikr').textContent=ADHKAR[st.i].t;$('dhikr').className=ADHKAR[st.i].t.length>40?'long':'';$('src').textContent='المصدر: '+ADHKAR[st.i].s;
- $('count').textContent=ar(st.count);$('goalTxt').textContent='من '+ar(st.goal);
+ $('count').textContent=ar(st.count);$('goalTxt').textContent=st.goal>0?'من '+ar(st.goal):'هدف مفتوح';
  $('round').textContent=ar(st.rounds+1);$('rounds').textContent=ar(st.rounds);$('today').textContent=ar(st.today);
- var C=2*Math.PI*88,p=$('prog');p.style.strokeDasharray=C;p.style.strokeDashoffset=C*(1-Math.min(st.count/st.goal,1));
+ var C=2*Math.PI*88,p=$('prog');p.style.strokeDasharray=C;p.style.strokeDashoffset=C*(1-(st.goal>0?Math.min(st.count/st.goal,1):(st.count%33)/33));
  Array.prototype.forEach.call(chips.children,function(b,idx){b.className=idx===st.i?'on':'';});
  Array.prototype.forEach.call($('goals').children,function(b){b.className=+b.dataset.g===st.goal?'on':'';});
  $('device').dataset.color=st.color||'emerald';Array.prototype.forEach.call($('swatches').children,function(b){b.className='swatch'+(b.dataset.color===st.color?' on':'');b.setAttribute('aria-pressed',b.dataset.color===st.color?'true':'false');});$('vib').checked=!!st.vib;$('snd').checked=!!st.snd;
@@ -107,7 +107,7 @@ function render(){
 var AC=null;function beep(f){if(!st.snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f||660;g.gain.value=.06;o.connect(g);g.connect(AC.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+.12);o.stop(AC.currentTime+.13);}catch(e){}}
 function tap(){
  st.count++;st.today++;$('done').textContent='';
- if(st.count>=st.goal){st.rounds++;st.count=0;$('done').textContent='تقبل الله، كملت جولة '+ar(st.goal)+' وبدأت جولة جديدة.';
+ if(st.goal>0&&st.count>=st.goal){st.rounds++;st.count=0;$('done').textContent='تقبل الله، كملت جولة '+ar(st.goal)+' وبدأت جولة جديدة.';
   if(st.vib&&navigator.vibrate)navigator.vibrate([120,70,160]);beep(880);}
  else{if(st.vib&&navigator.vibrate)navigator.vibrate(35);beep(660);}
  save();render();
@@ -121,7 +121,7 @@ $('goals').addEventListener('click',function(e){if(e.target.dataset.g){st.goal=+
 $('setCustom').onclick=function(){var v=parseInt($('custom').value,10);if(v>0){st.goal=Math.min(v,100000);st.count=0;save();render();}};
 $('vib').onchange=function(){st.vib=this.checked;save();if(st.vib&&navigator.vibrate)navigator.vibrate([35,40,35]);};if(!navigator.vibrate)$('hapticNote').textContent='الاهتزاز اللمسي يعمل على الهواتف والمتصفحات الداعمة له؛ هذا الجهاز أو المتصفح لا يدعمه حاليًا.';$('snd').onchange=function(){st.snd=this.checked;save();beep(660);};
 $('undo').onclick=function(){if(st.count>0){st.count--;if(st.today>0)st.today--;}save();render();};
-$('reset').onclick=function(){st.count=0;$('done').textContent='اتصفّرت الجولة الحالية.';save();render();};
+$('reset').onclick=function(){if(st.count>0&&!confirm('تصفير الجولة الحالية ('+ar(st.count)+')؟ مجموع اليوم لن يتأثر.'))return;st.count=0;$('done').textContent='اتصفّرت الجولة الحالية.';save();render();};
 $('next').onclick=function(){st.i=(st.i+1)%ADHKAR.length;st.count=0;if(ADHKAR[st.i].g)st.goal=ADHKAR[st.i].g;save();render();window.scrollTo({top:0,behavior:'smooth'});};
 save();render();
 </script>
