@@ -122,6 +122,13 @@ function checkPrayer(){
 }
 function build(){
  if(document.getElementById('mgnMuezzin'))return;
+ /* ── مؤقتًا (٢٢ ديسمبر ٢٠٢٦) ──────────────────────────────────────────────
+    بطاقة «المؤذن» وأزرارها (تفعيل الأذان · معاينة الصوت · إيقاف · السماح بالتنبيهات)
+    متوقفة بأمر مستر أحمد لحد ما تُبنى بجد (جدولة + إشعارات حقيقية).
+    بطاقة المواقيت والعدّ التنازلي في index.html مش متأثرة — دي مش من هنا.
+    للرجوع: احذف السطرين اللي تحت (الـattribute والـreturn). */
+ document.documentElement.setAttribute('data-mn-adhan-hidden','1');
+ return;
  var anchor=document.querySelector('.prayer')||document.querySelector('main .card')||document.querySelector('.card');
  if(!anchor)return;
  var style=document.createElement('style');
