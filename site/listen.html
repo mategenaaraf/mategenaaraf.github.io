@@ -80,6 +80,9 @@ footer b{color:var(--green)}
 .ab-part .t{font-weight:700;font-size:15px}
 .ab-part .d{font-size:12px;color:var(--mut);margin-top:2px}
 .ab-part .play-ic{width:36px;height:36px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.ab-vers{display:none;gap:8px;margin:12px 0 4px}
+.ab-vers button{flex:1;background:#fff;border:1px solid #ddd3ba;color:#0e5c3f;border-radius:999px;padding:9px 10px;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.ab-vers button.on{background:var(--green);border-color:var(--green);color:#fff}
 </style>
 <link rel="manifest" href="/site/manifest.webmanifest">
 <meta name="theme-color" content="#0d4a3a">
@@ -139,6 +142,7 @@ footer b{color:var(--green)}
       <div class="ab-ico" id="abIcon"></div>
       <div><h2 id="abTitle"></h2><div class="ab-src" id="abSrc"></div><div class="ab-note" id="abNote" style="display:none"></div></div>
     </div>
+    <div class="ab-vers" id="abVers"></div>
     <audio id="abAudio" class="ab-audio" controls preload="metadata"></audio>
     <div class="section-title" id="abPartsTitle">الأجزاء</div>
     <div id="abParts"></div>
@@ -453,7 +457,41 @@ const AUDIOBOOKS = [
    {f:'hadi-27.mp3', n:'الجزء ٢٧', m:'41:39'},
    {f:'hadi-28.mp3', n:'الجزء ٢٨', m:'39:52'},
    {f:'hadi-29.mp3', n:'الجزء ٢٩', m:'37:30'},
-   {f:'hadi-30.mp3', n:'الجزء ٣٠', m:'12:29'}]},
+   {f:'hadi-30.mp3', n:'الجزء ٣٠', m:'12:29'}],
+  v1:'النسخة الأصلية',
+  alt:{label:'نسخة Algieba', short:'Algieba', folder:'hadi-algieba', base:'https://mategi-books-algieba.pages.dev',
+   note:'نسخة جديدة بصوت Algieba · المراجعة العلمية للنص لم تكتمل بعد · الصوت مولّد آليًا',
+   total:'19:28:39', parts:[
+   {f:'hadi-01.mp3', n:'الجزء ١', m:'42:06'},
+   {f:'hadi-02.mp3', n:'الجزء ٢', m:'38:33'},
+   {f:'hadi-03.mp3', n:'الجزء ٣', m:'37:46'},
+   {f:'hadi-04.mp3', n:'الجزء ٤', m:'38:32'},
+   {f:'hadi-05.mp3', n:'الجزء ٥', m:'38:57'},
+   {f:'hadi-06.mp3', n:'الجزء ٦', m:'39:00'},
+   {f:'hadi-07.mp3', n:'الجزء ٧', m:'40:59'},
+   {f:'hadi-08.mp3', n:'الجزء ٨', m:'39:38'},
+   {f:'hadi-09.mp3', n:'الجزء ٩', m:'37:57'},
+   {f:'hadi-10.mp3', n:'الجزء ١٠', m:'38:53'},
+   {f:'hadi-11.mp3', n:'الجزء ١١', m:'39:21'},
+   {f:'hadi-12.mp3', n:'الجزء ١٢', m:'42:52'},
+   {f:'hadi-13.mp3', n:'الجزء ١٣', m:'40:28'},
+   {f:'hadi-14.mp3', n:'الجزء ١٤', m:'39:59'},
+   {f:'hadi-15.mp3', n:'الجزء ١٥', m:'39:49'},
+   {f:'hadi-16.mp3', n:'الجزء ١٦', m:'38:24'},
+   {f:'hadi-17.mp3', n:'الجزء ١٧', m:'38:47'},
+   {f:'hadi-18.mp3', n:'الجزء ١٨', m:'39:31'},
+   {f:'hadi-19.mp3', n:'الجزء ١٩', m:'39:50'},
+   {f:'hadi-20.mp3', n:'الجزء ٢٠', m:'39:42'},
+   {f:'hadi-21.mp3', n:'الجزء ٢١', m:'36:20'},
+   {f:'hadi-22.mp3', n:'الجزء ٢٢', m:'44:40'},
+   {f:'hadi-23.mp3', n:'الجزء ٢٣', m:'41:09'},
+   {f:'hadi-24.mp3', n:'الجزء ٢٤', m:'39:26'},
+   {f:'hadi-25.mp3', n:'الجزء ٢٥', m:'35:36'},
+   {f:'hadi-26.mp3', n:'الجزء ٢٦', m:'35:51'},
+   {f:'hadi-27.mp3', n:'الجزء ٢٧', m:'36:29'},
+   {f:'hadi-28.mp3', n:'الجزء ٢٨', m:'35:04'},
+   {f:'hadi-29.mp3', n:'الجزء ٢٩', m:'36:13'},
+   {f:'hadi-30.mp3', n:'الجزء ٣٠', m:'36:48'}]}},
  {id:'fawaid', note:'المراجعة العلمية للنص لم تكتمل بعد · الصوت مولّد آليًا', title:'الفوائد', src:'ابن قيم الجوزية · النص من المكتبة الشاملة', total:'10:05:21', parts:[
    {f:'fawaid-01.mp3', n:'الجزء ١', m:'42:22'},
    {f:'fawaid-02.mp3', n:'الجزء ٢', m:'44:49'},
@@ -468,7 +506,27 @@ const AUDIOBOOKS = [
    {f:'fawaid-11.mp3', n:'الجزء ١١', m:'44:02'},
    {f:'fawaid-12.mp3', n:'الجزء ١٢', m:'43:40'},
    {f:'fawaid-13.mp3', n:'الجزء ١٣', m:'44:06'},
-   {f:'fawaid-14.mp3', n:'الجزء ١٤', m:'34:06'}]},
+   {f:'fawaid-14.mp3', n:'الجزء ١٤', m:'34:06'}],
+  v1:'النسخة الأصلية',
+  alt:{label:'نسخة Algieba', short:'Algieba', folder:'fawaid-algieba', base:'https://mategi-books-algieba.pages.dev',
+   note:'نسخة جديدة بصوت Algieba (تقطيع ١٦ جزءًا) · المراجعة العلمية للنص لم تكتمل بعد · الصوت مولّد آليًا',
+   total:'10:34:57', parts:[
+   {f:'fawaid-01.mp3', n:'الجزء ١', m:'37:53'},
+   {f:'fawaid-02.mp3', n:'الجزء ٢', m:'37:59'},
+   {f:'fawaid-03.mp3', n:'الجزء ٣', m:'39:48'},
+   {f:'fawaid-04.mp3', n:'الجزء ٤', m:'38:50'},
+   {f:'fawaid-05.mp3', n:'الجزء ٥', m:'38:06'},
+   {f:'fawaid-06.mp3', n:'الجزء ٦', m:'39:30'},
+   {f:'fawaid-07.mp3', n:'الجزء ٧', m:'38:26'},
+   {f:'fawaid-08.mp3', n:'الجزء ٨', m:'39:28'},
+   {f:'fawaid-09.mp3', n:'الجزء ٩', m:'41:15'},
+   {f:'fawaid-10.mp3', n:'الجزء ١٠', m:'39:02'},
+   {f:'fawaid-11.mp3', n:'الجزء ١١', m:'39:14'},
+   {f:'fawaid-12.mp3', n:'الجزء ١٢', m:'40:10'},
+   {f:'fawaid-13.mp3', n:'الجزء ١٣', m:'42:28'},
+   {f:'fawaid-14.mp3', n:'الجزء ١٤', m:'40:25'},
+   {f:'fawaid-15.mp3', n:'الجزء ١٥', m:'41:03'},
+   {f:'fawaid-16.mp3', n:'الجزء ١٦', m:'41:20'}]}},
  {id:'dawa', note:'المراجعة العلمية للنص لم تكتمل بعد · الصوت مولّد آليًا', title:'الداء والدواء', src:'ابن قيم الجوزية · الداء والدواء (الجواب الكافي لمن سأل عن الدواء الشافي) · صفحة القراءة على نسخة المكتبة الشاملة (دار المعرفة، المغرب ١٤١٨هـ) · الصوت مولّد آليًا', total:'10:44:08', parts:[
    {f:'dawa-01.mp3', n:'الجزء ١', m:'39:27'},
    {f:'dawa-02.mp3', n:'الجزء ٢', m:'40:47'},
@@ -490,6 +548,7 @@ const AUDIOBOOKS = [
 ];
 /* أُزيل عرض كتب الغزالي الأربعة (أسرار الطهارة · الزكاة · الصوم · الحج) بطلب من صاحب الموقع — الملفات الصوتية الـ١٤ باقية كما هي على مشروع الاستضافة. */
 const AB_BASE = 'https://mategi-books-audio.pages.dev';
+const AB_BASE_ALGIEBA = 'https://mategi-books-algieba.pages.dev';
 let abCur = -1;
 
 function abVisible(){ return AUDIOBOOKS.filter(b => b.src && b.src.trim()); }
@@ -504,7 +563,7 @@ function renderAudioShelf(){
     return '<div class="ab-card" onclick="openAudiobook('+i+')">'
       + '<div class="ab-ico">'+(AB_ICONS[b.id]||'')+'</div>'
       + '<div><h3>'+b.title+'</h3><div class="ab-src">'+b.src+'</div>'+(b.note?'<div class="ab-note">'+b.note+'</div>':'')
-      + '<div class="ab-meta">'+b.parts.length+' أجزاء · '+b.total+'</div></div></div>';
+      + '<div class="ab-meta">'+b.parts.length+' أجزاء · '+b.total+(b.alt?' · ونسخة '+b.alt.short:'')+'</div></div></div>';
   }).join('');
 }
 
@@ -515,21 +574,44 @@ function abHideAll(){
 }
 function abBack(){ stopAll(); abHideAll(); document.getElementById('view-books').classList.remove('hidden'); window.scrollTo(0,0); }
 
+let abVer=0;
+function abData(){const b=AUDIOBOOKS[abCur];if(!b)return null;return (abVer===1&&b.alt)?b.alt:b;}
+function abFolder(){const b=AUDIOBOOKS[abCur];if(!b)return '';return (abVer===1&&b.alt)?b.alt.folder:b.id;}
+function abBase(){const b=AUDIOBOOKS[abCur];if(!b)return AB_BASE;return (abVer===1&&b.alt&&b.alt.base)?b.alt.base:AB_BASE;}
+function abRenderVers(){
+  const b=AUDIOBOOKS[abCur], el=document.getElementById('abVers');
+  if(!el)return;
+  if(!b||!b.alt){el.innerHTML='';el.style.display='none';return;}
+  el.style.display='flex';
+  el.innerHTML='<button type="button" class="'+(abVer===0?'on':'')+'" onclick="setAbVer(0)">'+(b.v1||'النسخة الأصلية')+'</button>'
+    +'<button type="button" class="'+(abVer===1?'on':'')+'" onclick="setAbVer(1)">'+b.alt.label+'</button>';
+}
+function abRenderParts(){
+  const b=AUDIOBOOKS[abCur], d=abData(); if(!b||!d)return;
+  document.getElementById('abPartsTitle').textContent='الأجزاء · '+d.parts.length+' · '+d.total;
+  var nt=document.getElementById('abNote'), note=d.note||b.note||'';
+  if(note){nt.textContent=note;nt.style.display='block';}else{nt.textContent='';nt.style.display='none';}
+  document.getElementById('abParts').innerHTML=d.parts.map(function(p,j){
+    return '<div class="ab-part" id="abp'+j+'" onclick="playPart('+j+')">'
+      +'<div><div class="t">'+p.n+'</div><div class="d">'+p.m+'</div></div>'
+      +'<div class="play-ic">▶</div></div>';
+  }).join('');
+}
+function setAbVer(v){
+  const b=AUDIOBOOKS[abCur]; if(!b||!b.alt||v===abVer)return;
+  abVer=v;
+  var a=document.getElementById('abAudio'); a.pause(); a.removeAttribute('src');
+  document.querySelectorAll('.ab-part').forEach(function(el){el.classList.remove('playing')});
+  abRenderVers(); abRenderParts();
+}
 function openAudiobook(i){
   const b = AUDIOBOOKS[i];
   if(!b || !b.src) return;
-  stopAll(); abCur = i;
+  stopAll(); abCur = i; abVer = 0;
   document.getElementById('abIcon').innerHTML = AB_ICONS[b.id]||'';
   document.getElementById('abTitle').textContent = b.title;
   document.getElementById('abSrc').textContent = b.src;
-  var nt=document.getElementById('abNote');
-  if(b.note){ nt.textContent=b.note; nt.style.display='block'; } else { nt.textContent=''; nt.style.display='none'; }
-  document.getElementById('abPartsTitle').textContent = 'الأجزاء · ' + b.parts.length + ' · ' + b.total;
-  document.getElementById('abParts').innerHTML = b.parts.map(function(p,j){
-    return '<div class="ab-part" id="abp'+j+'" onclick="playPart('+j+')">'
-      + '<div><div class="t">'+p.n+'</div><div class="d">'+p.m+'</div></div>'
-      + '<div class="play-ic">▶</div></div>';
-  }).join('');
+  abRenderVers(); abRenderParts();
   var a = document.getElementById('abAudio');
   a.pause(); a.removeAttribute('src');
   document.querySelectorAll('.ab-part').forEach(function(el){el.classList.remove('playing')});
@@ -539,9 +621,9 @@ function openAudiobook(i){
 
 function playPart(j){
   const b = AUDIOBOOKS[abCur]; if(!b) return;
-  const p = b.parts[j];
+  const d = abData(); const p = d.parts[j];
   const a = document.getElementById('abAudio');
-  a.src = AB_BASE + '/' + b.id + '/' + p.f;
+  a.src = abBase() + '/' + abFolder() + '/' + p.f;
   document.querySelectorAll('.ab-part').forEach(function(el){el.classList.remove('playing')});
   var el = document.getElementById('abp'+j); if(el) el.classList.add('playing');
   a.play().catch(function(){});
