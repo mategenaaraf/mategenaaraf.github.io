@@ -34,7 +34,7 @@
 
 **إزاي (أمر واحد):**
 ```
-python3 /home/sandbox/publish/archive_episode.py <ملف-الفيديو> "ep12X-<slug>.mp4" "١٢X"
+GITHUB_TOKEN=<توكن الرفع> python3 scripts/archive_episode.py <ملف-الفيديو> "ep12X-<slug>.mp4" "١٢X"
 ```
 السكربت بيرفع الـasset، بينزّل النسخة من GitHub تاني، ويقارن sha256 — ولازم يطبع `OK`. أي `MISMATCH` = وقف قبل النشر. وبيسجّل صف (الحلقة · الملف · الحجم · البصمة · التاريخ) في جدول متن الإصدار.
 
