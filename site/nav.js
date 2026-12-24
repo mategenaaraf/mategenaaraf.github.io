@@ -24,7 +24,7 @@
       document.head.appendChild(tc);
     }
     if (!document.querySelector('script[src*="theme.js"]')) {
-      var tj = document.createElement("script"); tj.src = "/site/theme.js?v=121"; tj.defer = true;
+      var tj = document.createElement("script"); tj.src = "/site/theme.js?v=134"; tj.defer = true;
       document.head.appendChild(tj);
     }
     try{var _t=localStorage.getItem('mgn-theme-v7');document.documentElement.setAttribute('data-mgn-theme',(_t==='ivory'||_t==='bronze')?_t:'emerald')}catch(e){}
