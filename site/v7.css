@@ -232,6 +232,11 @@ html[data-theme="dark"] .b3,html[data-mgn-theme="bronze"] .b3{color:#8fd8bf!impo
 /* v10 تمييز الأقسام (18 ديسمبر ليلًا): خلفيات وأيقونات وأشكال مختلفة لكل قسم،
    بلا مربعات موحدة غير مناسبة وبلا تشابه يخفي الهوية، مع بقاء التباين ≥4.5.
    كل قسم له لون مميز وشكل كارت وشكل أيقونة، والأيقونات المتجاورة تتناوب درجاتها. */
+/* v9.1 (25 ديسمبر 2026): الصفحات اللي مش من أقسام القائمة بتاخد data-sec="other"،
+   و--sec/--sec2/--sec-soft مش متعرّفين ليها، فقاعدة الترويسة تحت بتقع (خلفية شفافة)
+   والنص الفاتح يبقى على كريمي = مش مقروء. الافتراضي هنا أخضر الموقع،
+   وقواعد الأقسام اللي بعده بتغلب زي ما هي. */
+body[data-sec]{--sec:#0d5c44;--sec2:#082d24;--sec-soft:rgba(13,92,68,.14)}
 body[data-sec="tools"]{--sec:#0a7280;--sec2:#065d69;--sec-soft:rgba(10,114,128,.14)}
 body[data-sec="episodes"]{--sec:#7c4a12;--sec2:#5c3608;--sec-soft:rgba(201,150,46,.18)}
 body[data-sec="stories"]{--sec:#6d4c7d;--sec2:#4e3460;--sec-soft:rgba(109,76,125,.15)}
@@ -297,3 +302,16 @@ html[data-theme="dark"] select::placeholder,html[data-mgn-theme="bronze"] select
 @media(max-width:340px){.mgn-unav a{font-size:9.5px!important}}
 .mgn-bar .mgn-g{font-size:11.5px!important;white-space:normal!important;text-align:center}
 @media(prefers-reduced-transparency:reduce){.mgn-unav,.card{backdrop-filter:none!important}}
+
+/* v9.1 (25 ديسمبر 2026): بطاقات «التذكير» والبطاقات الداكنة كانت بتفقد خلفيتها الغامقة
+   لأن قاعدة الزجاج فوق بتحطّ عليها !important كريمي، فالنص الأبيض بتاعها يفضل على كريمي
+   ومش يبان. نرجّع خلفيتها الغامقة زي تصميمها الأصلي ونظبّط ألوان نصّها جواها. */
+.td-card.remind,.card.remind,.card.dark,.td-card.dark{
+ background:linear-gradient(160deg,#0d4a3a 0%,#082d24 100%)!important;
+ color:#fdf6e0!important;border-color:#c9962e66!important}
+.td-card.remind .td-k,.card.remind .td-k,.card.dark .k,.td-card.dark .k{color:#f2c14e!important}
+.td-card.remind .td-t,.card.remind .td-t,.card.dark h2.t,.card.dark .t{color:#fff8e7!important}
+.td-card.remind .td-d,.card.remind .td-d,.card.dark .d,.card.dark p,.td-card.remind p{color:#e2efe8!important}
+html[data-theme="dark"] .td-card.remind,html[data-theme="dark"] .card.remind,
+html[data-theme="dark"] .card.dark,html[data-theme="dark"] .td-card.dark{
+ background:linear-gradient(160deg,#0b3a2e,#041f18)!important;border-color:#8a6a24!important}
