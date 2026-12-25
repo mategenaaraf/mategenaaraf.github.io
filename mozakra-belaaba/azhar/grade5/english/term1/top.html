@@ -237,7 +237,14 @@ refresh();
   try{
     if(!window.MGN||!MGN.Mistakes)return;
     var all=MGN.Mistakes.all().items||[];
-    var mine=all.filter(function(x){return (x.tag||'').indexOf(D.subject)>=0;});
+    /* مطابقة المادة + الصف بالظبط، مش indexOf على المادة بس: عشان خطأ صف مايطلّعش بانر في صف تاني */
+    var want=D.gradeLabel?(D.subject+' · '+D.gradeLabel):'';
+    var mine=all.filter(function(x){
+      var t=String((x&&x.tag)||'');
+      if(!t)return false;
+      if(want)return t===want;
+      return t===D.subject; /* fallback: صفحة قديمة مش بتخزّن الصف */
+    });
     if(!mine.length)return;
     var b=document.getElementById('mkb');
     b.style.display='block';
