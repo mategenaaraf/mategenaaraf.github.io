@@ -114,7 +114,7 @@ h1{color:#fff;font-size:1.25rem;line-height:1.6;margin:6px 0 4px}
 <div class="ednote" id="ednote" style="display:none"></div>
 
 <div class="bar">
-  <div class="lbl"><span id="pLbl">جاوبت ٠ من ١٢</span><span id="pOk"></span></div>
+  <div class="lbl"><span id="pLbl">جاوبت ٠</span><span id="pOk"></span></div>
   <div class="prog"><i id="pBar"></i></div>
 </div>
 
@@ -123,7 +123,7 @@ h1{color:#fff;font-size:1.25rem;line-height:1.6;margin:6px 0 4px}
 <div id="list"></div>
 
 <section class="done" id="done" style="display:none">
-  <h2>خلّصت الـ١٢ سؤال 🎉</h2>
+  <h2 id="doneH">خلّصت الأسئلة 🎉</h2>
   <div class="sc" id="doneSc"></div>
   <p id="doneMsg"></p>
   <a class="btn" id="bankBtn" href="#">بنك المادة كامل · أكتوبر ونوفمبر وديسمبر</a>
@@ -146,6 +146,8 @@ function lsGet(k){try{var r=localStorage.getItem(k);return r?JSON.parse(r):null;
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}}
 var st=lsGet(SKEY)||{ans:{}};
 var N=D.items.length;
+document.getElementById('doneH').textContent='خلّصت الـ'+ar(N)+' سؤال 🎉';
+document.getElementById('pLbl').textContent='جاوبت ٠ من '+ar(N);
 
 if(D.back){var bl=document.getElementById('backLnk');bl.href=D.back.href;bl.textContent=D.back.label;}
 if(D.bank){var bk=document.getElementById('bankLnk');bk.href=D.bank.href;bk.textContent=D.bank.label;var bb=document.getElementById('bankBtn');bb.href=D.bank.href;bb.textContent=D.bank.labelFull||D.bank.label;}
@@ -172,7 +174,7 @@ function refresh(){
     if(correct===N)msg='كامل. لو الإجابات دي كلها من غير تخمين، يبقى المنهج ده محتاج مراجعة سريعة بس قبل الامتحان.';
     else if(correct>=N*0.75)msg='كويس. الأسئلة اللي غلطت فيها اتسجلت في دفتر أخطائي، وهترجعلك بكرة وبعد ٣ أيام لحد ما تتقنها.';
     else if(correct>=N*0.5)msg='نص الطريق. راجع الدروس اللي جبت فيها أخطاء من بنك المادة، وبعدين ارجع للصفحة دي تاني.';
-    else msg='محتاج مراجعة أوسع من الـ١٢ سؤال. ابدأ ببنك المادة كامل درس درس، وارجع هنا بعدها.';
+    else msg='محتاج مراجعة أوسع من الـ'+ar(N)+' سؤال. ابدأ ببنك المادة كامل درس درس، وارجع هنا بعدها.';
     document.getElementById('doneMsg').textContent=msg;
   }
 }
@@ -240,7 +242,7 @@ refresh();
     var b=document.getElementById('mkb');
     b.style.display='block';
     b.innerHTML='<b>'+ICON.warn+'عندك '+ar(mine.length)+' سؤال في دفتر أخطائي من '+esc(D.subject)+'.</b><br>'
-      +'دي أخطاؤك أنت على الجهاز ده. راجعها من الدفتر الأول، وبعدها ابدأ الـ١٢. '
+      +'دي أخطاؤك أنت على الجهاز ده. راجعها من الدفتر الأول، وبعدها ابدأ الـ'+ar(N)+'. '
       +'<a href="/site/mistakes.html">راجعها من الدفتر</a>';
   }catch(e){}
 })();
