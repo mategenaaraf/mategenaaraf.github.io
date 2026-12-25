@@ -281,6 +281,37 @@ body.hasbar .sndbtn,body.hasbar .mbtn{bottom:calc(94px + env(safe-area-inset-bot
 @keyframes winHead{from{opacity:0;transform:translateY(-14px) scale(.8)}to{opacity:1;transform:none}}
 @keyframes wtSpin{0%{transform:scale(.4) rotate(-25deg)}60%{transform:scale(1.15) rotate(6deg)}100%{transform:scale(1) rotate(0)}}
 @media (prefers-reduced-motion:reduce){.screen.in-fwd,.screen.in-back,.screen.out-fwd,.screen.out-back{animation:none}.winhead,.winhead .wt{animation:none}.pbar i{transition:none}}
+
+/* ===== معاينة التحسين الأسبوعي ٢٥ ديسمبر — مسرح السؤال وتوزيع الكروت ===== */
+/* ١) الكروت بتتوزع: كل اختيار بيلف من حرف اليمين ويثبت، ورقمه بيطلع معاه */
+@media (prefers-reduced-motion: no-preference){
+  .opt{animation:dealOpt .38s cubic-bezier(.22,.85,.3,1.02) backwards;transform-origin:100% 50%}
+  .opt:nth-of-type(1){animation-delay:.05s}
+  .opt:nth-of-type(2){animation-delay:.11s}
+  .opt:nth-of-type(3){animation-delay:.17s}
+  .opt:nth-of-type(4){animation-delay:.23s}
+  .opt .idx{animation:idxPop .32s cubic-bezier(.2,.9,.3,1.45) backwards}
+  .opt:nth-of-type(1) .idx{animation-delay:.19s}
+  .opt:nth-of-type(2) .idx{animation-delay:.25s}
+  .opt:nth-of-type(3) .idx{animation-delay:.31s}
+  .opt:nth-of-type(4) .idx{animation-delay:.37s}
+}
+body.calm .opt,body.calm .opt .idx{animation:none!important}
+@keyframes dealOpt{
+  0%{opacity:0;transform:perspective(820px) rotateY(-68deg) translate3d(26px,-8px,0) scale(.95)}
+  62%{opacity:1;transform:perspective(820px) rotateY(3deg) translate3d(0,0,0) scale(1.012)}
+  100%{opacity:1;transform:none}
+}
+@keyframes idxPop{0%{opacity:0;transform:scale(.35) rotate(-28deg)}72%{transform:scale(1.16) rotate(5deg)}100%{opacity:1;transform:none}}
+
+/* ٢) المسرح: شاشة السؤال تاخد طول الشاشة، الكارت يتوسّط، والاختيارات كروت أكبر */
+@media (min-height:600px){
+  .screen:has(#qb){min-height:calc(100dvh - 128px - env(safe-area-inset-top) - env(safe-area-inset-bottom));display:flex;flex-direction:column}
+  .screen:has(#qb) #qb{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;gap:10px}
+  .screen:has(#qb) #qb .opt{flex:1 1 auto;max-height:104px;margin-bottom:0}
+  .screen:has(#qb) #qb .qq{margin-bottom:4px}
+}
+
 </style>
 </head>
 <body data-house="">
