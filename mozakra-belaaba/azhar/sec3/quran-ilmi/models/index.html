@@ -301,7 +301,9 @@ renderQuestion();
 
 </script>
 <script>(function(){try{var A="٠١٢٣٤٥٦٧٨٩";function f(n){return String(n).replace(/[0-9]/g,function(d){return A[+d]})}var t=0;(DATA.levels||[]).forEach(function(l){t+=(l.q||[]).length});var c=(DATA.cards||[]).length;document.querySelectorAll("[data-mbn]").forEach(function(e){e.textContent=f(e.getAttribute("data-mbn")==="q"?t:c)})}catch(e){}})();</script>
-<script>function mbClear(){try{localStorage.removeItem('mbGrade');}catch(e){}}(function(){try{localStorage.setItem('mbStage','a');localStorage.setItem('mbGrade','1');}catch(e){}})();</script>
+<script>function mbClear(){try{localStorage.removeItem('mbGrade');}catch(e){}}(function(){try{localStorage.setItem('mbStage','a');localStorage.setItem('mbGrade','3');}catch(e){}})();</script>
 <script src="/site/journey-progress.js" defer></script>
 <script src="/mozakra-belaaba/mozakra-progress.js" defer></script>
-<script src="/mozakra-belaaba/mb-nav.js" defer></script><script src="/mozakra-belaaba/mb-review.js" defer></script></body></html>
+<script src="/mozakra-belaaba/mb-nav.js" defer></script><script src="/mozakra-belaaba/mb-review.js" defer></script><script>/* الهيرو: اسم المادة في سطر المسار — على الصفحة دي بس */
+(function(){var NAME='القرآن الكريم';function fix(){var e=document.querySelectorAll('.js-k');for(var i=0;i<e.length;i++){var t=e[i].textContent||'';if(t.indexOf('رحلة الأزهري')>-1&&t.indexOf(NAME)<0){e[i].textContent='رحلة الأزهري · ثانوي أزهر · '+NAME;}}}if(document.readyState!=='loading'){fix();}else{document.addEventListener('DOMContentLoaded',fix);}setTimeout(fix,300);setTimeout(fix,1200);setTimeout(fix,2500);})();</script>
+</body></html>
