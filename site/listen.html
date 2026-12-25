@@ -67,6 +67,7 @@ footer b{color:var(--green)}
 .ab-card:active{transform:scale(.98)}
 .ab-ico{width:66px;height:66px;border-radius:16px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:linear-gradient(160deg,#0e5c3f,#093f2c);border:1px solid rgba(201,162,39,.45)}
 .ab-ico svg{width:40px;height:40px;display:block}
+.ab-ico.said{background:linear-gradient(160deg,#3f4a56,#1b232c);border-color:rgba(232,207,122,.5)}
 .ab-card h3{font-size:17px;font-weight:800;margin:0}
 .ab-card .ab-src{font-size:12px;color:var(--mut);margin-top:3px;line-height:1.5}
 .ab-note{font-size:12px;color:#8a6d1d;background:rgba(201,162,39,.12);border:1px solid rgba(201,162,39,.35);border-radius:8px;padding:4px 8px;margin-top:6px;display:inline-block;line-height:1.5}
@@ -172,7 +173,7 @@ footer b{color:var(--green)}
 
 </div>
 <div class="topbar" style="padding:0 14px 12px;justify-content:center"><a class="siteback" href="https://mategenaaraf.github.io/site/">→ الرجوع للموقع</a></div>
-<footer>مجانًا · من أدوات <b>ماتيجي نعرف</b> · الأصوات مولَّدة بالذكاء الاصطناعي</footer>
+<footer>مجانًا · من أدوات <b>ماتيجي نعرف</b> · الأصوات المولَّدة آليًا مذكورة على كروتها</footer>
 
 <script>const BOOKS=[
 {id:'bukhala',title:'البخلاء',author:'الجاحظ',chapters:[
@@ -401,6 +402,8 @@ const AB_ICONS = {
   tawhid: '<svg viewBox="0 0 48 48" fill="none" stroke="#e8cf7a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="14.5"/><circle cx="24" cy="24" r="3.6" fill="#e8cf7a" stroke="none"/></svg>',
   dawa: '<svg viewBox="0 0 48 48" fill="none" stroke="#e8cf7a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="8.5" width="16" height="31" rx="8"/><path d="M16 24h16"/></svg>',
   mahaba: '<svg viewBox="0 0 48 48" fill="none" stroke="#e8cf7a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 40s-13-8.1-13-17.2A7.3 7.3 0 0 1 24 18.4a7.3 7.3 0 0 1 13 4.4C37 31.9 24 40 24 40z"/></svg>'
+,
+  said: '<svg viewBox="0 0 48 48" fill="none" stroke="#e8cf7a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8.5a10.5 10.5 0 0 0-6.1 19c.9.7 1.4 1.7 1.4 2.8v1.2h9.4v-1.2c0-1.1.5-2.1 1.4-2.8A10.5 10.5 0 0 0 24 8.5z"/><path d="M19.6 35.2h8.8"/><path d="M20.8 39h6.4"/><path d="M24 2.6v2M12.6 7.2l1.5 1.5M35.4 7.2l-1.5 1.5"/></svg>'
 };
 
 const AUDIOBOOKS = [
@@ -544,7 +547,44 @@ const AUDIOBOOKS = [
    {f:'dawa-14.mp3', n:'الجزء ١٤', m:'39:53'},
    {f:'dawa-15.mp3', n:'الجزء ١٥', m:'39:20'},
    {f:'dawa-16.mp3', n:'الجزء ١٦', m:'41:10'},
-   {f:'dawa-17.mp3', n:'الجزء ١٧', m:'3:00'}]}
+   {f:'dawa-17.mp3', n:'الجزء ١٧', m:'3:00'}]},
+ {id:'said', note:'المراجعة العلمية للنص لم تتم عندنا', title:'صيد الخاطر', src:'أبو الفرج ابن الجوزي (ت ٥٩٧هـ) · صيد الخاطر · قراءة صوتية بشرية · المصدر: <a href="https://islamhouse.com/ar/audios/425010/" target="_blank" rel="noopener" style="color:#0e5c3f;font-weight:800;text-decoration:underline">إسلام هاوس</a>', srcPlain:'أبو الفرج ابن الجوزي (ت ٥٩٧هـ) · صيد الخاطر · قراءة صوتية بشرية · المصدر: إسلام هاوس', total:'25:14:08', parts:[
+   {f:'said-alkhatir-01.mp3', n:'الجزء ١', m:'41:53'},
+   {f:'said-alkhatir-02.mp3', n:'الجزء ٢', m:'44:13'},
+   {f:'said-alkhatir-03.mp3', n:'الجزء ٣', m:'43:51'},
+   {f:'said-alkhatir-04.mp3', n:'الجزء ٤', m:'45:33'},
+   {f:'said-alkhatir-05.mp3', n:'الجزء ٥', m:'42:46'},
+   {f:'said-alkhatir-06.mp3', n:'الجزء ٦', m:'44:26'},
+   {f:'said-alkhatir-07.mp3', n:'الجزء ٧', m:'44:51'},
+   {f:'said-alkhatir-08.mp3', n:'الجزء ٨', m:'44:19'},
+   {f:'said-alkhatir-09.mp3', n:'الجزء ٩', m:'43:02'},
+   {f:'said-alkhatir-10.mp3', n:'الجزء ١٠', m:'41:27'},
+   {f:'said-alkhatir-11.mp3', n:'الجزء ١١', m:'44:00'},
+   {f:'said-alkhatir-12.mp3', n:'الجزء ١٢', m:'42:07'},
+   {f:'said-alkhatir-13.mp3', n:'الجزء ١٣', m:'41:27'},
+   {f:'said-alkhatir-14.mp3', n:'الجزء ١٤', m:'43:30'},
+   {f:'said-alkhatir-15.mp3', n:'الجزء ١٥', m:'43:51'},
+   {f:'said-alkhatir-16.mp3', n:'الجزء ١٦', m:'44:36'},
+   {f:'said-alkhatir-17.mp3', n:'الجزء ١٧', m:'42:31'},
+   {f:'said-alkhatir-18.mp3', n:'الجزء ١٨', m:'42:40'},
+   {f:'said-alkhatir-19.mp3', n:'الجزء ١٩', m:'41:57'},
+   {f:'said-alkhatir-20.mp3', n:'الجزء ٢٠', m:'43:14'},
+   {f:'said-alkhatir-21.mp3', n:'الجزء ٢١', m:'41:45'},
+   {f:'said-alkhatir-22.mp3', n:'الجزء ٢٢', m:'42:57'},
+   {f:'said-alkhatir-23.mp3', n:'الجزء ٢٣', m:'41:42'},
+   {f:'said-alkhatir-24.mp3', n:'الجزء ٢٤', m:'43:43'},
+   {f:'said-alkhatir-25.mp3', n:'الجزء ٢٥', m:'41:32'},
+   {f:'said-alkhatir-26.mp3', n:'الجزء ٢٦', m:'40:30'},
+   {f:'said-alkhatir-27.mp3', n:'الجزء ٢٧', m:'44:23'},
+   {f:'said-alkhatir-28.mp3', n:'الجزء ٢٨', m:'43:34'},
+   {f:'said-alkhatir-29.mp3', n:'الجزء ٢٩', m:'43:01'},
+   {f:'said-alkhatir-30.mp3', n:'الجزء ٣٠', m:'46:45'},
+   {f:'said-alkhatir-31.mp3', n:'الجزء ٣١', m:'40:51'},
+   {f:'said-alkhatir-32.mp3', n:'الجزء ٣٢', m:'44:58'},
+   {f:'said-alkhatir-33.mp3', n:'الجزء ٣٣', m:'42:29'},
+   {f:'said-alkhatir-34.mp3', n:'الجزء ٣٤', m:'43:12'},
+   {f:'said-alkhatir-35.mp3', n:'الجزء ٣٥', m:'30:03'},
+   {f:'said-alkhatir-36.mp3', n:'الجزء ٣٦', m:'16:12'}]}
 ];
 /* أُزيل عرض كتب الغزالي الأربعة (أسرار الطهارة · الزكاة · الصوم · الحج) بطلب من صاحب الموقع — الملفات الصوتية الـ١٤ باقية كما هي على مشروع الاستضافة. */
 const AB_BASE = 'https://mategi-books-audio.pages.dev';
@@ -561,7 +601,7 @@ function renderAudioShelf(){
   shelf.innerHTML = list.map(function(b){
     const i = AUDIOBOOKS.indexOf(b);
     return '<div class="ab-card" onclick="openAudiobook('+i+')">'
-      + '<div class="ab-ico">'+(AB_ICONS[b.id]||'')+'</div>'
+      + '<div class="ab-ico'+(b.id==='said'?' said':'')+'">'+(AB_ICONS[b.id]||'')+'</div>'
       + '<div><h3>'+b.title+'</h3><div class="ab-src">'+b.src+'</div>'+(b.note?'<div class="ab-note">'+b.note+'</div>':'')
       + '<div class="ab-meta">'+b.parts.length+' أجزاء · '+b.total+(b.alt?' · ونسخة '+b.alt.short:'')+'</div></div></div>';
   }).join('');
@@ -608,9 +648,12 @@ function openAudiobook(i){
   const b = AUDIOBOOKS[i];
   if(!b || !b.src) return;
   stopAll(); abCur = i; abVer = 0;
-  document.getElementById('abIcon').innerHTML = AB_ICONS[b.id]||'';
+  var _ic = document.getElementById('abIcon');
+  _ic.className = 'ab-ico'+(b.id==='said'?' said':'');
+  _ic.innerHTML = AB_ICONS[b.id]||'';
   document.getElementById('abTitle').textContent = b.title;
-  document.getElementById('abSrc').textContent = b.src;
+  var _se = document.getElementById('abSrc');
+  if(b.srcPlain){ _se.innerHTML = b.src; } else { _se.textContent = b.src; }
   abRenderVers(); abRenderParts();
   var a = document.getElementById('abAudio');
   a.pause(); a.removeAttribute('src');
