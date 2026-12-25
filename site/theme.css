@@ -119,3 +119,12 @@ body:has(#cv) label{color:#3a2a12!important}
 .sit .t{color:#ffffff!important}
 /* الكلمات المتقاطعة: المستوى المختار خلفيته غامقة واسمه تحته كان غامق */
 .lvl.on small{color:#d7ecdf!important}
+
+/* v9.3 (25 ديسمبر 2026): صفحات الأدوات بتكتب <header> عادي (مش .chead/.hero).
+   v7 بيفرض على h1 لون الحبر الغامق، فالعنوان بيقع غامق على ترويسة غامقة (1.01:1)،
+   وفي صفحات تانية الترويسة من غير خلفية والسطر تحتها كريمي على كريمي.
+   القاعدة: الترويسة العليا للصفحة تاخد سطح الموقع الغامق ونصّها فاتح — زي باقي الصفحات. */
+body>header:not(.chead):not(.hero){background:linear-gradient(135deg,#0d4a3a 0%,#082d24 100%)!important;color:#fff8e7!important}
+body>header:not(.chead):not(.hero) h1,body>header:not(.chead):not(.hero) h2{color:#fff8e7!important}
+body>header:not(.chead):not(.hero) p,body>header:not(.chead):not(.hero) small,body>header:not(.chead):not(.hero) span{color:#e6f0ea!important;opacity:1}
+body>header:not(.chead):not(.hero) a{color:#ffe9b0!important}
