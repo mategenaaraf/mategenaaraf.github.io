@@ -110,3 +110,12 @@ html[data-theme="dark"] .foot .rights{color:#a9c2b8}
 #mbThemeBtn.mb-chead{position:absolute!important;top:12px!important;left:12px!important;width:36px!important;height:36px!important;z-index:9!important;background:#0b4a3acc!important}
 .chead .mgn-share{position:absolute!important;top:12px!important;left:56px!important;z-index:9!important}
 @media(max-width:380px){.hero{padding-top:54px!important}.hero .share{top:-40px!important;width:34px!important;height:34px!important}#mbThemeBtn.mb-hero{top:-40px!important;left:42px!important;width:34px!important;height:34px!important}}
+
+/* v9.2 (25 ديسمبر 2026): نصوص كانت بتقع غامقة/فاتحة على سطح من نفس لونها بعد ما الثيم
+   فرض الزجاج الكريمي وخلفيات الأقسام. قواعد مستهدفة بس — إضافة، بدون أي تعديل على قاعدة قديمة. */
+/* فاحص السيرة الذاتية: الصفحة أصلها غامق، فلابلز النموذج بقت فاتحة على كريمي */
+body:has(#cv) label{color:#3a2a12!important}
+/* مدرب الإنجليزي: كروت المواقف بنفسجية والنص جواها كان غامق */
+.sit .t{color:#ffffff!important}
+/* الكلمات المتقاطعة: المستوى المختار خلفيته غامقة واسمه تحته كان غامق */
+.lvl.on small{color:#d7ecdf!important}
