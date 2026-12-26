@@ -478,3 +478,6 @@ b.onclick=function(){var data={title:document.title,text:d,url:u};if(navigator.s
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fixIcons);else fixIcons();
   setTimeout(fixIcons,300);
 })();
+
+/* مشغّل فيديو الحلقات اليومية من الأرشيف (26 Dec 2026) */
+(function(){try{if(/^\/site\/episodes\/(ayah-day|hadith-day|kalima|ghalta)-/.test(location.pathname)){var s=document.createElement('script');s.src='/site/video-pages.js?v=1';s.defer=true;document.head.appendChild(s);}}catch(e){}})();
