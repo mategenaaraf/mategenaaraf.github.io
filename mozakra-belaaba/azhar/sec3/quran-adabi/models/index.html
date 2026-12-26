@@ -63,26 +63,31 @@ details .book{font-size:.95rem;line-height:2;margin:8px 0 0;color:#1f2937}
 
 .pg.cf{background:#b45309}
 .pg.rv{background:#b91c1c}
+.pg.g{background:#e0f2fe;color:#075985;border:1px solid #075985}
+.pg.src{background:#d1fae5;color:#065f46;border:1px solid #065f46}
+.pg.src2{background:#ede9fe;color:#5b21b6;border:1px solid #7c3aed}
+.qmeta{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px;align-items:center}
 
 .qimg{display:block;max-width:100%;height:auto;margin:0 auto 14px;border-radius:12px;background:#fff;border:2px solid #d1d5db;padding:4px}
 </style>
-<link rel="stylesheet" href="/mozakra-belaaba/page-return.css">
 <script src="/mozakra-belaaba/page-return.js" defer></script>
-<script src="/site/ga.js" defer></script></head>
+<script src="/site/ga.js" defer></script><link rel="stylesheet" href="/mozakra-belaaba/page-return.css">
+</head>
 <body>
 <div class="wrap">
   <div class="back"><a href="../../index.html">← البوكليت التجريبي</a><a href="../../../index.html">تغيير الصف</a><a href="https://mategenaaraf.github.io/site/">← الرجوع للموقع</a></div>
   <h1>القرآن — البوكليت التجريبي ٢٠٢٦، القسم أدبي</h1>
-  <p class="sub"><span data-mbn="q">٢٠</span> سؤالًا اختيار من متعدد من البوكليت التجريبي الرسمي لقطاع المعاهد الأزهرية للشهادة الثانوية الأزهرية ١٤٤٧هـ/٢٠٢٦م، القسم أدبي، بلفظ البوكليت وبدائله، مع تصحيح فوري وتعليل لكل إجابة بالسورة ورقم الآية.</p>
+  <p class="sub"><span data-mbn="q">٢٠</span> سؤالًا · أسئلة القرآن من البوكليت التجريبي الرسمي لقطاع المعاهد الأزهرية للشهادة الثانوية الأزهرية ١٤٤٧هـ/٢٠٢٦م، القسم أدبي، بلفظ البوكليت وبدائله، مع تصحيح فوري وتعليل لكل إجابة بالسورة ورقم الآية.</p>
   <div class="note">مادة القرآن لا كتاب مقرر لها في هذا الصف، فالتعليل مبني على السورة ورقم الآية، مع رقم صفحة البوكليت الذي ورد فيه السؤال. الأسئلة وبدائلها منقولة بلفظ البوكليت الرسمي.</div>
-  <div class="tabs" id="tabs"></div>
-  <p class="src" data-src="https://azhar.eg/exams/index.htm"><a href="https://azhar.eg/exams/index.htm" style="color:#fef3c7;font-weight:700;text-decoration:underline;text-underline-offset:2px">البوكليت الرسمي — قطاع المعاهد الأزهرية</a></p>
+  <div class="tabs" id="tabs"></div><p style="font-size:.8rem;font-weight:700;color:#065f46;margin:2px 0 10px;text-align:center">محتاج مراجعة = بدائل السؤال من صياغتنا، مش من الورقة الرسمية — راجعها معلم المادة.</p>
+  <p class="src" data-src="https://azhar.eg/exams/index.htm"><a href="https://azhar.eg/exams/index.htm" style="color:#065f46;font-weight:700;text-decoration:underline;text-underline-offset:2px">البوكليت الرسمي — قطاع المعاهد الأزهرية</a></p>
 
   <div class="bar"><span class="pill" id="counter">سؤال ١ من ٣٤</span><span class="pill" id="score">النقاط: ٠</span></div>
   <div class="prog"><i id="progbar"></i></div>
 
   <section id="quiz">
     <div class="card">
+      <div class="qmeta" id="qmeta"></div>
       <p class="qtxt" id="qtxt"></p>
       <img class="qimg" id="qimg" alt="شكل السؤال" style="display:none">
       <div class="opts" id="opts"></div>
@@ -131,18 +136,22 @@ const $ = id => document.getElementById(id);
 
 function pills(q){
   let s = '';
-  if (q.p) s += '<span class="pg">صفحة ' + arText(q.p) + '</span>';
-  if (q.cf) s += '<span class="pg cf">ثقة: ' + escapeHtml(arText(q.cf)) + '</span>';
+  if (q.p) s += '<span class="pg">صفحة الكتاب ' + arText(q.p) + '</span>';
+  if (q.cf) s += '<span class="pg cf">الثقة في الإجابة:  ' + escapeHtml(arText(q.cf)) + '</span>';
   if (q.rv) s += '<span class="pg rv">محتاج مراجعة</span>';
+  if (q.g) s += '<span class="pg g">' + escapeHtml(q.g) + '</span>';
+  if (q.s === 'paper') s += '<span class="pg src">بند من الورقة الرسمية</span>';
+  else if (q.s === 'book') s += '<span class="pg src2">' + (/^\s*تدريبات/.test(q.p || '') ? 'إضافة من تدريبات الكتاب' : 'بند من البوكليت الرسمي') + '</span>';
   return s;
 }
 
 function renderQuestion(){
   answered = false;
   const q = qs[idx];
-  $('counter').textContent = (mixed ? 'امتحان مجمّع — ' : '') + 'سؤال ' + ar(idx+1) + ' من ' + ar(N);
+  $('counter').textContent = (mixed ? 'امتحان مجمّع · ' : '') + 'سؤال ' + ar(idx+1) + ' من ' + ar(N);
   $('score').textContent = 'النقاط: ' + ar(score);
   $('progbar').style.width = (idx/N*100) + '%';
+  $('qmeta').innerHTML = pills(q);
   $('qtxt').textContent = arText(q.t);
   const qi = $('qimg');
   if (q.img){ qi.src = q.img; qi.style.display = 'block'; } else { qi.removeAttribute('src'); qi.style.display = 'none'; }
@@ -150,8 +159,7 @@ function renderQuestion(){
   $('next').disabled = true;
   $('next').textContent = (idx === N-1) ? 'شوف النتيجة' : 'التالي';
 
-  opts = q.tf ? [{t:'صح', ok:q.c==='صح'}, {t:'خطأ', ok:q.c==='خطأ'}]
-            : shuffle(q.w.map(t => ({t, ok:false})).concat([{t:q.c, ok:true}]));
+  opts = shuffle(q.w.map(t => ({t, ok:false})).concat([{t:q.c, ok:true}]));
   const box = $('opts'); box.innerHTML = '';
   opts.forEach((o,i) => {
     const b = document.createElement('button');
@@ -199,8 +207,8 @@ function showResult(){
   let msg = 'راجع البطاقات تحت وأعد المحاولة.';
   if (pct >= 90) msg = 'ممتاز! راجع البطاقات للثبات.';
   else if (pct >= 70) msg = 'كويس، باقي شوية مراجعة على البطاقات.';
-  else if (pct >= 50) msg = 'نص الطريق — البطاقات هتساعدك تثبّت.';
-  $('scoreMsg').textContent = 'النسبة ' + ar(pct) + '٪ — ' + msg;
+  else if (pct >= 50) msg = 'نص الطريق · البطاقات هتساعدك تثبّت.';
+  $('scoreMsg').textContent = 'النسبة ' + ar(pct) + '٪ · ' + msg;
   const rc = $('revcard'), rv = $('review');
   if (mixed && rc && rv){
     const wrong = log.filter(x => !x.ok);
@@ -268,6 +276,7 @@ function startMixed(){
   try { $('quiz').scrollIntoView({block:'start'}); } catch(e){}
 }
 
+function qNoun(n){ return (n>=3 && n<=10) ? ' أسئلة' : ' سؤال'; }
 function buildTabs(){
   const box = $('tabs');
   box.classList.remove('hide');
@@ -277,7 +286,7 @@ function buildTabs(){
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'tab' + (!mixed && i === li ? ' on' : '');
-      var _t=(l.short || l.title) + (l.term ? ' — ' + l.term : '') + ' — ' + ar(l.q.length) + ' سؤال';
+      var _t=(l.short || l.title) + (l.term ? ' · ' + l.term : '') + ' · ' + ar(l.q.length) + qNoun(l.q.length);
       if(l.icon){ b.innerHTML = l.icon + ' '; b.appendChild(document.createTextNode(_t)); } else { b.textContent = _t; }
       b.addEventListener('click', () => {
         mixed = false;
@@ -292,7 +301,7 @@ function buildTabs(){
   const mb = document.createElement('button');
   mb.type = 'button';
   mb.className = 'tab mixed' + (mixed ? ' on' : '');
-  mb.textContent = 'امتحان مجمّع — ' + ar(MIXED_N) + ' سؤال';
+  mb.textContent = 'امتحان مجمّع · ' + ar(MIXED_N) + qNoun(MIXED_N);
   mb.addEventListener('click', startMixed);
   box.appendChild(mb);
 }
