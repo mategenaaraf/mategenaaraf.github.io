@@ -1,14 +1,21 @@
 name: counts tripwire
 
 # شبكة أمان: لو حد نسي يشغّل site/publish-counts.sh قبل الدفع،
-# الفحص ده بيفشل ويقول له إن counts-data.js قديم.
-# مش بيعمل كوميت ومش محتاج أي توكن.
+# على main بنولّد العدّادات ونرفع التصحيح تلقائيًا بدل فشل أحمر متكرر.
+# على طلبات السحب يفضل الفشل كما هو، عشان التصحيح يدخل مع نفس الطلب.
 
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: counts-autofix
+  cancel-in-progress: false
 
 jobs:
   counts-in-sync:
@@ -23,7 +30,8 @@ jobs:
       - name: Regenerate counts (python3 site/_gen-counts.py)
         run: python3 site/_gen-counts.py
 
-      - name: Fail if counts-data.js is stale
+      - name: Fail PR if counts-data.js is stale
+        if: github.event_name == 'pull_request'
         run: |
           if ! git diff --quiet -- site/counts-data.js; then
             echo "::error::counts-data.js قديم — شغّل site/publish-counts.sh (أو python3 site/_gen-counts.py) وارفع الناتج مع الدفعة."
@@ -31,3 +39,16 @@ jobs:
             exit 1
           fi
           echo "counts-data.js مطابق للمولّد — تمام"
+
+      - name: Auto-commit refreshed counts on main
+        if: github.event_name == 'push'
+        run: |
+          if git diff --quiet -- site/counts-data.js; then
+            echo "counts-data.js مطابق للمولّد — تمام"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/counts-data.js
+          git commit -m "counts: auto-refresh counters"
+          git push
