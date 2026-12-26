@@ -270,7 +270,7 @@ html[data-theme=dark] .mgn-quick small{color:#a9c2b8}
   window.addEventListener("offline",function(){frame.classList.add("offline");});
   window.addEventListener("online",function(){frame.classList.remove("offline");});
 })();</script>
-  <div class="sec" id="sections"><span class="dot"></span><h2>ابدأ من هنا</h2><span class="n">٨ أقسام</span></div>
+  <div class="sec" id="sections"><span class="dot"></span><h2>ابدأ من هنا</h2><span class="n">٩ أقسام</span></div>
 <div style="margin:.4rem 0 .8rem"><label for="secSearch" style="font-weight:800;display:block;margin-bottom:.35rem">بحث سريع في الأقسام</label><input id="secSearch" type="search" placeholder="اكتب: ألعاب، كتب، أدوات…" autocomplete="off" style="width:100%;box-sizing:border-box;padding:.8rem 1rem;border-radius:999px;border:2px solid #c9962e;font:inherit;background:#fffdf8;color:#123"><p id="secSearchMsg" aria-live="polite" style="margin:.35rem .2rem 0;font-size:.85rem"></p></div>
 <script>(function(){var i=document.getElementById('secSearch');if(!i)return;var tiles=[].slice.call(document.querySelectorAll('.tiles .tile'));var m=document.getElementById('secSearchMsg');i.addEventListener('input',function(){var q=i.value.trim();var n=0;tiles.forEach(function(a){var hit=!q||a.textContent.indexOf(q)>-1;a.style.display=hit?'':'none';if(hit)n++});m.textContent=q?(n?('ظهر '+n+' قسم مطابق'):'مفيش قسم مطابق، جرّب كلمة تانية'):'';});})();</script>
 <div id="mnToolStage" class="mn-live-bg mn-tool-stage" data-bg-key="tools" aria-live="polite"><div class="mn-live-content"><span class="mn-chip">معاينة الأدوات</span><h3 data-tool-title>أدوات مجانية</h3><p>مرّر أو المس أداة لمعاينتها، واضغط لفتحها.</p><div class="mn-tools-strip"><a class="mn-tool-pill" data-tool-bg="calc" data-tool-title="حاسبات المرتب والزكاة" href="cards/tools.html">حاسبات</a><a class="mn-tool-pill" data-tool-bg="converter" data-tool-title="محولات وأدوات سريعة" href="cards/tools.html">محولات</a><a class="mn-tool-pill" data-tool-bg="prayer" data-tool-title="مواقيت الصلاة" href="prayer.html">مواقيت الصلاة</a><a class="mn-tool-pill" data-tool-bg="default" data-tool-title="كل الأدوات المجانية" href="cards/tools.html">كل الأدوات</a></div></div></div>
@@ -306,6 +306,10 @@ html[data-theme=dark] .mgn-quick small{color:#a9c2b8}
       <span class="ic"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M10.2 8.6l5.6 3.4-5.6 3.4z" fill="currentColor" stroke="none"/></svg></span>
       <span class="tx"><h3>حلقات</h3><p>سؤال قصير وإجابة مع مصدرها، في العبادات والمعاملات</p></span>
       <span class="go"><span class="chip" id="epChip">٢٢٦ حلقة</span><span class="arw"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span></span>
+    </a><a class="tile mn-live-bg" data-bg-key="episodes" href="clips.html" style="background:linear-gradient(135deg,#0b4a37,#7a5a12)">
+      <span class="ic"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.2 9.2l5 2.8-5 2.8z" fill="currentColor" stroke="none"/></svg></span>
+      <span class="tx"><h3>كل المقاطع</h3><p>آية وحديث وكلمة وغلطة وسؤال وجواب وحكاية وكنز — كل السلاسل في مكان واحد</p></span>
+      <span class="go"><span class="chip">شاهد الآن</span><span class="arw"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span></span>
     </a></div>
   <footer class="foot">
   <div class="fb"><b>ماتيجي نعرف</b></div>
