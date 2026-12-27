@@ -281,7 +281,7 @@ function ensureAudio(){if(!audioEl){audioEl=new Audio();
  audioEl.addEventListener('ended',()=>finishChapter());
  audioEl.addEventListener('error',()=>{stopAll();showMsg('ملف الصوت لسه بيتجهز — جرب قريب');});}
  return audioEl;}
-const AUDIO_CDN='https://mategi-audio-7y4.pages.dev';
+const AUDIO_CDN='https://mategi-media.pages.dev';
 const AUDIO_MAP={'charon/kalila-002.mp3':'/kalila-002.mp3','charon/kalila-003.mp3':'/kalila-003.mp3','charon/bukhala-004.mp3':'/charon/bukhala-004.mp3','charon/bukhala-005.mp3':'/charon/bukhala-005.mp3','charon/bukhala-006.mp3':'/charon/bukhala-006.mp3','sulafat/bukhala-005.mp3':'/sulafat/bukhala-005.mp3','sulafat/bukhala-006.mp3':'/sulafat/bukhala-006.mp3','orus/bukhala-005.mp3':'/orus/bukhala-005.mp3','orus/bukhala-006.mp3':'/orus/bukhala-006.mp3'};
 function audioUrl(c){const k=voice+'/'+c.audio;return AUDIO_MAP[k]?AUDIO_CDN+AUDIO_MAP[k]:'audio/'+k;}
 function tryAudio(c){return new Promise(res=>{if(!c.audio)return res(false);
@@ -462,7 +462,7 @@ const AUDIOBOOKS = [
    {f:'hadi-29.mp3', n:'الجزء ٢٩', m:'37:30'},
    {f:'hadi-30.mp3', n:'الجزء ٣٠', m:'12:29'}],
   v1:'نسخة صوت ١',
-  alt:{label:'نسخة صوت ٢', short:'صوت ٢', folder:'hadi-algieba', base:'https://mategi-books-algieba.pages.dev',
+  alt:{label:'نسخة صوت ٢', short:'صوت ٢', folder:'hadi-algieba', base:'https://mategi-media.pages.dev',
    note:'نسخة صوت ٢ · المراجعة العلمية للنص لم تكتمل بعد · الصوت مولّد آليًا',
    total:'19:28:39', parts:[
    {f:'hadi-01.mp3', n:'الجزء ١', m:'42:06'},
@@ -511,7 +511,7 @@ const AUDIOBOOKS = [
    {f:'fawaid-13.mp3', n:'الجزء ١٣', m:'44:06'},
    {f:'fawaid-14.mp3', n:'الجزء ١٤', m:'34:06'}],
   v1:'نسخة صوت ١',
-  alt:{label:'نسخة صوت ٢', short:'صوت ٢', folder:'fawaid-algieba', base:'https://mategi-books-algieba.pages.dev',
+  alt:{label:'نسخة صوت ٢', short:'صوت ٢', folder:'fawaid-algieba', base:'https://mategi-media.pages.dev',
    note:'نسخة صوت ٢ (تقطيع ١٦ جزءًا) · المراجعة العلمية للنص لم تكتمل بعد · الصوت مولّد آليًا',
    total:'10:34:57', parts:[
    {f:'fawaid-01.mp3', n:'الجزء ١', m:'37:53'},
@@ -587,8 +587,8 @@ const AUDIOBOOKS = [
    {f:'said-alkhatir-36.mp3', n:'الجزء ٣٦', m:'16:12'}]}
 ];
 /* أُزيل عرض كتب الغزالي الأربعة (أسرار الطهارة · الزكاة · الصوم · الحج) بطلب من صاحب الموقع — الملفات الصوتية الـ١٤ باقية كما هي على مشروع الاستضافة. */
-const AB_BASE = 'https://mategi-books-audio.pages.dev';
-const AB_BASE_ALGIEBA = 'https://mategi-books-algieba.pages.dev';
+const AB_BASE = 'https://mategi-media.pages.dev';
+const AB_BASE_ALGIEBA = 'https://mategi-media.pages.dev';
 let abCur = -1;
 
 function abVisible(){ return AUDIOBOOKS.filter(b => b.src && b.src.trim()); }
