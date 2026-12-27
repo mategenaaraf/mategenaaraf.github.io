@@ -1,0 +1,195 @@
+<!doctype html><html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ألعاب جديدة — سباق الحروف ومين قال وصيد الكنز | ماتيجي نعرف</title>
+<meta name="description" content="خمس ألعاب جديدة: سباق الحروف القرآنية، مين قال؟، صيد الكنز، صح ولا غلط بسرعة، ورتّب الحكاية — بمصادرها، للعائلة كلها.">
+<link rel="canonical" href="https://mategenaaraf.github.io/site/games-new.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ماتيجي نعرف"><meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="ألعاب جديدة | ماتيجي نعرف"><meta property="og:description" content="سباق الحروف القرآنية ومين قال؟ وصيد الكنز وصح ولا غلط بسرعة ورتّب الحكاية.">
+<meta property="og:url" content="https://mategenaaraf.github.io/site/games-new.html"><meta property="og:image" content="https://mategenaaraf.github.io/site/og.png">
+<meta name="theme-color" content="#082d24"><link rel="manifest" href="/site/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="/site/icons/favicon-32.png"><link rel="apple-touch-icon" href="/site/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site/theme.css"><script src="/site/theme.js"></script>
+<style>
+:root{--g:#0d4a3a;--g2:#082d24;--gold:#f2c14e;--gold2:#c9962e;--cream:#f7f0e4;--card:#fffdf8;--ink:#16302a;--muted:#5b6f68;--line:#e9dfc8}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Cairo,"Noto Sans Arabic",Tahoma,sans-serif;background:var(--cream);color:var(--ink);line-height:1.65;padding-bottom:96px}
+.bar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:6px;padding:8px 10px;background:#082d24f2;backdrop-filter:blur(10px);color:#fff}
+.bar .ttl{flex:1;text-align:center;font-weight:900;color:var(--gold)}
+.nb{border:1px solid #ffffff2e;background:#ffffff14;color:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-weight:800;cursor:pointer;text-decoration:none}
+.hero{position:relative;overflow:hidden;color:#fff;padding:24px 18px 30px;background:radial-gradient(120% 100% at 50% -20%,#1d9a72 0,transparent 60%),linear-gradient(160deg,#4a2a6b,#082d24 72%)}
+.hero:before{content:"";position:absolute;inset:0;opacity:.35;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90'><g fill='none' stroke='%23f2c14e' stroke-opacity='.25'><path d='M45 5l10 20 20-10-10 20 20 10-20 10 10 20-20-10-10 20-10-20-20 10 10-20-20-10 20-10-10-20 20 10z'/></g></svg>")}
+.hero>*{position:relative}.hero h1{margin:0;font-size:30px;font-weight:900}.hero h1 span{color:var(--gold)}
+.hero p{margin:6px 0 0;color:#e6f2ec;max-width:620px}.wrap{max-width:760px;margin:-16px auto 0;padding:0 12px;position:relative}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.tab{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:10px 3px;font:inherit;font-weight:900;font-size:12.5px;color:var(--g);cursor:pointer;box-shadow:0 6px 16px #082d2418}
+.tab svg{display:block;margin:0 auto 3px}.tab.on{background:linear-gradient(150deg,#0d4a3a,#082d24);color:var(--gold);border-color:#0d4a3a}
+.panel{display:none;margin-top:12px}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px;box-shadow:0 16px 38px #082d2422}
+.card h2{margin:0;color:var(--g);font-size:23px}.sub{color:var(--muted);margin:4px 0 14px}
+.hud{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.hud span{background:#f2ecdb;border-radius:999px;padding:4px 12px;font-weight:900;color:#7a6531;font-size:13px}
+.btn{display:inline-block;border:0;border-radius:999px;padding:12px 22px;font:inherit;font-weight:900;background:linear-gradient(150deg,#17805f,#0d4a3a);color:#fff;cursor:pointer;text-decoration:none}
+.btn.gold{background:linear-gradient(150deg,#f2c14e,#c9962e);color:#082d24}.btn.sec{background:#f2ecdb;color:var(--g)}
+.q{font-size:20px;font-weight:900;color:var(--g);margin:12px 0}
+.opt{display:block;width:100%;text-align:right;margin:8px 0;padding:13px 15px;border-radius:16px;border:2px solid var(--line);background:#fff;font:inherit;font-weight:800;color:var(--ink);cursor:pointer}
+.opt.right{border-color:#17805f;background:#e7f6ef}.opt.wrong{border-color:#c0392b;background:#fdecea}
+.src{font-size:13px;color:#7a6531;font-weight:700}.feed{min-height:28px;font-weight:900;margin:10px 0}
+.letters{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:16px 0}
+.letter{width:54px;height:54px;border-radius:16px;border:2px solid var(--gold2);background:linear-gradient(160deg,#fff8e6,#f2ecdb);font:inherit;font-size:26px;font-weight:900;color:var(--g);cursor:pointer}
+.letter:disabled{opacity:.25}.slots{display:flex;gap:8px;justify-content:center;min-height:56px}
+.slot{width:54px;height:54px;border-radius:16px;border:2px dashed var(--gold2);display:grid;place-items:center;font-size:26px;font-weight:900;color:var(--g);background:#fff}
+.map{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:14px 0}
+.lvl{aspect-ratio:1;border-radius:50%;border:3px solid var(--gold2);background:radial-gradient(circle at 35% 30%,#fff8e6,#f2c14e);font:inherit;font-weight:900;font-size:18px;color:#082d24;cursor:pointer;position:relative}
+.lvl small{display:block;font-size:11px}.lvl:disabled{filter:grayscale(1);opacity:.45;cursor:not-allowed}
+.prog{height:10px;background:#eee3cb;border-radius:99px;overflow:hidden}.prog i{display:block;height:100%;background:linear-gradient(90deg,#17805f,#f2c14e);transition:width .3s}
+.tf{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tf button{padding:18px;border-radius:18px;border:0;font:inherit;font-size:20px;font-weight:900;cursor:pointer}
+.tf .yes{background:#17805f;color:#fff}.tf .no{background:#c0392b;color:#fff}
+.scene{display:flex;gap:12px;align-items:center;width:100%;text-align:right;margin:8px 0;padding:12px;border-radius:18px;border:2px solid var(--line);background:#fff;font:inherit;font-weight:800;cursor:pointer;color:var(--ink)}
+.scene img{width:64px;height:80px;object-fit:cover;border-radius:12px;flex:none}.scene.done{border-color:#17805f;background:#e7f6ef}.scene.bad{border-color:#c0392b}
+.big{font-size:42px;font-weight:900;color:var(--g);text-align:center}.center{text-align:center}
+@media(max-width:520px){.tabs{grid-template-columns:repeat(5,1fr)}.tab{font-size:11px;padding:8px 1px}.letter,.slot{width:46px;height:46px;font-size:22px}.hero h1{font-size:25px}}
+html[data-theme="dark"] .card,html[data-theme="dark"] .tab{background:var(--card);color:var(--ink)}
+html[data-theme="dark"] .opt,html[data-theme="dark"] .scene{background:#0e3a2f;color:var(--ink);border-color:var(--line)}
+html[data-theme="dark"] .card h2,html[data-theme="dark"] .q,html[data-theme="dark"] .big{color:#7fd1b9}
+</style></head><body>
+<div class="bar"><button class="nb" onclick="history.length>1?history.back():location.href='/site/cards/games.html'">رجوع</button><span class="ttl">ألعاب جديدة</span><a class="nb" href="/site/cards/games.html">الألعاب</a></div>
+<header class="hero"><h1>خمس ألعاب <span>جديدة</span></h1><p>سباق حروف، مين قال؟، صيد كنز، صح ولا غلط بسرعة، ورتّب الحكاية — العب واتعلم، وكل إجابة بمصدرها.</p></header>
+<main class="wrap">
+<nav class="tabs" id="tabs"></nav>
+
+<section class="panel" id="p-letters"><div class="card">
+<h2>سباق الحروف القرآنية</h2><p class="sub">رتّب حروف الكلمة قبل ما الوقت يخلص، وبعدها اعرف معناها من كتاب «كلمات القرآن» للشيخ حسنين محمد مخلوف.</p>
+<div class="hud"><span>الوقت: <b id="lTime">٦٠</b></span><span>النقاط: <b id="lScore">٠</b></span><span>الكلمة: <b id="lIdx">١</b>/٥</span></div>
+<div class="slots" id="lSlots"></div><div class="letters" id="lLetters"></div>
+<p class="feed" id="lFeed"></p><p class="src" id="lSrc"></p>
+<button class="btn gold" id="lStart">ابدأ السباق</button> <button class="btn sec" id="lClear">امسح</button>
+</div></section>
+
+<section class="panel" id="p-who"><div class="card">
+<h2>مين قال؟</h2><p class="sub">جملة من حديث أو حكاية… تفتكر مين قالها؟ اختار، والمصدر يظهر بعد إجابتك.</p>
+<div class="hud"><span>النقاط: <b id="wScore">٠</b></span><span>السؤال: <b id="wIdx">١</b>/٦</span></div>
+<p class="q" id="wQ">اضغط ابدأ</p><div id="wOpts"></div><p class="feed" id="wFeed"></p><p class="src" id="wSrc"></p>
+<button class="btn gold" id="wStart">ابدأ</button>
+</div></section>
+
+<section class="panel" id="p-treasure"><div class="card">
+<h2>صيد الكنز</h2><p class="sub">خريطة مراحل: كل مرحلة ٥ أسئلة من بنك أسئلة ماتيجي نعرف، اجمع النجوم وخد المفتاح للمرحلة اللي بعدها. الأسئلة غير المرئية بتظهر الأول.</p>
+<div class="map" id="tMap"></div><div id="tBox"></div>
+</div></section>
+
+<section class="panel" id="p-speed"><div class="card">
+<h2>صح ولا غلط بسرعة</h2><p class="sub">١٠ جمل في دقيقة واحدة. أسئلة جديدة كل مرة، وشارك نتيجتك في الآخر.</p>
+<div class="hud"><span>الوقت: <b id="sTime">٦٠</b></span><span>صح: <b id="sScore">٠</b></span><span><b id="sIdx">٠</b>/١٠</span></div>
+<div class="prog"><i id="sBar" style="width:100%"></i></div>
+<p class="q" id="sQ">اضغط ابدأ</p>
+<div class="tf"><button class="yes" id="sYes">صح ✓</button><button class="no" id="sNo">غلط ✕</button></div>
+<p class="feed" id="sFeed"></p><p class="src" id="sSrc"></p>
+<button class="btn gold" id="sStart">ابدأ</button> <button class="btn sec" id="sShare" hidden>شارك نتيجتي</button>
+</div></section>
+
+<section class="panel" id="p-story"><div class="card">
+<h2>رتّب الحكاية</h2><p class="sub">المشاهد متلخبطة… اضغط عليها بالترتيب الصح من الأول للآخر، وفي الآخر اسمع الحكاية كاملة.</p>
+<p class="q" id="stTitle"></p><div id="stScenes"></div><p class="feed" id="stFeed"></p><div id="stEnd"></div>
+<button class="btn gold" id="stStart">حكاية جديدة</button>
+</div></section>
+<p class="src center" style="margin-top:16px">ماتيجي نعرف — محتوى تعليمي بمصدره مع كل إجابة.</p>
+</main>
+<script src="/four-houses/data.js"></script><script src="/four-houses/extra.js"></script>
+<script src="/four-houses/batch02.js"></script><script src="/four-houses/batch04.js"></script><script src="/four-houses/batch05.js"></script>
+<script src="/four-houses/batch06.js"></script><script src="/four-houses/batch07.js"></script><script src="/four-houses/batch08.js"></script>
+<script src="/site/games-rotation.js"></script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), ar=n=>String(n).replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[+d]);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=(pool,n,key,group)=>window.MGNRotation?MGNRotation.pick(pool,n,{key,id:x=>x.id||x.q||x.w,group}):shuffle(pool).slice(0,n);
+/* tabs */
+const GAMES=[["letters","سباق الحروف"],["who","مين قال؟"],["treasure","صيد الكنز"],["speed","صح ولا غلط"],["story","رتّب الحكاية"]];
+GAMES.forEach(([id,name],i)=>{const b=document.createElement("button");b.className="tab"+(i?"":" on");b.textContent=name;b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("on"));b.classList.add("on");document.querySelectorAll(".panel").forEach(x=>x.classList.remove("on"));$("p-"+id).classList.add("on");location.hash=id};$("tabs").appendChild(b)});
+const startHash=(location.hash||"").slice(1);const hi=GAMES.findIndex(g=>g[0]===startHash);if(hi>0)document.querySelectorAll(".tab")[hi].click();else $("p-letters").classList.add("on");
+/* question pool from four-houses bank */
+let POOL=[];
+try{if(typeof EXTRA==="object")for(const k in EXTRA){if(!HOUSES[k])continue;const have={};HOUSES[k].questions.forEach(q=>have[q.q]=1);EXTRA[k].forEach(q=>{if(q&&q.q&&!have[q.q])HOUSES[k].questions.push(q)})}
+["ibadat","sira","quran","hadith"].forEach(k=>{if(HOUSES[k])HOUSES[k].questions.forEach(q=>{if(q&&q.q&&Array.isArray(q.o)&&q.o[q.a])POOL.push({id:q.q,q:q.q,o:q.o,a:q.a,house:HOUSES[k].name,src:q.src||q.from||HOUSES[k].name})})})}catch(e){}
+/* 1 letters */
+const WORDS=[
+{w:"الخناس",m:"المتواري المختفي",s:"سورة الناس"},
+{w:"الصمد",m:"هو وحده المقصود في الحوائج",s:"سورة الإخلاص"},
+{w:"القارعة",m:"القيامة، تقرع القلوب بأهوالها",s:"سورة القارعة"},
+{w:"الماعون",m:"ما يُعار الناس بينهم من الحاجات البسيطة",s:"سورة الماعون"},
+{w:"أبابيل",m:"جماعات كثيرة متتابعة",s:"سورة الفيل"},
+{w:"النجدين",m:"طريقي الخير والشر",s:"سورة البلد"},
+{w:"الحطمة",m:"نار جهنم، لحطمها كل ما يُلقى فيها",s:"سورة الهمزة"},
+{w:"الأبتر",m:"المنقطع الأثر، أو المنقطع عن الخير",s:"سورة الكوثر"},
+{w:"كنود",m:"كفور جحود، يجحد نعم ربه وينساها",s:"سورة العاديات"},
+{w:"أشتاتا",m:"متفرقين على حسب أحوالهم",s:"سورة الزلزلة"},
+{w:"كفوا",m:"مكافئًا ومماثلًا",s:"سورة الإخلاص"},
+{w:"أفواجا",m:"جماعاتٍ جماعات كثيرة",s:"سورة النصر"}];
+let lDeck=[],lI=0,lScore=0,lTimer=null,lLeft=60,lCur=null,lBuilt=[];
+function lShow(){if(lI>=lDeck.length)return lFinish();lCur=lDeck[lI];lBuilt=[];$("lIdx").textContent=ar(lI+1);$("lFeed").textContent="رتّب الحروف:";$("lSrc").textContent="";
+$("lSlots").innerHTML=[...lCur.w].map(()=>'<span class="slot"></span>').join("");
+$("lLetters").innerHTML="";shuffle([...lCur.w]).forEach(ch=>{const b=document.createElement("button");b.className="letter";b.textContent=ch;b.onclick=()=>{b.disabled=true;lBuilt.push(ch);const slots=$("lSlots").children;slots[lBuilt.length-1].textContent=ch;
+if(lBuilt.length===lCur.w.length){if(lBuilt.join("")===lCur.w){lScore+=10;$("lScore").textContent=ar(lScore);$("lFeed").textContent="أحسنت! «"+lCur.w+"» معناها: "+lCur.m;$("lSrc").textContent="المصدر: كتاب «كلمات القرآن» — الشيخ حسنين محمد مخلوف ("+lCur.s+")";lI++;setTimeout(lShow,2200)}else{$("lFeed").textContent="مش كده… جرّب تاني";setTimeout(()=>{lBuilt=[];[...slots].forEach(s=>s.textContent="");[...$("lLetters").children].forEach(x=>x.disabled=false)},700)}}};$("lLetters").appendChild(b)})}
+function lFinish(){clearInterval(lTimer);$("lFeed").textContent="خلص السباق! نقاطك "+ar(lScore)+" من ٥٠";$("lLetters").innerHTML="";$("lSlots").innerHTML=""}
+$("lClear").onclick=()=>{if(lCur){lBuilt=[];[...$("lSlots").children].forEach(s=>s.textContent="");[...$("lLetters").children].forEach(x=>x.disabled=false)}};
+$("lStart").onclick=()=>{lDeck=pick(WORDS,5,"mgn-games5-letters");lI=0;lScore=0;lLeft=60;$("lScore").textContent="٠";clearInterval(lTimer);
+lTimer=setInterval(()=>{lLeft--;$("lTime").textContent=ar(Math.max(0,lLeft));if(lLeft<=0)lFinish()},1000);$("lTime").textContent="٦٠";lShow()};
+/* 2 who said */
+const WHO=[
+{q:"«إنما الأعمال بالنيات، وإنما لكل امرئ ما نوى»",o:["النبي ﷺ","عمر بن الخطاب رضي الله عنه","أبو بكر الصديق رضي الله عنه"],a:0,src:"متفق عليه — رواه البخاري ومسلم"},
+{q:"«لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه»",o:["علي بن أبي طالب رضي الله عنه","النبي ﷺ","أنس بن مالك رضي الله عنه"],a:1,src:"متفق عليه — رواه البخاري ومسلم"},
+{q:"«من غدا إلى المسجد أو راح، أعد الله له في الجنة نزلًا»",o:["النبي ﷺ","بلال بن رباح رضي الله عنه","سلمان الفارسي رضي الله عنه"],a:0,src:"متفق عليه — رواه البخاري ومسلم"},
+{q:"«الطهور شطر الإيمان، والحمد لله تملأ الميزان»",o:["أبو هريرة رضي الله عنه","النبي ﷺ","عثمان بن عفان رضي الله عنه"],a:1,src:"رواه مسلم"},
+{q:"«خيركم من تعلم القرآن وعلمه»",o:["عبد الله بن مسعود رضي الله عنه","زيد بن ثابت رضي الله عنه","النبي ﷺ"],a:2,src:"رواه البخاري"},
+{q:"«المسلم من سلم المسلمون من لسانه ويده»",o:["النبي ﷺ","خالد بن الوليد رضي الله عنه","حمزة بن عبد المطلب رضي الله عنه"],a:0,src:"متفق عليه — رواه البخاري ومسلم"},
+{q:"«إن الله طيب لا يقبل إلا طيبًا»",o:["أبو ذر الغفاري رضي الله عنه","النبي ﷺ","مصعب بن عمير رضي الله عنه"],a:1,src:"رواه مسلم"},
+{q:"«من صلى البردين دخل الجنة»",o:["النبي ﷺ","أبو موسى الأشعري رضي الله عنه","معاذ بن جبل رضي الله عنه"],a:0,src:"متفق عليه — رواه البخاري ومسلم"}];
+let wDeck=[],wI=0,wScore=0;
+function wShow(){if(wI>=wDeck.length){$("wQ").textContent="خلصت! نقاطك "+ar(wScore)+" من "+ar(wDeck.length);$("wOpts").innerHTML="";return}
+const it=wDeck[wI];$("wIdx").textContent=ar(wI+1);$("wQ").textContent=it.q;$("wFeed").textContent="";$("wSrc").textContent="";$("wOpts").innerHTML="";
+shuffle(it.o.map((t,i)=>({t,ok:i===it.a}))).forEach(op=>{const b=document.createElement("button");b.className="opt";b.textContent=op.t;b.onclick=()=>{[...$("wOpts").children].forEach(x=>x.disabled=true);b.classList.add(op.ok?"right":"wrong");if(op.ok)wScore++;$("wScore").textContent=ar(wScore);$("wFeed").textContent=op.ok?"صح! أحسنت":"الصح: "+it.o[it.a];$("wSrc").textContent="المصدر: "+it.src;wI++;setTimeout(wShow,2000)};$("wOpts").appendChild(b)})}
+$("wStart").onclick=()=>{wDeck=pick(WHO.map((x,i)=>({...x,id:"who"+i})),6,"mgn-games5-who");wI=0;wScore=0;$("wScore").textContent="٠";wShow()};
+/* 3 treasure */
+let tState={unlocked:1,stars:{}};try{tState=Object.assign(tState,JSON.parse(localStorage.getItem("mgn-treasure:v1")||"{}"))}catch(e){}
+function tSave(){try{localStorage.setItem("mgn-treasure:v1",JSON.stringify(tState))}catch(e){}}
+function tMap(){$("tMap").innerHTML="";for(let lv=1;lv<=10;lv++){const b=document.createElement("button");b.className="lvl";b.disabled=lv>tState.unlocked;
+b.innerHTML=ar(lv)+"<small>"+(tState.stars[lv]?"★".repeat(tState.stars[lv]):lv>tState.unlocked?"مقفولة":"العب")+"</small>";b.onclick=()=>tPlay(lv);$("tMap").appendChild(b)}}
+function tPlay(lv){if(!POOL.length){$("tBox").innerHTML="<p class='feed'>بنك الأسئلة بيتحمّل… جرّب بعد ثواني</p>";return}
+const qs=pick(POOL,5,"mgn-treasure-questions",x=>x.house);let i=0,score=0;
+function show(){if(i>=qs.length){const stars=score>=5?3:score>=3?2:score>=1?1:0;tState.stars[lv]=Math.max(tState.stars[lv]||0,stars);if(score>=3&&lv===tState.unlocked&&lv<10)tState.unlocked=lv+1;tSave();tMap();
+$("tBox").innerHTML="<p class='big'>"+(stars?"★".repeat(stars):"حاول تاني")+"</p><p class='center feed'>جبت "+ar(score)+"/٥ في المرحلة "+ar(lv)+(score>=3?" — خدت المفتاح للمرحلة اللي بعدها":" — محتاج ٣ صح على الأقل عشان المفتاح")+"</p>";return}
+const q=qs[i];$("tBox").innerHTML="<p class='src'>المرحلة "+ar(lv)+" — السؤال "+ar(i+1)+"/٥ — "+q.house+"</p><p class='q'></p><div></div><p class='feed'></p><p class='src'></p>";
+$("tBox").querySelector(".q").textContent=q.q;const wrap=$("tBox").querySelector("div");
+shuffle(q.o.map((t,oi)=>({t,ok:oi===q.a}))).forEach(op=>{const b=document.createElement("button");b.className="opt";b.textContent=op.t;b.onclick=()=>{[...wrap.children].forEach(x=>x.disabled=true);b.classList.add(op.ok?"right":"wrong");if(op.ok)score++;
+$("tBox").querySelector(".feed").textContent=op.ok?"صح!":"الصح: "+q.o[q.a];$("tBox").querySelectorAll(".src")[1].textContent="المصدر: "+q.src;i++;setTimeout(show,1900)};wrap.appendChild(b)})}
+show()}
+tMap();
+/* 4 speed */
+let sDeck=[],sI=0,sScore=0,sTimer=null,sLeft=60,sCur=null;
+function sShow(){if(sI>=sDeck.length)return sFinish();const q=sDeck[sI];const isTrue=Math.random()<.5;const wrong=q.o.filter((_,oi)=>oi!==q.a);
+sCur={q,isTrue};$("sIdx").textContent=ar(sI+1);$("sQ").textContent=q.q+" — الإجابة: «"+(isTrue?q.o[q.a]:wrong[Math.floor(Math.random()*wrong.length)])+"»";$("sFeed").textContent="";$("sSrc").textContent=""}
+function sFinish(){clearInterval(sTimer);$("sQ").textContent="خلصت! جبت "+ar(sScore)+" من ١٠";$("sShare").hidden=false}
+function sAns(said){if(!sCur||sLeft<=0)return;const ok=said===sCur.isTrue;if(ok)sScore++;$("sScore").textContent=ar(sScore);
+$("sFeed").textContent=ok?"صح!":"غلط — الصح: "+sCur.q.o[sCur.q.a];$("sSrc").textContent="المصدر: "+sCur.q.src;sCur=null;sI++;setTimeout(sShow,1200)}
+$("sYes").onclick=()=>sAns(true);$("sNo").onclick=()=>sAns(false);
+$("sStart").onclick=()=>{if(!POOL.length){$("sFeed").textContent="البنك بيتحمّل…";return}sDeck=pick(POOL,10,"mgn-games5-speed",x=>x.house);sI=0;sScore=0;sLeft=60;$("sScore").textContent="٠";$("sShare").hidden=true;clearInterval(sTimer);
+sTimer=setInterval(()=>{sLeft--;$("sTime").textContent=ar(Math.max(0,sLeft));$("sBar").style.width=(sLeft/60*100)+"%";if(sLeft<=0)sFinish()},1000);$("sTime").textContent="٦٠";sShow()};
+$("sShare").onclick=async()=>{const text="جبت "+sScore+"/١٠ في لعبة صح ولا غلط بسرعة على ماتيجي نعرف! تقدر تكسبني؟";const url="https://mategenaaraf.github.io/site/games-new.html#speed";
+if(navigator.share){try{await navigator.share({title:"ماتيجي نعرف",text,url})}catch(e){}}else{try{await navigator.clipboard.writeText(text+" "+url);$("sFeed").textContent="النتيجة اتنسخت — الصقها لصحابك"}catch(e){}}};
+/* 5 story order */
+const STORIES=[
+{title:"القطة الرحيمة",poster:"/site/stories/media/ep1-poster.jpg",link:"/site/stories/index.html#ep1",scenes:["شاف الولد قطة صغيرة جعانة جنب البيت","جاب لها أكل ومية وقعد جنبها لحد ما شبعت","القطة بقت تيجي كل يوم تستناه عند الباب","اتعلم إن الرحمة بالحيوان باب من أبواب الخير"]},
+{title:"الراعي الكذاب",poster:"/site/stories/media/ep10-poster.jpg",link:"/site/stories/index.html#ep10",scenes:["كان الراعي بيصرخ: الذئب! الذئب! وهو بيضحك","أهل القرية جريوا يساعدوه فلقوه بيهزر","كرر الكذبة مرة تانية والناس صدقته وجريت","لما جه الذئب بجد محدش صدقه، فخسر غنمه"]},
+{title:"جحا والحمار",poster:"/site/stories/media/ep6-poster.jpg",link:"/site/stories/index.html#ep6",scenes:["مشي جحا وابنه جنب الحمار في السوق","الناس قالوا: ليه مش راكبين الحمار؟ فركب جحا","قالوا: راكب وسايب ابنه يمشي! فنزل وركّب ابنه","في الآخر فهم إن رضا كل الناس غاية لا تُدرك"]}];
+let stCur=null,stNext=0;
+function stShow(){stCur=STORIES[Math.floor(Math.random()*STORIES.length)];stNext=0;$("stTitle").textContent="حكاية: "+stCur.title;$("stFeed").textContent="اضغط المشهد الأول…";$("stEnd").innerHTML="";$("stScenes").innerHTML="";
+shuffle(stCur.scenes.map((t,i)=>({t,i}))).forEach(sc=>{const b=document.createElement("button");b.className="scene";b.innerHTML='<img alt="" src="'+stCur.poster+'"><span></span>';b.querySelector("span").textContent=sc.t;
+b.onclick=()=>{if(sc.i===stNext){b.classList.add("done");b.disabled=true;stNext++;$("stFeed").textContent=stNext<stCur.scenes.length?"صح! كمّل المشهد اللي بعده":"برافو! رتبت الحكاية كلها";
+if(stNext===stCur.scenes.length)$("stEnd").innerHTML='<p class="center"><img src="'+stCur.poster+'" alt="'+stCur.title+'" style="width:150px;border-radius:18px"></p><p class="center"><a class="btn gold" href="'+stCur.link+'">اسمع الحكاية كاملة</a></p>'}
+else{b.classList.add("bad");setTimeout(()=>b.classList.remove("bad"),600);$("stFeed").textContent="مش ده دوره… فكّر في اللي حصل الأول"}};$("stScenes").appendChild(b)})}
+$("stStart").onclick=stShow;stShow();
+</script>
+<script src="/site/install.js" defer data-app="ماتيجي نعرف"></script>
+<script src="/site/nav.js" defer></script>
+</body></html>
