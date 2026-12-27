@@ -38,6 +38,14 @@ h1{font-size:1.5rem;margin:6px 0 4px;color:#065D69;font-weight:900}
 .shead{display:flex;justify-content:space-between;align-items:center;background:#F1E7CC;border:2px solid #C09848;border-radius:14px;padding:6px 12px;margin:14px 0 10px;font-weight:900;color:#065D69;font-size:.92rem}
 .shead span{background:#065D69;color:#F3D98A;border-radius:999px;padding:0 9px;font-size:.8rem}
 .foot{color:#6b7a72;font-size:.78rem;text-align:center;margin-top:16px;line-height:1.8}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;line-height:1.05;text-align:center;margin:0 .18em;font-size:.92em}
+.frac>span:first-child{border-bottom:1.6px solid currentColor;padding:0 .22em}
+.frac>span:last-child{padding:0 .22em}
+sup,sub{font-size:.72em;line-height:0}
+.eq,.math{font-family:"Cambria Math","Times New Roman",serif;direction:ltr;unicode-bidi:isolate;display:inline-block;margin:0 .1em}
+table{border-collapse:collapse;margin:.3em 0}
+td,th{border:1px solid currentColor;padding:2px 6px;font-size:.9em}
+.nolink{opacity:.65;font-weight:700}
 </style></head><body>
 <div class="w">
   <div class="back"><a href="/mozakra-belaaba/">← الرئيسية</a></div>
@@ -61,6 +69,55 @@ h1{font-size:1.5rem;margin:6px 0 4px;color:#065D69;font-weight:900}
   function ar(n){return String(n).replace(/[0-9]/g,function(d){return AR[+d]})}
   var LBL={p:"الابتدائي",a:"الأزهر الثانوي",e:"إعدادي أزهر"};
   function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  /* النص المحفوظ ممكن يكون فيه HTML (معادلات وكسور) — بنسمح بوسوم آمنة ونشيل أي حاجة خطرة */
+  /* allowlist صريحة: بنبني عُقد DOM حقيقية، مفيش innerHTML لأي نص محفوظ */
+  var RICH_TAGS={span:1,sup:1,sub:1,b:1,i:1,em:1,strong:1,u:1,small:1,br:1};
+  var RICH_CLASSES={frac:1,eq:1,math:1,num:1,den:1};
+  function has(o,k){ return Object.prototype.hasOwnProperty.call(o,k); }
+  /* رابط الدرس: http(s) + نفس الأصل + تحت /mozakra-belaaba/ بس، بعد حل الـURL */
+  function safeHref(val){
+    try{
+      var u=new URL(String(val==null?"":val), location.origin);
+      if(u.protocol!=="http:" && u.protocol!=="https:") return "";
+      if(u.origin!==location.origin) return "";
+      if(u.pathname.indexOf("/mozakra-belaaba/")!==0) return "";
+      return u.pathname+u.search+u.hash;
+    }catch(e){ return ""; }
+  }
+  var TAG_RE=/<(\/?)([a-zA-Z][a-zA-Z0-9]*)((?:"[^"]*"|'[^']*'|[^>"'])*)>/g;
+  function unent(t){
+    return String(t==null?"":t)
+      .replace(/&lt;/g,"<").replace(/&gt;/g,">")
+      .replace(/&quot;/g,'"').replace(/&#0*39;/g,"'").replace(/&apos;/g,"'")
+      .replace(/&nbsp;/g," ").replace(/&amp;/g,"&");
+  }
+  function richNodes(src){
+    var frag=document.createDocumentFragment(), stack=[frag];
+    var t=unent(src), i=0, m;
+    TAG_RE.lastIndex=0;
+    function pushText(txt){ if(txt) stack[stack.length-1].appendChild(document.createTextNode(txt)); }
+    while((m=TAG_RE.exec(t))){
+      pushText(t.slice(i,m.index));
+      i=TAG_RE.lastIndex;
+      var closing=m[1]==="/", name=m[2].toLowerCase(), attrs=m[3]||"";
+      if(!has(RICH_TAGS,name)){ pushText(m[0]); continue; }          // أي تاج بره القائمة يترندر كنص
+      if(name==="br"){ if(!closing) stack[stack.length-1].appendChild(document.createElement("br")); continue; }
+      if(closing){ if(stack.length>1) stack.pop(); continue; }
+      var el=document.createElement(name);
+      if(name==="span"){
+        var cm=attrs.match(/class\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/i);
+        if(cm){
+          var toks=cm[1].replace(/^["']|["']$/g,"").split(/\s+/)
+                    .filter(function(c){ return has(RICH_CLASSES,c); });
+          if(toks.length) el.className=toks.join(" ");
+        }
+      }
+      stack[stack.length-1].appendChild(el);
+      stack.push(el);
+    }
+    pushText(t.slice(i));
+    return frag;
+  }
   function render(){
     var items=(window.MBWrong?MBWrong.list():[]);
     var chip=document.getElementById("chip");
@@ -70,19 +127,22 @@ h1{font-size:1.5rem;margin:6px 0 4px;color:#065D69;font-weight:900}
     empty.style.display="none";clr.style.display="block";
     var stages=[],seen={};
     items.forEach(function(it){var st=it.st||"";if(!seen[st]){seen[st]=1;stages.push(st)}});
-    function card(it){
+    function linkFor(u){
+      var h=safeHref(u);
+      return h ? '<a href="'+esc(h)+'">افتح الدرس</a>' : '<span class="nolink">افتح الدرس</span>';
+    }
+    function card(it, idx){
       var n=(it.n>1)?'<span class="badge">غلطت فيها '+ar(it.n)+' مرات</span>':'';
       var pg=it.p?('صفحة '+ar(it.p)):'';
-      var st=it.st&&LBL[it.st]?LBL[it.st]:'';
       var lname=(window.MBWrong&&MBWrong.lessonName)?(MBWrong.lessonName(it.u)||it.t||""):(it.t||"");
       var correct = it.c
-        ? '<div class="row"><span class="k right">الصح</span><span class="v right">'+esc(it.c)+'</span></div>'
+        ? '<div class="row"><span class="k right">الصح</span><span class="v right"><span data-rich="'+idx+':c"></span></span></div>'
         : '<div class="row"><span class="k right">الصح</span><span class="v right hintline">الإجابة الصح في الدرس</span></div>';
       return '<div class="card">'
-        +'<p class="q">'+esc(it.q)+n+'</p>'
-        +(it.ch?'<div class="row"><span class="k mine">إجابتك</span><span class="v mine">'+esc(it.ch)+'</span></div>':'')
+        +'<p class="q"><span data-rich="'+idx+':q"></span>'+n+'</p>'
+        +(it.ch?'<div class="row"><span class="k mine">إجابتك</span><span class="v mine"><span data-rich="'+idx+':ch"></span></span></div>':'')
         +correct
-        +'<div class="meta"><span>'+esc(lname)+(pg?' · '+esc(pg):'')+'</span><a href="'+esc(it.u||"#")+'">افتح الدرس</a></div>'
+        +'<div class="meta"><span>'+esc(lname)+(pg?' · '+esc(pg):'')+'</span>'+linkFor(it.u)+'</div>'
         +'</div>';
     }
     var head=items.length===1
@@ -93,9 +153,17 @@ h1{font-size:1.5rem;margin:6px 0 4px;color:#065D69;font-weight:900}
       var sub=items.filter(function(it){return (it.st||"")===st});
       if(!sub.length)return;
       html+='<div class="shead">'+esc(LBL[st]||"مرحلة تانية")+' <span>'+ar(sub.length)+'</span></div>';
-      html+=sub.map(card).join("");
+      html+=sub.map(function(it){ return card(it, items.indexOf(it)); }).join("");
     });
     box.innerHTML=html;
+    var richSpans=box.querySelectorAll("[data-rich]");
+    for(var ri=0;ri<richSpans.length;ri++){
+      var pr=richSpans[ri].getAttribute("data-rich").split(":");
+      var it2=items[parseInt(pr[0],10)];
+      if(!it2) continue;
+      var val=(pr[1]==="q")?it2.q:((pr[1]==="c")?it2.c:it2.ch);
+      richSpans[ri].appendChild(richNodes(val));
+    }
   }
   document.addEventListener("DOMContentLoaded",render);
   document.getElementById("clear").addEventListener("click",function(){
