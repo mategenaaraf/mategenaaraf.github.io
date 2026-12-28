@@ -34,7 +34,7 @@ body{margin:0;font-family:Cairo,"Noto Sans Arabic",Tahoma,sans-serif;background:
 .q{font-size:20px;font-weight:900;color:var(--g);margin:12px 0}
 .opt{display:block;width:100%;text-align:right;margin:8px 0;padding:13px 15px;border-radius:16px;border:2px solid var(--line);background:#fff;font:inherit;font-weight:800;color:var(--ink);cursor:pointer}
 .opt.right{border-color:#17805f;background:#e7f6ef}.opt.wrong{border-color:#c0392b;background:#fdecea}
-.src{font-size:13px;color:#7a6531;font-weight:700}.feed{min-height:28px;font-weight:900;margin:10px 0}
+.hint{background:#fff4d6;border:2px solid var(--gold);border-radius:18px;padding:13px 15px;font-weight:900;color:#6b5312;margin:12px 0;line-height:1.8}.hint .verse{display:block;margin-top:6px;color:var(--g);font-size:19px}.badge{display:inline-block;background:linear-gradient(150deg,#f2c14e,#c9962e);color:#082d24;border-radius:999px;padding:5px 16px;font-weight:900;margin-top:10px}.src{font-size:13px;color:#7a6531;font-weight:700}.feed{min-height:28px;font-weight:900;margin:10px 0}
 .letters{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:16px 0}
 .letter{width:54px;height:54px;border-radius:16px;border:2px solid var(--gold2);background:linear-gradient(160deg,#fff8e6,#f2ecdb);font:inherit;font-size:26px;font-weight:900;color:var(--g);cursor:pointer}
 .letter:disabled{opacity:.25}.slots{display:flex;gap:8px;justify-content:center;min-height:56px}
@@ -59,17 +59,17 @@ html[data-theme="dark"] .card h2,html[data-theme="dark"] .q,html[data-theme="dar
 <nav class="tabs" id="tabs"></nav>
 
 <section class="panel" id="p-letters"><div class="card">
-<h2>سباق الحروف القرآنية</h2><p class="sub">رتّب حروف الكلمة قبل ما الوقت يخلص، وبعدها اعرف معناها من كتاب «كلمات القرآن» للشيخ حسنين محمد مخلوف.</p>
+<h2>سباق الحروف القرآنية</h2><p class="sub">اقرأ التلميح الأول، ورتّب حروف الكلمة قبل ما الوقت يخلص. لو احتجت مساعدة، «تلميح أقوى» هيقرّبك من الإجابة بس هينقّص نقاط الكلمة شوية. وبعدها اعرف معناها من كتاب «كلمات القرآن» للشيخ حسنين محمد مخلوف.</p>
 <div class="hud"><span>الوقت: <b id="lTime">٦٠</b></span><span>النقاط: <b id="lScore">٠</b></span><span>الكلمة: <b id="lIdx">١</b>/٥</span></div>
-<div class="slots" id="lSlots"></div><div class="letters" id="lLetters"></div>
+<div class="hint" id="lHint">💡 التلميح هيظهر هنا أول ما تبدأ السباق.</div><div class="slots" id="lSlots"></div><div class="letters" id="lLetters"></div>
 <p class="feed" id="lFeed"></p><p class="src" id="lSrc"></p>
-<button class="btn gold" id="lStart">ابدأ السباق</button> <button class="btn sec" id="lClear">امسح</button>
+<button class="btn gold" id="lStart">ابدأ السباق</button> <button class="btn sec" id="lHintBtn">تلميح أقوى (−٢)</button> <button class="btn sec" id="lClear">امسح</button>
 </div></section>
 
 <section class="panel" id="p-who"><div class="card">
-<h2>مين قال؟</h2><p class="sub">جملة من حديث أو حكاية… تفتكر مين قالها؟ اختار، والمصدر يظهر بعد إجابتك.</p>
+<h2>مين قال؟</h2><p class="sub">مرة مين قال، ومرة مين الراوي، ومرة الحديث ده فين، ومرة أكمل أو معناه إيه… اختار، والمصدر يظهر بعد إجابتك.</p>
 <div class="hud"><span>النقاط: <b id="wScore">٠</b></span><span>السؤال: <b id="wIdx">١</b>/٦</span></div>
-<p class="q" id="wQ">اضغط ابدأ</p><div id="wOpts"></div><p class="feed" id="wFeed"></p><p class="src" id="wSrc"></p>
+<span class="badge" id="wBadge">مين قال؟</span><p class="q" id="wQ">اضغط ابدأ</p><div id="wOpts"></div><p class="feed" id="wFeed"></p><p class="src" id="wSrc"></p>
 <button class="btn gold" id="wStart">ابدأ</button>
 </div></section>
 
@@ -114,42 +114,68 @@ try{if(typeof EXTRA==="object")for(const k in EXTRA){if(!HOUSES[k])continue;cons
 ["ibadat","sira","quran","hadith"].forEach(k=>{if(HOUSES[k])HOUSES[k].questions.forEach(q=>{if(q&&q.q&&Array.isArray(q.o)&&q.o[q.a])POOL.push({id:q.q,q:q.q,o:q.o,a:q.a,house:HOUSES[k].name,src:q.src||q.from||HOUSES[k].name})})})}catch(e){}
 /* 1 letters */
 const WORDS=[
-{w:"الخناس",m:"المتواري المختفي",s:"سورة الناس"},
-{w:"الصمد",m:"هو وحده المقصود في الحوائج",s:"سورة الإخلاص"},
-{w:"القارعة",m:"القيامة، تقرع القلوب بأهوالها",s:"سورة القارعة"},
-{w:"الماعون",m:"ما يُعار الناس بينهم من الحاجات البسيطة",s:"سورة الماعون"},
-{w:"أبابيل",m:"جماعات كثيرة متتابعة",s:"سورة الفيل"},
-{w:"النجدين",m:"طريقي الخير والشر",s:"سورة البلد"},
-{w:"الحطمة",m:"نار جهنم، لحطمها كل ما يُلقى فيها",s:"سورة الهمزة"},
-{w:"الأبتر",m:"المنقطع الأثر، أو المنقطع عن الخير",s:"سورة الكوثر"},
-{w:"كنود",m:"كفور جحود، يجحد نعم ربه وينساها",s:"سورة العاديات"},
-{w:"أشتاتا",m:"متفرقين على حسب أحوالهم",s:"سورة الزلزلة"},
-{w:"كفوا",m:"مكافئًا ومماثلًا",s:"سورة الإخلاص"},
-{w:"أفواجا",m:"جماعاتٍ جماعات كثيرة",s:"سورة النصر"}];
-let lDeck=[],lI=0,lScore=0,lTimer=null,lLeft=60,lCur=null,lBuilt=[];
-function lShow(){if(lI>=lDeck.length)return lFinish();lCur=lDeck[lI];lBuilt=[];$("lIdx").textContent=ar(lI+1);$("lFeed").textContent="رتّب الحروف:";$("lSrc").textContent="";
+{w:"الخناس",m:"المتواري المختفي",s:"سورة الناس",clue:"اللي بيوسوس في صدرك وبعدين يختفي لما تفتكر ربنا",verse:"«مِنْ شَرِّ الْوَسْوَاسِ ……»",ref:"سورة الناس — الآية ٤"},
+{w:"الصمد",m:"هو وحده المقصود في الحوائج",s:"سورة الإخلاص",clue:"ربنا اللي كلنا بنحتاجه ونلجأ له، وهو مش محتاج حد",verse:"«اللَّهُ ……»",ref:"سورة الإخلاص — الآية ٢"},
+{w:"القارعة",m:"القيامة، تقرع القلوب بأهوالها",s:"سورة القارعة",clue:"يوم عظيم بيخضّ القلوب من شدة أهواله",verse:"«……»",ref:"سورة القارعة — الآية ١"},
+{w:"الماعون",m:"ما يُعار الناس بينهم من الحاجات البسيطة",s:"سورة الماعون",clue:"الحاجة البسيطة اللي الجيران بيستلفوها من بعض",verse:"«وَيَمْنَعُونَ ……»",ref:"سورة الماعون — الآية ٧"},
+{w:"أبابيل",m:"جماعات كثيرة متتابعة",s:"سورة الفيل",clue:"طيور كتيرة جاية جماعات ورا بعضها",verse:"«وَأَرْسَلَ عَلَيْهِمْ طَيْرًا ……»",ref:"سورة الفيل — الآية ٣"},
+{w:"النجدين",m:"طريقي الخير والشر",s:"سورة البلد",clue:"طريق الخير وطريق الشر، وربنا وضّحهم وانت بتختار",verse:"«وَهَدَيْنَاهُ ……»",ref:"سورة البلد — الآية ١٠"},
+{w:"الحطمة",m:"نار جهنم، لحطمها كل ما يُلقى فيها",s:"سورة الهمزة",clue:"نار شديدة بتكسّر كل اللي يترمي فيها",verse:"«كَلَّا لَيُنبَذَنَّ فِي ……»",ref:"سورة الهمزة — الآية ٤"},
+{w:"الأبتر",m:"المنقطع الأثر، أو المنقطع عن الخير",s:"سورة الكوثر",clue:"اللي انقطع عنه الخير والأثر الطيب",verse:"«إِنَّ شَانِئَكَ هُوَ ……»",ref:"سورة الكوثر — الآية ٣"},
+{w:"كنود",m:"كفور جحود، يجحد نعم ربه وينساها",s:"سورة العاديات",clue:"اللي ينسى نعم ربنا عليه ومايشكرش عليها",verse:"«إِنَّ الْإِنسَانَ لِرَبِّهِ لَ……»",ref:"سورة العاديات — الآية ٦"},
+{w:"أشتاتا",m:"متفرقين على حسب أحوالهم",s:"سورة الزلزلة",clue:"الناس طالعة متفرقة، كل واحد حسب عمله",verse:"«يَوْمَئِذٍ يَصْدُرُ النَّاسُ …… لِّيُرَوْا أَعْمَالَهُمْ»",ref:"سورة الزلزلة — الآية ٦"},
+{w:"كفوا",m:"مكافئًا ومماثلًا",s:"سورة الإخلاص",clue:"مفيش حد شبه ربنا ولا يساويه أبدًا",verse:"«وَلَمْ يَكُن لَّهُ …… أَحَدٌ»",ref:"سورة الإخلاص — الآية ٤"},
+{w:"أفواجا",m:"جماعاتٍ جماعات كثيرة",s:"سورة النصر",clue:"ناس داخلة في دين ربنا جماعات كبيرة ورا بعضها",verse:"«وَرَأَيْتَ النَّاسَ يَدْخُلُونَ فِي دِينِ اللَّهِ ……»",ref:"سورة النصر — الآية ٢"}];
+let lDeck=[],lI=0,lScore=0,lTimer=null,lLeft=60,lCur=null,lBuilt=[],lHintLevel=0;
+const lPoints=()=>Math.max(4,10-2*lHintLevel);
+function lShuffleLetters(w){let a;do{a=shuffle([...w])}while(a.join("")===w);return a}
+function lOpenHint(auto){if(!lCur||lHintLevel>=2)return false;lHintLevel++;
+if(lHintLevel===1)$("lHint").innerHTML="💡 تلميح: "+lCur.clue+" — من "+lCur.s+'<span class="verse">من الآية: '+lCur.verse+"<br><small>"+lCur.ref+"</small></span>";
+else $("lHint").innerHTML="💡 تلميح: "+lCur.clue+" — من "+lCur.s+'<span class="verse">من الآية: '+lCur.verse+"<br><small>"+lCur.ref+"</small></span>أول حرف: «"+[...lCur.w][0]+"» — وعدد حروف الكلمة "+ar([...lCur.w].length)+" حروف.";
+$("lHintBtn").disabled=lHintLevel>=2;$("lHintBtn").textContent=lHintLevel>=2?"مفيش تلميح أقوى":"تلميح أقوى (−٢)";
+$("lFeed").textContent=(auto?"فتحنا لك تلميح أقوى يساعدك. ":"")+"نقاط الكلمة دي بقت "+ar(lPoints())+" بدل ١٠.";return true}
+function lShow(){if(lI>=lDeck.length)return lFinish();lCur=lDeck[lI];lBuilt=[];lHintLevel=0;$("lIdx").textContent=ar(lI+1);$("lFeed").textContent="رتّب الحروف: الكلمة دي بـ١٠ نقاط";$("lSrc").textContent="";
+$("lHint").textContent="💡 تلميح: "+lCur.clue+" — من "+lCur.s;$("lHintBtn").disabled=false;$("lHintBtn").textContent="تلميح أقوى (−٢)";
 $("lSlots").innerHTML=[...lCur.w].map(()=>'<span class="slot"></span>').join("");
-$("lLetters").innerHTML="";shuffle([...lCur.w]).forEach(ch=>{const b=document.createElement("button");b.className="letter";b.textContent=ch;b.onclick=()=>{b.disabled=true;lBuilt.push(ch);const slots=$("lSlots").children;slots[lBuilt.length-1].textContent=ch;
-if(lBuilt.length===lCur.w.length){if(lBuilt.join("")===lCur.w){lScore+=10;$("lScore").textContent=ar(lScore);$("lFeed").textContent="أحسنت! «"+lCur.w+"» معناها: "+lCur.m;$("lSrc").textContent="المصدر: كتاب «كلمات القرآن» — الشيخ حسنين محمد مخلوف ("+lCur.s+")";lI++;setTimeout(lShow,2200)}else{$("lFeed").textContent="مش كده… جرّب تاني";setTimeout(()=>{lBuilt=[];[...slots].forEach(s=>s.textContent="");[...$("lLetters").children].forEach(x=>x.disabled=false)},700)}}};$("lLetters").appendChild(b)})}
-function lFinish(){clearInterval(lTimer);$("lFeed").textContent="خلص السباق! نقاطك "+ar(lScore)+" من ٥٠";$("lLetters").innerHTML="";$("lSlots").innerHTML=""}
+$("lLetters").innerHTML="";lShuffleLetters(lCur.w).forEach(ch=>{const b=document.createElement("button");b.className="letter";b.textContent=ch;b.onclick=()=>{b.disabled=true;lBuilt.push(ch);const slots=$("lSlots").children;slots[lBuilt.length-1].textContent=ch;
+if(lBuilt.length===lCur.w.length){if(lBuilt.join("")===lCur.w){const pts=lPoints();lScore+=pts;$("lScore").textContent=ar(lScore);$("lFeed").textContent="أحسنت! +"+ar(pts)+" نقاط — «"+lCur.w+"» معناها: "+lCur.m;$("lSrc").textContent="المصدر: كتاب «كلمات القرآن» — الشيخ حسنين محمد مخلوف ("+lCur.ref+")";lI++;setTimeout(lShow,2600)}else{const opened=lOpenHint(true);if(!opened)$("lFeed").textContent="مش كده… جرّب تاني";setTimeout(()=>{lBuilt=[];[...slots].forEach(x=>x.textContent="");[...$("lLetters").children].forEach(x=>x.disabled=false)},900)}}};$("lLetters").appendChild(b)})}
+function lFinish(){clearInterval(lTimer);$("lFeed").textContent="خلص السباق! نقاطك "+ar(lScore)+" من ٥٠";$("lLetters").innerHTML="";$("lSlots").innerHTML="";$("lHintBtn").disabled=true}
+$("lHintBtn").onclick=()=>lOpenHint(false);
 $("lClear").onclick=()=>{if(lCur){lBuilt=[];[...$("lSlots").children].forEach(s=>s.textContent="");[...$("lLetters").children].forEach(x=>x.disabled=false)}};
 $("lStart").onclick=()=>{lDeck=pick(WORDS,5,"mgn-games5-letters");lI=0;lScore=0;lLeft=60;$("lScore").textContent="٠";clearInterval(lTimer);
 lTimer=setInterval(()=>{lLeft--;$("lTime").textContent=ar(Math.max(0,lLeft));if(lLeft<=0)lFinish()},1000);$("lTime").textContent="٦٠";lShow()};
 /* 2 who said */
 const WHO=[
-{q:"«إنما الأعمال بالنيات، وإنما لكل امرئ ما نوى»",o:["النبي ﷺ","عمر بن الخطاب رضي الله عنه","أبو بكر الصديق رضي الله عنه"],a:0,src:"متفق عليه — رواه البخاري ومسلم"},
-{q:"«لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه»",o:["علي بن أبي طالب رضي الله عنه","النبي ﷺ","أنس بن مالك رضي الله عنه"],a:1,src:"متفق عليه — رواه البخاري ومسلم"},
-{q:"«من غدا إلى المسجد أو راح، أعد الله له في الجنة نزلًا»",o:["النبي ﷺ","بلال بن رباح رضي الله عنه","سلمان الفارسي رضي الله عنه"],a:0,src:"متفق عليه — رواه البخاري ومسلم"},
-{q:"«الطهور شطر الإيمان، والحمد لله تملأ الميزان»",o:["أبو هريرة رضي الله عنه","النبي ﷺ","عثمان بن عفان رضي الله عنه"],a:1,src:"رواه مسلم"},
-{q:"«خيركم من تعلم القرآن وعلمه»",o:["عبد الله بن مسعود رضي الله عنه","زيد بن ثابت رضي الله عنه","النبي ﷺ"],a:2,src:"رواه البخاري"},
-{q:"«المسلم من سلم المسلمون من لسانه ويده»",o:["النبي ﷺ","خالد بن الوليد رضي الله عنه","حمزة بن عبد المطلب رضي الله عنه"],a:0,src:"متفق عليه — رواه البخاري ومسلم"},
-{q:"«إن الله طيب لا يقبل إلا طيبًا»",o:["أبو ذر الغفاري رضي الله عنه","النبي ﷺ","مصعب بن عمير رضي الله عنه"],a:1,src:"رواه مسلم"},
-{q:"«من صلى البردين دخل الجنة»",o:["النبي ﷺ","أبو موسى الأشعري رضي الله عنه","معاذ بن جبل رضي الله عنه"],a:0,src:"متفق عليه — رواه البخاري ومسلم"}];
+{id:"said-musa",type:"مين قال؟",q:"«رَبِّ اشْرَحْ لِي صَدْرِي * وَيَسِّرْ لِي أَمْرِي» — مين اللي دعا ربنا كده؟",o:["سيدنا موسى عليه السلام","سيدنا هارون عليه السلام","سيدنا إبراهيم عليه السلام"],a:0,src:"سورة طه — الآيتان ٢٥ و٢٦"},
+{id:"said-ismail",type:"مين قال؟",q:"«يَا أَبَتِ افْعَلْ مَا تُؤْمَرُ ۖ سَتَجِدُنِي إِن شَاءَ اللَّهُ مِنَ الصَّابِرِينَ» — مين قالها لأبوه؟",o:["سيدنا يوسف عليه السلام","سيدنا إسماعيل عليه السلام","سيدنا يعقوب عليه السلام"],a:1,src:"سورة الصافات — الآية ١٠٢"},
+{id:"said-yaqub",type:"مين قال؟",q:"«إِنِّي أَخَافُ أَن يَأْكُلَهُ الذِّئْبُ» — مين قالها وهو خايف على ابنه؟",o:["سيدنا نوح عليه السلام","سيدنا لوط عليه السلام","سيدنا يعقوب عليه السلام"],a:2,src:"سورة يوسف — الآية ١٣"},
+{id:"said-maryam",type:"مين قال؟",q:"«أَنَّىٰ يَكُونُ لِي غُلَامٌ» — مين قالتها لما بشّرها الملاك؟",o:["السيدة مريم عليها السلام","امرأة عمران","آسية امرأة فرعون"],a:0,src:"سورة مريم — الآية ٢٠"},
+{id:"said-nuh",type:"مين قال؟",q:"«يَا بُنَيَّ ارْكَب مَّعَنَا وَلَا تَكُن مَّعَ الْكَافِرِينَ» — مين نادى ابنه كده؟",o:["سيدنا هود عليه السلام","سيدنا نوح عليه السلام","سيدنا صالح عليه السلام"],a:1,src:"سورة هود — الآية ٤٢"},
+{id:"said-ibrahim",type:"مين قال؟",q:"«رَبِّ اجْعَلْ هَٰذَا بَلَدًا آمِنًا» — مين دعا لمكة بالأمان؟",o:["سيدنا إسماعيل عليه السلام","سيدنا إسحاق عليه السلام","سيدنا إبراهيم عليه السلام"],a:2,src:"سورة البقرة — الآية ١٢٦"},
+{id:"said-imran-wife",type:"مين قال؟",q:"«رَبِّ إِنِّي وَضَعْتُهَا أُنثَىٰ» — مين قالتها بعد ما ولدت؟",o:["امرأة عمران","السيدة مريم عليها السلام","السيدة هاجر عليها السلام"],a:0,src:"سورة آل عمران — الآية ٣٦"},
+{id:"said-abubakr",type:"مين قال؟",q:"«من كان يعبد محمدًا فإن محمدًا قد مات، ومن كان يعبد الله فإن الله حي لا يموت» — مين قالها يوم وفاة النبي ﷺ؟",o:["عمر بن الخطاب رضي الله عنه","أبو بكر الصديق رضي الله عنه","علي بن أبي طالب رضي الله عنه"],a:1,src:"رواه البخاري"},
+{id:"narr-umar",type:"مين الراوي؟",q:"حديث «إنما الأعمال بالنيات، وإنما لكل امرئ ما نوى» — مين الصحابي اللي رواه عن النبي ﷺ؟",o:["عمر بن الخطاب رضي الله عنه","أبو هريرة رضي الله عنه","أنس بن مالك رضي الله عنه"],a:0,src:"متفق عليه — رواه البخاري ومسلم، عن عمر بن الخطاب رضي الله عنه"},
+{id:"narr-anas",type:"مين الراوي؟",q:"حديث «لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه» — مين راويه؟",o:["عبد الله بن عمرو رضي الله عنه","أنس بن مالك رضي الله عنه","أبو موسى الأشعري رضي الله عنه"],a:1,src:"متفق عليه — رواه البخاري ومسلم، عن أنس بن مالك رضي الله عنه"},
+{id:"narr-abu-malik",type:"مين الراوي؟",q:"حديث «الطهور شطر الإيمان، والحمد لله تملأ الميزان» — مين راويه؟",o:["أبو مالك الأشعري رضي الله عنه","تميم الداري رضي الله عنه","عثمان بن عفان رضي الله عنه"],a:0,src:"رواه مسلم، عن أبي مالك الأشعري رضي الله عنه"},
+{id:"narr-uthman",type:"مين الراوي؟",q:"حديث «خيركم من تعلم القرآن وعلمه» — مين راويه؟",o:["علي بن أبي طالب رضي الله عنه","زيد بن ثابت رضي الله عنه","عثمان بن عفان رضي الله عنه"],a:2,src:"رواه البخاري، عن عثمان بن عفان رضي الله عنه"},
+{id:"narr-ibn-amr",type:"مين الراوي؟",q:"حديث «المسلم من سلم المسلمون من لسانه ويده» — مين راويه؟",o:["عبد الله بن عمرو رضي الله عنه","عبد الله بن عمر رضي الله عنه","أبو هريرة رضي الله عنه"],a:0,src:"متفق عليه — رواه البخاري ومسلم، عن عبد الله بن عمرو رضي الله عنه"},
+{id:"narr-abu-hurayra",type:"مين الراوي؟",q:"حديث «من غدا إلى المسجد أو راح، أعد الله له في الجنة نزلًا» — مين راويه؟",o:["أنس بن مالك رضي الله عنه","أبو هريرة رضي الله عنه","جابر بن عبد الله رضي الله عنه"],a:1,src:"متفق عليه — رواه البخاري ومسلم، عن أبي هريرة رضي الله عنه"},
+{id:"narr-tamim",type:"مين الراوي؟",q:"حديث «الدين النصيحة» — مين راويه؟",o:["أبو مالك الأشعري رضي الله عنه","معاذ بن جبل رضي الله عنه","تميم الداري رضي الله عنه"],a:2,src:"رواه مسلم، عن تميم الداري رضي الله عنه"},
+{id:"narr-aisha",type:"مين الراوي؟",q:"حديث «أحب الأعمال إلى الله أدومها وإن قل» — مين روته عن النبي ﷺ؟",o:["عائشة رضي الله عنها","حفصة رضي الله عنها","أم سلمة رضي الله عنها"],a:0,src:"متفق عليه — رواه البخاري ومسلم، عن عائشة رضي الله عنها"},
+{id:"narr-abu-musa",type:"مين الراوي؟",q:"حديث «من صلى البردين دخل الجنة» — مين راويه؟",o:["أبو هريرة رضي الله عنه","أبو موسى الأشعري رضي الله عنه","بلال بن رباح رضي الله عنه"],a:1,src:"متفق عليه — رواه البخاري ومسلم، عن أبي موسى الأشعري رضي الله عنه"},
+{id:"src-niyyat",type:"الحديث ده فين؟",q:"حديث «إنما الأعمال بالنيات» موجود فين؟",o:["صحيح البخاري فقط","صحيح مسلم فقط","متفق عليه: البخاري ومسلم"],a:2,src:"متفق عليه — رواه البخاري ومسلم، عن عمر بن الخطاب رضي الله عنه"},
+{id:"src-tuhur",type:"الحديث ده فين؟",q:"حديث «الطهور شطر الإيمان» رواه مين في صحيحه؟",o:["الإمام مسلم","الإمام البخاري فقط","متفق عليه: البخاري ومسلم"],a:0,src:"رواه مسلم، عن أبي مالك الأشعري رضي الله عنه"},
+{id:"src-khayrukum",type:"الحديث ده فين؟",q:"حديث «خيركم من تعلم القرآن وعلمه» رواه مين في صحيحه؟",o:["الإمام مسلم فقط","متفق عليه: البخاري ومسلم","الإمام البخاري"],a:2,src:"رواه البخاري، عن عثمان بن عفان رضي الله عنه"},
+{id:"complete-love",type:"أكمل الحديث",q:"أكمل: «لا يؤمن أحدكم حتى يحب لأخيه ……»",o:["ما يحب لنفسه","أكثر مما يحب لنفسه","ما يحب لأهله"],a:0,src:"متفق عليه — رواه البخاري ومسلم، عن أنس بن مالك رضي الله عنه"},
+{id:"meaning-tuhur",type:"معناه إيه؟",q:"«الطهور شطر الإيمان» معناها إيه ببساطة؟",o:["الوضوء والطهارة نصف الإيمان","الصلاة نصف الإيمان","الصوم نصف الإيمان"],a:0,src:"رواه مسلم، عن أبي مالك الأشعري رضي الله عنه"},
+{id:"complete-quran",type:"أكمل الحديث",q:"أكمل: «خيركم من تعلم القرآن و……»",o:["حفظه","علّمه","قرأه في رمضان"],a:1,src:"رواه البخاري، عن عثمان بن عفان رضي الله عنه"}];
 let wDeck=[],wI=0,wScore=0;
 function wShow(){if(wI>=wDeck.length){$("wQ").textContent="خلصت! نقاطك "+ar(wScore)+" من "+ar(wDeck.length);$("wOpts").innerHTML="";return}
-const it=wDeck[wI];$("wIdx").textContent=ar(wI+1);$("wQ").textContent=it.q;$("wFeed").textContent="";$("wSrc").textContent="";$("wOpts").innerHTML="";
+const it=wDeck[wI];$("wIdx").textContent=ar(wI+1);$("wBadge").textContent=it.type;$("wQ").textContent=it.q;$("wFeed").textContent="";$("wSrc").textContent="";$("wOpts").innerHTML="";
 shuffle(it.o.map((t,i)=>({t,ok:i===it.a}))).forEach(op=>{const b=document.createElement("button");b.className="opt";b.textContent=op.t;b.onclick=()=>{[...$("wOpts").children].forEach(x=>x.disabled=true);b.classList.add(op.ok?"right":"wrong");if(op.ok)wScore++;$("wScore").textContent=ar(wScore);$("wFeed").textContent=op.ok?"صح! أحسنت":"الصح: "+it.o[it.a];$("wSrc").textContent="المصدر: "+it.src;wI++;setTimeout(wShow,2000)};$("wOpts").appendChild(b)})}
-$("wStart").onclick=()=>{wDeck=pick(WHO.map((x,i)=>({...x,id:"who"+i})),6,"mgn-games5-who");wI=0;wScore=0;$("wScore").textContent="٠";wShow()};
+$("wStart").onclick=()=>{const by=t=>WHO.filter(x=>x.type===t);
+const said=pick(by("مين قال؟"),2,"mgn-games5-who-said"),narr=pick(by("مين الراوي؟"),2,"mgn-games5-who-narrator"),srcQ=pick(by("الحديث ده فين؟"),1,"mgn-games5-who-source"),comp=pick(WHO.filter(x=>x.type==="أكمل الحديث"||x.type==="معناه إيه؟"),1,"mgn-games5-who-complete");
+wDeck=[narr[0],said[0],srcQ[0],narr[1],said[1],comp[0]];wI=0;wScore=0;$("wScore").textContent="٠";wShow()};
 /* 3 treasure */
 let tState={unlocked:1,stars:{}};try{tState=Object.assign(tState,JSON.parse(localStorage.getItem("mgn-treasure:v1")||"{}"))}catch(e){}
 function tSave(){try{localStorage.setItem("mgn-treasure:v1",JSON.stringify(tState))}catch(e){}}
