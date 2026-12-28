@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>الخرائط الذهنية — رابعة ابتدائي | ماتيجي نعرف</title>
-<meta name="description" content="خريطة ذهنية لكل درس في العلوم والدراسات الاجتماعية واللغة العربية والرياضيات — الصف الرابع الابتدائي، الترم الأول. ١٠٢ خريطة مجانية للمراجعة السريعة والطبع.">
+<meta name="description" content="خريطة ذهنية لكل درس في العلوم والدراسات الاجتماعية واللغة العربية والرياضيات واللغة الإنجليزية — الصف الرابع الابتدائي، الترم الأول. ١٢٤ خريطة مجانية للمراجعة السريعة والطبع.">
 <meta name="theme-color" content="#082d24">
 <meta property="og:type" content="website"><meta property="og:site_name" content="ماتيجي نعرف"><meta property="og:locale" content="ar_AR">
 <meta property="og:title" content="الخرائط الذهنية — رابعة ابتدائي | ماتيجي نعرف">
@@ -96,14 +96,14 @@ a{color:inherit;text-decoration:none}
     <h1>الخرائط الذهنية</h1>
   </div>
   <p class="sub">ملخص كل درس في خريطة واحدة: الفكرة في النص، والفروع حوالينها، ورقم صفحة الكتاب جنب كل فرع. تنفع للمراجعة السريعة قبل الحصة أو الامتحان، وللطبع.</p>
-  <span class="cnt" id="cnt">١٠٢ خريطة</span>
+  <span class="cnt" id="cnt">١٢٤ خريطة</span>
 </header>
 
 <div class="wrap">
 
   <div class="card-box gov">
     <b>الصف الرابع الابتدائي · الترم الأول · <span style="white-space:nowrap">منهج الوزارة ٢٠٢٦/٢٠٢٧</span></b>
-    <small>٢٦ خريطة علوم و١٤ خريطة دراسات اجتماعية و١٢ خريطة لغة عربية و٥٠ خريطة رياضيات، مرقّمة ١–١٠٢ على ترتيب المنهج. كل خريطة صفحة A4 تطبع لوحدها، وبتتقرأ على الموبايل من نفس الصفحة.</small>
+    <small id="sum">٢٦ خريطة علوم و١٤ خريطة دراسات اجتماعية و١٢ خريطة لغة عربية و٥٠ خريطة رياضيات و٢٢ خريطة إنجليزي، مرقّمة ١–١٢٤ على ترتيب المنهج. كل خريطة صفحة A4 تطبع لوحدها، وبتتقرأ على الموبايل من نفس الصفحة.</small>
   </div>
 
   <p class="fine">ملخص تجريبي — يحتاج مراجعة معلم قبل الاعتماد عليه في المذاكرة النهائية.</p>
@@ -144,6 +144,21 @@ function mgnBack(){ if(history.length>1){history.back();} else {location.href='/
 
   function ar(v){ return String(v).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
   function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  /* عدّاد الملخص بيتحسب من MAPS نفسها — الأرقام مش مكتوبة بإيد، فمش محتاجة تحديث مع كل دفعة */
+  (function(){
+    var ORDER = ['science','social','arabic','math','english'];
+    var LABEL = {science:'خريطة علوم', social:'خريطة دراسات اجتماعية', arabic:'خريطة لغة عربية', math:'خريطة رياضيات', english:'خريطة إنجليزي'};
+    var c = {};
+    MAPS.forEach(function(m){ c[m.subject] = (c[m.subject] || 0) + 1; });
+    var parts = ORDER.filter(function(k){ return c[k]; }).map(function(k){ return ar(c[k]) + ' ' + LABEL[k]; });
+    var total = MAPS.length;
+    var sum = document.getElementById('sum');
+    if(sum) sum.textContent = parts.join(' و') + '، مرقّمة ١–' + ar(total) + ' على ترتيب المنهج. كل خريطة صفحة A4 تطبع لوحدها، وبتتقرأ على الموبايل من نفس الصفحة.';
+    var cnt = document.getElementById('cnt');
+    if(cnt) cnt.textContent = ar(total) + ' خريطة';
+    var md = document.querySelector('meta[name="description"]');
+    if(md) md.setAttribute('content', 'خريطة ذهنية لكل درس في ' + SUBJECTS.map(function(x){ return x.name; }).join(' و') + ' — الصف الرابع الابتدائي، الترم الأول. ' + ar(total) + ' خريطة مجانية للمراجعة السريعة والطبع.');
+  })();
   var CHEV = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
 
   var out = [], total = 0;
