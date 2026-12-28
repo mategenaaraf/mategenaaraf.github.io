@@ -366,7 +366,7 @@ body.calm .opt,body.calm .opt .idx{animation:none!important}
   .note{padding:6px 8px !important;font-size:.82em !important;margin-bottom:4px !important}
   .screen h1{font-size:1.25em !important;margin-bottom:2px !important}
   .screen .sub{margin-bottom:4px !important}
-  .screen .btn.outline{margin-top:6px !important}
+  .screen .btn.outline{margin-top:6px !important;margin-right:56px !important}
 }
 
 /* v25.3 — زراير الصوت والحركة فوق شريط الموقع، ومفيش حشوة زيادة تحت */
@@ -388,7 +388,7 @@ body.hasbar #mot{bottom:calc(var(--mn-navh,0px) + 76px) !important}
 </style>
 </head>
 <body data-house="">
-<div id="pvbar" style="position:fixed;top:6px;left:6px;z-index:100000;background:#0b3d4a;color:#ffe9a8;font:800 11px/1.5 system-ui,-apple-system,Segoe UI,Arial;padding:4px 9px;border-radius:10px;border:1px solid #f6c453;direction:rtl;box-shadow:0 2px 8px rgba(0,0,0,.35)">معاينة v25.6 · غير منشورة</div>
+<div id="pvbar" style="position:fixed;top:6px;left:6px;z-index:100000;background:#0b3d4a;color:#ffe9a8;font:800 11px/1.5 system-ui,-apple-system,Segoe UI,Arial;padding:4px 9px;border-radius:10px;border:1px solid #f6c453;direction:rtl;box-shadow:0 2px 8px rgba(0,0,0,.35)">معاينة v25.7 · غير منشورة</div>
 <div id="bg"></div><div id="isl" aria-hidden="true"><div class="pat"></div>
 <svg class="ros" viewBox="0 0 340 340" fill="none" stroke="currentColor" stroke-width="1.6"><g transform="translate(170 170)"><rect x="-90" y="-90" width="180" height="180"/><rect x="-90" y="-90" width="180" height="180" transform="rotate(45)"/><rect x="-62" y="-62" width="124" height="124" transform="rotate(22.5)"/><rect x="-62" y="-62" width="124" height="124" transform="rotate(67.5)"/><circle r="130"/><circle r="150" stroke-dasharray="3 7"/><circle r="40"/></g></svg>
 <svg class="cres" viewBox="0 0 80 80"><defs><mask id="cm"><rect width="80" height="80" fill="#fff"/><circle cx="50" cy="32" r="25" fill="#000"/></mask><radialGradient id="lg"><stop offset="0" stop-color="#fff3b0"/><stop offset="1" stop-color="#ffb02e" stop-opacity="0"/></radialGradient></defs><circle cx="34" cy="42" r="30" fill="#ffd25e" mask="url(#cm)"/><g fill="#fff3b0" transform="translate(60 22)"><rect x="-5" y="-5" width="10" height="10"/><rect x="-5" y="-5" width="10" height="10" transform="rotate(45)"/></g></svg>
@@ -462,7 +462,7 @@ const LADDER=[100,200,300,500,1000,2000,4000,8000,16000,32000,64000,125000,25000
 const SAFE=[4,9];
 const SRCT=q=>AR(String(q.srcLabel||'').replace(/[،,]\s*مصدر غير رسمي\s*$/,''));
 const SRC=q=>`<div class="srcline" dir="rtl">${q.srcUrl?`<a href="${q.srcUrl}" target="_blank" rel="noopener"><bdi>${SRCT(q)}</bdi></a>`:`<span class="srcplain"><bdi>المصدر: ${SRCT(q)}</bdi></span>`}${UNOFF(q)}</div>`;
-const FH_VER='v25.6 · 2026-12-28';
+const FH_VER='v25.7 · 2026-12-28';
 const COPY='<div class="copyl">© ماتيجي نعرف، جميع الحقوق محفوظة. النسخة الرسمية من هذه اللعبة هي الرابط الرسمي الذي تنشره ماتيجي نعرف فقط، وأي نسخة أخرى أو معدّلة ليست منها. اللعبة تعليمية وليست فتوى.<br><small>الإصدار '+FH_VER+'</small></div>';
 const UNOFF=q=>q.unofficial?'<span class="badge-un">مصدر غير رسمي</span>':'';
 const qid=q=>{let h=5381;const s=q.q;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return h.toString(36)};
