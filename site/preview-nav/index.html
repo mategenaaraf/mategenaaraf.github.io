@@ -15,24 +15,29 @@
   --bg:#f7efdd; --card:#fffaf0; --card2:#fdf3e0; --ink:#16332e; --muted:#4e6459;
   --line:#e3d3ad; --gold:#b8862a; --gold2:#d9a441; --teal:#075e6b; --teal2:#043f49;
   --onGold:#3b2a00; --shadow:0 14px 26px rgba(4,40,30,.16); --ring:rgba(7,94,107,.18);
-  color-scheme:light;
+  --chipbg:#075e6b; --chiptx:#fff8e7; --goldink:#8a6414;
+  color-scheme:only light;
 }
 html[data-mgn-theme="ivory"]{ /* ذهبي — ثيم عاجي دافئ */
   --bg:#efdfb6; --card:#fdf2d5; --card2:#f8e7bf; --ink:#3a2c0e; --muted:#6d5830;
   --line:#d6bd85; --gold:#8f6410; --gold2:#b8871c; --teal:#6a4d12; --teal2:#5a3f0c;
   --onGold:#2c1e00; --shadow:0 14px 26px rgba(90,63,12,.22); --ring:rgba(106,77,18,.22);
-  color-scheme:light;
+  --chipbg:#5a3f0c; --chiptx:#fdf2d5; --goldink:#7a5510;
+  color-scheme:only light;
 }
 html[data-mgn-theme="bronze"]{ /* غامق — ليلي برونزي */
   --bg:#0b1020; --card:#141b2e; --card2:#1b2438; --ink:#f6efdd; --muted:#c3b9a6;
   --line:#2c3550; --gold:#eab055; --gold2:#f2c14e; --teal:#e0a259; --teal2:#f2c14e;
   --onGold:#2a1c00; --shadow:0 14px 26px rgba(0,0,0,.55); --ring:rgba(234,176,85,.22);
-  color-scheme:dark;
+  --chipbg:#f2c14e; --chiptx:#2a1c00; --goldink:#f2c14e;
+  color-scheme:only dark;
 }
+:root{--f-h2:19px;--f-card:15px;--f-body:13px;--f-small:11.5px;--f-tiny:10.5px}
+@media (max-width:430px){:root{--f-h2:17.5px}}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 body{font-family:Cairo,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.75;
-  -webkit-text-size-adjust:100%;padding-bottom:104px;transition:background .25s,color .25s}
+  -webkit-text-size-adjust:100%;padding-bottom:136px;transition:background .25s,color .25s}
 body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.05;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23c9962e' stroke-width='1.1'%3E%3Cpath d='M48 8l9 22 22-9-9 22 22 9-22 9 9 22-22-9-9 22-9-22-22 9 9-22-22-9 22-9-9-22 22 9z'/%3E%3Ccircle cx='48' cy='48' r='13'/%3E%3C/g%3E%3C/svg%3E")}
 .wrap{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:0 14px}
@@ -77,7 +82,7 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opa
 .card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
 .sect-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:20px 2px 9px;
   padding-bottom:7px;border-bottom:1.5px solid var(--line)}
-.sect-head h2{margin:0;font-size:19px;font-weight:800;color:var(--teal2)}
+.sect-head h2{margin:0;font-size:var(--f-h2);font-weight:800;color:var(--teal2);line-height:1.4}
 html[data-mgn-theme="bronze"] .sect-head h2{color:var(--gold2)}
 .sect-head h2::before{content:'◆';color:var(--gold);font-size:12px;margin-inline-end:7px;vertical-align:2px}
 .sect-head a{font-size:12px;font-weight:800;color:var(--teal);text-decoration:none;white-space:nowrap;
@@ -123,7 +128,7 @@ html[data-mgn-theme="bronze"] .sect-head a{color:var(--gold2)}
 .prayfoot a,.prayfoot button{font-family:Cairo;font-size:12.5px;font-weight:800;color:var(--teal);
   text-decoration:none;background:none;border:0;cursor:pointer;padding:0}
 html[data-mgn-theme="bronze"] .prayfoot a,html[data-mgn-theme="bronze"] .prayfoot button{color:var(--gold2)}
-.prayfoot .on-air{color:var(--gold)}
+.prayfoot .on-air{color:var(--goldink)}
 
 /* ===== السبحة ===== */
 .tasbihcard{display:flex;align-items:center;gap:12px;margin-top:12px;padding:14px;text-decoration:none;
@@ -132,7 +137,7 @@ html[data-mgn-theme="bronze"] .prayfoot a,html[data-mgn-theme="bronze"] .prayfoo
 .tasbihcard .ic{width:44px;height:44px;border-radius:50%;background:var(--gold2);color:var(--onGold);
   display:grid;place-items:center;flex:0 0 auto}
 .tasbihcard .ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
-.tasbihcard b{display:block;font-size:16px;font-weight:800}
+.tasbihcard b{display:block;font-size:var(--f-card);font-weight:800}
 .tasbihcard small{display:block;font-size:12px;color:var(--muted);font-weight:600;line-height:1.5}
 .tasbihcard .go{margin-inline-start:auto;font-size:12.5px;font-weight:800;color:var(--teal);white-space:nowrap}
 html[data-mgn-theme="bronze"] .tasbihcard .go{color:var(--gold2)}
@@ -147,6 +152,11 @@ html[data-mgn-theme="bronze"] .tasbihcard .go{color:var(--gold2)}
 .st small{display:block;font-size:10.5px;color:var(--muted);font-weight:700;margin-top:3px}
 .st.now{border-color:var(--gold);background:linear-gradient(180deg,var(--card2),var(--card))}
 .st.now .hr{background:var(--teal);color:#fff}
+html[data-mgn-theme="bronze"] .quiz .opt .n,
+html[data-mgn-theme="bronze"] .install .ii,
+html[data-mgn-theme="bronze"] .todaycard .ic,
+html[data-mgn-theme="bronze"] .ep .num,
+html[data-mgn-theme="bronze"] .st.now .hr{color:#2a1c00}
 html[data-mgn-theme="bronze"] .st.now .hr{color:#2a1c00}
 
 /* ===== يومك ===== */
@@ -156,7 +166,7 @@ html[data-mgn-theme="bronze"] .st.now .hr{color:#2a1c00}
 .todaycard .ic{width:42px;height:42px;border-radius:12px;background:var(--teal);color:#ffe9b0;
   display:grid;place-items:center;flex:0 0 auto}
 .todaycard .ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
-.todaycard b{display:block;font-size:15.5px;font-weight:800}
+.todaycard b{display:block;font-size:var(--f-card);font-weight:800}
 .todaycard .tctop{display:flex;gap:12px;align-items:center}
 .todaycard .subs{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-top:11px}
 .todaycard .subs i:nth-child(4){grid-column:2/4}
@@ -212,8 +222,8 @@ html[data-mgn-theme="bronze"] .sharebar a.fb{color:#9dc0ff}
   background:linear-gradient(180deg,rgba(4,40,30,.08) 18%,rgba(4,40,30,.55) 62%,rgba(4,32,24,.94) 100%)}
 .door .in{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;gap:5px;
   height:100%;padding:13px}
-.door b{font-size:16.5px;font-weight:800;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.6)}
-.door span{font-size:11.5px;font-weight:600;color:#eaf3ef;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.door b{font-size:var(--f-card);font-weight:800;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.9)}
+.door span{font-size:var(--f-small);font-weight:700;color:#f2f8f5;text-shadow:0 1px 7px rgba(0,0,0,.9),0 0 2px rgba(0,0,0,.9)}
 .door em{font-style:normal;font-size:10.5px;font-weight:800;color:var(--onGold);background:var(--gold2);
   border-radius:999px;padding:2px 9px;align-self:flex-start;margin-top:2px}
 .door.wide{grid-column:1/-1;min-height:150px}
@@ -231,18 +241,18 @@ html[data-mgn-theme="bronze"] .sharebar a.fb{color:#9dc0ff}
 .video .thumb{width:96px;height:64px;border-radius:12px;background:var(--teal);color:#ffe9b0;display:grid;
   place-items:center;flex:0 0 auto;font-size:22px;position:relative;overflow:hidden}
 .video .thumb::after{content:'▶';font-size:20px}
-.video b{display:block;font-size:15px;font-weight:800}
+.video b{display:block;font-size:var(--f-card);font-weight:800}
 .video small{display:block;font-size:11.5px;color:var(--muted);font-weight:600;line-height:1.5}
 .video .go{margin-inline-start:auto;font-size:12.5px;font-weight:800;color:var(--teal);white-space:nowrap}
 html[data-mgn-theme="bronze"] .video .go{color:var(--gold2)}
 
 /* ===== آخر الحلقات ===== */
-.strip{display:grid;gap:10px;grid-template-columns:1fr;padding:2px}
+.strip{display:grid;gap:10px;grid-template-columns:repeat(2,1fr);padding:2px}
 .ep{text-decoration:none;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px;
   display:flex;flex-direction:column;gap:7px;box-shadow:var(--shadow)}
 .ep .num{align-self:flex-start;background:var(--teal);color:#ffe9b0;border-radius:9px;font-size:11px;
   font-weight:800;padding:2px 9px}
-.ep p{margin:0;font-size:14px;font-weight:800;color:var(--ink);line-height:1.55}
+.ep p{margin:0;font-size:14.5px;font-weight:800;color:var(--ink);line-height:1.55}
 .ep small{font-size:10.5px;color:var(--muted);font-weight:700}
 .ep .go{margin-top:auto;font-size:11.5px;font-weight:800;color:var(--teal)}
 html[data-mgn-theme="bronze"] .ep .go{color:var(--gold2)}
@@ -255,10 +265,10 @@ html[data-mgn-theme="bronze"] .ep .go{color:var(--gold2)}
 .tcard[data-k="emerald"]{background:linear-gradient(150deg,#145c44,#0a3d2f);color:#fff8e7}
 .tcard[data-k="ivory"]{background:linear-gradient(150deg,#fbf7ec,#eee3c8);color:#33402a}
 .tcard[data-k="bronze"]{background:linear-gradient(150deg,#1b2440,#0c1120);color:#f3e9d2}
-.tcard b{display:block;font-size:15px;font-weight:800}
+.tcard b{display:block;font-size:var(--f-card);font-weight:800}
 .tcard small{display:block;font-size:11.5px;font-weight:700;opacity:.9;line-height:1.5}
-.tcard .dots{margin-inline-start:auto;display:flex;gap:4px}
-.tcard .dots i{width:12px;height:12px;border-radius:50%;display:block;border:1px solid rgba(255,255,255,.35)}
+.tcard .dots{margin-inline-start:auto;display:flex;gap:5px;align-items:center}
+.tcard .dots i{width:17px;height:17px;border-radius:50%;display:block;border:1.5px solid rgba(255,255,255,.55);box-shadow:0 1px 3px rgba(0,0,0,.25)}
 .tcard .chk{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:900;
   background:rgba(255,255,255,.22);color:inherit;flex:0 0 auto;opacity:0}
 .tcard[aria-pressed="true"]{outline:2px solid var(--gold2);outline-offset:2px}
@@ -266,11 +276,16 @@ html[data-mgn-theme="bronze"] .ep .go{color:var(--gold2)}
 
 /* ===== الفوتر ===== */
 .foot{margin-top:22px;padding:16px;border-radius:18px;background:var(--card);border:1.5px solid var(--line)}
-.fl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.fl a,.fl button{font-family:Cairo;font-size:12px;font-weight:800;text-decoration:none;cursor:pointer;
-  color:var(--ink);background:var(--card2);border:1.5px solid var(--line);border-radius:999px;padding:6px 12px}
-.foot p{margin:12px 0 0;font-size:11.5px;color:var(--muted);font-weight:600;text-align:center;line-height:1.7}
-.foot .note{font-size:11px;font-weight:800;color:var(--gold)}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px 12px}
+@media (min-width:600px){.fgrid{grid-template-columns:repeat(3,1fr)}}
+.fcol h4{margin:0 0 7px;font-size:12px;font-weight:800;color:var(--goldink)}
+.fcol a,.fcol button{font-family:Cairo;display:flex;align-items:center;justify-content:space-between;gap:6px;
+  font-size:12.5px;font-weight:800;text-decoration:none;cursor:pointer;width:100%;
+  color:var(--chiptx);background:var(--chipbg);border:0;border-radius:11px;padding:8px 12px;margin-bottom:7px}
+.fcol.share{grid-column:1/-1}
+.fcol.share .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.foot p{margin:14px 0 0;font-size:12px;color:var(--ink);font-weight:700;text-align:center;line-height:1.8}
+.foot .note{font-size:11.5px;font-weight:800;color:var(--goldink)}
 
 /* ===== الشريط السفلي ===== */
 .tabbar{position:fixed;z-index:40;inset-inline:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);
@@ -520,21 +535,32 @@ html[data-mgn-theme="bronze"] .install{background:#fdf6e0;color:#16332e}
   <!-- ١١) اختيار المظهر -->
   <div class="sect-head" id="themes"><h2>اختر مظهر الموقع</h2><span style="font-size:11.5px;font-weight:800;color:var(--muted)">بيتحفظ على جهازك</span></div>
   <section class="themes" aria-label="اختيار المظهر">
-    <button class="tcard" type="button" data-k="emerald" aria-pressed="true"><span class="chk">✓</span><span><b>فاتح</b><small>زمردي ودهبي على كريمي — الافتراضي</small></span><span class="dots"><i style="background:#0d5c44"></i><i style="background:#d99a26"></i><i style="background:#f7ead0"></i></span></button>
-    <button class="tcard" type="button" data-k="ivory" aria-pressed="false"><span class="chk">✓</span><span><b>ذهبي</b><small>عاجي وخضرة زيتون ولمسة نحاسية</small></span><span class="dots"><i style="background:#5c6e3c"></i><i style="background:#b87333"></i><i style="background:#fbf7ec"></i></span></button>
-    <button class="tcard" type="button" data-k="bronze" aria-pressed="false"><span class="chk">✓</span><span><b>غامق</b><small>ليلي داكن ببرونز وعنبر</small></span><span class="dots"><i style="background:#131a2e"></i><i style="background:#c98a3d"></i><i style="background:#f3e9d2"></i></span></button>
+    <button class="tcard" type="button" data-k="emerald" aria-pressed="true"><span class="chk">✓</span><span><b>فاتح</b><small>كريمي · زمردي</small></span><span class="dots"><i style="background:#0d5c44"></i><i style="background:#d99a26"></i><i style="background:#f7ead0"></i></span></button>
+    <button class="tcard" type="button" data-k="ivory" aria-pressed="false"><span class="chk">✓</span><span><b>ذهبي</b><small>رملي · نحاسي</small></span><span class="dots"><i style="background:#5c6e3c"></i><i style="background:#b87333"></i><i style="background:#fbf7ec"></i></span></button>
+    <button class="tcard" type="button" data-k="bronze" aria-pressed="false"><span class="chk">✓</span><span><b>غامق</b><small>كحلي · ذهبي</small></span><span class="dots"><i style="background:#131a2e"></i><i style="background:#c98a3d"></i><i style="background:#f3e9d2"></i></span></button>
   </section>
 
   <footer class="foot">
-    <div class="fl">
-      <a href="/site/sources.html">المصادر</a>
-      <a href="/site/privacy.html">سياسة الخصوصية</a>
-      <a href="/site/imsakiya.html">إمساكية ١٤٤٨</a>
-      <a href="/site/episodes.html">أرشيف الحلقات</a>
-      <a href="https://www.youtube.com/@mategenaarafeg" target="_blank" rel="noopener">يوتيوب</a>
-      <a href="https://www.facebook.com/share/1DgHgWyzTK/" target="_blank" rel="noopener">فيسبوك</a>
-      <a href="#" id="f-wa">شارك على واتساب</a>
-      <a href="#" id="f-fb">شارك على فيسبوك</a>
+    <div class="fgrid">
+      <div class="fcol">
+        <h4>الموقع</h4>
+        <a href="/site/sources.html">المصادر</a>
+        <a href="/site/privacy.html">سياسة الخصوصية</a>
+        <a href="/site/imsakiya.html">إمساكية ١٤٤٨</a>
+        <a href="/site/episodes.html">أرشيف الحلقات</a>
+      </div>
+      <div class="fcol">
+        <h4>تابعنا</h4>
+        <a href="https://www.youtube.com/@mategenaarafeg" target="_blank" rel="noopener">يوتيوب</a>
+        <a href="https://www.facebook.com/share/1DgHgWyzTK/" target="_blank" rel="noopener">فيسبوك</a>
+      </div>
+      <div class="fcol share">
+        <h4>شارك الموقع</h4>
+        <div class="row">
+          <a href="#" id="f-wa">واتساب</a>
+          <a href="#" id="f-fb">فيسبوك</a>
+        </div>
+      </div>
     </div>
     <p>محتوى تعليمي غير رسمي، راجع المصدر بنفسك، وهو ليس فتوى. الصوت والرسوم مولّدة بالذكاء الاصطناعي.</p>
     <p class="note">معاينة مقترحة — مش منشورة على الموقع.</p>
@@ -688,7 +714,7 @@ html[data-mgn-theme="bronze"] .install{background:#fdf6e0;color:#16332e}
   if(location.search.indexOf('full')>-1){
     var tb=document.querySelector('.tabbar');
     if(tb){tb.style.position='relative';tb.style.margin='18px auto 8px';tb.style.insetInline='auto'}
-    if(cb){cb.style.position='relative';cb.style.margin='12px auto 8px';cb.style.insetInline='12px'}
+    if(cb){cb.style.position='relative';cb.style.margin='12px auto 8px';cb.style.insetInline='12px';cb.style.bottom='auto'}
     document.body.style.paddingBottom='16px';
   }
 })();
