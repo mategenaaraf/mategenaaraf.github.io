@@ -436,6 +436,9 @@
 /* صفحات المواد: شخصية رحلة الأزهري حسب العمر في كل صفحة ومادة */
 (function(){var p=location.pathname;if(/^\/(mozakra-belaaba|azhari-saghir|sec3)\//.test(p)){var s=document.createElement('script');s.src='/site/journey-subjects.js?v=3';s.defer=true;document.head.appendChild(s);}})();
 
+/* البيوت الأربعة: زراير الصوت والحركة فوق الشريط على الموبايل (كانت تحته) */
+(function(){if(!/^\/four-houses\//.test(location.pathname))return;try{var s=document.createElement('style');s.textContent='@media(max-width:500px){.sndbtn,.mbtn{bottom:calc(140px + env(safe-area-inset-bottom,0px))!important;z-index:99995!important}}';document.head.appendChild(s);}catch(e){}})();
+
 /* اكتشاف ومشاركة: canonical وOpen Graph وزر مشاركة لكل صفحة */
 (function(){try{var u=location.origin+location.pathname;function meta(a,b,c){if(document.querySelector('meta['+a+'="'+b+'"]'))return;var m=document.createElement('meta');m.setAttribute(a,b);m.content=c;document.head.appendChild(m)}
 if(!document.querySelector('link[rel="canonical"]')){var l=document.createElement('link');l.rel='canonical';l.href=u;document.head.appendChild(l)}
