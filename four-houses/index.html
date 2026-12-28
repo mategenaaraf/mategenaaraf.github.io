@@ -353,6 +353,9 @@ body.calm .opt,body.calm .opt .idx{animation:none!important}
 #app .miss b{color:#ffffff!important}
 #app .miss a,#app .miss .srcplain{color:#a7f3d0!important}
 #app .result .btn{display:block!important;width:min(260px,92%)!important;margin:10px auto 0!important}
+.mrev{color:#ffe9a8 !important;font-weight:800}
+.btn.rev{background:linear-gradient(160deg,#f6c453,#e0a32e);color:#3a2400;border:0;font-weight:900}
+.btn.revbtn{margin-top:8px;border-color:#f6c453;color:#ffe9a8;font-weight:800}
 </style>
 </head>
 <body data-house="">
@@ -429,12 +432,19 @@ const LADDER=[100,200,300,500,1000,2000,4000,8000,16000,32000,64000,125000,25000
 const SAFE=[4,9];
 const SRCT=q=>AR(String(q.srcLabel||'').replace(/[،,]\s*مصدر غير رسمي\s*$/,''));
 const SRC=q=>`<div class="srcline" dir="rtl">${q.srcUrl?`<a href="${q.srcUrl}" target="_blank" rel="noopener"><bdi>${SRCT(q)}</bdi></a>`:`<span class="srcplain"><bdi>المصدر: ${SRCT(q)}</bdi></span>`}${UNOFF(q)}</div>`;
-const FH_VER='v24 · 2026-12-04';
+const FH_VER='v25 · 2026-12-28';
 const COPY='<div class="copyl">© ماتيجي نعرف، جميع الحقوق محفوظة. النسخة الرسمية من هذه اللعبة هي الرابط الرسمي الذي تنشره ماتيجي نعرف فقط، وأي نسخة أخرى أو معدّلة ليست منها. اللعبة تعليمية وليست فتوى.<br><small>الإصدار '+FH_VER+'</small></div>';
 const UNOFF=q=>q.unofficial?'<span class="badge-un">مصدر غير رسمي</span>':'';
 const qid=q=>{let h=5381;const s=q.q;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return h.toString(36)};
 function seenGet(){try{return JSON.parse(localStorage.getItem('bh_seen')||'{}')}catch(e){return {}}}
 function seenSet(o){try{localStorage.setItem('bh_seen',JSON.stringify(o))}catch(e){}}
+/* v25 — دفتر الأخطاء: كل سؤال غلط فيه بيتحفظ، ويرجع له في جولة مراجعة لحد ما يجاوبه صح */
+function missGet(){try{return JSON.parse(localStorage.getItem('bh_miss')||'{}')}catch(e){return {}}}
+function missSet(o){try{localStorage.setItem('bh_miss',JSON.stringify(o))}catch(e){}}
+function missKey(k){return mode.id+'_'+(k||house)}
+function missList(k){const a=missGet()[missKey(k)];return Array.isArray(a)?a:[]}
+function missAdd(q){const key=missKey(),o=missGet();let a=Array.isArray(o[key])?o[key]:[];const id=qid(q);if(!a.includes(id))a.push(id);if(a.length>80)a=a.slice(-80);o[key]=a;missSet(o)}
+function missDel(q){const key=missKey(),o=missGet();const a=(o[key]||[]).filter(x=>x!==qid(q));if(a.length)o[key]=a;else delete o[key];missSet(o)}
 function markSeen(q){const o=seenGet(),key=mode.id+'_'+house;const a=o[key]||[];const id=qid(q);if(!a.includes(id)){a.push(id);o[key]=a;seenSet(o)}}
 function pickRound(pool,n,flag){
   const o=seenGet(),key=mode.id+'_'+house;const seen=new Set(o[key]||[]);
@@ -454,7 +464,7 @@ function pickRound(pool,n,flag){
 }
 const AR=n=>String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-let mode=null,house=null,round=[],idx=0,picked=-1,answers=[],streak=0,bestStreak=0,points=0,tLeft=0,tTotal=0,tId=null,tStart=0;
+let mode=null,house=null,round=[],idx=0,picked=-1,answers=[],streak=0,bestStreak=0,points=0,tLeft=0,tTotal=0,tId=null,tStart=0,review=false;
 const app=document.getElementById('app');
 
 /* v11 islamic backgrounds js */
@@ -557,19 +567,30 @@ function pickMode(i,dir){
   mount(`<div class="screen"><h1>${mode.icon} ${mode.label}</h1><div class="sub">اختار البيت</div>
   <div class="note">${mode.note}</div>
   <div class="grid houses">${keys.map(k=>{const h=HOUSES[k];const n=h.questions.filter(q=>mode.levels.includes(q.lvl)).length;const b=best[mode.id+'_'+k];
-    return `<button type="button" class="card hcard" style="--hc:${h.color}" onclick="enterHouse(this,'${k}')"><span class="ic">${houseIcon(k)}</span>${h.name}<small>${h.desc}</small><small>${AR(n)} من ${AR(h.questions.length)} سؤالًا في مسارك</small>${b!=null?`<small>🏆 أفضل نتيجة: ${AR(b)}</small>`:''}</button>`}).join('')}</div>
+    return `<button type="button" class="card hcard" style="--hc:${h.color}" onclick="enterHouse(this,'${k}')"><span class="ic">${houseIcon(k)}</span>${h.name}<small>${h.desc}</small><small>${AR(n)} من ${AR(h.questions.length)} سؤالًا في مسارك</small>${b!=null?`<small>🏆 أفضل نتيجة: ${AR(b)}</small>`:''}${missList(k).length?`<small class="mrev">🔁 أخطاء محفوظة: ${AR(missList(k).length)}</small>`:''}</button>`}).join('')}</div>
+  ${mode.ladder?'':keys.filter(k=>missList(k).length).map(k=>`<button class="btn outline revbtn" onclick="enterHouseRev(this,'${k}')">🔁 راجع أخطاءك في ${HOUSES[k].name} (${AR(missList(k).length)})</button>`).join('')}
   <button class="btn outline" onclick="home()">رجوع</button></div>`,dir==='back'?'back':'fwd');
 }
 function enterHouse(el,k){Snd.whoosh();el.classList.add('go');setTimeout(()=>pickHouse(k),320)}
-function pickHouse(k){
+function pickHouse(k,rev){
   hideBar();house=k;setHouse(k);
-  const pool=HOUSES[k].questions.filter(q=>mode.levels.includes(q.lvl));
-  const flag=mode.id;
-  if(mode.ladder){round=ladderRound(pool)}else
-  round=pickRound(pool,mode.round,flag).map(q=>({...q,order:shuffle(q.o.map((_,i)=>i))}));
+  if(rev){
+    const ids=new Set(missList(k));
+    const pool=HOUSES[k].questions.filter(q=>ids.has(qid(q)));
+    if(!pool.length){toastFH('مفيش أخطاء محفوظة في البيت ده 👌');pickMode(MODES.indexOf(mode),'back');return}
+    review=true;
+    round=shuffle(pool).slice(0,12).map(q=>({...q,order:shuffle(q.o.map((_,i)=>i))}));
+  }else{
+    review=false;
+    const pool=HOUSES[k].questions.filter(q=>mode.levels.includes(q.lvl));
+    const flag=mode.id;
+    if(mode.ladder){round=ladderRound(pool)}else
+    round=pickRound(pool,mode.round,flag).map(q=>({...q,order:shuffle(q.o.map((_,i)=>i))}));
+  }
   idx=0;picked=-1;answers=[];streak=0;bestStreak=0;points=0;LF={fifty:1,swap:1,fam:1};gone=[];famT=null;
   renderQ();
 }
+function enterHouseRev(el,k){Snd.tap();pickHouse(k,true)}
 let LF={fifty:1,swap:1,fam:1},gone=[],famT=null,swapPool=[];
 function ladderRound(pool){
   const o=seenGet(),key='ladder_'+house;const seen=new Set(o[key]||[]);
@@ -599,7 +620,7 @@ function renderQ(sw){
      <span class="pill streak${streak>=2?' hot':''}${streak<1?' hide0':''}" id="stk" data-heat="${Math.min(streak,5)}" title="سلسلة الإجابات الصح" aria-label="سلسلة الإجابات الصح"><svg class="flame" viewBox="0 0 24 30" aria-hidden="true" focusable="false"><path class="fl-o" d="M13.6 1.2c-.6 3.9-2.8 5.4-4.9 8.1C6.4 12.4 4.4 15.2 4.4 18.6c0 5.9 3.4 10.6 7.6 10.6s7.6-4.7 7.6-10.6c0-4.2-2-6.9-3.9-9.4-1.2-1.6-2.2-4.4-2.1-8Z"/><path class="fl-i" d="M12 13.4c1.6 2.7 3.6 4.1 3.6 6.9 0 2.7-1.6 4.7-3.6 4.7s-3.6-2-3.6-4.7c0-2.8 2-4.2 3.6-6.9Z"/></svg><span class="chg" aria-hidden="true">${[0,1,2,3,4].map(i=>`<i class="${i<Math.min(streak,5)?'on':''}"></i>`).join('')}</span><span class="stkn" id="stkn">${AR(streak)}</span></span>
     </div>
    </div>
-   <div class="qhead"><span class="qh1"><button class="qexit" onclick="quitRound()" aria-label="إنهاء الجولة">✕</button>${HOUSES[house].name}</span><span>${mode.ladder?`الخطوة ${AR(idx+1)} · ${AR(LADDER[idx].toLocaleString('en-US'))} نقطة`:'&nbsp;'}</span></div>
+   <div class="qhead"><span class="qh1"><button class="qexit" onclick="quitRound()" aria-label="إنهاء الجولة">✕</button>${HOUSES[house].name}</span><span>${mode.ladder?`الخطوة ${AR(idx+1)} · ${AR(LADDER[idx].toLocaleString('en-US'))} نقطة`:(review?'🔁 مراجعة أخطاء':'&nbsp;')}</span></div>
    ${pbarHTML()}
    ${mode.ladder?lifeHTML():''}
    <div class="qbox" id="qb">
@@ -678,7 +699,7 @@ function reveal(pos,ok,timedOut){
 }
 function pick(pos){
   if(picked!==-1)return;picked=pos;stopTimer();Snd.select();
-  const q=round[idx];const ok=q.order[pos]===q.a;answers.push(ok);markSeen(q);if(mode.ladder){const o=seenGet(),k='ladder_'+house;(o[k]=o[k]||[]).push(qid(q));seenSet(o)}
+  const q=round[idx];const ok=q.order[pos]===q.a;answers.push(ok);markSeen(q);if(mode.ladder){const o=seenGet(),k='ladder_'+house;(o[k]=o[k]||[]).push(qid(q));seenSet(o)}else{if(ok)missDel(q);else missAdd(q)}
   const qb=document.getElementById('qb');
   if(ok){
     streak++;bestStreak=Math.max(bestStreak,streak);syncStreak();animStreak('up');
@@ -726,16 +747,19 @@ function result(){
   vib(st>=2?[60,40,60,40,120]:40);
   const msg=score===n?(kids?'بطل! جاوبت صح على كل الأسئلة 🌟':'جولة كاملة! جرّب بيتًا تانيًا.')
     :ratio>=.5?'نتيجة حلوة. راجع اللي فاتك تحت.':(kids?'كل غلطة بتعلمنا حاجة جديدة. جرّب تاني!':'البيوت التانية مستنياك، وكل غلطة اتصححت بمرجعها.');
+  const missLeft=missList().length;
+  const msg2=review?(missLeft?`اتفضل عندك ${AR(missLeft)} سؤال لسه محتاجين مراجعة في البيت ده.`:'خلصت كل أخطاء البيت ده 👏 ما شاء الله!'):msg;
   const misses=round.filter((q,i)=>!answers[i]);
   mount(`<div class="screen"><div class="result">${st>=2?winHead(st===3?'ما شاء الله! جولة كاملة':'برافو!',st===3?'كل الأسئلة صح':AR(score)+' من '+AR(n)+' صح'):''}<div class="stars">${[0,1,2].map(i=>`<span class="${i<st?'':'off'}" style="animation-delay:${.3+i*.35}s">⭐</span>`).join('')}</div>
-   <div class="big" id="cnt">${AR(score)} من ${AR(n)}</div><p>${msg}</p>
+   <div class="big" id="cnt">${AR(score)} من ${AR(n)}</div><p>${msg2}</p>
    <div class="res-stats"><div class="pill">⭐ النقاط: ${AR(points)}</div><div class="pill">🔥 أطول سلسلة: ${AR(bestStreak)}</div></div>
    ${score>0?`<button class="btn share" onclick="shareFH('n',${score},${n})">شارك نتيجتك</button><button class="btn share" onclick="shareImgFH('n',${score},${n})">شارك صورة النتيجة</button><button class="btn outline" onclick="shareFB()">فيسبوك</button>`:''}
+   ${missLeft>0?`<button class="btn rev" onclick="pickHouse(house,true)">🔁 راجع أخطاءك (${AR(missLeft)})</button>`:''}
    <button class="btn" onclick="pickHouse(house)">العب تاني</button>
    <button class="btn outline" onclick="pickMode(MODES.indexOf(mode),'back')">البيوت</button>
    <button class="btn outline" onclick="home()">البداية</button></div>
    ${mode.ladder?ladderMapHTML():''}${misses.map(q=>`<div class="miss"><b>${q.q}</b><br>الصحيح: ${q.o[q.a]}<br>${q.ex} — ${SRC(q)}</div>`).join('')}<div class="foot">اللعبة تعليمية وليست فتوى</div>${COPY}</div>`,'fwd');
-  try{const best=JSON.parse(localStorage.getItem('bh_best')||'{}');const key=mode.id+'_'+house;
+  if(!review)try{const best=JSON.parse(localStorage.getItem('bh_best')||'{}');const key=mode.id+'_'+house;
     if(!best[key]||score>best[key]){best[key]=score;localStorage.setItem('bh_best',JSON.stringify(best));}}catch(e){}
 }
 /* مشاركة النتيجة: اسم اللعبة والرابط فقط */
