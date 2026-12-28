@@ -367,6 +367,14 @@ body.calm .opt,body.calm .opt .idx{animation:none!important}
   .screen h1{font-size:1.25em !important;margin-bottom:2px !important}
   .screen .sub{margin-bottom:8px !important}
 }
+
+/* v25.3 — زراير الصوت والحركة فوق شريط الموقع، ومفيش حشوة زيادة تحت */
+body{padding-top:calc(var(--mn-bh,0px) + 12px) !important;padding-bottom:calc(var(--mn-navh,0px) + 12px) !important}
+#snd{bottom:calc(var(--mn-navh,0px) + 14px) !important}
+#mot{bottom:calc(var(--mn-navh,0px) + 14px) !important}
+body.hasbar #mot{bottom:calc(var(--mn-navh,0px) + 76px) !important}
+
+.screen{min-height:calc(100vh - var(--mn-bh,0px) - var(--mn-navh,0px)) !important}
 </style>
 </head>
 <body data-house="">
@@ -443,7 +451,7 @@ const LADDER=[100,200,300,500,1000,2000,4000,8000,16000,32000,64000,125000,25000
 const SAFE=[4,9];
 const SRCT=q=>AR(String(q.srcLabel||'').replace(/[،,]\s*مصدر غير رسمي\s*$/,''));
 const SRC=q=>`<div class="srcline" dir="rtl">${q.srcUrl?`<a href="${q.srcUrl}" target="_blank" rel="noopener"><bdi>${SRCT(q)}</bdi></a>`:`<span class="srcplain"><bdi>المصدر: ${SRCT(q)}</bdi></span>`}${UNOFF(q)}</div>`;
-const FH_VER='v25.2 · 2026-12-28';
+const FH_VER='v25.3 · 2026-12-28';
 const COPY='<div class="copyl">© ماتيجي نعرف، جميع الحقوق محفوظة. النسخة الرسمية من هذه اللعبة هي الرابط الرسمي الذي تنشره ماتيجي نعرف فقط، وأي نسخة أخرى أو معدّلة ليست منها. اللعبة تعليمية وليست فتوى.<br><small>الإصدار '+FH_VER+'</small></div>';
 const UNOFF=q=>q.unofficial?'<span class="badge-un">مصدر غير رسمي</span>':'';
 const qid=q=>{let h=5381;const s=q.q;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return h.toString(36)};
@@ -483,13 +491,13 @@ function fitSiteChrome(){
     const bar=document.querySelector('.mgn-bar'), nav=document.querySelector('.mgn-unav');
     const bh=bar?Math.round(bar.getBoundingClientRect().height):0;
     const nh=nav?Math.round(nav.getBoundingClientRect().height):0;
-    const topGap=bh?bh+12:0, botGap=nh?nh+20:0;
-    document.body.style.paddingTop=topGap+'px';
-    document.body.style.paddingBottom=botGap+'px';
-    if(app)app.style.paddingBottom=(nh?nh+18:110)+'px';
+    document.documentElement.style.setProperty('--mn-navh',(nh||0)+'px');
+    document.documentElement.style.setProperty('--mn-bh',(bh||0)+'px');
+    document.body.style.paddingTop=(bh?bh+12:0)+'px';
+    document.body.style.paddingBottom=(nh?nh+12:0)+'px';
+    if(app)app.style.paddingBottom=(nh?0:110)+'px';
   }catch(e){}
 }
-try{window.addEventListener('resize',fitSiteChrome);window.addEventListener('orientationchange',fitSiteChrome);}catch(e){}
 fitSiteChrome();setTimeout(fitSiteChrome,250);setTimeout(fitSiteChrome,900);setTimeout(fitSiteChrome,2000);
 
 /* v11 islamic backgrounds js */
