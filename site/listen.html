@@ -81,6 +81,10 @@ footer b{color:var(--green)}
 .ab-part .t{font-weight:700;font-size:15px}
 .ab-part .d{font-size:12px;color:var(--mut);margin-top:2px}
 .ab-part .play-ic{width:36px;height:36px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.ab-ch{display:flex;align-items:center;justify-content:space-between;gap:9px;margin:20px 2px 10px;padding-bottom:6px;border-bottom:1px solid #e9dfc8;font-weight:800;font-size:14.5px;color:var(--green);line-height:1.5}
+.ab-ch:first-child{margin-top:4px}
+.ab-ch b{font-weight:800}
+.ab-ch span{flex:none;font-size:11.5px;font-weight:700;color:var(--mut);background:#f1ead8;border-radius:999px;padding:2px 10px}
 .ab-vers{display:none;gap:8px;margin:12px 0 4px}
 .ab-vers button{flex:1;background:#fff;border:1px solid #ddd3ba;color:#0e5c3f;border-radius:999px;padding:9px 10px;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer}
 .ab-vers button.on{background:var(--green);border-color:var(--green);color:#fff}
@@ -403,7 +407,9 @@ const AB_ICONS = {
   dawa: '<svg viewBox="0 0 48 48" fill="none" stroke="#e8cf7a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="8.5" width="16" height="31" rx="8"/><path d="M16 24h16"/></svg>',
   mahaba: '<svg viewBox="0 0 48 48" fill="none" stroke="#e8cf7a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 40s-13-8.1-13-17.2A7.3 7.3 0 0 1 24 18.4a7.3 7.3 0 0 1 13 4.4C37 31.9 24 40 24 40z"/></svg>'
 ,
-  said: '<svg viewBox="0 0 48 48" fill="none" stroke="#e8cf7a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8.5a10.5 10.5 0 0 0-6.1 19c.9.7 1.4 1.7 1.4 2.8v1.2h9.4v-1.2c0-1.1.5-2.1 1.4-2.8A10.5 10.5 0 0 0 24 8.5z"/><path d="M19.6 35.2h8.8"/><path d="M20.8 39h6.4"/><path d="M24 2.6v2M12.6 7.2l1.5 1.5M35.4 7.2l-1.5 1.5"/></svg>'
+  said: '<svg viewBox="0 0 48 48" fill="none" stroke="#e8cf7a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8.5a10.5 10.5 0 0 0-6.1 19c.9.7 1.4 1.7 1.4 2.8v1.2h9.4v-1.2c0-1.1.5-2.1 1.4-2.8A10.5 10.5 0 0 0 24 8.5z"/><path d="M19.6 35.2h8.8"/><path d="M20.8 39h6.4"/><path d="M24 2.6v2M12.6 7.2l1.5 1.5M35.4 7.2l-1.5 1.5"/></svg>',
+  minhaj: '<svg viewBox="0 0 48 48" fill="none" stroke="#e8cf7a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 14v25"/><path d="M24 14c-3.2-2.4-7-3.6-11.4-3.6H8v22.4h4.6c4.4 0 8.2 1.2 11.4 3.6"/><path d="M24 14c3.2-2.4 7-3.6 11.4-3.6H40v22.4h-4.6c-4.4 0-8.2 1.2-11.4 3.6"/><path d="M13 18.5h6M13 23.5h6M29 18.5h6M29 23.5h6"/></svg>'
+
 };
 
 const AUDIOBOOKS = [
@@ -584,7 +590,82 @@ const AUDIOBOOKS = [
    {f:'said-alkhatir-33.mp3', n:'الجزء ٣٣', m:'42:29'},
    {f:'said-alkhatir-34.mp3', n:'الجزء ٣٤', m:'43:12'},
    {f:'said-alkhatir-35.mp3', n:'الجزء ٣٥', m:'30:03'},
-   {f:'said-alkhatir-36.mp3', n:'الجزء ٣٦', m:'16:12'}]}
+   {f:'said-alkhatir-36.mp3', n:'الجزء ٣٦', m:'16:12'}]},
+{id:'minhaj', title:'مختصر منهاج القاصدين', src:'ابن قدامة المقدسي · مختصر منهاج القاصدين · النص من نسخة دار البيان (دمشق ١٣٩٨هـ) عبر OpenITI والمكتبة الشاملة', note:'الصوت مولّد آليًا · ٢٦ بابًا من ٣٢ بابًا، والستة الباقية على الرف ككتب مستقلة', base:'https://mategi-books-audio.pages.dev', folder:'minhaj', meta:'٢٦ بابًا · ٢٩٠ جزءًا · ١٣:٢٢:٤٤', total:'13:22:44', chs:[{t:'مقدمة', n:2},{t:'تنبيه المصنف على «الإحياء»', n:2},{t:'كتاب العلم وفضله وما يتعلق به', n:13},{t:'كتاب الطهارة وأسرارها والصلاة', n:10},{t:'كتاب الزكاة وأسرارها', n:6},{t:'كتاب الصوم وأسراره', n:3},{t:'كتاب الحج وأسراره وفضائله', n:4},{t:'كتاب آداب القرآن الكريم', n:5},{t:'كتاب الأذكار والدعوات', n:21},{t:'كتاب النكاح وآدابه', n:6},{t:'كتاب آداب الكسب والمعاش', n:14},{t:'كتاب آداب الصحبة والأخوة', n:20},{t:'كتاب آداب السفر', n:4},{t:'كتاب الأمر بالمعروف والنهي عن المنكر', n:25},{t:'كتاب شرح عجائب القلوب', n:4},{t:'كتاب رياضة النفس وتهذيب الخلق', n:12},{t:'كتاب كسر الشهوتين', n:2},{t:'كتاب آفات اللسان', n:11},{t:'كتاب ذم الغضب والحقد والحسد', n:28},{t:'كتاب ذم الجاه والرياء', n:18},{t:'كتاب ذم الكبر والعجب', n:10},{t:'كتاب الغرور وأقسامه ودرجاته', n:14},{t:'كتاب النية والإخلاص والصدق', n:10},{t:'كتاب المحاسبة والمراقبة', n:10},{t:'كتاب التفكر', n:5},{t:'كتاب ذكر الموت وما بعده', n:31}],
+ parts:[
+{f:'muqaddima-01.mp3', n:'الجزء ١', m:'1:54'},{f:'muqaddima-02.mp3', n:'الجزء ٢', m:'1:45'},{f:'tanbih-01.mp3', n:'الجزء ١', m:'2:15'},{f:'tanbih-02.mp3', n:'الجزء ٢', m:'1:48'},
+{f:'ilm-01.mp3', n:'الجزء ١', m:'2:38'},{f:'ilm-02.mp3', n:'الجزء ٢', m:'1:48'},{f:'ilm-03.mp3', n:'الجزء ٣', m:'2:43'},{f:'ilm-04.mp3', n:'الجزء ٤', m:'2:36'},
+{f:'ilm-05.mp3', n:'الجزء ٥', m:'2:24'},{f:'ilm-06.mp3', n:'الجزء ٦', m:'2:38'},{f:'ilm-07.mp3', n:'الجزء ٧', m:'2:30'},{f:'ilm-08.mp3', n:'الجزء ٨', m:'2:28'},
+{f:'ilm-09.mp3', n:'الجزء ٩', m:'2:19'},{f:'ilm-10.mp3', n:'الجزء ١٠', m:'2:16'},{f:'ilm-11.mp3', n:'الجزء ١١', m:'2:47'},{f:'ilm-12.mp3', n:'الجزء ١٢', m:'2:36'},
+{f:'ilm-13.mp3', n:'الجزء ١٣', m:'3:01'},{f:'tahara-01.mp3', n:'الجزء ١', m:'2:42'},{f:'tahara-02.mp3', n:'الجزء ٢', m:'2:31'},{f:'tahara-03.mp3', n:'الجزء ٣', m:'1:40'},
+{f:'tahara-04.mp3', n:'الجزء ٤', m:'2:52'},{f:'tahara-05.mp3', n:'الجزء ٥', m:'2:49'},{f:'tahara-06.mp3', n:'الجزء ٦', m:'3:27'},{f:'tahara-07.mp3', n:'الجزء ٧', m:'3:09'},
+{f:'tahara-08.mp3', n:'الجزء ٨', m:'2:49'},{f:'tahara-09.mp3', n:'الجزء ٩', m:'2:56'},{f:'tahara-10.mp3', n:'الجزء ١٠', m:'1:01'},{f:'zakah-01.mp3', n:'الجزء ١', m:'2:35'},
+{f:'zakah-02.mp3', n:'الجزء ٢', m:'2:36'},{f:'zakah-03.mp3', n:'الجزء ٣', m:'2:51'},{f:'zakah-04.mp3', n:'الجزء ٤', m:'2:36'},{f:'zakah-05.mp3', n:'الجزء ٥', m:'2:09'},
+{f:'zakah-06.mp3', n:'الجزء ٦', m:'1:35'},{f:'sawm-01.mp3', n:'الجزء ١', m:'2:36'},{f:'sawm-02.mp3', n:'الجزء ٢', m:'7:34'},{f:'sawm-03.mp3', n:'الجزء ٣', m:'2:33'},
+{f:'hajj-01.mp3', n:'الجزء ١', m:'8:38'},{f:'hajj-02.mp3', n:'الجزء ٢', m:'2:41'},{f:'hajj-03.mp3', n:'الجزء ٣', m:'2:39'},{f:'hajj-04.mp3', n:'الجزء ٤', m:'1:18'},
+{f:'quran-adab-01.mp3', n:'الجزء ١', m:'1:35'},{f:'quran-adab-02.mp3', n:'الجزء ٢', m:'2:49'},{f:'quran-adab-03.mp3', n:'الجزء ٣', m:'2:39'},{f:'quran-adab-04.mp3', n:'الجزء ٤', m:'2:21'},
+{f:'quran-adab-05.mp3', n:'الجزء ٥', m:'1:57'},{f:'adhkar-01.mp3', n:'الجزء ١', m:'2:34'},{f:'adhkar-02.mp3', n:'الجزء ٢', m:'2:56'},{f:'adhkar-03.mp3', n:'الجزء ٣', m:'2:18'},
+{f:'adhkar-04.mp3', n:'الجزء ٤', m:'2:33'},{f:'adhkar-05.mp3', n:'الجزء ٥', m:'2:47'},{f:'adhkar-06.mp3', n:'الجزء ٦', m:'2:35'},{f:'adhkar-07.mp3', n:'الجزء ٧', m:'2:30'},
+{f:'adhkar-08.mp3', n:'الجزء ٨', m:'2:20'},{f:'adhkar-09.mp3', n:'الجزء ٩', m:'3:08'},{f:'adhkar-10.mp3', n:'الجزء ١٠', m:'2:38'},{f:'adhkar-11.mp3', n:'الجزء ١١', m:'1:38'},
+{f:'adhkar-12.mp3', n:'الجزء ١٢', m:'2:23'},{f:'adhkar-13.mp3', n:'الجزء ١٣', m:'2:44'},{f:'adhkar-14.mp3', n:'الجزء ١٤', m:'2:38'},{f:'adhkar-15.mp3', n:'الجزء ١٥', m:'2:08'},
+{f:'adhkar-16.mp3', n:'الجزء ١٦', m:'2:31'},{f:'adhkar-17.mp3', n:'الجزء ١٧', m:'2:39'},{f:'adhkar-18.mp3', n:'الجزء ١٨', m:'2:42'},{f:'adhkar-19.mp3', n:'الجزء ١٩', m:'2:57'},
+{f:'adhkar-20.mp3', n:'الجزء ٢٠', m:'2:50'},{f:'adhkar-21.mp3', n:'الجزء ٢١', m:'1:19'},{f:'nikah-01.mp3', n:'الجزء ١', m:'2:55'},{f:'nikah-02.mp3', n:'الجزء ٢', m:'3:30'},
+{f:'nikah-03.mp3', n:'الجزء ٣', m:'2:29'},{f:'nikah-04.mp3', n:'الجزء ٤', m:'1:18'},{f:'nikah-05.mp3', n:'الجزء ٥', m:'3:30'},{f:'nikah-06.mp3', n:'الجزء ٦', m:'2:42'},
+{f:'kasb-01.mp3', n:'الجزء ١', m:'2:56'},{f:'kasb-02.mp3', n:'الجزء ٢', m:'3:01'},{f:'kasb-03.mp3', n:'الجزء ٣', m:'2:45'},{f:'kasb-04.mp3', n:'الجزء ٤', m:'2:54'},
+{f:'kasb-05.mp3', n:'الجزء ٥', m:'2:33'},{f:'kasb-06.mp3', n:'الجزء ٦', m:'2:37'},{f:'kasb-07.mp3', n:'الجزء ٧', m:'3:02'},{f:'kasb-08.mp3', n:'الجزء ٨', m:'2:36'},
+{f:'kasb-09.mp3', n:'الجزء ٩', m:'2:51'},{f:'kasb-10.mp3', n:'الجزء ١٠', m:'3:06'},{f:'kasb-11.mp3', n:'الجزء ١١', m:'3:06'},{f:'kasb-12.mp3', n:'الجزء ١٢', m:'3:10'},
+{f:'kasb-13.mp3', n:'الجزء ١٣', m:'2:55'},{f:'kasb-14.mp3', n:'الجزء ١٤', m:'2:33'},{f:'suhba-01.mp3', n:'الجزء ١', m:'2:56'},{f:'suhba-02.mp3', n:'الجزء ٢', m:'3:04'},
+{f:'suhba-03.mp3', n:'الجزء ٣', m:'2:37'},{f:'suhba-04.mp3', n:'الجزء ٤', m:'3:04'},{f:'suhba-05.mp3', n:'الجزء ٥', m:'3:10'},{f:'suhba-06.mp3', n:'الجزء ٦', m:'3:09'},
+{f:'suhba-07.mp3', n:'الجزء ٧', m:'2:59'},{f:'suhba-08.mp3', n:'الجزء ٨', m:'3:06'},{f:'suhba-09.mp3', n:'الجزء ٩', m:'2:57'},{f:'suhba-10.mp3', n:'الجزء ١٠', m:'2:44'},
+{f:'suhba-11.mp3', n:'الجزء ١١', m:'2:55'},{f:'suhba-12.mp3', n:'الجزء ١٢', m:'3:09'},{f:'suhba-13.mp3', n:'الجزء ١٣', m:'3:06'},{f:'suhba-14.mp3', n:'الجزء ١٤', m:'2:32'},
+{f:'suhba-15.mp3', n:'الجزء ١٥', m:'2:36'},{f:'suhba-16.mp3', n:'الجزء ١٦', m:'2:58'},{f:'suhba-17.mp3', n:'الجزء ١٧', m:'3:02'},{f:'suhba-18.mp3', n:'الجزء ١٨', m:'3:08'},
+{f:'suhba-19.mp3', n:'الجزء ١٩', m:'3:01'},{f:'suhba-20.mp3', n:'الجزء ٢٠', m:'1:38'},{f:'safar-01.mp3', n:'الجزء ١', m:'2:34'},{f:'safar-02.mp3', n:'الجزء ٢', m:'2:44'},
+{f:'safar-03.mp3', n:'الجزء ٣', m:'2:56'},{f:'safar-04.mp3', n:'الجزء ٤', m:'0:16'},{f:'amr-01.mp3', n:'الجزء ١', m:'3:22'},{f:'amr-02.mp3', n:'الجزء ٢', m:'3:24'},
+{f:'amr-03.mp3', n:'الجزء ٣', m:'2:53'},{f:'amr-04.mp3', n:'الجزء ٤', m:'2:51'},{f:'amr-05.mp3', n:'الجزء ٥', m:'2:57'},{f:'amr-06.mp3', n:'الجزء ٦', m:'3:00'},
+{f:'amr-07.mp3', n:'الجزء ٧', m:'2:50'},{f:'amr-08.mp3', n:'الجزء ٨', m:'3:16'},{f:'amr-09.mp3', n:'الجزء ٩', m:'3:13'},{f:'amr-10.mp3', n:'الجزء ١٠', m:'2:50'},
+{f:'amr-11.mp3', n:'الجزء ١١', m:'2:35'},{f:'amr-12.mp3', n:'الجزء ١٢', m:'3:09'},{f:'amr-13.mp3', n:'الجزء ١٣', m:'3:27'},{f:'amr-14.mp3', n:'الجزء ١٤', m:'3:08'},
+{f:'amr-15.mp3', n:'الجزء ١٥', m:'2:47'},{f:'amr-16.mp3', n:'الجزء ١٦', m:'3:32'},{f:'amr-17.mp3', n:'الجزء ١٧', m:'2:46'},{f:'amr-18.mp3', n:'الجزء ١٨', m:'2:33'},
+{f:'amr-19.mp3', n:'الجزء ١٩', m:'3:01'},{f:'amr-20.mp3', n:'الجزء ٢٠', m:'2:52'},{f:'amr-21.mp3', n:'الجزء ٢١', m:'2:25'},{f:'amr-22.mp3', n:'الجزء ٢٢', m:'2:59'},
+{f:'amr-23.mp3', n:'الجزء ٢٣', m:'3:13'},{f:'amr-24.mp3', n:'الجزء ٢٤', m:'2:40'},{f:'amr-25.mp3', n:'الجزء ٢٥', m:'2:03'},{f:'qulub-01.mp3', n:'الجزء ١', m:'3:11'},
+{f:'qulub-02.mp3', n:'الجزء ٢', m:'3:05'},{f:'qulub-03.mp3', n:'الجزء ٣', m:'2:58'},{f:'qulub-04.mp3', n:'الجزء ٤', m:'1:18'},{f:'riyada-01.mp3', n:'الجزء ١', m:'3:07'},
+{f:'riyada-02.mp3', n:'الجزء ٢', m:'2:56'},{f:'riyada-03.mp3', n:'الجزء ٣', m:'2:58'},{f:'riyada-04.mp3', n:'الجزء ٤', m:'2:52'},{f:'riyada-05.mp3', n:'الجزء ٥', m:'3:12'},
+{f:'riyada-06.mp3', n:'الجزء ٦', m:'2:27'},{f:'riyada-07.mp3', n:'الجزء ٧', m:'1:33'},{f:'riyada-08.mp3', n:'الجزء ٨', m:'2:42'},{f:'riyada-09.mp3', n:'الجزء ٩', m:'2:49'},
+{f:'riyada-10.mp3', n:'الجزء ١٠', m:'3:14'},{f:'riyada-11.mp3', n:'الجزء ١١', m:'3:05'},{f:'riyada-12.mp3', n:'الجزء ١٢', m:'0:48'},{f:'shahawat-01.mp3', n:'الجزء ١', m:'3:32'},
+{f:'shahawat-02.mp3', n:'الجزء ٢', m:'1:25'},{f:'lisan-01.mp3', n:'الجزء ١', m:'3:23'},{f:'lisan-02.mp3', n:'الجزء ٢', m:'3:05'},{f:'lisan-03.mp3', n:'الجزء ٣', m:'2:53'},
+{f:'lisan-04.mp3', n:'الجزء ٤', m:'3:16'},{f:'lisan-05.mp3', n:'الجزء ٥', m:'3:06'},{f:'lisan-06.mp3', n:'الجزء ٦', m:'2:41'},{f:'lisan-07.mp3', n:'الجزء ٧', m:'2:59'},
+{f:'lisan-08.mp3', n:'الجزء ٨', m:'3:05'},{f:'lisan-09.mp3', n:'الجزء ٩', m:'2:59'},{f:'lisan-10.mp3', n:'الجزء ١٠', m:'3:01'},{f:'lisan-11.mp3', n:'الجزء ١١', m:'1:51'},
+{f:'ghadab-01.mp3', n:'الجزء ١', m:'2:49'},{f:'ghadab-02.mp3', n:'الجزء ٢', m:'3:19'},{f:'ghadab-03.mp3', n:'الجزء ٣', m:'2:56'},{f:'ghadab-04.mp3', n:'الجزء ٤', m:'2:42'},
+{f:'ghadab-05.mp3', n:'الجزء ٥', m:'2:53'},{f:'ghadab-06.mp3', n:'الجزء ٦', m:'3:00'},{f:'ghadab-07.mp3', n:'الجزء ٧', m:'3:00'},{f:'ghadab-08.mp3', n:'الجزء ٨', m:'2:47'},
+{f:'ghadab-09.mp3', n:'الجزء ٩', m:'3:21'},{f:'ghadab-10.mp3', n:'الجزء ١٠', m:'3:05'},{f:'ghadab-11.mp3', n:'الجزء ١١', m:'3:02'},{f:'ghadab-12.mp3', n:'الجزء ١٢', m:'3:08'},
+{f:'ghadab-13.mp3', n:'الجزء ١٣', m:'2:33'},{f:'ghadab-14.mp3', n:'الجزء ١٤', m:'3:19'},{f:'ghadab-15.mp3', n:'الجزء ١٥', m:'2:31'},{f:'ghadab-16.mp3', n:'الجزء ١٦', m:'3:01'},
+{f:'ghadab-17.mp3', n:'الجزء ١٧', m:'3:10'},{f:'ghadab-18.mp3', n:'الجزء ١٨', m:'3:10'},{f:'ghadab-19.mp3', n:'الجزء ١٩', m:'3:03'},{f:'ghadab-20.mp3', n:'الجزء ٢٠', m:'3:15'},
+{f:'ghadab-21.mp3', n:'الجزء ٢١', m:'3:02'},{f:'ghadab-22.mp3', n:'الجزء ٢٢', m:'3:07'},{f:'ghadab-23.mp3', n:'الجزء ٢٣', m:'2:59'},{f:'ghadab-24.mp3', n:'الجزء ٢٤', m:'3:26'},
+{f:'ghadab-25.mp3', n:'الجزء ٢٥', m:'2:51'},{f:'ghadab-26.mp3', n:'الجزء ٢٦', m:'2:44'},{f:'ghadab-27.mp3', n:'الجزء ٢٧', m:'3:14'},{f:'ghadab-28.mp3', n:'الجزء ٢٨', m:'2:19'},
+{f:'jah-01.mp3', n:'الجزء ١', m:'3:00'},{f:'jah-02.mp3', n:'الجزء ٢', m:'2:43'},{f:'jah-03.mp3', n:'الجزء ٣', m:'3:05'},{f:'jah-04.mp3', n:'الجزء ٤', m:'3:00'},
+{f:'jah-05.mp3', n:'الجزء ٥', m:'2:46'},{f:'jah-06.mp3', n:'الجزء ٦', m:'3:10'},{f:'jah-07.mp3', n:'الجزء ٧', m:'2:54'},{f:'jah-08.mp3', n:'الجزء ٨', m:'2:54'},
+{f:'jah-09.mp3', n:'الجزء ٩', m:'2:29'},{f:'jah-10.mp3', n:'الجزء ١٠', m:'2:22'},{f:'jah-11.mp3', n:'الجزء ١١', m:'3:01'},{f:'jah-12.mp3', n:'الجزء ١٢', m:'2:55'},
+{f:'jah-13.mp3', n:'الجزء ١٣', m:'2:07'},{f:'jah-14.mp3', n:'الجزء ١٤', m:'2:59'},{f:'jah-15.mp3', n:'الجزء ١٥', m:'3:17'},{f:'jah-16.mp3', n:'الجزء ١٦', m:'3:12'},
+{f:'jah-17.mp3', n:'الجزء ١٧', m:'3:09'},{f:'jah-18.mp3', n:'الجزء ١٨', m:'0:29'},{f:'kibr-01.mp3', n:'الجزء ١', m:'3:00'},{f:'kibr-02.mp3', n:'الجزء ٢', m:'3:11'},
+{f:'kibr-03.mp3', n:'الجزء ٣', m:'3:06'},{f:'kibr-04.mp3', n:'الجزء ٤', m:'2:21'},{f:'kibr-05.mp3', n:'الجزء ٥', m:'1:49'},{f:'kibr-06.mp3', n:'الجزء ٦', m:'2:50'},
+{f:'kibr-07.mp3', n:'الجزء ٧', m:'3:04'},{f:'kibr-08.mp3', n:'الجزء ٨', m:'3:03'},{f:'kibr-09.mp3', n:'الجزء ٩', m:'2:29'},{f:'kibr-10.mp3', n:'الجزء ١٠', m:'1:31'},
+{f:'ghurur-01.mp3', n:'الجزء ١', m:'2:53'},{f:'ghurur-02.mp3', n:'الجزء ٢', m:'2:55'},{f:'ghurur-03.mp3', n:'الجزء ٣', m:'2:16'},{f:'ghurur-04.mp3', n:'الجزء ٤', m:'3:16'},
+{f:'ghurur-05.mp3', n:'الجزء ٥', m:'3:09'},{f:'ghurur-06.mp3', n:'الجزء ٦', m:'2:43'},{f:'ghurur-07.mp3', n:'الجزء ٧', m:'2:59'},{f:'ghurur-08.mp3', n:'الجزء ٨', m:'3:05'},
+{f:'ghurur-09.mp3', n:'الجزء ٩', m:'2:18'},{f:'ghurur-10.mp3', n:'الجزء ١٠', m:'2:36'},{f:'ghurur-11.mp3', n:'الجزء ١١', m:'3:11'},{f:'ghurur-12.mp3', n:'الجزء ١٢', m:'3:06'},
+{f:'ghurur-13.mp3', n:'الجزء ١٣', m:'2:58'},{f:'ghurur-14.mp3', n:'الجزء ١٤', m:'0:21'},{f:'niyya-01.mp3', n:'الجزء ١', m:'3:08'},{f:'niyya-02.mp3', n:'الجزء ٢', m:'3:05'},
+{f:'niyya-03.mp3', n:'الجزء ٣', m:'2:58'},{f:'niyya-04.mp3', n:'الجزء ٤', m:'2:43'},{f:'niyya-05.mp3', n:'الجزء ٥', m:'2:57'},{f:'niyya-06.mp3', n:'الجزء ٦', m:'3:00'},
+{f:'niyya-07.mp3', n:'الجزء ٧', m:'3:09'},{f:'niyya-08.mp3', n:'الجزء ٨', m:'2:58'},{f:'niyya-09.mp3', n:'الجزء ٩', m:'3:05'},{f:'niyya-10.mp3', n:'الجزء ١٠', m:'2:48'},
+{f:'muhasaba-01.mp3', n:'الجزء ١', m:'2:56'},{f:'muhasaba-02.mp3', n:'الجزء ٢', m:'1:05'},{f:'muhasaba-03.mp3', n:'الجزء ٣', m:'3:06'},{f:'muhasaba-04.mp3', n:'الجزء ٤', m:'3:18'},
+{f:'muhasaba-05.mp3', n:'الجزء ٥', m:'3:21'},{f:'muhasaba-06.mp3', n:'الجزء ٦', m:'3:20'},{f:'muhasaba-07.mp3', n:'الجزء ٧', m:'2:57'},{f:'muhasaba-08.mp3', n:'الجزء ٨', m:'3:16'},
+{f:'muhasaba-09.mp3', n:'الجزء ٩', m:'2:44'},{f:'muhasaba-10.mp3', n:'الجزء ١٠', m:'1:45'},{f:'tafakkur-01.mp3', n:'الجزء ١', m:'2:58'},{f:'tafakkur-02.mp3', n:'الجزء ٢', m:'3:03'},
+{f:'tafakkur-03.mp3', n:'الجزء ٣', m:'2:58'},{f:'tafakkur-04.mp3', n:'الجزء ٤', m:'3:20'},{f:'tafakkur-05.mp3', n:'الجزء ٥', m:'1:10'},{f:'mawt-01.mp3', n:'الجزء ١', m:'3:02'},
+{f:'mawt-02.mp3', n:'الجزء ٢', m:'3:11'},{f:'mawt-03.mp3', n:'الجزء ٣', m:'2:05'},{f:'mawt-04.mp3', n:'الجزء ٤', m:'3:00'},{f:'mawt-05.mp3', n:'الجزء ٥', m:'3:05'},
+{f:'mawt-06.mp3', n:'الجزء ٦', m:'3:02'},{f:'mawt-07.mp3', n:'الجزء ٧', m:'2:57'},{f:'mawt-08.mp3', n:'الجزء ٨', m:'2:26'},{f:'mawt-09.mp3', n:'الجزء ٩', m:'2:03'},
+{f:'mawt-10.mp3', n:'الجزء ١٠', m:'3:08'},{f:'mawt-11.mp3', n:'الجزء ١١', m:'2:52'},{f:'mawt-12.mp3', n:'الجزء ١٢', m:'2:13'},{f:'mawt-13.mp3', n:'الجزء ١٣', m:'3:08'},
+{f:'mawt-14.mp3', n:'الجزء ١٤', m:'3:19'},{f:'mawt-15.mp3', n:'الجزء ١٥', m:'2:48'},{f:'mawt-16.mp3', n:'الجزء ١٦', m:'2:51'},{f:'mawt-17.mp3', n:'الجزء ١٧', m:'2:30'},
+{f:'mawt-18.mp3', n:'الجزء ١٨', m:'2:50'},{f:'mawt-19.mp3', n:'الجزء ١٩', m:'1:55'},{f:'mawt-20.mp3', n:'الجزء ٢٠', m:'3:23'},{f:'mawt-21.mp3', n:'الجزء ٢١', m:'2:50'},
+{f:'mawt-22.mp3', n:'الجزء ٢٢', m:'2:37'},{f:'mawt-23.mp3', n:'الجزء ٢٣', m:'2:51'},{f:'mawt-24.mp3', n:'الجزء ٢٤', m:'3:16'},{f:'mawt-25.mp3', n:'الجزء ٢٥', m:'2:39'},
+{f:'mawt-26.mp3', n:'الجزء ٢٦', m:'2:49'},{f:'mawt-27.mp3', n:'الجزء ٢٧', m:'2:59'},{f:'mawt-28.mp3', n:'الجزء ٢٨', m:'2:29'},{f:'mawt-29.mp3', n:'الجزء ٢٩', m:'3:02'},
+{f:'mawt-30.mp3', n:'الجزء ٣٠', m:'3:26'},{f:'mawt-31.mp3', n:'الجزء ٣١', m:'0:23'}]}
 ];
 /* أُزيل عرض كتب الغزالي الأربعة (أسرار الطهارة · الزكاة · الصوم · الحج) بطلب من صاحب الموقع — الملفات الصوتية الـ١٤ باقية كما هي على مشروع الاستضافة. */
 const AB_BASE = 'https://mategi-media.pages.dev';
@@ -603,7 +684,7 @@ function renderAudioShelf(){
     return '<div class="ab-card" onclick="openAudiobook('+i+')">'
       + '<div class="ab-ico'+(b.id==='said'?' said':'')+'">'+(AB_ICONS[b.id]||'')+'</div>'
       + '<div><h3>'+b.title+'</h3><div class="ab-src">'+b.src+'</div>'+(b.note?'<div class="ab-note">'+b.note+'</div>':'')
-      + '<div class="ab-meta">'+b.parts.length+' أجزاء · '+b.total+(b.alt?' · ونسخة '+b.alt.short:'')+'</div></div></div>';
+      + '<div class="ab-meta">'+(b.meta||(b.parts.length+' أجزاء · '+b.total))+(b.alt?' · ونسخة '+b.alt.short:'')+'</div></div></div>';
   }).join('');
 }
 
@@ -616,8 +697,8 @@ function abBack(){ stopAll(); abHideAll(); document.getElementById('view-books')
 
 let abVer=0;
 function abData(){const b=AUDIOBOOKS[abCur];if(!b)return null;return (abVer===1&&b.alt)?b.alt:b;}
-function abFolder(){const b=AUDIOBOOKS[abCur];if(!b)return '';return (abVer===1&&b.alt)?b.alt.folder:b.id;}
-function abBase(){const b=AUDIOBOOKS[abCur];if(!b)return AB_BASE;return (abVer===1&&b.alt&&b.alt.base)?b.alt.base:AB_BASE;}
+function abFolder(){const b=AUDIOBOOKS[abCur];if(!b)return '';if(b.folder)return b.folder;return (abVer===1&&b.alt)?b.alt.folder:b.id;}
+function abBase(){const b=AUDIOBOOKS[abCur];if(!b)return AB_BASE;if(b.base)return b.base;return (abVer===1&&b.alt&&b.alt.base)?b.alt.base:AB_BASE;}
 function abRenderVers(){
   const b=AUDIOBOOKS[abCur], el=document.getElementById('abVers');
   if(!el)return;
@@ -628,14 +709,26 @@ function abRenderVers(){
 }
 function abRenderParts(){
   const b=AUDIOBOOKS[abCur], d=abData(); if(!b||!d)return;
-  document.getElementById('abPartsTitle').textContent='الأجزاء · '+d.parts.length+' · '+d.total;
+  document.getElementById('abPartsTitle').textContent=(d.chs&&d.chs.length)?('الأجزاء · '+d.chs.length+' بابًا · '+d.parts.length+' جزءًا · '+d.total):('الأجزاء · '+d.parts.length+' · '+d.total);
   var nt=document.getElementById('abNote'), note=d.note||b.note||'';
   if(note){nt.textContent=note;nt.style.display='block';}else{nt.textContent='';nt.style.display='none';}
-  document.getElementById('abParts').innerHTML=d.parts.map(function(p,j){
+  function _partHtml(p,j){
     return '<div class="ab-part" id="abp'+j+'" onclick="playPart('+j+')">'
       +'<div><div class="t">'+p.n+'</div><div class="d">'+p.m+'</div></div>'
       +'<div class="play-ic">▶</div></div>';
-  }).join('');
+  }
+  var _h='';
+  if(d.chs&&d.chs.length){
+    var k=0;
+    d.chs.forEach(function(c){
+      _h+='<div class="ab-ch"><b>'+c.t+'</b><span>'+c.n+'</span></div>';
+      for(var q=0;q<c.n;q++,k++){ if(d.parts[k]) _h+=_partHtml(d.parts[k],k); }
+    });
+    for(var z=k;z<d.parts.length;z++){ _h+=_partHtml(d.parts[z],z); }
+  } else {
+    _h=d.parts.map(_partHtml).join('');
+  }
+  document.getElementById('abParts').innerHTML=_h;
 }
 function setAbVer(v){
   const b=AUDIOBOOKS[abCur]; if(!b||!b.alt||v===abVer)return;
