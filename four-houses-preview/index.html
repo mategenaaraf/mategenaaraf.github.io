@@ -825,6 +825,10 @@ home();
 (()=>{const b=document.getElementById('site');const f=()=>b.classList.toggle('on',!!app.querySelector('.hero'));new MutationObserver(f).observe(app,{childList:true});f()})();
 /* preview: SW disabled */
 </script>
+<script>
+/* معاينة: شيل أي تسجيل قديم لعامل خدمة في نطاق المعاينة علشان ما يخدمش نسخة قديمة من الكاش */
+try{if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(rs=>{rs.forEach(r=>{try{if(r.scope&&r.scope.indexOf('/four-houses-preview')>-1)r.unregister()}catch(e){}})})}}catch(e){}
+</script>
 <script src="/site/nav.js" defer></script>
 </body>
 </html>
