@@ -378,8 +378,6 @@ body.calm .opt,body.calm .opt .idx{animation:none!important}
 <script src="batch08.js"></script>
 <script src="batch10.js"></script>
 <script src="batch11.js"></script>
-<script src="batch12.js"></script>
-<script src="batch13.js"></script>
 <script>
 const NABAWI=`<svg viewBox="0 0 64 64" width="42" height="42" role="img" aria-label="المسجد النبوي"><rect x="8" y="38" width="48" height="18" rx="2" fill="#e8dfc9"/><path d="M32 12c8 4 12 9 12 16v10H20V28c0-7 4-12 12-16z" fill="#2f7d5b"/><ellipse cx="32" cy="11" rx="1.7" ry="2.6" fill="#d4a017"/><rect x="50" y="14" width="6" height="24" fill="#f3ede0"/><rect x="49" y="11" width="8" height="4" rx="1" fill="#2f7d5b"/><circle cx="53" cy="8" r="2.4" fill="#d4a017"/><path d="M28 56v-8a4 4 0 0 1 8 0v8z" fill="#8a7d6b"/><rect x="13" y="44" width="5" height="6" rx="2.5" fill="#b9ac90"/><rect x="44" y="44" width="5" height="6" rx="2.5" fill="#b9ac90"/></svg>`;
 const houseIcon=k=>k==='sira'?NABAWI:HOUSES[k].icon;
@@ -434,7 +432,7 @@ const LADDER=[100,200,300,500,1000,2000,4000,8000,16000,32000,64000,125000,25000
 const SAFE=[4,9];
 const SRCT=q=>AR(String(q.srcLabel||'').replace(/[،,]\s*مصدر غير رسمي\s*$/,''));
 const SRC=q=>`<div class="srcline" dir="rtl">${q.srcUrl?`<a href="${q.srcUrl}" target="_blank" rel="noopener"><bdi>${SRCT(q)}</bdi></a>`:`<span class="srcplain"><bdi>المصدر: ${SRCT(q)}</bdi></span>`}${UNOFF(q)}</div>`;
-const FH_VER='v25 · 2026-12-28';
+const FH_VER='v25.1 · 2026-12-28';
 const COPY='<div class="copyl">© ماتيجي نعرف، جميع الحقوق محفوظة. النسخة الرسمية من هذه اللعبة هي الرابط الرسمي الذي تنشره ماتيجي نعرف فقط، وأي نسخة أخرى أو معدّلة ليست منها. اللعبة تعليمية وليست فتوى.<br><small>الإصدار '+FH_VER+'</small></div>';
 const UNOFF=q=>q.unofficial?'<span class="badge-un">مصدر غير رسمي</span>':'';
 const qid=q=>{let h=5381;const s=q.q;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return h.toString(36)};
@@ -468,6 +466,20 @@ const AR=n=>String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 let mode=null,house=null,round=[],idx=0,picked=-1,answers=[],streak=0,bestStreak=0,points=0,tLeft=0,tTotal=0,tId=null,tStart=0,review=false;
 const app=document.getElementById('app');
+/* v25.1 — مساحات آمنة مع شريط الموقع العلوي والشريط السفلي: مفيش محتوى يتغطى */
+function fitSiteChrome(){
+  try{
+    const bar=document.querySelector('.mgn-bar'), nav=document.querySelector('.mgn-unav');
+    const bh=bar?Math.round(bar.getBoundingClientRect().height):0;
+    const nh=nav?Math.round(nav.getBoundingClientRect().height):0;
+    const topGap=bh?bh+12:0, botGap=nh?nh+20:0;
+    document.body.style.paddingTop=topGap+'px';
+    document.body.style.paddingBottom=botGap+'px';
+    if(app)app.style.paddingBottom=(nh?nh+18:110)+'px';
+  }catch(e){}
+}
+try{window.addEventListener('resize',fitSiteChrome);window.addEventListener('orientationchange',fitSiteChrome);}catch(e){}
+fitSiteChrome();setTimeout(fitSiteChrome,250);setTimeout(fitSiteChrome,900);setTimeout(fitSiteChrome,2000);
 
 /* v11 islamic backgrounds js */
 const TILES={
@@ -534,6 +546,8 @@ function mount(html,dir,cb){
   const paint=()=>{
     if(tok!==mountTok)return;
     app.innerHTML=html;
+    try{window.scrollTo(0,0)}catch(e){}
+    fitSiteChrome();
     const s=app.querySelector('.screen');
     if(s&&cur&&!calmNow())s.classList.add(dir==='back'?'in-back':'in-fwd');
     if(cb)cb();
