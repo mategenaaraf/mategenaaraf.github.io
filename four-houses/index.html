@@ -359,10 +359,10 @@ body.calm .opt,body.calm .opt .idx{animation:none!important}
 
 /* v25.1 — شاشات قصيرة: كروت البيوت الأربعة تبان كاملة فوق الشريط السفلي (الوصف الطويل بس هو اللي بيتخفي) */
 @media (max-height:900px){
-  .grid.houses{gap:8px !important}
-  .hcard{padding:8px 8px !important}
+  .grid.houses{gap:6px !important}
+  .hcard{padding:4px 6px !important}
   .hcard small:first-of-type{display:none !important}
-  .hcard .ic{font-size:24px !important}
+  .hcard .ic{font-size:20px !important}
   .note{padding:6px 8px !important;font-size:.82em !important;margin-bottom:8px !important}
   .screen h1{font-size:1.25em !important;margin-bottom:2px !important}
   .screen .sub{margin-bottom:8px !important}
@@ -377,11 +377,11 @@ body.hasbar #mot{bottom:calc(var(--mn-navh,0px) + 76px) !important}
 .screen{min-height:calc(100vh - var(--mn-bh,0px) - var(--mn-navh,0px)) !important}
 
 @media (max-height:900px){
-  .grid.houses{padding-bottom:58px !important}
+  .grid.houses{padding-bottom:0 !important}
   .result .big{font-size:2.1em !important;margin:6px 0 !important}
   .result .stars span{font-size:1.7em !important}
   .result p{font-size:.92em !important;margin:6px 0 !important}
-  .result .btn{padding:11px 12px !important;font-size:.98em !important;margin-top:8px !important}
+  .result .btn{padding:8px 12px !important;font-size:.95em !important;margin-top:5px !important}
   .result .pill{padding:6px 10px !important;font-size:.85em !important}
 }
 </style>
@@ -460,7 +460,7 @@ const LADDER=[100,200,300,500,1000,2000,4000,8000,16000,32000,64000,125000,25000
 const SAFE=[4,9];
 const SRCT=q=>AR(String(q.srcLabel||'').replace(/[،,]\s*مصدر غير رسمي\s*$/,''));
 const SRC=q=>`<div class="srcline" dir="rtl">${q.srcUrl?`<a href="${q.srcUrl}" target="_blank" rel="noopener"><bdi>${SRCT(q)}</bdi></a>`:`<span class="srcplain"><bdi>المصدر: ${SRCT(q)}</bdi></span>`}${UNOFF(q)}</div>`;
-const FH_VER='v25.4 · 2026-12-28';
+const FH_VER='v25.5 · 2026-12-28';
 const COPY='<div class="copyl">© ماتيجي نعرف، جميع الحقوق محفوظة. النسخة الرسمية من هذه اللعبة هي الرابط الرسمي الذي تنشره ماتيجي نعرف فقط، وأي نسخة أخرى أو معدّلة ليست منها. اللعبة تعليمية وليست فتوى.<br><small>الإصدار '+FH_VER+'</small></div>';
 const UNOFF=q=>q.unofficial?'<span class="badge-un">مصدر غير رسمي</span>':'';
 const qid=q=>{let h=5381;const s=q.q;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return h.toString(36)};
