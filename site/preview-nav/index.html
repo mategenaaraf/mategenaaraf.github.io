@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="googlebot" content="noindex,nofollow">
+<title>معاينة مقترحة — الصفحة الرئيسية ماتيجي نعرف</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#065d69; --teal-d:#043f49; --teal-x:#082d24;
+  --gold:#c9a227; --gold-l:#f2c14e; --gold-pale:#f7ecd2;
+  --cream:#fbf6ea; --card:#fffdf8; --line:#e2d3ae; --line-s:#d9c48f;
+  --ink:#16302a; --ink-2:#3d554e; --muted:#5d6f68;
+  --r:20px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Cairo","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;
+  color:var(--ink); background:var(--cream);
+  line-height:1.75; -webkit-text-size-adjust:100%;
+  padding-bottom:96px;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.055;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><g fill='none' stroke='%23c9a227' stroke-width='1.5'><path d='M60 8l10 24 24-10-10 24 24 10-24 10 10 24-24-10-10 24-10-24-24 10 10-24-24-10 24-10-10-24 24 10z'/><circle cx='60' cy='60' r='16'/><circle cx='60' cy='60' r='4'/></g></svg>");
+  background-size:120px 120px;
+}
+.wrap{position:relative; z-index:1; max-width:1100px; margin:0 auto; padding:0 14px}
+
+/* ===== شارة المعاينة ===== */
+.badge{
+  position:relative; z-index:60; display:block; text-align:center;
+  background:#043f49; color:#f7ecd2; border-bottom:1.5px solid var(--gold-l);
+  padding:6px 12px; font-size:11px; font-weight:800; letter-spacing:.2px;
+}
+
+/* ===== الهيدر ===== */
+.hero{
+  position:relative; overflow:hidden; color:#fff; text-align:center;
+  padding:34px 18px 26px;
+  background:
+    radial-gradient(circle at 50% -10%, #0d7686 0, transparent 62%),
+    linear-gradient(168deg, #075e69, #043f49 62%, #082d24);
+  border-bottom:3px solid var(--gold-l);
+}
+.hero::after{
+  content:""; position:absolute; inset:0; opacity:.10; pointer-events:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'><g fill='none' stroke='%23f2c14e' stroke-width='1.3'><path d='M48 6l8 20 20-8-8 20 20 8-20 8 8 20-20-8-8 20-8-20-20 8 8-20-20-8 20-8-8-20 20 8z'/><circle cx='48' cy='48' r='12'/></g></svg>");
+  background-size:96px 96px;
+}
+.hero > *{position:relative; z-index:2}
+.toprow{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:14px}
+.iconbtn{
+  width:40px; height:40px; border-radius:50%; display:grid; place-items:center;
+  background:rgba(255,255,255,.10); border:1.5px solid rgba(242,193,78,.65);
+  color:var(--gold-l); padding:0; cursor:pointer;
+}
+.iconbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.brand{display:flex; align-items:center; gap:10px}
+.logo{
+  display:inline-flex; align-items:center; gap:10px;
+  border:2.5px solid var(--gold-l); border-radius:44px 44px 14px 14px;
+  padding:8px 20px; font-size:24px; font-weight:900; color:var(--gold-l);
+  background:rgba(0,0,0,.18);
+}
+.logo svg{width:26px;height:26px;fill:none;stroke:var(--gold-l);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tag{margin:10px 0 0; font-size:15px; font-weight:700; color:#eaf3f1}
+.tag b{color:var(--gold-l)}
+.cta{
+  display:inline-block; margin-top:16px; background:var(--gold-l); color:#082d24;
+  font-weight:900; font-size:17px; border-radius:999px; padding:12px 34px;
+  text-decoration:none; box-shadow:0 8px 22px rgba(0,0,0,.28);
+}
+.subline{margin:10px 0 0; font-size:12.5px; color:#cfe0dc; font-weight:600}
+
+/* ===== شريط التثبيت (سطر واحد) ===== */
+.install{
+  display:flex; align-items:center; gap:10px; margin:16px auto 0; max-width:520px;
+  background:rgba(255,255,255,.94); border:1.5px solid var(--gold-l);
+  border-radius:14px; padding:8px 12px; color:var(--teal-d); text-align:right;
+}
+.install .ii{
+  flex:none; width:30px;height:30px;border-radius:9px;background:var(--teal);color:var(--gold-l);
+  display:grid;place-items:center;font-size:15px;font-weight:900;
+}
+.install p{margin:0; font-size:12.5px; font-weight:800; line-height:1.5}
+.install small{display:block; font-size:10.5px; color:var(--muted); font-weight:600}
+
+/* ===== كروت عامة ===== */
+.card{
+  background:var(--card); border:1.5px solid var(--line-s); border-radius:var(--r);
+  box-shadow:0 10px 26px rgba(4,63,73,.10), inset 0 0 0 3px #fffdf8, inset 0 0 0 4.5px rgba(201,162,39,.22);
+  padding:16px; margin:14px 0;
+}
+.sect-head{display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin:22px 4px 8px}
+.sect-head h2{
+  margin:0; font-size:21px; font-weight:900; color:var(--teal-d); letter-spacing:0;
+  display:flex; align-items:center; gap:8px;
+}
+.sect-head h2::before{content:""; width:9px;height:9px;background:var(--gold);transform:rotate(45deg);display:inline-block}
+.sect-head a{font-size:12.5px; font-weight:800; color:var(--teal); text-decoration:none}
+
+/* ===== يومك ===== */
+.today{display:grid; gap:12px}
+.today .date{display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:12px; color:var(--muted); font-weight:700}
+.chip{
+  border:1.5px solid var(--line-s); background:var(--gold-pale); color:var(--teal-d);
+  border-radius:999px; padding:4px 12px; font-size:11.5px; font-weight:800; cursor:pointer;
+}
+.pray{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap}
+.pray .now{display:flex; align-items:baseline; gap:8px}
+.pray .now b{font-size:34px; font-weight:900; color:var(--teal-d); line-height:1; font-variant-numeric:tabular-nums}
+.pray .now span{font-size:13px; font-weight:800; color:var(--muted)}
+.pray .lbl{font-size:12.5px; color:var(--muted); font-weight:700}
+.pray .nx{font-size:17px; font-weight:900; color:var(--teal)}
+.times{display:grid; grid-template-columns:repeat(6,1fr); gap:6px; margin-top:4px}
+.times div{background:var(--gold-pale); border:1px solid var(--line); border-radius:11px; padding:6px 2px; text-align:center}
+.times small{display:block; font-size:10px; color:var(--muted); font-weight:700}
+.times b{font-size:12px; font-weight:800; color:var(--teal-d); font-variant-numeric:tabular-nums}
+.actions{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:4px}
+.actions a{
+  display:flex; flex-direction:column; align-items:center; gap:4px; text-decoration:none;
+  border:1.5px solid var(--line); border-radius:13px; padding:9px 4px; background:#fff;
+  color:var(--teal-d); font-size:12px; font-weight:800;
+}
+.actions a i{width:26px;height:26px;border-radius:50%;background:var(--teal);color:var(--gold-l);display:grid;place-items:center;font-style:normal;font-size:13px}
+.actions a small{font-size:10px;color:var(--muted);font-weight:600}
+
+/* ===== الأبواب الخمسة ===== */
+.doors{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.door{
+  position:relative; display:flex; flex-direction:column; gap:6px; text-decoration:none;
+  border:1.5px solid var(--line-s); border-radius:16px; padding:14px 13px;
+  background:linear-gradient(160deg,#fffdf8,#f9f1de);
+  box-shadow:0 6px 16px rgba(4,63,73,.08);
+}
+.door .di{
+  width:42px;height:42px;border-radius:13px;background:var(--teal);color:var(--gold-l);
+  display:grid;place-items:center;border:1.5px solid var(--gold);
+}
+.door .di svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+.door b{font-size:16.5px; font-weight:900; color:var(--teal-d); line-height:1.4}
+.door span{font-size:11.5px; color:var(--ink-2); font-weight:600; line-height:1.55}
+.door em{font-size:10.5px; font-style:normal; color:var(--gold); font-weight:900}
+.door .txt{display:flex; flex-direction:column; gap:6px}
+@media (max-width:599px){
+  .doors .door:last-child{grid-column:1 / -1; flex-direction:row; align-items:center; gap:12px}
+}
+@media (min-width:600px) and (max-width:819px){
+  .doors .door:last-child{grid-column:1 / -1; flex-direction:row; align-items:center; gap:14px}
+}
+
+/* ===== آخر الحلقات ===== */
+.strip{display:flex; gap:10px; overflow-x:auto; padding:2px 2px 10px; scroll-snap-type:x mandatory}
+.strip .ep{flex:0 0 auto; width:82%; min-width:0}
+.strip::-webkit-scrollbar{height:5px}
+.strip::-webkit-scrollbar-thumb{background:var(--line-s);border-radius:9px}
+.ep{
+  scroll-snap-align:start; text-decoration:none; background:#fff;
+  border:1.5px solid var(--line-s); border-radius:15px; padding:12px; display:flex; flex-direction:column; gap:7px;
+  box-shadow:0 5px 14px rgba(4,63,73,.07);
+}
+.ep .num{
+  align-self:flex-start; background:var(--teal); color:var(--gold-l); border-radius:9px;
+  font-size:11px; font-weight:900; padding:2px 9px;
+}
+.ep p{margin:0; font-size:14px; font-weight:800; color:var(--teal-d); line-height:1.55}
+.ep small{font-size:10.5px; color:var(--muted); font-weight:700}
+.ep .go{margin-top:auto; font-size:11.5px; font-weight:900; color:var(--teal)}
+
+/* ===== الفوتر ===== */
+.foot{margin:20px 0 0; padding:16px; border-radius:18px; background:linear-gradient(165deg,#0a5560,#082d24); color:#dbe8e5; text-align:center}
+.foot .fl{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-bottom:10px}
+.foot .fl a{color:#f7ecd2; background:rgba(255,255,255,.10); border:1px solid rgba(242,193,78,.4); border-radius:999px; padding:5px 14px; font-size:11.5px; font-weight:800; text-decoration:none}
+.foot p{margin:6px 0 0; font-size:10.5px; line-height:1.7; color:#b8cdc9}
+.foot .note{margin-top:10px; font-size:10px; color:#9db8b3}
+
+/* ===== الشريط السفلي: ٥ تبويبات ===== */
+.tabbar{
+  position:fixed; z-index:50; inset-inline:8px; bottom:8px; max-width:620px; margin:0 auto;
+  display:grid; grid-template-columns:repeat(6,1fr); gap:1px;
+  background:linear-gradient(165deg,#fffaf0,#f7ecd2);
+  border:1.5px solid var(--line-s); border-radius:22px;
+  box-shadow:0 14px 34px rgba(4,63,73,.26); padding:6px 5px;
+}
+.tabbar a{
+  display:flex; flex-direction:column; align-items:center; gap:2px; text-decoration:none;
+  color:var(--teal); font-size:9.5px; font-weight:900; padding:3px 0; border-radius:14px; white-space:nowrap;
+}
+.tabbar .ti{width:29px;height:29px;border-radius:50%;display:grid;place-items:center;background:var(--teal);color:var(--gold-l);border:1.5px solid var(--gold)}
+.tabbar svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tabbar a.on{background:var(--teal); color:#fdf6e0}
+.tabbar a.on .ti{background:var(--gold-l); color:var(--teal); border-color:#fff3d6}
+
+/* ===== تابلت/ديسكتوب ===== */
+@media (min-width:600px){
+  .strip .ep{flex:0 0 47%}
+  .doors{grid-template-columns:repeat(2,1fr)}
+}
+@media (min-width:820px){
+  body{padding-bottom:110px}
+  .wrap{padding:0 22px}
+  .hero{padding:38px 22px 30px; border-radius:0 0 26px 26px}
+  .logo{font-size:30px}
+  .doors{grid-template-columns:repeat(5,1fr); gap:12px}
+  .door{padding:16px 12px}
+  .door b{font-size:16px}
+  .door span{font-size:12.5px}
+  .door em{font-size:11px}
+  .strip{overflow:visible}
+  .strip .ep{flex:1 1 0}
+  .today{grid-template-columns:1.1fr 1fr; align-items:center}
+  .today .full{grid-column:1/-1}
+  .actions{grid-template-columns:repeat(3,1fr)}
+  .tabbar{max-width:680px}
+  .tabbar a{font-size:11px}
+  .tabbar .ti{width:34px;height:34px}
+  .tabbar svg{width:19px;height:19px}
+}
+@media (max-width:380px){
+  .logo{font-size:19px; padding:7px 13px; gap:7px}
+  .logo svg{width:21px;height:21px}
+  .iconbtn{width:36px;height:36px}
+  .iconbtn svg{width:18px;height:18px}
+  .toprow{gap:6px; margin-bottom:12px}
+  .tag{font-size:14px}
+}
+@media (max-width:359px){
+  .times{grid-template-columns:repeat(3,1fr)}
+  .doors{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="badge">معاينة مقترحة · مش منشورة</div>
+
+<header class="hero">
+  <div class="toprow">
+    <button class="iconbtn" aria-label="الوضع المظلم"><svg viewBox="0 0 24 24"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg></button>
+    <div class="logo"><svg viewBox="0 0 24 24"><path d="M4 6h7a2 2 0 0 1 2 2v11a2 2 0 0 0-2-2H4z"/><path d="M20 6h-5a2 2 0 0 0-2 2v11a2 2 0 0 1 2-2h5z"/><path d="M15.5 3.2a2.6 2.6 0 0 0 3.3 3.3"/></svg> ماتيجي نعرف</div>
+    <button class="iconbtn" aria-label="بحث"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+  </div>
+  <p class="tag">أسئلة من حياتنا في <b>العبادات والمعاملات</b> — بإجابة مبسّطة ومصدرها</p>
+  <a class="cta" href="#doors">ابدأ من هنا</a>
+  <p class="subline">مجاني ١٠٠٪ · بدون تسجيل · بدون إعلانات</p>
+  <div class="install">
+    <div class="ii">⬇</div>
+    <p>ثبّت ماتيجي نعرف على موبايلك<small>يفتح أسرع ويشتغل بدون نت — من أيقونة التثبيت في شريط العنوان</small></p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ===== كارت واحد لليوم ===== -->
+  <section class="card today" aria-label="يومك">
+    <div class="full date">
+      <span>الاثنين، ٢٨ ديسمبر ٢٠٢٦ · ١٩ رجب ١٤٤٨</span>
+      <button class="chip">غيّر المدينة ⌄</button>
+    </div>
+    <div class="pray">
+      <div>
+        <div class="lbl">الصلاة الجاية</div>
+        <div class="nx">الظهر · ١١:٥٧ ص</div>
+      </div>
+      <div class="now"><b>00:47:31</b><span>متبقّي</span></div>
+    </div>
+    <div class="times">
+      <div><small>الفجر</small><b>٠٥:١٧</b></div>
+      <div><small>الشروق</small><b>٠٦:٥٠</b></div>
+      <div><small>الظهر</small><b>١١:٥٧</b></div>
+      <div><small>العصر</small><b>٠٢:٤٥</b></div>
+      <div><small>المغرب</small><b>٠٥:٠٣</b></div>
+      <div><small>العشاء</small><b>٠٦:٢٦</b></div>
+    </div>
+    <div class="full actions">
+      <a href="#"><i>؟</i>سؤال اليوم<small>٥ ثواني</small></a>
+      <a href="#"><i>◔</i>ورد الختمة<small>٤ صفحات</small></a>
+      <a href="#"><i>☾</i>أذكار<small>صباح ومساء</small></a>
+    </div>
+  </section>
+
+  <!-- ===== خمسة أبواب ===== -->
+  <div class="sect-head" id="doors">
+    <h2>الأقسام</h2>
+    <a href="#">بحث في الموقع ←</a>
+  </div>
+  <section class="doors" aria-label="أقسام الموقع">
+
+    <a class="door" href="#">
+      <span class="di"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5l5 2.5-5 2.5z"/></svg></span>
+      <b>الحلقات</b>
+      <span>حلقات الفتاوى + حكايات مصورة + مسلسلات</span>
+      <em>٢٢٦ حلقة و١٣٣ حكاية</em>
+    </a>
+
+    <a class="door" href="#">
+      <span class="di"><svg viewBox="0 0 24 24"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z"/><path d="M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg></span>
+      <b>اقرأ واستمع</b>
+      <span>المصحف · تفسير · كتب مقروءة ومسموعة · أذكار</span>
+      <em>١٣ كتاب و١٢ مسموع</em>
+    </a>
+
+    <a class="door" href="#">
+      <span class="di"><svg viewBox="0 0 24 24"><path d="M12 4l8 4-8 4-8-4z"/><path d="M4 12l8 4 8-4"/><path d="M4 16l8 4 8-4"/></svg></span>
+      <b>ذاكر</b>
+      <span>مراجعات الأزهر · خطط الحفظ · ملخصات وامتحانات</span>
+      <em>١٦٬٣٩٣ سؤال</em>
+    </a>
+
+    <a class="door" href="#">
+      <span class="di"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="4"/><path d="M8 13h.01M16 13h.01M12 15h.01"/></svg></span>
+      <b>العب</b>
+      <span>ألعاب تعليمية للفرد وللعيلة</span>
+      <em>١٤ لعبة</em>
+    </a>
+
+    <a class="door" href="#">
+      <span class="di"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0 5 5L20 11l-9 9-3-3 9-9z"/><path d="M5 19l2-2"/></svg></span>
+      <span class="txt"><b>أدوات</b>
+      <span>حاسبات ومحوّلات وأدوات ملفات — كلها مجانية</span>
+      <em>٤١ أداة</em></span>
+    </a>
+
+  </section>
+
+  <!-- ===== آخر الحلقات ===== -->
+  <div class="sect-head">
+    <h2>آخر الحلقات</h2>
+    <a href="#">كل الحلقات ←</a>
+  </div>
+  <section class="strip" aria-label="آخر الحلقات">
+    <a class="ep" href="#"><span class="num">حلقة ١٠٤</span><p>حلفت بالله كدب؟ ده يبقى إيه؟</p><small>المصدر: دار الإفتاء المصرية</small><span class="go">شاهد ←</span></a>
+    <a class="ep" href="#"><span class="num">حلقة ١٠٣</span><p>هتزور صاحبك من غير ما تستأذن؟</p><small>المصدر: دار الإفتاء المصرية</small><span class="go">شاهد ←</span></a>
+    <a class="ep" href="#"><span class="num">حلقة ١٠٢</span><p>بقايا الأكل لسه سليمة وصالحة؟</p><small>المصدر: دار الإفتاء المصرية</small><span class="go">شاهد ←</span></a>
+    <a class="ep" href="#"><span class="num">حلقة ١٠١</span><p>سمعت سلام وإنت لوحدك، ترد بالكلام؟</p><small>المصدر: دار الإفتاء المصرية</small><span class="go">شاهد ←</span></a>
+  </section>
+
+  <footer class="foot">
+    <div class="fl">
+      <a href="#">المصادر</a><a href="#">سياسة الخصوصية</a><a href="#">الموقع في دقيقة</a><a href="#">يوتيوب</a><a href="#">فيسبوك</a>
+    </div>
+    <p>محتوى تعليمي غير رسمي، راجع المصدر بنفسك، وهو ليس فتوى. الصوت والرسوم مولّدة بالذكاء الاصطناعي.</p>
+    <p class="note">معاينة مقترحة للترتيب والتنقل — مش منشورة على الموقع.</p>
+  </footer>
+</div>
+
+<nav class="tabbar" aria-label="التنقل الرئيسي">
+  <a class="on" href="#"><span class="ti"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a2 2 0 0 1-2 2h-4v-6h-4v6H6a2 2 0 0 1-2-2z"/></svg></span>الرئيسية</a>
+  <a href="#"><span class="ti"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5l5 2.5-5 2.5z"/></svg></span>الحلقات</a>
+  <a href="#"><span class="ti"><svg viewBox="0 0 24 24"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z"/><path d="M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg></span>اقرأ</a>
+  <a href="#"><span class="ti"><svg viewBox="0 0 24 24"><path d="M12 4l8 4-8 4-8-4z"/><path d="M4 12l8 4 8-4"/><path d="M4 16l8 4 8-4"/></svg></span>ذاكر</a>
+  <a href="#"><span class="ti"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="4"/><path d="M8 13h.01M16 13h.01M12 15h.01"/></svg></span>العب</a>
+  <a href="#"><span class="ti"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0 5 5L20 11l-9 9-3-3 9-9z"/><path d="M5 19l2-2"/></svg></span>أدوات</a>
+</nav>
+
+<script>
+if (location.search.indexOf('full') > -1) {
+  var tb = document.querySelector('.tabbar');
+  tb.style.position = 'relative';
+  tb.style.margin = '18px auto 8px';
+  tb.style.insetInline = 'auto';
+  document.body.style.paddingBottom = '16px';
+  var st = document.querySelector('.strip');
+  if (st) { st.style.overflow = 'visible'; st.style.flexWrap = 'wrap'; }
+}
+</script>
+</body>
+</html>
