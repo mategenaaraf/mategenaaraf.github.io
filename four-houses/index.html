@@ -359,13 +359,14 @@ body.calm .opt,body.calm .opt .idx{animation:none!important}
 
 /* v25.1 — شاشات قصيرة: كروت البيوت الأربعة تبان كاملة فوق الشريط السفلي (الوصف الطويل بس هو اللي بيتخفي) */
 @media (max-height:900px){
-  .grid.houses{gap:6px !important}
-  .hcard{padding:4px 6px !important}
+  .grid.houses{gap:4px !important}
+  .hcard{padding:2px 6px !important}
   .hcard small:first-of-type{display:none !important}
   .hcard .ic{font-size:20px !important}
-  .note{padding:6px 8px !important;font-size:.82em !important;margin-bottom:8px !important}
+  .note{padding:6px 8px !important;font-size:.82em !important;margin-bottom:4px !important}
   .screen h1{font-size:1.25em !important;margin-bottom:2px !important}
-  .screen .sub{margin-bottom:8px !important}
+  .screen .sub{margin-bottom:4px !important}
+  .screen .btn.outline{margin-top:6px !important}
 }
 
 /* v25.3 — زراير الصوت والحركة فوق شريط الموقع، ومفيش حشوة زيادة تحت */
@@ -460,7 +461,7 @@ const LADDER=[100,200,300,500,1000,2000,4000,8000,16000,32000,64000,125000,25000
 const SAFE=[4,9];
 const SRCT=q=>AR(String(q.srcLabel||'').replace(/[،,]\s*مصدر غير رسمي\s*$/,''));
 const SRC=q=>`<div class="srcline" dir="rtl">${q.srcUrl?`<a href="${q.srcUrl}" target="_blank" rel="noopener"><bdi>${SRCT(q)}</bdi></a>`:`<span class="srcplain"><bdi>المصدر: ${SRCT(q)}</bdi></span>`}${UNOFF(q)}</div>`;
-const FH_VER='v25.5 · 2026-12-28';
+const FH_VER='v25.6 · 2026-12-28';
 const COPY='<div class="copyl">© ماتيجي نعرف، جميع الحقوق محفوظة. النسخة الرسمية من هذه اللعبة هي الرابط الرسمي الذي تنشره ماتيجي نعرف فقط، وأي نسخة أخرى أو معدّلة ليست منها. اللعبة تعليمية وليست فتوى.<br><small>الإصدار '+FH_VER+'</small></div>';
 const UNOFF=q=>q.unofficial?'<span class="badge-un">مصدر غير رسمي</span>':'';
 const qid=q=>{let h=5381;const s=q.q;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return h.toString(36)};
