@@ -1,3 +1,4 @@
+/* v171: خرائط التربية الإسلامية سادس — الوحدة ٢ (٨ خرائط، ٣٣٦–٣٤٣) — إجمالي ٣٤٣. */
 /* v170: خرائط التربية الإسلامية سادس ابتدائي — الوحدة ١ (٨ خرائط، ٣٢٨–٣٣٥) + قسم الصف السادس في الصفحة — إجمالي ٣٣٥. */
 /* v169: خرائط التربية الإسلامية خامس — مراجعة الوحدات + التقييم النهائي (٤ خرائط، ٣٢٤–٣٢٧) — إجمالي ٣٢٧. */
 /* v168: خرائط اللغة الإنجليزية خامس — الوحدة ٥ب (٦ خرائط، ٣١٨–٣٢٣) — إجمالي ٣٢٣. */
@@ -82,7 +83,7 @@
    قبل أي نسخة محدّثة، ففضل الشكل القديم على موبايل مستر أحمد رغم التحديث.
    v69: تفعيل فوري، مسح كل الكاشات القديمة، network-first للتنقل وCSS/JS،
    مطابقة كاش مقصورة على كاشات النسخة الحالية، وإعادة تحميل الصفحات المفتوحة مرة عند الترقية. */
-const CACHE='mgn-v170';
+const CACHE='mgn-v171';
 const RUNTIME='mgn-runtime-v146';
 const OFFLINE='/offline.html';
 const CORE=[OFFLINE,'/','/site/','/site/index.html','/site/offline.html','/site/nav.js','/site/muezzin.js','/site/install.js','/site/pwa.js','/site/theme.css','/site/theme.js','/site/v7.css','/site/v7.js','/site/sw-register.js','/site/premium.css','/site/premium.js','/site/assets/css/mategenaaraf-premium.css','/site/assets/css/mn-patch.css','/site/assets/js/mategenaaraf-premium.js','/site/assets/js/mn-patch.js','/site/manifest.webmanifest','/site/icons/icon-192.png','/site/icons/icon-512.png'];
