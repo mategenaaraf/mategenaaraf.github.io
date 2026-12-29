@@ -1,3 +1,4 @@
+/* v216: خرائط رياضيات سادسة — ٤٤٨ (استكشاف المخطط الصندوقي: الوسيط) — إجمالي ٤٤٨. */
 /* v215: خرائط رياضيات سادسة — ٤٤٧ (تمثيل البيانات بالمدرج التكراري) — إجمالي ٤٤٧. */
 /* v214: خرائط رياضيات سادسة — ٤٤٦ (استكشاف المدرج التكراري) — إجمالي ٤٤٦. */
 /* v213: خرائط رياضيات سادسة — ٤٤٥ (البيانات والأسئلة الإحصائية) — إجمالي ٤٤٥. */
@@ -127,7 +128,7 @@
    قبل أي نسخة محدّثة، ففضل الشكل القديم على موبايل مستر أحمد رغم التحديث.
    v69: تفعيل فوري، مسح كل الكاشات القديمة، network-first للتنقل وCSS/JS،
    مطابقة كاش مقصورة على كاشات النسخة الحالية، وإعادة تحميل الصفحات المفتوحة مرة عند الترقية. */
-const CACHE='mgn-v215';
+const CACHE='mgn-v216';
 const RUNTIME='mgn-runtime-v146';
 const OFFLINE='/offline.html';
 const CORE=[OFFLINE,'/','/site/','/site/index.html','/site/offline.html','/site/nav.js','/site/muezzin.js','/site/install.js','/site/pwa.js','/site/theme.css','/site/theme.js','/site/v7.css','/site/v7.js','/site/sw-register.js','/site/premium.css','/site/premium.js','/site/assets/css/mategenaaraf-premium.css','/site/assets/css/mn-patch.css','/site/assets/js/mategenaaraf-premium.js','/site/assets/js/mn-patch.js','/site/manifest.webmanifest','/site/icons/icon-192.png','/site/icons/icon-512.png'];
