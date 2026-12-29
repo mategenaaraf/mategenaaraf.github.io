@@ -190,8 +190,8 @@ function mgnBack(){ if(history.length>1){history.back();} else {location.href='/
       out.push('<div class="grid">' + items.map(function(m){
         return '<div class="mm">'
           + '<span class="no">' + ar(m.n) + '</span>'
-          + '<span class="tx"><b>' + esc(m.title) + '</b>'
-          +   '<span class="meta"><span class="pg">' + esc(m.pages) + '</span><span>' + esc(m.lesson) + '</span></span>'
+          + '<span class="tx"><b><bdi>' + esc(m.title) + '</bdi></b>'
+          +   '<span class="meta"><span class="pg">' + esc(m.pages) + '</span><span><bdi>' + esc(m.lesson) + '</bdi></span></span>'
           + '</span>'
           + '<span class="act">'
           +   '<a class="open" href="' + esc(m.u) + '">افتح الخريطة' + CHEV + '</a>'
