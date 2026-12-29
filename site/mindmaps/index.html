@@ -111,7 +111,7 @@ a{color:inherit;text-decoration:none}
 <div class="wrap">
 
   <div class="card-box gov">
-    <b><span id="gr">رابعة وخامسة وسادمة ابتدائي</span> · الترم الأول · <span style="white-space:nowrap">منهج الوزارة ٢٠٢٦/٢٠٢٧</span></b>
+    <b><span id="gr">رابعة وخامسة وسادسة ابتدائي</span> · الترم الأول · <span style="white-space:nowrap">منهج الوزارة ٢٠٢٦/٢٠٢٧</span></b>
     <small id="sum">الخرائط مرقّمة على ترتيب المنهج، وكل خريطة صفحة A4 تطبع لوحدها، وبتتقرأ على الموبايل من نفس الصفحة.</small>
   </div>
 
@@ -172,7 +172,7 @@ function mgnBack(){ if(history.length>1){history.back();} else {location.href='/
     if(sum) sum.textContent = segs.join(' · ') + '، مرقّمة ١–' + ar(total) + ' على ترتيب المنهج. كل خريطة صفحة A4 تطبع لوحدها، وبتتقرأ على الموبايل من نفس الصفحة.';
     var cnt = document.getElementById('cnt');
     if(cnt) cnt.textContent = ar(total) + ' خريطة';
-    var ORD = {g4:'رابعة', g5:'خامسة', g6:'سادمة'};
+    var ORD = {g4:'رابعة', g5:'خامسة', g6:'سادسة'};
     var gr = document.getElementById('gr');
     if(gr) gr.textContent = GRADES.map(function(g){ return ORD[g.id] || g.label; }).join(' و') + ' ابتدائي';
     var desc = 'خريطة ذهنية لكل درس في ' + SUBJECTS.map(function(x){ return x.name; }).join(' و') + ' — ' + GRADES.map(function(g){ return g.label; }).join(' و') + '، الترم الأول. ' + ar(total) + ' خريطة مجانية للمراجعة السريعة والطبع.';
