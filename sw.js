@@ -1,3 +1,4 @@
+/* v206: تصحيح اسم وحدة عربي رابعة «أخالقي» → «أخلاقي» (خرائط ٤٥–٤٨) — العدّاد ٤٢٩. */
 /* v205: تصحيح شريط ٤٢٨ و٤٢٩ إلى «صفحة إرشادات — مفيهاش أسئلة في الكتاب» — العدّاد ٤٢٩. */
 /* v204: خرائط علوم سادسة — ٤٢٥–٤٢٩ (نهاية كتاب العلوم سادس) — إجمالي ٤٢٩. */
 /* v203: خرائط علوم سادسة — ٤١٩–٤٢٤ (الفصل التاسع كامل) — إجمالي ٤٢٤. */
@@ -117,7 +118,7 @@
    قبل أي نسخة محدّثة، ففضل الشكل القديم على موبايل مستر أحمد رغم التحديث.
    v69: تفعيل فوري، مسح كل الكاشات القديمة، network-first للتنقل وCSS/JS،
    مطابقة كاش مقصورة على كاشات النسخة الحالية، وإعادة تحميل الصفحات المفتوحة مرة عند الترقية. */
-const CACHE='mgn-v205';
+const CACHE='mgn-v206';
 const RUNTIME='mgn-runtime-v146';
 const OFFLINE='/offline.html';
 const CORE=[OFFLINE,'/','/site/','/site/index.html','/site/offline.html','/site/nav.js','/site/muezzin.js','/site/install.js','/site/pwa.js','/site/theme.css','/site/theme.js','/site/v7.css','/site/v7.js','/site/sw-register.js','/site/premium.css','/site/premium.js','/site/assets/css/mategenaaraf-premium.css','/site/assets/css/mn-patch.css','/site/assets/js/mategenaaraf-premium.js','/site/assets/js/mn-patch.js','/site/manifest.webmanifest','/site/icons/icon-192.png','/site/icons/icon-512.png'];
