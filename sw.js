@@ -1,3 +1,4 @@
+/* v191: خرائط علوم سادسة — ٣٨٢ و٣٨٣ v2 + ٣٨٤ و٣٨٥ — إجمالي ٣٨٥. */
 /* v190: خرائط علوم سادسة — ٣٨٢ و٣٨٣ (الوحدة ١) — إجمالي ٣٨٣. */
 /* v189: خرائط علوم سادسة — ٣٨٠ و٣٨١ (نسخة v2، ٤ أسئلة لكل خريطة) — إجمالي ٣٨١. */
 /* v188: خرائط علوم سادسة — ٣٧٦–٣٧٩ (نسخة v2 الكاملة، ٤ خرائط) — إجمالي ٣٧٩. */
@@ -102,7 +103,7 @@
    قبل أي نسخة محدّثة، ففضل الشكل القديم على موبايل مستر أحمد رغم التحديث.
    v69: تفعيل فوري، مسح كل الكاشات القديمة، network-first للتنقل وCSS/JS،
    مطابقة كاش مقصورة على كاشات النسخة الحالية، وإعادة تحميل الصفحات المفتوحة مرة عند الترقية. */
-const CACHE='mgn-v190';
+const CACHE='mgn-v191';
 const RUNTIME='mgn-runtime-v146';
 const OFFLINE='/offline.html';
 const CORE=[OFFLINE,'/','/site/','/site/index.html','/site/offline.html','/site/nav.js','/site/muezzin.js','/site/install.js','/site/pwa.js','/site/theme.css','/site/theme.js','/site/v7.css','/site/v7.js','/site/sw-register.js','/site/premium.css','/site/premium.js','/site/assets/css/mategenaaraf-premium.css','/site/assets/css/mn-patch.css','/site/assets/js/mategenaaraf-premium.js','/site/assets/js/mn-patch.js','/site/manifest.webmanifest','/site/icons/icon-192.png','/site/icons/icon-512.png'];
