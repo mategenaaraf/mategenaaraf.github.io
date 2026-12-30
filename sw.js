@@ -1,3 +1,5 @@
+/* v222: إصلاح الكاش القديم للخرائط — network-first بدون مهلة لمسار /site/mindmaps (الفهرس والمانيفست والخريطة)،
+   والكاش للانقطاع فقط. كان يقدّم نسخة قديمة لما الشبكة تتأخر عن ٢.٥ ثانية. المحتوى ما اتغيّرش. */
 /* v221: خرائط رياضيات سادسة — ٤٥٣ (استكشاف الوسيط والمنوال والقيم المتطرفة) — إجمالي ٤٥٣. */
 /* v220: خرائط رياضيات سادسة — ٤٥٢ (تفسير الوسط الحسابي) — إجمالي ٤٥٢. */
 /* v219: خرائط رياضيات سادسة — ٤٥١ (استكشاف توازن مجموعات البيانات) — إجمالي ٤٥١. */
@@ -133,7 +135,7 @@
    قبل أي نسخة محدّثة، ففضل الشكل القديم على موبايل مستر أحمد رغم التحديث.
    v69: تفعيل فوري، مسح كل الكاشات القديمة، network-first للتنقل وCSS/JS،
    مطابقة كاش مقصورة على كاشات النسخة الحالية، وإعادة تحميل الصفحات المفتوحة مرة عند الترقية. */
-const CACHE='mgn-v221';
+const CACHE='mgn-v222';
 const RUNTIME='mgn-runtime-v146';
 const OFFLINE='/offline.html';
 const CORE=[OFFLINE,'/','/site/','/site/index.html','/site/offline.html','/site/nav.js','/site/muezzin.js','/site/install.js','/site/pwa.js','/site/theme.css','/site/theme.js','/site/v7.css','/site/v7.js','/site/sw-register.js','/site/premium.css','/site/premium.js','/site/assets/css/mategenaaraf-premium.css','/site/assets/css/mn-patch.css','/site/assets/js/mategenaaraf-premium.js','/site/assets/js/mn-patch.js','/site/manifest.webmanifest','/site/icons/icon-192.png','/site/icons/icon-512.png'];
@@ -198,6 +200,22 @@ self.addEventListener('fetch',e=>{
  const media=/\.(mp4|webm|mp3|m4a|wav|ogg)$/i.test(url.pathname);
  if(req.headers.has('range')||media)return;
  if(url.origin!==self.location.origin&&!CDN.test(url.hostname))return;
+ /* v222: الخرائط بتتغيّر كل يوم — network-first بدون مهلة. الكاش للانقطاع فقط،
+    عشان مفيش نسخة قديمة تظهر لما الشبكة تتأخر (كان بيحصل مع عدّاد أقدم من السيرفر). */
+ if(url.origin===self.location.origin&&url.pathname.indexOf('/site/mindmaps')===0){
+  const mmP=(async()=>{
+   let net=null;
+   try{net=await fetch(req);}catch(_){net=null;}
+   if(net&&net.ok){cachePut(req,net.clone());return withCritical(net);}
+   const hit=await matchCurrent(req,{ignoreSearch:true});
+   if(hit)return withCritical(hit);
+   if(net)return withCritical(net);
+   return new Response('غير متصل — صفحة الخرائط محتاجة إنترنت في أول زيارة.',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}});
+  })();
+  e.respondWith(mmP);
+  e.waitUntil(mmP.then(()=>null).catch(()=>null));
+  return;
+ }
  if(req.mode==='navigate'){
   /* network-first دائمًا: الصفحة الجديدة تصل في نفس التحديث، والكاش للانقطاع فقط.
      v84: waitUntil تُستدعى متزامنًا وقت الحدث لا داخل async بعد await (كانت قد ترمي
