@@ -1,3 +1,4 @@
+/* v224: كاش الخرائط — تخطي كاش المتصفح (no-store) للفهرس والمانيفست. */
 /* v223: تكملة إصلاح كاش الخرائط — الحقن للتنقل فقط. */
 /* v222: إصلاح الكاش القديم للخرائط — network-first بدون مهلة لمسار /site/mindmaps (الفهرس والمانيفست والخريطة)،
    والكاش للانقطاع فقط. كان يقدّم نسخة قديمة لما الشبكة تتأخر عن ٢.٥ ثانية. المحتوى ما اتغيّرش. */
@@ -136,7 +137,7 @@
    قبل أي نسخة محدّثة، ففضل الشكل القديم على موبايل مستر أحمد رغم التحديث.
    v69: تفعيل فوري، مسح كل الكاشات القديمة، network-first للتنقل وCSS/JS،
    مطابقة كاش مقصورة على كاشات النسخة الحالية، وإعادة تحميل الصفحات المفتوحة مرة عند الترقية. */
-const CACHE='mgn-v223';
+const CACHE='mgn-v224';
 const RUNTIME='mgn-runtime-v146';
 const OFFLINE='/offline.html';
 const CORE=[OFFLINE,'/','/site/','/site/index.html','/site/offline.html','/site/nav.js','/site/muezzin.js','/site/install.js','/site/pwa.js','/site/theme.css','/site/theme.js','/site/v7.css','/site/v7.js','/site/sw-register.js','/site/premium.css','/site/premium.js','/site/assets/css/mategenaaraf-premium.css','/site/assets/css/mn-patch.css','/site/assets/js/mategenaaraf-premium.js','/site/assets/js/mn-patch.js','/site/manifest.webmanifest','/site/icons/icon-192.png','/site/icons/icon-512.png'];
@@ -209,7 +210,9 @@ self.addEventListener('fetch',e=>{
   const wrap=req.mode==='navigate'?withCritical:(x=>Promise.resolve(x));
   const mmP=(async()=>{
    let net=null;
-   try{net=await fetch(req);}catch(_){net=null;}
+   /* v224: no-store عشان نتخطى كاش المتصفح (GitHub Pages بيدّي HTML max-age=600)
+      — من غيرها الرد ممكن يفضل قديم لحد ١٠ دقايق حتى مع network-first. */
+   try{net=await fetch(new Request(req,{cache:'no-store'}));}catch(_){net=null;}
    if(net&&net.ok){cachePut(req,net.clone());return wrap(net);}
    const hit=await matchCurrent(req,{ignoreSearch:true});
    if(hit)return wrap(hit);
