@@ -70,7 +70,7 @@ html[data-theme="dark"] .pm-nav a.pm-on{color:var(--pm-gold2)}
 @media(max-width:400px){.hero .wm b{font-size:23px!important}}
 @media(max-width:340px){.hero .wm b{font-size:20px!important}.hero .brand{padding-left:118px!important}.hero .logo{width:34px!important;height:34px!important}.hero .share{width:34px!important;height:34px!important}.mgn-sb2{width:34px!important;height:34px!important;left:40px!important}#mbThemeBtn.mb-hero{width:34px!important;height:34px!important;left:80px!important}}
 
-/* مرحلة 3: مطابقة صور مستر أحمد */
+/* مرحلة 3: مطابقة الصور المرجعية */
 body{background-image:radial-gradient(circle at 85% 0,rgba(217,164,65,.14),transparent 34%),repeating-linear-gradient(45deg,rgba(217,164,65,.035) 0 1px,transparent 1px 26px),repeating-linear-gradient(-45deg,rgba(217,164,65,.035) 0 1px,transparent 1px 26px)}
 .hero{margin:14px;border-radius:38px!important}
 .chead{margin:14px;border-radius:34px!important}
@@ -85,7 +85,7 @@ body{background-image:radial-gradient(circle at 85% 0,rgba(217,164,65,.14),trans
 .pm-nav a{font-size:13px}.pm-nav a .pm-ic{font-size:23px}
 .pm-emblem{width:72px;height:72px;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;font-size:36px;color:#7a5510;background:radial-gradient(circle at 35% 30%,#ffe9a8,#d9a441 70%);box-shadow:0 12px 28px rgba(160,110,20,.35)}
 
-/* أعلى الرئيسية كصورة مستر أحمد بالضبط (14 ديسمبر) */
+/* أعلى الرئيسية كالصورة المرجعية بالضبط (14 ديسمبر) */
 .hero{margin:12px 12px 0!important;border-radius:38px!important;padding:30px 24px 34px!important;background:linear-gradient(165deg,#075e6b,#043f49)!important}
 .hero .brand{padding:0!important;gap:18px!important;align-items:center!important}
 .hero .logo.emblem{width:92px!important;height:92px!important;border-radius:50%;object-fit:cover;border:2px solid rgba(242,193,78,.65);box-shadow:0 14px 30px rgba(0,0,0,.28)}

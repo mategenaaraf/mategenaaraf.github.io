@@ -50,7 +50,7 @@
 
   function markInstalled() {
     try { localStorage.setItem(INSTALLED_KEY, String(Date.now())); } catch (e) {}
-    /* يفضل ظاهرًا حتى بعد التثبيت بطلب مستر أحمد */
+    /* يفضل ظاهرًا حتى بعد التثبيت بطلب المالك */
     if (sheet) sheet.classList.remove('on');
   }
 
@@ -273,7 +273,7 @@
     showSteps: openSheet,
     isStandalone: isStandalone,
     appName: APP,
-    hide: function () { /* يفضل ظاهرًا حتى بعد التثبيت بطلب مستر أحمد */ }
+    hide: function () { /* يفضل ظاهرًا حتى بعد التثبيت بطلب المالك */ }
   };
 
   ensureManifest();
@@ -282,7 +282,7 @@
 
   function start() {
     tidyTool();
-    /* يظهر دائمًا حتى داخل التطبيق المثبت بطلب مستر أحمد */
+    /* يظهر دائمًا حتى داخل التطبيق المثبت بطلب المالك */
     build();
   }
   if (document.body) start();

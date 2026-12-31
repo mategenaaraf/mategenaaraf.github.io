@@ -343,7 +343,7 @@
     function run2() { renderSearch(i2.value, r2); }
     i2.addEventListener("input", run2);
     fab.addEventListener("click", function () { o2.classList.add("on"); i2.focus(); loadIndex(run2); });
-    /* النجمة العائمة اتشالت بطلب مستر أحمد 16 ديسمبر — المفضلة من كارت «مفضلتي وكمّل» */
+    /* النجمة العائمة اتشالت بطلب المالك 16 ديسمبر — المفضلة من كارت «مفضلتي وكمّل» */
     o2.querySelector(".cls").addEventListener("click", function () { o2.classList.remove("on"); });
     o2.addEventListener("click", function (e) { if (e.target === o2) o2.classList.remove("on"); });
   }
@@ -371,7 +371,7 @@
   }catch(e){}
 })();
 
-/* ===== الشريط السفلي الموحّد + زر الرجوع + زخرفة إسلامية (صور مستر أحمد 14 ديسمبر) ===== */
+/* ===== الشريط السفلي الموحّد + زر الرجوع + زخرفة إسلامية (صور 14 ديسمبر) ===== */
 (function () {
   if (window.__mgnUnified) return; window.__mgnUnified = 1;
   var p = location.pathname.replace(/\/index\.html$/, "/");

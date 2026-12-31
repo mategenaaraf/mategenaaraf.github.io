@@ -218,7 +218,7 @@ body{
 /* نسيج أهدى على الكروت */
 .card::before,.pa-card::before{opacity:.30}
 
-/* ===== تقوية الخطوط في شاشات التدريب (شكوى مستر أحمد: «الخطوط ضعيفة») =====
+/* ===== تقوية الخطوط في شاشات التدريب (شكوى المالك: «الخطوط ضعيفة») =====
    نفس المحتوى، وزن ومقاس وتباين أعلى. مقصورة على شاشة السؤال وما بعد الإجابة. */
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
 .qcard .q,.qcard .opt,.qcard .pa-txt,.qcard .pa-card h3,.qcard .pa-banner,.qcard .pa-src{font-family:"Cairo","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif}
@@ -233,7 +233,7 @@ body{
 .qcard .pa-src{font-weight:800;font-size:14px;color:#7A5C15}
 .qcard .qbadge{font-weight:900;font-size:14px}
 
-/* ===== سكين المرجع النهائي (مستر أحمد، ١٣ ديسمبر): كريمي + أرابيسك ذهبي في الخلفية بس
+/* ===== سكين المرجع النهائي (١٣ ديسمبر): كريمي + أرابيسك ذهبي في الخلفية بس
    الكارت: كريمي أفتح + إطار مذهّب مزدوج. جوّه الكارت: نص على كريمي سادة — صفر نسيج ورا الكلام.
    مقصور على شاشة السؤال وشاشة بعد الإجابة في رحلة الأزهري. ===== */
 :root{--rf-cream:#F5EFE0;--rf-card:#FCF8EE;--rf-gold:#C09848;--rf-gold2:#D6B16F;--rf-teal:#065D69;--rf-teal2:#054A54}
