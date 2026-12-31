@@ -153,8 +153,8 @@ self.addEventListener('install',e=>{
 self.addEventListener('activate',e=>{
   e.waitUntil((async()=>{
     const ks=await caches.keys();
-    const hadOld=ks.some(k=>(k.indexOf('mgn-v519')===0||k.indexOf('mgn-runtime-v')===0)&&k!==CACHE&&k!==RUNTIME);
-    await Promise.all(ks.filter(k=>(k.indexOf('mgn-v519')===0||k.indexOf('mgn-runtime-v')===0)&&k!==CACHE&&k!==RUNTIME).map(k=>caches.delete(k)));
+    const hadOld=ks.some(k=>(k.indexOf('mgn-v')===0||k.indexOf('mgn-runtime-v')===0)&&k!==CACHE&&k!==RUNTIME);
+    await Promise.all(ks.filter(k=>(k.indexOf('mgn-v')===0||k.indexOf('mgn-runtime-v')===0)&&k!==CACHE&&k!==RUNTIME).map(k=>caches.delete(k)));
     await self.clients.claim();
     /* v120: لا بريكاش 135 ملفًا عند كل ترقية؛ CORE فقط والباقي runtime عند الزيارة، فيقل اللاج واستهلاك البيانات. */
     /* v84: لا client.navigate أثناء التفعيل — في محاكاة كروميوم علّق الصفحة ومنع
