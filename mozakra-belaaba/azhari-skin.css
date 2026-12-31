@@ -82,7 +82,7 @@ h1{color:#0d4a3a !important}
 .brandbar a{color:#0d4a3a !important;font-weight:800;text-decoration:none;
   border-bottom:1.5px solid #C0984855;padding-bottom:1px}
 
-/* ===== دفعة ١٣ ديسمبر — ملاحظات مستر أحمد على شاشة الاختبار ===== */
+/* ===== دفعة ١٣ ديسمبر — ملاحظات على شاشة الاختبار ===== */
 /* ١) صورة الولد أكبر على الموبايل (كانت ٤٦px دايرة صغيرة) */
 @media (max-width:520px){
   .charcard{width:88px!important;height:88px!important;border-radius:50%!important;
