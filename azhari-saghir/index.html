@@ -237,7 +237,7 @@ body:has(.bottomnav)::after{content:"";position:fixed;left:0;right:0;bottom:0;he
   .mgn-bar .mgn-g{flex:0 0 auto;font-size:13px;padding:5px 10px;min-height:34px;gap:5px;letter-spacing:0}
 }
 </style><style id="fix13dec">
-/* ملاحظات مستر أحمد ١٣ ديسمبر — شاشة الاختبار على الموبايل */
+/* ملاحظات ١٣ ديسمبر — شاشة الاختبار على الموبايل */
 @media (max-width:520px){
   .charcard{width:88px!important;height:148px!important;border-radius:50%!important;box-shadow:inset 0 0 0 3px #FCF6E6,0 6px 14px rgba(35,39,33,.18)!important}
   .charcard img{object-position:50% 12%!important}
@@ -314,7 +314,7 @@ const EXCLQ=new Set([
   "من آثار السخاء على صاحبه"
 ]);
 window.REL.D.forEach((d,i)=>{if(EXCLQ.has(d[3]))EXCL.add(i)});
-// ٣) مؤقت: ستة أسئلة مكرّرة النص مستبعدة بأرقام صفوفها — لحد ما تتحدد هوية واحدة منها بكلمة مستر أحمد. أي إعادة ترتيب لـ rel.js تحتاج مراجعة الأرقام دي.
+// ٣) مؤقت: ستة أسئلة مكرّرة النص مستبعدة بأرقام صفوفها — لحد ما تتحدد هوية واحدة منها بكلمة المالك. أي إعادة ترتيب لـ rel.js تحتاج مراجعة الأرقام دي.
 [894,1408,1412,1414,1816,2306].forEach(i=>EXCL.add(i));
 window.REL.D.forEach((d,i)=>{if(d[0]===6&&!(typeof d[6]==="string"&&d[6].indexOf("من الكتاب")===0))EXCL.add(i)}); // سادس: أسئلة البنك القديم خارج الخدمة، البنك كله من الكتاب
 const DQ=g=>REL.D.map((d,i)=>[d,i]).filter(([d,i])=>d[0]===g&&!EXCL.has(i));
