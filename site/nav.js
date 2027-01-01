@@ -484,3 +484,45 @@ b.onclick=function(){var data={title:document.title,text:d,url:u};if(navigator.s
 
 /* مشغّل فيديو الحلقات اليومية من الأرشيف (26 Dec 2026) */
 (function(){try{if(/^\/site\/episodes\/(ayah-day|hadith-day|kalima|ghalta)-/.test(location.pathname)){var s=document.createElement('script');s.src='/site/video-pages.js?v=1';s.defer=true;document.head.appendChild(s);}}catch(e){}})();
+
+/* إصلاحات منتقاة من حزمة خارجية (1 يناير 2027، باعتماد مستر أحمد): Media Session + تنبيه أوفلاين + بديل صورة مكسورة + إيقاف الصوت المتزامن */
+(function(){
+  try{
+    var OG='/site/og.png';
+    /* 3) بديل الصورة المكسورة بالصورة الصحيحة، مع استثناء ما له بديل مقصود */
+    document.addEventListener('error',function(e){
+      var t=e.target;
+      if(!(t instanceof HTMLImageElement))return;
+      if(t.dataset.mgnFallback||t.hasAttribute('data-no-fallback')||t.getAttribute('onerror'))return;
+      if((t.getAttribute('src')||'').indexOf(OG)>-1)return;
+      t.dataset.mgnFallback='1'; t.src=OG;
+    },true);
+    /* 4) إيقاف أي صوت آخر + 1) Media Session لشاشة القفل */
+    document.addEventListener('play',function(e){
+      var t=e.target;
+      if(!(t instanceof HTMLMediaElement))return;
+      document.querySelectorAll('audio,video').forEach(function(o){if(o!==t&&!o.paused)o.pause();});
+      if('mediaSession' in navigator&&window.MediaMetadata){
+        try{
+          navigator.mediaSession.metadata=new MediaMetadata({
+            title:(t.dataset&&t.dataset.title)||document.title||'ماتيجي نعرف',
+            artist:'ماتيجي نعرف',
+            artwork:[{src:OG,sizes:'1200x630',type:'image/png'}]
+          });
+          navigator.mediaSession.setActionHandler('play',function(){t.play();});
+          navigator.mediaSession.setActionHandler('pause',function(){t.pause();});
+        }catch(err){}
+      }
+    },true);
+    /* 2) شريط أوفلاين هادئ ثابت أسفل الشاشة، لا يزيح ترتيب الصفحة */
+    var bar=document.createElement('div');
+    bar.setAttribute('role','status');
+    bar.textContent='أنت تتصفح الآن بدون إنترنت — الأقسام المحفوظة متاحة';
+    bar.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:86px;z-index:9998;background:#0f3d2c;color:#f7f1de;border:1px solid #c9a227;border-radius:999px;padding:8px 16px;font-size:.9rem;font-weight:700;text-align:center;max-width:calc(100vw - 24px);box-shadow:0 8px 24px rgba(0,0,0,.25);display:none;pointer-events:none';
+    function sync(){bar.style.display=navigator.onLine?'none':'block';}
+    function mount(){if(document.body&&!bar.parentNode)document.body.appendChild(bar);sync();}
+    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
+    window.addEventListener('online',sync);
+    window.addEventListener('offline',sync);
+  }catch(e){}
+})();
