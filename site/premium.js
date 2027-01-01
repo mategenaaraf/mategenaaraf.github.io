@@ -21,10 +21,21 @@
       (isTools ? '' : '<div class="pm-welcome"><b>مرحباً! جاهز لرحلتك التعليمية اليوم؟</b><span>ابدأ الآن — جميع المحتويات مجانية 100%</span></div>') +
       '<p class="pm-none" id="pmNone">لا توجد نتائج مطابقة — جرّب كلمة أخرى.</p></div>');
     var tasbihCard = isTools ? null : document.getElementById('mgnTasbihCard');
-    if (tasbihCard && tasbihCard.parentNode === anchor) anchor.insertBefore(wrap, tasbihCard.nextSibling);
+    /* المحطات قبل البحث دائمًا مهما كان ترتيب وصول السكربتات */
+    var stations = isTools ? null : (document.querySelector('.v7-stations') || document.getElementById('v7StationsSlot'));
+    if (stations && stations.parentNode === anchor) anchor.insertBefore(wrap, stations.nextSibling);
+    else if (tasbihCard && tasbihCard.parentNode === anchor) anchor.insertBefore(wrap, tasbihCard.nextSibling);
     else anchor.insertBefore(wrap, anchor.firstChild);
 
     var items = Array.prototype.slice.call(document.querySelectorAll(isTools ? '.list .row' : '.tiles .tile'));
+    /* لو تعذّر وصول v7 لا تبقى فجوات محجوزة للأبد */
+    if (!isTools) setTimeout(function () {
+      if (!document.querySelector('.v7-stations')) {
+        ['v7StationsSlot', 'v7BentoSlot'].forEach(function (id) {
+          var s = document.getElementById(id); if (s) s.remove();
+        });
+      }
+    }, 6000);
     var input = wrap.querySelector('#pmQ'), none = wrap.querySelector('#pmNone');
     input.addEventListener('input', function () {
       var q = norm(input.value), shown = 0;

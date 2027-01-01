@@ -78,7 +78,8 @@
   function attachQuizShare() {
     const daily = document.getElementById("daily");
     const card = (daily && daily.closest("section,article,div")) || document.getElementById("mbDaily");
-    if (!card || card.querySelector(".mn-quiz-share-bar")) return;
+    /* البطاقة تُحمّل كسولًا: لا شريط مشاركة قبل ظهور السؤال نفسه */
+    if (!card || !card.querySelector(".mbd") || card.querySelector(".mn-quiz-share-bar")) return;
     const bar = document.createElement("div");
     bar.className = "mn-quiz-share-bar";
     bar.innerHTML = '<button type="button" class="mn-quiz-share-btn" data-share="wa">مشاركة السؤال واتساب</button>' +
@@ -87,7 +88,13 @@
     bar.querySelector('[data-share="fb"]').addEventListener("click", () => window.shareFacebook());
     card.appendChild(bar);
   }
-  function run() { fixTexts(); compactCities(); repairVideo(); attachQuizShare(); }
+  function watchDaily() {
+    const host = document.getElementById("mbDaily");
+    if (!host || host.dataset.mnWatched) return;
+    host.dataset.mnWatched = "1";
+    new MutationObserver(() => attachQuizShare()).observe(host, { childList: true, subtree: true });
+  }
+  function run() { fixTexts(); compactCities(); repairVideo(); attachQuizShare(); watchDaily(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
   // daily question renders async; retry share attach briefly
   let tries = 0; const t = setInterval(() => { fixTexts(); attachQuizShare(); compactCities(); if (++tries > 14) clearInterval(t); }, 800);

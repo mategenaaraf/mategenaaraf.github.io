@@ -39,7 +39,7 @@
       document.head.appendChild(swr);
     }
     if (!document.querySelector('script[src*="v7.js"]')) {
-      var v7 = document.createElement("script"); v7.src = "/site/v7.js?v=122"; v7.defer = true;
+      var v7 = document.createElement("script"); v7.src = "/site/v7.js?v=123"; v7.defer = true;
       document.head.appendChild(v7);
     }
   } catch (e) {}
