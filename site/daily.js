@@ -23,10 +23,11 @@
   // تاريخ القاهرة بصيغة YYYY-MM-DD
   function cairoDay() {
     try {
-      var p = new Intl.DateTimeFormat('en-CA', {
+      var parts = new Intl.DateTimeFormat('en-GB', {
         timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit'
-      }).format(new Date());
-      return p;
+      }).formatToParts(new Date());
+      var v = {}; parts.forEach(function (x) { v[x.type] = x.value; });
+      return v.year + '-' + v.month + '-' + v.day;
     } catch (e) {
       var d = new Date();
       return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);

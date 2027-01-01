@@ -354,15 +354,15 @@
   try{
     if(window.__mgnGA) return;
     if(document.querySelector('script[src="/site/ga.js"]')) return;
-    /* خصوصية: ٢٤ مسارًا ممنوع عليها أي تتبّع — (١) أدوات الملفات المحلية اللي بتوعد
+    /* خصوصية: ٣٠ مسارًا ممنوع عليها أي تتبّع — (١) أدوات الملفات المحلية اللي بتوعد
        إن الملف/الصورة/البيانات ما بتغادرش الجهاز (٢) صفحات الصحة: الأدوية والحمل.
        نفس القائمة بالحرف في theme.js (عدّاد Cloudflare).
        قاعدة دائمة (١): أي تعديل في هذا الملف أو في theme.js لازم يمرّ بفحص انحدار
-       لكل المسارات الـ٢٤ قبل النشر (صفر googletagmanager/google-analytics/cloudflareinsights).
+       لكل المسارات الـ٣٠ قبل النشر (صفر googletagmanager/google-analytics/cloudflareinsights).
        قاعدة دائمة (٢): أي صفحة جديدة فيها وعد صريح («لا تغادر جهازك» / «مفيش رفع لخادم» /
        «على جهازك فقط») تدخل القائمة دي في نفس الكوميت اللي بتنزل فيه، مش بعده.
        (اللي بيقول «بيتحفظ على جهازك» = كلام عن مكان التخزين، مش وعد بعدم الإرسال — مبيتضمّش.) */
-    if(!/^\/site\/(meds|pregnancy|kanz|doc-scanner|privacy-shield|pdf-sign|arabic-dictation|arabic-text-cleaner|certificate-maker|video-trimmer|image-enhancer|barcode-labels|csv-cleaner|timetable-maker|finance-calculator|pdf-tools|ocr|image-tools|remove-bg|cv-checker|debt|invoice|salary|qr)\.html$/.test(location.pathname)){
+    if(!/^\/site\/cv\//.test(location.pathname)&&!/^\/site\/(meds|pregnancy|kanz|doc-scanner|privacy-shield|pdf-sign|arabic-dictation|arabic-text-cleaner|certificate-maker|video-trimmer|image-enhancer|barcode-labels|csv-cleaner|timetable-maker|finance-calculator|pdf-tools|id-photo|ocr|image-tools|remove-bg|cv-checker|debt|invoice|salary|qr|spell-check|study-planner|total-percent|flashcards)\.html$/.test(location.pathname)){
       window.__mgnGA = 1;
       var s=document.createElement('script');
       s.async=true; s.src='/site/ga.js';
@@ -535,7 +535,7 @@ b.onclick=function(){var data={title:document.title,text:d,url:u};if(navigator.s
     /* توسيع ١ يناير (تدقيق٢): أدوات/ألعاب/حكايات/مذاكرة — كروت الأقسام وصفحاتها،
        باستثناء الـ٢٤ مسارًا الحساسًا (وعد عدم التتبع) وصفحات التطبيقات ملء الشاشة
        (cv وخرائط الطباعة وfour-houses/knowledge-ladder) حتى لا يزاحم الشريط الأداة أو اللعبة. */
-    var sensitive=/^\/site\/(meds|pregnancy|kanz|doc-scanner|privacy-shield|pdf-sign|arabic-dictation|arabic-text-cleaner|certificate-maker|video-trimmer|image-enhancer|barcode-labels|csv-cleaner|timetable-maker|finance-calculator|pdf-tools|ocr|image-tools|remove-bg|cv-checker|debt|invoice|salary|qr)\.html$/.test(p);
+    var sensitive=/^\/site\/(meds|pregnancy|kanz|doc-scanner|privacy-shield|pdf-sign|arabic-dictation|arabic-text-cleaner|certificate-maker|video-trimmer|image-enhancer|barcode-labels|csv-cleaner|timetable-maker|finance-calculator|pdf-tools|ocr|image-tools|remove-bg|cv-checker|debt|invoice|salary|qr|spell-check|study-planner|total-percent|flashcards)\.html$/.test(p);
     var other=!sensitive&&(/\/site\/cards\/(tools|games|stories|study)\.html$/.test(p)
       ||/^\/site\/stories\//.test(p)
       ||/^\/site\/(true-false|family-challenge|games-new|who-am-i|order-events|complete-text|crossword|horuf|tuhfa|pre-exam|exam|mistakes|worksheets|flashcards|passport|zakat|gold|hijri|mirath|spell-check|utilities|offers-calc|total-percent|study-planner|english-work|interview-prep|skills-map|id-photo|search|find|today)\.html$/.test(p));
@@ -593,7 +593,7 @@ b.onclick=function(){var data={title:document.title,text:d,url:u};if(navigator.s
 (function(){
   try{
     if(window.__mgnEvents) return; window.__mgnEvents=1;
-    if(/^\/site\/(meds|pregnancy|kanz|doc-scanner|privacy-shield|pdf-sign|arabic-dictation|arabic-text-cleaner|certificate-maker|video-trimmer|image-enhancer|barcode-labels|csv-cleaner|timetable-maker|finance-calculator|pdf-tools|ocr|image-tools|remove-bg|cv-checker|debt|invoice|salary|qr)\.html$/.test(location.pathname)) return;
+    if(/^\/site\/(meds|pregnancy|kanz|doc-scanner|privacy-shield|pdf-sign|arabic-dictation|arabic-text-cleaner|certificate-maker|video-trimmer|image-enhancer|barcode-labels|csv-cleaner|timetable-maker|finance-calculator|pdf-tools|ocr|image-tools|remove-bg|cv-checker|debt|invoice|salary|qr|spell-check|study-planner|total-percent|flashcards)\.html$/.test(location.pathname)) return;
     function group(){
       var p=location.pathname;
       if(/hadith-day/.test(p))return 'hadith-day';

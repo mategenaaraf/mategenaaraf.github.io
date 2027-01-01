@@ -272,7 +272,7 @@ html{scroll-padding-top:var(--mgn-top,148px)}
 <script src="/site/counts-data.js"></script><script src="data.js"></script><script src="rel.js"></script><script src="nz.js"></script><script src="journey-core.js"></script><script src="banklist.js"></script><script src="journey-catalog.js"></script>
 <script>
 const $=s=>document.querySelector(s),app=$("#app");
-const S=JSON.parse(localStorage.getItem("az4")||"null")||{seen:{},stars:0,streak:0,best:0,played:0,rounds:0};S.grade=S.grade||4;S.mute=!!S.mute;
+const S=(()=>{try{return JSON.parse(localStorage.getItem("az4")||"null")}catch(e){return null}})()||{seen:{},stars:0,streak:0,best:0,played:0,rounds:0};S.grade=S.grade||4;S.mute=!!S.mute;
 const save=()=>localStorage.setItem("az4",JSON.stringify(S));
 S.bp=S.bp||{};try{if(window.JourneyCore&&JourneyCore.migrateLegacy(localStorage,S,window.JourneyCatalog||[]).migrated)save();}catch(e){}
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
