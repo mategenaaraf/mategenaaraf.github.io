@@ -22,7 +22,7 @@ function picker(){
  render();document.addEventListener('keydown',function(e){if(e.key==='Escape')ov.classList.remove('open')});ov.addEventListener('click',function(e){if(e.target===ov)ov.classList.remove('open')});
  document.body.appendChild(ov);return ov;
 }
-function loadImg(keys,cb){window.MGN_V7_IMG=window.MGN_V7_IMG||{};var left=keys.filter(function(k){return !window.MGN_V7_IMG[k]});if(!left.length)return cb(window.MGN_V7_IMG);var done=0;left.forEach(function(k){var s=document.createElement('script');s.src='/site/v7-img-'+k+'.js?v=122';s.async=true;s.onload=s.onerror=function(){if(++done===left.length)cb(window.MGN_V7_IMG)};document.head.appendChild(s)})}
+function loadImg(keys,cb){window.MGN_V7_IMG=window.MGN_V7_IMG||{};var left=keys.filter(function(k){return !window.MGN_V7_IMG[k]});if(!left.length)return cb(window.MGN_V7_IMG);var done=0;left.forEach(function(k){var s=document.createElement('script');s.src='/site/v7-img-'+k+'.js?v=124';s.async=true;s.onload=s.onerror=function(){if(++done===left.length)cb(window.MGN_V7_IMG)};document.head.appendChild(s)})}
 function streak(){
  try{var k='mgn-streak-v1',today=new Date();today.setHours(0,0,0,0);
  var s=JSON.parse(localStorage.getItem(k)||'{"d":0,"n":0}');var day=today.getTime(),diff=Math.round((day-s.d)/864e5);
@@ -69,7 +69,7 @@ function home(){
   }
   var next=stops.find(function(x){return cp.h<x[0]})||stops[0];
   var sec=document.createElement('section');sec.className='v7-stations';sec.setAttribute('aria-label','محطات النهارده');
-  sec.innerHTML='<img class="bg" decoding="async" alt="" data-img="mosque"><div class="shade"></div>'+
+  sec.innerHTML='<img class="bg" decoding="async" alt="" width="720" height="342" data-img="mosque"><div class="shade"></div>'+
    '<div class="v7-streak">🔥 '+streak()+' أيام متابعة</div>'+
    '<div class="v7-next">المحطة الجاية: '+next[2]+' '+next[1]+'</div>'+
    '<div class="in"><h2>محطات النهارده</h2><p>ابدأ يومك بالنور واختمه بالنور</p><div class="v7-stops">'+
@@ -78,7 +78,7 @@ function home(){
   if(slot&&slot.parentNode)slot.parentNode.replaceChild(sec,slot);
   else if(tasbih&&tasbih.parentNode===main)main.insertBefore(sec,tasbih.nextSibling);else main.insertBefore(sec,main.firstChild);
   var bento=document.createElement('div');bento.className='v7-bento';
-  function bc(img,cls,href,t,sub){return '<a class="v7-bc '+cls+'" href="'+href+'"><img loading="lazy" decoding="async" alt="" data-img="'+img+'"><span class="v7-lab"><b>'+t+'</b><small>'+sub+'</small></span></a>'}
+  function bc(img,cls,href,t,sub){var D={lantern:[416,520],kaaba:[558,418],mushaf:[416,520],mosque:[720,342]}[img]||[720,342];return '<a class="v7-bc '+cls+'" href="'+href+'"><img loading="lazy" decoding="async" alt="" width="'+D[0]+'" height="'+D[1]+'" data-img="'+img+'"><span class="v7-lab"><b>'+t+'</b><small>'+sub+'</small></span></a>'}
   var C=window.MGN_COUNTS||{},arN=function(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})};
   bento.innerHTML=bc('lantern','tall','cards/episodes.html','الحلقات',arN(C.episodes||244)+' حلقة بمصادرها')+
    bc('kaaba','wide','cards/quran.html','القرآن والحديث','آية وكلمة وحديث كل يوم')+
@@ -101,11 +101,11 @@ function prayer(){
  if(!pr&&!ims)return;
  loadImg(['mosque'],function(I){if(!I.mosque)return;
   if(pr&&!pr.querySelector('.v7-pbg')){pr.classList.add('has-bg');
-   pr.insertAdjacentHTML('afterbegin','<img class="v7-pbg" alt="" src="'+I.mosque+'"><div class="v7-pshade"></div>');}
+   pr.insertAdjacentHTML('afterbegin','<img class="v7-pbg" alt="" width="720" height="342" src="'+I.mosque+'"><div class="v7-pshade"></div>');}
   if(ims&&!document.querySelector('.v7-prayer-hero')){
    var hd=document.querySelector('header');if(!hd)return;
    var d=document.createElement('section');d.className='v7-prayer-hero';d.setAttribute('aria-label','مواقيت الصلاة');
-   d.innerHTML='<img alt="" src="'+I.mosque+'"><div class="shade"></div><div class="in"><h2>مواقيت الصلاة</h2><p>الفجر والمغرب والعشاء لكل يوم · القاهرة والجيزة</p></div>';
+   d.innerHTML='<img alt="" width="720" height="342" src="'+I.mosque+'"><div class="shade"></div><div class="in"><h2>مواقيت الصلاة</h2><p>الفجر والمغرب والعشاء لكل يوم · القاهرة والجيزة</p></div>';
    hd.parentNode.insertBefore(d,hd.nextSibling);}
  });
 }
@@ -121,7 +121,7 @@ function section(){
   document.body.style.setProperty('--v8-img','url("'+img+'")');
   var hd=document.querySelector('.chead');
   if(hd&&!hd.querySelector('.v8-hbg')){hd.classList.add('v8-hero');
-   hd.insertAdjacentHTML('afterbegin','<img class="v8-hbg" alt="" loading="eager" src="'+img+'"><div class="v8-hshade"></div>');}
+   var D={tools:[720,342],episodes:[720,342],stories:[720,342],study:[720,342],games:[720,342],mushaf:[416,520],mosque:[720,342]}[key]||[720,342];hd.insertAdjacentHTML('afterbegin','<img class="v8-hbg" alt="" loading="eager" width="'+D[0]+'" height="'+D[1]+'" src="'+img+'"><div class="v8-hshade"></div>');}
  });
 }
 function mount(){

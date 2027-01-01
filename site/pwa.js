@@ -117,7 +117,7 @@
       sheet.innerHTML =
         '<div id="mn-card">' +
         '<button class="mn-x" type="button" aria-label="إغلاق">✕</button>' +
-        '<img class="mn-ico" src="/site/icons/icon-192.png" alt="">' +
+        '<img class="mn-ico" src="/site/icons/icon-192.png" alt="" width="192" height="192">' +
         '<h3>ثبّت ماتيجي نعرف على موبايلك</h3>' +
         '<p>أيقونة على الشاشة الرئيسية تفتح الموقع بلمسة واحدة وبشكل تطبيق كامل، من غير متجر ومن غير تحميل.</p>' +
         stepsHtml() +

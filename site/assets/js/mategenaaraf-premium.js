@@ -16,7 +16,7 @@
       if (loaded[name]) return loaded[name];
       loaded[name] = new Promise((resolve) => {
         const s = document.createElement("script");
-        s.src = "/site/assets/bg/" + key + ".js";
+        s.src = "/site/assets/bg/" + key + ".js?v=2";
         s.onload = () => resolve((window.MGN_BG || {})[key] || "");
         s.onerror = () => resolve("");
         document.head.appendChild(s);
