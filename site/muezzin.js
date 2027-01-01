@@ -75,6 +75,8 @@ function setStatus(txt,hold){if(ui.status)ui.status.textContent=txt;if(hold)stat
 function refreshStatus(){
  if(!ui.status)return;
  var next=upcoming();
+ if(ui.next)ui.next.textContent='الصلاة القادمة: '+next.name+' '+fmtTime(next.at);
+ if(ui.preview){ui.preview.textContent=playingLabel?'❚❚':'▶';ui.preview.setAttribute('aria-label',playingLabel?'إيقاف الأذان':'تشغيل الأذان');}
  if(playingLabel){setStatus('يُرفع الآن: '+playingLabel);return;}
  if(!settings.enabled){setStatus('المؤذن متوقف. فعّله ليُرفع الأذان في وقته أثناء فتح الموقع.');return;}
  setStatus('المؤذن مفعّل — الأذان الجاي: '+next.name+' '+fmtTime(next.at)+' بتوقيت '+next.city+(primed?'':' — اضغط «معاينة الصوت» مرة واحدة حتى يسمح المتصفح بالصوت.'));
@@ -122,13 +124,7 @@ function checkPrayer(){
 }
 function build(){
  if(document.getElementById('mgnMuezzin'))return;
- /* ── مؤقتًا (٢٢ ديسمبر ٢٠٢٦) ──────────────────────────────────────────────
-    بطاقة «المؤذن» وأزرارها (تفعيل الأذان · معاينة الصوت · إيقاف · السماح بالتنبيهات)
-    متوقفة بأمر المالك لحد ما تُبنى بجد (جدولة + إشعارات حقيقية).
-    بطاقة المواقيت والعدّ التنازلي في index.html مش متأثرة — دي مش من هنا.
-    للرجوع: احذف السطرين اللي تحت (الـattribute والـreturn). */
- document.documentElement.setAttribute('data-mn-adhan-hidden','1');
- return;
+ /* أعيد تفعيله ١ يناير ٢٠٢٧ بالشكل الواقعي المعتمد من مستر أحمد. */
  var anchor=document.querySelector('.prayer')||document.querySelector('main .card')||document.querySelector('.card');
  if(!anchor)return;
  var style=document.createElement('style');
@@ -153,6 +149,20 @@ function build(){
  '#mgnMuezzin .mz-dots{display:flex;gap:.38rem}#mgnMuezzin .mz-dot{width:.72rem;height:.72rem;padding:0;border-radius:50%;background:rgba(255,255,255,.45);border:1px solid rgba(255,255,255,.8)}'+
  '#mgnMuezzin .mz-dot.active{background:#f2c14e;transform:scale(1.25)}'+
  '#mgnMuezzin select,#mgnMuezzin #mzStatus{box-shadow:0 8px 22px rgba(0,0,0,.24)}'+
+
+ '#mgnMuezzin{padding:0;min-height:300px;display:flex;flex-direction:column;justify-content:flex-end;background:#07392b}'+
+ '#mgnMuezzin .mz-bg img{inset:0;width:100%;height:100%}'+
+ '#mgnMuezzin::before{background:linear-gradient(180deg,rgba(3,31,24,.05) 35%,rgba(3,31,24,.55) 62%,rgba(3,31,24,.92))}'+
+ '#mgnMuezzin .mz-bgbar{position:absolute;top:.7rem;right:.7rem;left:.7rem;margin:0;z-index:2}'+
+ '#mgnMuezzin .mz-panel{position:relative;z-index:2;margin:.7rem;padding:.85rem;border-radius:20px;background:rgba(4,47,36,.78);border:1px solid rgba(232,200,119,.65);backdrop-filter:blur(14px);box-shadow:0 14px 34px rgba(0,0,0,.3)}'+
+ 'html[data-mgn-theme=ivory] #mgnMuezzin .mz-panel{background:rgba(255,250,238,.9);color:#17352a}html[data-mgn-theme=ivory] #mgnMuezzin h2{color:#0b4a37}html[data-mgn-theme=ivory] #mgnMuezzin p,html[data-mgn-theme=ivory] #mgnMuezzin label{color:#36584c}html[data-mgn-theme=ivory] #mgnMuezzin #mzStatus{background:rgba(11,74,55,.1);color:#17352a}'+
+ 'html[data-mgn-theme=bronze] #mgnMuezzin .mz-panel{background:rgba(24,17,10,.86)}'+
+ '#mgnMuezzin .mz-main{display:flex;align-items:center;gap:.8rem}#mgnMuezzin .mz-main>div{flex:1;min-width:0}'+
+ '#mgnMuezzin #mzPreview{flex:none;width:62px;height:62px;padding:0;border-radius:50%;font-size:1.45rem;display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.35)}'+
+ '#mgnMuezzin .mz-next{font-weight:900;color:#ffe9ad}html[data-mgn-theme=ivory] #mgnMuezzin .mz-next{color:#8a5a00}'+
+ '#mgnMuezzin select{margin:.55rem 0 .2rem;padding:.6rem .75rem}'+
+ '#mgnMuezzin .mz-settings summary{color:#ffe9ad}html[data-mgn-theme=ivory] #mgnMuezzin .mz-settings summary{color:#0b4a37}'+
+ '@media(max-width:430px){#mgnMuezzin{min-height:285px}#mgnMuezzin .mz-panel{margin:.55rem;padding:.75rem}#mgnMuezzin #mzPreview{width:56px;height:56px}}'+
  '@media (prefers-reduced-motion:reduce){#mgnMuezzin .mz-bg img{transition:none;animation:none!important}}'+
  '@media(max-width:430px){#mgnMuezzin{padding:.9rem}#mgnMuezzin button{flex:1 1 auto}}';
  document.head.appendChild(style);
@@ -164,21 +174,23 @@ function build(){
   var lic=v.licenseUrl?' · <a href="'+v.licenseUrl+'" target="_blank" rel="noopener noreferrer">'+v.license+'</a>':' · '+v.license;
   return '<li><b>'+v.label+'</b><br>'+v.credit+' — <a href="'+v.source+'" target="_blank" rel="noopener noreferrer">المصدر</a>'+lic+'</li>';
  }).join('')+bgCredits;
- var bgImgs=BACKGROUNDS.map(function(b,i){return '<img src="'+b.src+'" alt="" loading="'+(i?'lazy':'eager')+'" decoding="async" class="'+(i?'':'active')+'">';}).join('');
+ var bgImgs=BACKGROUNDS.map(function(b,i){return '<img src="'+b.src+'" alt="" loading="lazy" decoding="async" class="'+(i?'':'active')+'">';}).join('');
  var bgDots=BACKGROUNDS.map(function(b,i){return '<button type="button" class="mz-dot'+(i?'':' active')+'" data-bg-index="'+i+'" aria-label="عرض خلفية '+b.label+'"></button>';}).join('');
  card.innerHTML=
  '<div class="mz-bg" aria-hidden="true">'+bgImgs+'</div>'+
  '<div class="mz-bgbar"><span class="mz-bglabel" id="mzBgLabel">'+BACKGROUNDS[0].label+'</span><span class="mz-dots">'+bgDots+'</span></div>'+
- '<div class="mz-head"><span class="mz-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M19 14.5A8 8 0 1 1 9.5 5a6.5 6.5 0 0 0 9.5 9.5z"/><path d="M17.5 3.5v3M16 5h3"/></svg></span><div><h2>المؤذن مع مواقيت الصلاة</h2><p>الأصوات هي الحرمين ومحمد رفعت وعبد الباسط والنقشبندي فقط، وسيُرفع الأذان في وقته أثناء فتح الموقع.</p></div></div>'+
+ '<div class="mz-panel"><div class="mz-main"><div><h2>المؤذن</h2><p>صورة حية تدور بين الحرام والنبوي والأقصى</p><div class="mz-next" id="mzNext"></div></div>'+
+ '<button id="mzPreview" type="button" aria-label="تشغيل الأذان">▶</button></div>'+
  '<label for="mzVoice">صوت المؤذن</label><select id="mzVoice">'+options+'</select>'+
+ '<div id="mzStatus" role="status" aria-live="polite"></div>'+
+ '<details class="mz-settings"><summary>إعدادات الأذان والتنبيهات</summary>'+
  '<div class="mz-row"><label class="mz-switch"><input id="mzEnabled" type="checkbox"> تفعيل الأذان في وقته</label>'+
   '<label class="mz-switch"><input id="mzNotify" type="checkbox"> تنبيه المتصفح</label></div>'+
  '<div class="mz-row"><label for="mzVolume">مستوى الصوت</label><input id="mzVolume" type="range" min="0" max="100" step="5"></div>'+
- '<div class="mz-row"><button id="mzPreview" type="button">معاينة الصوت</button><button id="mzStop" type="button" class="secondary">إيقاف</button><button id="mzPermission" type="button" class="secondary">السماح بالتنبيهات</button></div>'+
- '<div id="mzStatus" role="status" aria-live="polite"></div>'+
- '<details><summary>مصادر الأصوات والصور وتراخيصها</summary><p>القائمة مقصورة على الأصوات الخمسة المطلوبة. الحرمين بترخيص CC BY، ومحمد رفعت تسجيل تاريخي انقضت مدة حمايته في مصر. عبد الباسط والنقشبندي لا يُشغَّلان حتى يصل إذن صريح أو مصدر مرخّص، حتى لا نستخدم تسجيلًا بغير حق.</p><ul>'+credits+'</ul></details>';
+ '<div class="mz-row"><button id="mzStop" type="button" class="secondary">إيقاف</button><button id="mzPermission" type="button" class="secondary">السماح بالتنبيهات</button></div></details>'+
+ '<details><summary>مصادر الأصوات والصور وتراخيصها</summary><p>القائمة مقصورة على الأصوات الخمسة المطلوبة. الحرمين بترخيص CC BY، ومحمد رفعت تسجيل تاريخي انقضت مدة حمايته في مصر. عبد الباسط والنقشبندي لا يُشغَّلان حتى يصل إذن صريح أو مصدر مرخّص، حتى لا نستخدم تسجيلًا بغير حق.</p><ul>'+credits+'</ul></details></div>';
  anchor.parentNode.insertBefore(card,anchor.nextSibling);
- ui={voice:card.querySelector('#mzVoice'),enabled:card.querySelector('#mzEnabled'),notify:card.querySelector('#mzNotify'),volume:card.querySelector('#mzVolume'),preview:card.querySelector('#mzPreview'),stop:card.querySelector('#mzStop'),permission:card.querySelector('#mzPermission'),status:card.querySelector('#mzStatus')};
+ ui={voice:card.querySelector('#mzVoice'),enabled:card.querySelector('#mzEnabled'),notify:card.querySelector('#mzNotify'),volume:card.querySelector('#mzVolume'),preview:card.querySelector('#mzPreview'),stop:card.querySelector('#mzStop'),permission:card.querySelector('#mzPermission'),status:card.querySelector('#mzStatus'),next:card.querySelector('#mzNext')};
  ui.voice.value=settings.voice;ui.enabled.checked=!!settings.enabled;ui.notify.checked=settings.notify!==false;ui.volume.value=Math.round((+settings.volume||0.9)*100);
  function syncPermission(){
   if(!('Notification' in window)){ui.permission.textContent='التنبيهات غير مدعومة';ui.permission.disabled=true;}
@@ -199,7 +211,7 @@ function build(){
  });
  ui.notify.addEventListener('change',function(){settings.notify=ui.notify.checked;save();});
  ui.volume.addEventListener('input',function(){settings.volume=ui.volume.value/100;audio.volume=settings.volume;save();});
- ui.preview.addEventListener('click',function(){var v=voiceById(settings.voice);playVoice(v,'معاينة — '+v.label);});
+ ui.preview.addEventListener('click',function(){if(playingLabel){stopAudio();return;}var v=voiceById(settings.voice);playVoice(v,'الأذان — '+v.label);});
  ui.stop.addEventListener('click',stopAudio);
  ui.permission.addEventListener('click',function(){
   if(!('Notification' in window))return;
@@ -228,7 +240,7 @@ function build(){
   if(document.hidden){if(bgTimer){clearInterval(bgTimer);bgTimer=null;}}else startBg();
  });
  showBg(0);startBg();
- setInterval(checkPrayer,1000);setInterval(function(){if(!playingLabel&&Date.now()>statusHoldUntil)refreshStatus();},30000);
+ setInterval(checkPrayer,15000);setInterval(function(){if(!playingLabel&&Date.now()>statusHoldUntil)refreshStatus();},30000);
  checkPrayer();
  /* نقطة اختبار آمنة للمحاكاة المحلية فقط: ?muezzin-test=1 */
  if(/[?&]muezzin-test=1(?:&|$)/.test(location.search)){
