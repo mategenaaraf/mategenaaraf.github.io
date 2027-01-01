@@ -189,15 +189,16 @@ const TMPL=[
  {t:"عيد ميلاد",m:"عيد ميلاد سعيد {name} 🎂 ربنا يسعدك ويحققلك كل اللي تتمناه، وتفضل دايمًا منور حياتنا."},
  {t:"دعاء",m:"اللهم اجمعنا وأحبابنا على خير، وبارك لنا في أهلينا، وارزقنا برهم وصلتهم. {name}، دعوة من القلب ليكم."}
 ];
-let C=JSON.parse(localStorage.getItem("silaC")||"[]");
-let S=JSON.parse(localStorage.getItem("silaS")||'{"ramadan":1,"fitr":1,"um":1,"adha":1,"jomaa":1}');
+let C=[];try{C=JSON.parse(localStorage.getItem("silaC")||"[]")||[]}catch(e){C=[]}
+let S={ramadan:1,fitr:1,um:1,adha:1,jomaa:1};try{S=JSON.parse(localStorage.getItem("silaS")||"null")||S}catch(e){}
 function save(){localStorage.setItem("silaC",JSON.stringify(C));localStorage.setItem("silaS",JSON.stringify(S))}
 function addC(){const n=nm.value.trim();if(!n)return;C.push({n,p:ph.value.trim(),b:bd.value});nm.value=ph.value=bd.value="";save();draw()}
 function delC(i){C.splice(i,1);save();draw()}
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
 function draw(){
- list.innerHTML=C.map((c,i)=>`<div class="contact" style="display:block"><div style="display:flex;align-items:center;gap:8px"><span class="nm">${c.n}</span>${c.p?`<a class="wa" target="_blank" href="https://wa.me/${c.p.replace(/[^0-9]/g,"")}">واتساب</a>`:""}<button class="del" onclick="delC(${i})">🗑</button></div><div style="display:flex;align-items:center;gap:6px;margin-top:6px;font-size:12px;color:#7a6a45">وقته: <input type="time" value="${c.t||""}" onchange="C[${i}].t=this.value;save();resyncPush()" style="padding:4px 6px;border:1px solid #d8cba8;border-radius:8px;font-family:inherit;font-size:13px;background:#fff"> <select onchange="C[${i}].f=this.value;save();resyncPush()" style="padding:4px;border:1px solid #d8cba8;border-radius:8px;font-family:inherit;font-size:12px;background:#fff"><option value=""${c.f?"":" selected"}>زي العام</option><option value="daily"${c.f==="daily"?" selected":""}>كل يوم</option><option value="weekly"${c.f==="weekly"?" selected":""}>كل جمعة</option></select></div></div>`).join("");
+ list.innerHTML=C.map((c,i)=>`<div class="contact" style="display:block"><div style="display:flex;align-items:center;gap:8px"><span class="nm">${esc(c.n)}</span>${c.p?`<a class="wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/${c.p.replace(/[^0-9]/g,"")}">واتساب</a>`:""}<button class="del" onclick="delC(${i})">🗑</button></div><div style="display:flex;align-items:center;gap:6px;margin-top:6px;font-size:12px;color:#7a6a45">وقته: <input type="time" value="${esc(c.t||"")}" onchange="C[${i}].t=this.value;save();resyncPush()" style="padding:4px 6px;border:1px solid #d8cba8;border-radius:8px;font-family:inherit;font-size:13px;background:#fff"> <select onchange="C[${i}].f=this.value;save();resyncPush()" style="padding:4px;border:1px solid #d8cba8;border-radius:8px;font-family:inherit;font-size:12px;background:#fff"><option value=""${c.f?"":" selected"}>زي العام</option><option value="daily"${c.f==="daily"?" selected":""}>كل يوم</option><option value="weekly"${c.f==="weekly"?" selected":""}>كل جمعة</option></select></div></div>`).join("");
  occs.innerHTML=OCC.map(o=>`<label class="occ"><input type="checkbox" ${S[o.id]?"checked":""} onchange="S['${o.id}']=this.checked?1:0;save()"> ${o.n} <span class="d">${occLabel(o)}</span></label>`).join("");
- tmpls.innerHTML=TMPL.map((t,i)=>`<div class="tmpl"><b>${t.t}:</b> ${t.m}<div class="acts"><button class="cp" onclick="cp(${i})">نسخ</button><a class="ws" target="_blank" href="https://wa.me/?text=${encodeURIComponent(t.m)}">إرسال واتساب</a></div></div>`).join("");
+ tmpls.innerHTML=TMPL.map((t,i)=>`<div class="tmpl"><b>${t.t}:</b> ${t.m}<div class="acts"><button class="cp" onclick="cp(${i})">نسخ</button><a class="ws" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=${encodeURIComponent(t.m)}">إرسال واتساب</a></div></div>`).join("");
 }
 function cp(i){navigator.clipboard.writeText(TMPL[i].m).then(()=>alert("اتنسخت ✔"))}
 function freq(){const r=document.querySelector("input[name=rfreq]:checked");return r?r.value:"occ"}

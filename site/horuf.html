@@ -148,7 +148,7 @@ if(voice!=='charon'&&voice!=='teacher')voice='charon';
 function paintVoice(){var bs=document.querySelectorAll('.vchip');for(var i=0;i<bs.length;i++)bs[i].classList.toggle('on',bs[i].dataset.v===voice)}
 var vbs=document.querySelectorAll('.vchip');for(var vi=0;vi<vbs.length;vi++)vbs[vi].onclick=function(){voice=this.dataset.v;localStorage.setItem('kids-voice',voice);paintVoice();if(curAudio)curAudio.pause()};
 paintVoice();
-var store=JSON.parse(localStorage.getItem('horuf-v1')||'{}');
+var store={};try{store=JSON.parse(localStorage.getItem('horuf-v1')||'{}')||{}}catch(e){store={}}
 function save(){localStorage.setItem('horuf-v1',JSON.stringify(store))}
 function stars(){var s=0;for(var k in store)if(store[k]&&store[k].quiz)s++;return s}
 function paintStars(){document.getElementById('starbox').innerHTML=STAR+' نجومي: '+stars()}
