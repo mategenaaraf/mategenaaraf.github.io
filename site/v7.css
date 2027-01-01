@@ -58,7 +58,7 @@ html{scroll-behavior:smooth}
 .v7-lab{position:absolute;inset:auto 8px 8px;background:rgba(8,22,16,.52);backdrop-filter:blur(12px);border:1px solid rgba(255,233,176,.55);border-radius:16px;color:#fff8e7;padding:6px 10px}
 .v7-lab b{font-size:13.5px}.v7-lab small{display:block;font-size:10px;opacity:.9}
 /* زر الثيمات + منتقي */
-#v7ThemeBtn{width:36px;height:36px;border-radius:50%;border:1px solid #d9c48f;background:#0b4a3acc;color:#f2c14e;display:grid;place-items:center;cursor:pointer;padding:0;z-index:9;font-size:16px}
+#v7ThemeBtn{width:44px;height:44px;border-radius:50%;border:1px solid #d9c48f;background:#0b4a3acc;color:#f2c14e;display:grid;place-items:center;cursor:pointer;padding:0;z-index:9;font-size:16px}
 .v7-pick{position:fixed;inset:0;z-index:100002;background:rgba(4,20,14,.55);backdrop-filter:blur(6px);display:none;align-items:flex-end;justify-content:center}
 .v7-pick.open{display:flex}
 .v7-sheet{background:var(--v7-bg1);color:var(--v7-ink);width:min(560px,100%);max-height:88vh;overflow:auto;border-radius:28px 28px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px));font-family:Cairo,system-ui,sans-serif;animation:v7in .3s cubic-bezier(.22,1,.36,1)}

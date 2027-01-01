@@ -54,6 +54,8 @@ def page_title(name):
 
 def main():
     s = open(INDEX, encoding='utf-8').read()
+    # تنظيف عناوين مربوطة أصلًا: موعد النشر لا يدخل عنوان الحلقة
+    s = re.sub(r' \(\d{2}:\d{2}\)</a>', '</a>', s)
     files = canonical_files()
     weekly_names = {n for n, _ in WEEKLY}
     for label, pat in SECTIONS:
