@@ -141,11 +141,11 @@
    قبل أي نسخة محدّثة، ففضل الشكل القديم على موبايل المالك رغم التحديث.
    v69: تفعيل فوري، مسح كل الكاشات القديمة، network-first للتنقل وCSS/JS،
    مطابقة كاش مقصورة على كاشات النسخة الحالية، وإعادة تحميل الصفحات المفتوحة مرة عند الترقية. */
-const CACHE='mgn-v564';
+const CACHE='mgn-v565';
 const RUNTIME='mgn-runtime-v146';
 const OFFLINE='/offline.html';
 const CORE=[OFFLINE,'/','/site/','/site/index.html','/site/offline.html','/site/nav.js','/site/muezzin.js','/site/install.js','/site/pwa.js','/site/theme.css','/site/theme.js','/site/v7.css','/site/v7.js','/site/sw-register.js','/site/premium.css','/site/premium.js','/site/assets/css/mategenaaraf-premium.css','/site/assets/css/mn-patch.css','/site/assets/js/mategenaaraf-premium.js','/site/assets/js/mn-patch.js','/site/daily-data.js','/site/manifest.webmanifest','/site/icons/icon-192.png','/site/icons/icon-512.png'];
-const NAV_TIMEOUT=2500;
+const NAV_TIMEOUT=1200;
 function precache(list){return caches.open(CACHE).then(c=>Promise.all([...new Set(list)].map(u=>c.match(u).then(h=>h||c.add(u)).catch(()=>null))));}
 self.addEventListener('install',e=>{
   /* v554: precache داخل waitUntil فلا يُقتل العامل قبل اكتماله وتضيع نافذة
@@ -263,11 +263,12 @@ self.addEventListener('fetch',e=>{
  if(/\.(css|js|webmanifest)$/.test(url.pathname)&&url.origin===self.location.origin){
   /* network-first للكود والثيم: لا nav/theme/v7 قديم بعد اليوم */
   const assetP=(async()=>{
-   const net=fetch(req).then(res=>{if(res&&res.ok)cachePut(req,res.clone());return res;}).catch(()=>null);
-   const res=await Promise.race([net,timeout(NAV_TIMEOUT).then(()=>null)]);
-   if(res&&res.ok)return res;
+   /* تدقيق٣: stale-while-revalidate للكود — الكاش فورًا فلا لاج ٢٫٥ث،
+      والشبكة تحدّث الكاش في الخلفية؛ رفع رقم الكاش + إعادة تحميل
+      controllerchange يمنعان بقاء شكل قديم بعد أي نشر. */
    const hit=await matchCurrent(req,{ignoreSearch:true});
-   if(hit)return hit;
+   const net=fetch(req).then(res=>{if(res&&res.ok)cachePut(req,res.clone());return res;}).catch(()=>null);
+   if(hit){e.waitUntil(net.then(()=>null).catch(()=>null));return hit;}
    const late=await net;if(late)return late;
    throw new Error('offline asset');})();
   e.respondWith(assetP);

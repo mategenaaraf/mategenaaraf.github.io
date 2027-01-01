@@ -9,7 +9,7 @@
     location.reload();
   });
   navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(function(r){
-    function kick(){try{r.update()}catch(e){}
+    var lastKick=0;function kick(){var now=Date.now();if(now-lastKick<300000)return;lastKick=now;try{r.update()}catch(e){}
       try{if(r.waiting)r.waiting.postMessage({type:'SKIP_WAITING'})}catch(e){}}
     kick();
     try{r.addEventListener('updatefound',function(){var w=r.installing;if(!w)return;
@@ -18,7 +18,6 @@
     })}catch(e){}
     document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')kick()});
     window.addEventListener('pageshow',kick);
-    setInterval(function(){if(document.visibilityState==='visible')kick()},60000);
     /* إلغاء تسجيل /site/ القديم حتى لا يتنافس عاملان */
     try{navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(x){
       if(x.scope===location.origin+'/site/'){try{x.unregister()}catch(e){}}})}).catch(function(){})}catch(e){}
