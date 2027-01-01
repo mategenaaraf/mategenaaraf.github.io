@@ -91,6 +91,13 @@ def main():
         existing = re.findall(r'<loc>([^<]+)</loc>',
                                open(SITEMAP, encoding='utf-8').read())
     fresh = set(site_urls())
+    # صفحات «أهم الأسئلة قبل الامتحان» في مذاكرة بلعبة: قابلة للفهرسة وعالية النية
+    import glob as _g
+    for _f in _g.glob(os.path.join(REPO, 'mozakra-belaaba', '**', 'top*.html'), recursive=True):
+        _rel = os.path.relpath(_f, REPO).replace(os.sep, '/')
+        _head = open(_f, encoding='utf-8', errors='ignore').read(6000)
+        if not re.search(r'name=["\']robots["\'][^>]*noindex', _head, re.I):
+            fresh.add(BASE + '/' + _rel)
     # روابط site/ القديمة التي لم تعد صفحات صالحة (noindex/مكررة/محذوفة) تسقط،
     # وروابط خارج site/ تُحفظ لأن مولّدها خارج هذا السكربت.
     kept = [u for u in existing if (not u.startswith(BASE + '/site/')) or u in fresh]
