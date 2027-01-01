@@ -13,13 +13,13 @@ var THEMES=[
  {k:'ivory',n:'عاجي',d:'ضوء عاجي وخضرة زيتون ولمسة نحاسية',dots:['#5c6e3c','#b87333','#fbf7ec','#33402a'],style:'background:linear-gradient(150deg,#fbf7ec,#eee3c8);color:#33402a'},
  {k:'bronze',n:'ليلي برونزي',d:'فخامة ليلية داكنة بلمسات البرونز والعنبر',dots:['#131a2e','#c98a3d','#e8a84c','#f3e9d2'],style:'background:linear-gradient(150deg,#1b2440,#0c1120);color:#f3e9d2'}];
 function picker(){
- var ov=document.createElement('div');ov.className='v7-pick';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','اختر مظهر الموقع');
+ var ov=document.createElement('div');ov.className='v7-pick';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','اختر مظهر الموقع');
  function render(){var c=cur();ov.innerHTML='<div class="v7-sheet"><h2>اختر مظهر الموقع</h2><div class="sub">٣ ثيمات، اختيارك يتحفظ على جهازك ويتطبق فورًا على كل الصفحات</div>'+
   THEMES.map(function(t){return '<button type="button" class="v7-tcard" data-k="'+t.k+'" style="'+t.style+'">'+(c===t.k?'<span class="v7-check">✓</span>':'')+'<h3>ثيم '+t.n+'</h3><p>'+t.d+'</p><span class="v7-dots">'+t.dots.map(function(d){return '<i style="background:'+d+'"></i>'}).join('')+'</span><div class="v7-apply">'+(c===t.k?'المظهر النشط حاليًا':'اضغط لتطبيق هذا المظهر')+'</div></button>'}).join('')+
   '<button type="button" class="v7-apply" data-close="1" style="width:100%;background:none;color:inherit">إغلاق</button></div>';
   ov.querySelectorAll('.v7-tcard').forEach(function(b){b.addEventListener('click',function(){apply(b.getAttribute('data-k'));render()})});
   ov.querySelector('[data-close]').addEventListener('click',function(){ov.classList.remove('open')});}
- render();ov.addEventListener('click',function(e){if(e.target===ov)ov.classList.remove('open')});
+ render();document.addEventListener('keydown',function(e){if(e.key==='Escape')ov.classList.remove('open')});ov.addEventListener('click',function(e){if(e.target===ov)ov.classList.remove('open')});
  document.body.appendChild(ov);return ov;
 }
 function loadImg(keys,cb){window.MGN_V7_IMG=window.MGN_V7_IMG||{};var left=keys.filter(function(k){return !window.MGN_V7_IMG[k]});if(!left.length)return cb(window.MGN_V7_IMG);var done=0;left.forEach(function(k){var s=document.createElement('script');s.src='/site/v7-img-'+k+'.js?v=122';s.async=true;s.onload=s.onerror=function(){if(++done===left.length)cb(window.MGN_V7_IMG)};document.head.appendChild(s)})}

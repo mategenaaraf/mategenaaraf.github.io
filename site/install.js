@@ -203,7 +203,7 @@
     style();
     if (!sheet) {
       sheet = document.createElement('div');
-      sheet.id = 'mnib-wrap';
+      sheet.id = 'mnib-wrap'; sheet.setAttribute('role','dialog'); sheet.setAttribute('aria-modal','true'); sheet.setAttribute('aria-label','تثبيت التطبيق');
       sheet.innerHTML =
         '<div id="mnib-card">' +
           '<button class="mnib-x" type="button" id="mnib-x" aria-label="إغلاق">✕</button>' +
@@ -213,6 +213,7 @@
           '<p class="mnib-note">مجانًا · من غير تسجيل · بياناتك على جهازك</p>' +
         '</div>';
       document.body.appendChild(sheet);
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') sheet.classList.remove('on'); });
       sheet.addEventListener('click', function (e) {
         if (e.target === sheet || (e.target && e.target.id === 'mnib-x')) sheet.classList.remove('on');
       });
@@ -221,7 +222,7 @@
     }
     sheet.querySelector('#mnib-title').textContent = 'ثبّت ' + APP + ' على موبايلك';
     sheet.querySelector('#mnib-steps').innerHTML = stepsHtml();
-    sheet.classList.add('on');
+    sheet.classList.add('on'); var x=sheet.querySelector('#mnib-x'); if(x)x.focus();
   }
 
   /* ---------- 4) التثبيت ---------- */
