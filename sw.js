@@ -1,3 +1,4 @@
+/* v554: أداء وCLS وأوفلاين — صور كسولة، هيكل محطات محجوز، ep/daily-data خارج أول تحميل، precache داخل waitUntil وحذف القديم بعد اكتماله، سقف runtime. */
 /* v553: أعداد موحدة من مصدر واحد + فهرس بحث وخريطة موقع وفهرس حلقات مولّدة + شريط متابعة. */
 /* صفحتا فضل الجمعة والتبكير لها — إصلاح روابط كابشنات الأسبوعي. */
 /* v225: خرائط رياضيات سادسة — ٤٥٥ (الوسط الحسابي أو الوسيط) — إجمالي ٤٥٥. */
@@ -140,20 +141,24 @@
    قبل أي نسخة محدّثة، ففضل الشكل القديم على موبايل المالك رغم التحديث.
    v69: تفعيل فوري، مسح كل الكاشات القديمة، network-first للتنقل وCSS/JS،
    مطابقة كاش مقصورة على كاشات النسخة الحالية، وإعادة تحميل الصفحات المفتوحة مرة عند الترقية. */
-const CACHE='mgn-v553';
+const CACHE='mgn-v554';
 const RUNTIME='mgn-runtime-v146';
 const OFFLINE='/offline.html';
-const CORE=[OFFLINE,'/','/site/','/site/index.html','/site/offline.html','/site/nav.js','/site/muezzin.js','/site/install.js','/site/pwa.js','/site/theme.css','/site/theme.js','/site/v7.css','/site/v7.js','/site/sw-register.js','/site/premium.css','/site/premium.js','/site/assets/css/mategenaaraf-premium.css','/site/assets/css/mn-patch.css','/site/assets/js/mategenaaraf-premium.js','/site/assets/js/mn-patch.js','/site/manifest.webmanifest','/site/icons/icon-192.png','/site/icons/icon-512.png'];
+const CORE=[OFFLINE,'/','/site/','/site/index.html','/site/offline.html','/site/nav.js','/site/muezzin.js','/site/install.js','/site/pwa.js','/site/theme.css','/site/theme.js','/site/v7.css','/site/v7.js','/site/sw-register.js','/site/premium.css','/site/premium.js','/site/assets/css/mategenaaraf-premium.css','/site/assets/css/mn-patch.css','/site/assets/js/mategenaaraf-premium.js','/site/assets/js/mn-patch.js','/site/daily-data.js','/site/manifest.webmanifest','/site/icons/icon-192.png','/site/icons/icon-512.png'];
 const NAV_TIMEOUT=2500;
 function precache(list){return caches.open(CACHE).then(c=>Promise.all([...new Set(list)].map(u=>c.match(u).then(h=>h||c.add(u)).catch(()=>null))));}
 self.addEventListener('install',e=>{
-  /* skipWaiting فورًا: التفعيل لا ينتظر precache الكامل (كان بيعلّق الترقية) */
-  /* v84: لا نربط التفعيل بالـprecache أبدًا — على شبكة بطيئة كان يعلّق الترقية كلها */
-  e.waitUntil(self.skipWaiting());
-  precache(CORE).catch(()=>null);
+  /* v554: precache داخل waitUntil فلا يُقتل العامل قبل اكتماله وتضيع نافذة
+     الأوفلاين بعد الترقية. skipWaiting تُستدعى فورًا بلا انتظارها هنا،
+     والنسخة القديمة تظل تخدم حتى يكتمل تثبيت الجديدة. */
+  self.skipWaiting();
+  e.waitUntil(precache(CORE).catch(()=>null));
 });
 self.addEventListener('activate',e=>{
   e.waitUntil((async()=>{
+    /* v554: لا حذف للكاشات القديمة قبل التأكد أن CORE الجديد مكتمل —
+       precache هنا تستأنف ما نقص من التثبيت (match قبل add) */
+    await precache(CORE).catch(()=>null);
     const ks=await caches.keys();
     const hadOld=ks.some(k=>(k.indexOf('mgn-v')===0||k.indexOf('mgn-runtime-v')===0)&&k!==CACHE&&k!==RUNTIME);
     await Promise.all(ks.filter(k=>(k.indexOf('mgn-v')===0||k.indexOf('mgn-runtime-v')===0)&&k!==CACHE&&k!==RUNTIME).map(k=>caches.delete(k)));
@@ -165,7 +170,9 @@ self.addEventListener('activate',e=>{
   })());
 });
 self.addEventListener('message',e=>{if(e.data&&e.data.type==='SKIP_WAITING')self.skipWaiting();});
-function cachePut(req,res){if(!res||(res.status!==200&&res.type!=='opaque'))return;const copy=res.clone();caches.open(RUNTIME).then(c=>c.put(req,copy)).catch(()=>{});}
+function cachePut(req,res){if(!res||(res.status!==200&&res.type!=='opaque'))return;const copy=res.clone();caches.open(RUNTIME).then(async c=>{await c.put(req,copy);
+ /* v554: سقف للـruntime حتى لا ينمو بلا حد — الأقدم يخرج أولًا */
+ const ks=await c.keys();if(ks.length>320)await Promise.all(ks.slice(0,ks.length-300).map(k=>c.delete(k)));}).catch(()=>{});}
 /* مطابقة مقصورة على كاشات النسخة الحالية فقط: لا نسخة قديمة تظلّل الجديدة أبدًا */
 async function matchCurrent(req,opts){
   for(const name of [RUNTIME,CACHE]){
@@ -179,7 +186,7 @@ async function matchCurrent(req,opts){
 function timeout(ms){return new Promise(r=>setTimeout(r,ms));}
 const CDN=/(^|\.)(fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net|unpkg\.com|cdnjs\.cloudflare\.com)$/;
 const CRITICAL='<script>try{var t=localStorage.getItem("mgn-theme-v7");document.documentElement.setAttribute("data-mgn-theme",(t==="ivory"||t==="bronze")?t:"emerald");var d=localStorage.getItem("mbtheme:v1");if(d)document.documentElement.setAttribute("data-theme",d)}catch(e){}</'+'script><style>html{background:#fdf6e0}html[data-mgn-theme="bronze"],html[data-theme="dark"]{background:#10182e}</style>';
-const V7LINK='<link rel="stylesheet" href="/site/v7.css?v=121">';
+const V7LINK='<link rel="stylesheet" href="/site/v7.css?v=122">';
 async function withCritical(res){
  try{
   if(!res||!res.ok)return res;

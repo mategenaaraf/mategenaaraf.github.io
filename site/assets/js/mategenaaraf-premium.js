@@ -39,11 +39,20 @@
     if (url) el.style.setProperty("--bg-img", 'url("' + url + '")');
   }
   function applyLiveBackgrounds() {
-    document.querySelectorAll("[data-bg-key]").forEach((el) => {
+    /* تحميل كسول: صورة كل بلاطة (WebP base64) لا تُطلب إلا عند اقترابها من
+       الشاشة — الهيرو ظاهر فيُحمّل فورًا، وباقي البلاطات (~380KB) تنتظر التمرير.
+       البلاطات لها تدرّج لوني ثابت تحت الصورة فلا قفزة ولا فراغ في أي ثيم. */
+    const els = Array.from(document.querySelectorAll("[data-bg-key]"));
+    const load = (el) => {
       const key = el.getAttribute("data-bg-key");
       const name = SECTION_MEDIA[key] || TOOL_MEDIA[key];
       if (name) setBg(el, name);
-    });
+    };
+    if (!("IntersectionObserver" in window)) { els.forEach(load); return; }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); load(e.target); } });
+    }, { rootMargin: "600px" });
+    els.forEach((el) => io.observe(el));
   }
   function bindToolHoverPreview() {
     const stage = document.getElementById("mnToolStage");

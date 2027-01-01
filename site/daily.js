@@ -3,7 +3,11 @@
 (function () {
   'use strict';
   var host = document.getElementById('mbDaily');
-  if (!host || !window.MB_DAILY || !window.MB_DAILY.length) return;
+  if (!host) return;
+  /* حجز ارتفاع البطاقة من أول لحظة فلا يدفع المحتوى تحتها عند وصول البيانات */
+  host.style.minHeight = '360px';
+  function start() {
+  if (!window.MB_DAILY || !window.MB_DAILY.length) { host.style.minHeight = ''; return; }
 
   var LIST = window.MB_DAILY;
   var KEY = 'mbdaily:v1';
@@ -116,4 +120,24 @@
   }
 
   render();
+  host.style.minHeight = '';
+  }
+  /* البيانات (45KB) لا تُطلب إلا عند اقتراب البطاقة من الشاشة؛
+     ولو الصفحة حمّلتها أصلًا نبدأ فورًا كما كان. */
+  if (window.MB_DAILY) start();
+  else {
+    var loadData = function () {
+      var s = document.createElement('script');
+      s.src = '/site/daily-data.js';
+      s.onload = start;
+      s.onerror = function () { host.style.minHeight = ''; };
+      document.head.appendChild(s);
+    };
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) {
+        if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); loadData(); }
+      }, { rootMargin: '800px' });
+      io.observe(host);
+    } else loadData();
+  }
 })();

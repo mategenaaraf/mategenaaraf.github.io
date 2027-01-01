@@ -32,30 +32,38 @@ function home(){
  if(!/^\/(site\/?(index\.html)?)?$/.test(location.pathname))return;
  if(document.querySelector('.v7-stations'))return;
  var main=document.querySelector('main');if(!main)return;
- /* صور base64 (~215KB) لا تُحمّل إلا قرب ظهور المحطات: أول رسم أخف بلا لاج */
- var start=function(){loadImg(['mosque','lantern','kaaba','mushaf'],function(I){var h=new Date().getHours();
+ /* هيكل المحطات والبينتو يُدرج فورًا بأبعاده المحجوزة (min-height/صفوف ثابتة)
+    فلا تقفز فوق البحث بعد تحميل الصور؛ والصور نفسها كسولة عند الاقتراب. */
+ var start=function(){var h=new Date().getHours();
   var stops=[[7,'٧ ص','آية اليوم'],[9,'٩ ص','كلمة من القرآن'],[16,'٤ ع','غلطة بنعملها'],[20,'٨ م','حديث اليوم']];
   var next=stops.find(function(x){return h<x[0]})||stops[0];
   var sec=document.createElement('section');sec.className='v7-stations';sec.setAttribute('aria-label','محطات النهارده');
-  sec.innerHTML='<img class="bg" decoding="async" alt="" src="'+(I.mosque||'')+'"><div class="shade"></div>'+
+  sec.innerHTML='<img class="bg" decoding="async" alt="" data-img="mosque"><div class="shade"></div>'+
    '<div class="v7-streak">🔥 '+streak()+' أيام متابعة</div>'+
    '<div class="v7-next">المحطة الجاية: '+next[2]+' '+next[1]+'</div>'+
    '<div class="in"><h2>محطات النهارده</h2><p>ابدأ يومك بالنور واختمه بالنور</p><div class="v7-stops">'+
    stops.map(function(x){return '<a class="v7-stop'+(x===next?' now':'')+'" href="cards/episodes.html"><b>'+x[1]+'</b>'+x[2]+'</a>'}).join('')+'</div></div>';
-  var tasbih=document.getElementById('mgnTasbihCard');
-  if(tasbih&&tasbih.parentNode===main)main.insertBefore(sec,tasbih.nextSibling);else main.insertBefore(sec,main.firstChild);
+  var tasbih=document.getElementById('mgnTasbihCard'),slot=document.getElementById('v7StationsSlot');
+  if(slot&&slot.parentNode)slot.parentNode.replaceChild(sec,slot);
+  else if(tasbih&&tasbih.parentNode===main)main.insertBefore(sec,tasbih.nextSibling);else main.insertBefore(sec,main.firstChild);
   var bento=document.createElement('div');bento.className='v7-bento';
-  function bc(img,cls,href,t,sub){return '<a class="v7-bc '+cls+'" href="'+href+'"><img loading="lazy" decoding="async" alt="" src="'+img+'"><span class="v7-lab"><b>'+t+'</b><small>'+sub+'</small></span></a>'}
+  function bc(img,cls,href,t,sub){return '<a class="v7-bc '+cls+'" href="'+href+'"><img loading="lazy" decoding="async" alt="" data-img="'+img+'"><span class="v7-lab"><b>'+t+'</b><small>'+sub+'</small></span></a>'}
   var C=window.MGN_COUNTS||{},arN=function(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})};
-  bento.innerHTML=bc(I.lantern,'tall','cards/episodes.html','الحلقات',arN(C.episodes||244)+' حلقة بمصادرها')+
-   bc(I.kaaba,'wide','cards/quran.html','القرآن والحديث','آية وكلمة وحديث كل يوم')+
-   bc(I.mushaf,'rnd','cards/tools.html','الأدوات',arN(C.tools||41)+' أداة مجانية')+
-   bc(I.mosque,'rnd','cards/games.html','الألعاب','ألعاب للعائلة');
-  var tiles=document.querySelector('.tiles');
-  if(tiles&&tiles.parentNode)tiles.parentNode.insertBefore(bento,tiles);
- });};
- var anchor=document.getElementById('mgnTasbihCard')||main;
- if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){io.disconnect();start()}},{rootMargin:'600px'});io.observe(anchor)}else start();
+  bento.innerHTML=bc('lantern','tall','cards/episodes.html','الحلقات',arN(C.episodes||244)+' حلقة بمصادرها')+
+   bc('kaaba','wide','cards/quran.html','القرآن والحديث','آية وكلمة وحديث كل يوم')+
+   bc('mushaf','rnd','cards/tools.html','الأدوات',arN(C.tools||41)+' أداة مجانية')+
+   bc('mosque','rnd','cards/games.html','الألعاب','ألعاب للعائلة');
+  var tiles=document.querySelector('.tiles'),bslot=document.getElementById('v7BentoSlot');
+  if(bslot&&bslot.parentNode)bslot.parentNode.replaceChild(bento,bslot);
+  else if(tiles&&tiles.parentNode)tiles.parentNode.insertBefore(bento,tiles);
+  var fill=function(){loadImg(['mosque','lantern','kaaba','mushaf'],function(I){
+   document.querySelectorAll('.v7-stations img[data-img],.v7-bento img[data-img]').forEach(function(im){
+    var u=I[im.getAttribute('data-img')];if(u)im.src=u;});});};
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){
+   if(es.some(function(e){return e.isIntersecting})){io.disconnect();fill()}},
+   {rootMargin:'600px'});io.observe(sec);io.observe(bento)}else fill();
+ };
+ start();
 }
 function prayer(){
  var pr=document.querySelector('.prayer'),ims=/imsakiya/.test(location.pathname);
