@@ -531,7 +531,15 @@ b.onclick=function(){var data={title:document.title,text:d,url:u};if(navigator.s
 (function(){
   try{
     var p=location.pathname;
-    var on=/^\/site\/episodes\//.test(p)||/^\/site\/(clips|weekly-clips|sual-jawab|kanz-clips|hikaya-kol-yom|episodes|promos)\.html$/.test(p)||p==='/site/cards/episodes.html';
+    var ep=/^\/site\/episodes\//.test(p)||/^\/site\/(clips|weekly-clips|sual-jawab|kanz-clips|hikaya-kol-yom|episodes|promos)\.html$/.test(p)||p==='/site/cards/episodes.html';
+    /* توسيع ١ يناير (تدقيق٢): أدوات/ألعاب/حكايات/مذاكرة — كروت الأقسام وصفحاتها،
+       باستثناء الـ٢٤ مسارًا الحساسًا (وعد عدم التتبع) وصفحات التطبيقات ملء الشاشة
+       (cv وخرائط الطباعة وfour-houses/knowledge-ladder) حتى لا يزاحم الشريط الأداة أو اللعبة. */
+    var sensitive=/^\/site\/(meds|pregnancy|kanz|doc-scanner|privacy-shield|pdf-sign|arabic-dictation|arabic-text-cleaner|certificate-maker|video-trimmer|image-enhancer|barcode-labels|csv-cleaner|timetable-maker|finance-calculator|pdf-tools|ocr|image-tools|remove-bg|cv-checker|debt|invoice|salary|qr)\.html$/.test(p);
+    var other=!sensitive&&(/\/site\/cards\/(tools|games|stories|study)\.html$/.test(p)
+      ||/^\/site\/stories\//.test(p)
+      ||/^\/site\/(true-false|family-challenge|games-new|who-am-i|order-events|complete-text|crossword|horuf|tuhfa|pre-exam|exam|mistakes|worksheets|flashcards|passport|zakat|gold|hijri|mirath|spell-check|utilities|offers-calc|total-percent|study-planner|english-work|interview-prep|skills-map|id-photo|search|find|today)\.html$/.test(p));
+    var on=ep||other;
     if(!on||document.querySelector('.mgn-follow'))return;
     var links=[
       ['فيسبوك','https://www.facebook.com/profile.php?id=61596779134167'],
@@ -543,8 +551,8 @@ b.onclick=function(){var data={title:document.title,text:d,url:u};if(navigator.s
     box.className='mgn-follow';
     box.setAttribute('aria-label','تابع ماتيجي نعرف');
     box.style.cssText='max-width:760px;margin:22px auto;padding:16px;border:1.5px solid #c9a227;border-radius:20px;background:#0b4a37;color:#fff8e7;text-align:center;font-family:inherit;box-sizing:border-box';
-    box.innerHTML='<b style="display:block;font-size:1.08rem;margin-bottom:4px">عجبتك الحلقة؟ تابع «ماتيجي نعرف»</b>'+
-      '<span style="display:block;color:#d1fae5;margin-bottom:12px">حلقة جديدة كل يوم بنصها ومصدرها — اختر منصتك</span>'+
+    box.innerHTML='<b style="display:block;font-size:1.08rem;margin-bottom:4px">'+(ep?'عجبتك الحلقة؟':'عجبك الموقع؟')+' تابع «ماتيجي نعرف»</b>'+
+      '<span style="display:block;color:#d1fae5;margin-bottom:12px">'+(ep?'حلقة جديدة كل يوم بنصها ومصدرها':'أدوات وألعاب وحكايات مجانية وحلقة جديدة كل يوم')+' — اختر منصتك</span>'+
       '<span style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center">'+
       links.map(function(l){return '<a href="'+l[1]+'" target="_blank" rel="noopener noreferrer" aria-label="تابعنا على '+l[0]+'" style="display:inline-flex;align-items:center;min-height:44px;padding:6px 18px;border-radius:999px;background:#fffdf5;color:#0b4a37;font-weight:800;text-decoration:none">'+l[0]+'</a>'}).join('')+
       '</span>';
@@ -577,4 +585,61 @@ b.onclick=function(){var data={title:document.title,text:d,url:u};if(navigator.s
       + '}';
     document.head.appendChild(rm);
   } catch (e) {}
+})();
+
+/* ===== أحداث GA4 مخصصة (تدقيق٢، ١ يناير ٢٠٢٧): متابعة/مشاركة/تشغيل =====
+   بلا أي حدث على الـ٢٤ مسارًا الحساسًا (نفس قائمة ga.js حرفيًا)،
+   وبلا بيانات شخصية: منصة/طريقة + مسار الصفحة وقسمها فقط. */
+(function(){
+  try{
+    if(window.__mgnEvents) return; window.__mgnEvents=1;
+    if(/^\/site\/(meds|pregnancy|kanz|doc-scanner|privacy-shield|pdf-sign|arabic-dictation|arabic-text-cleaner|certificate-maker|video-trimmer|image-enhancer|barcode-labels|csv-cleaner|timetable-maker|finance-calculator|pdf-tools|ocr|image-tools|remove-bg|cv-checker|debt|invoice|salary|qr)\.html$/.test(location.pathname)) return;
+    function group(){
+      var p=location.pathname;
+      if(/hadith-day/.test(p))return 'hadith-day';
+      if(/ayah-day/.test(p))return 'ayah-day';
+      if(/kalima/.test(p))return 'kalima';
+      if(/ghalta/.test(p))return 'ghalta';
+      if(/^\/site\/episodes\//.test(p))return 'episodes';
+      if(/cards\/tools/.test(p))return 'tools-card';
+      if(/cards\/games/.test(p))return 'games-card';
+      if(/cards\/stories|stories\//.test(p))return 'stories';
+      if(/cards\/study/.test(p))return 'study-card';
+      if(p==='/site/'||p==='/site/index.html')return 'home';
+      return 'site';
+    }
+    function track(name,params){
+      try{
+        params=params||{}; params.page_path=location.pathname; params.content_group=group();
+        if(typeof window.gtag==='function'){window.gtag('event',name,params);}
+        else{window.dataLayer=window.dataLayer||[];window.dataLayer.push(['event',name,params]);}
+      }catch(e){}
+    }
+    window.__mgnTrack=track;
+    var PLAT=[[/facebook\.com\/(profile\.php|share\/)/,'facebook'],[/youtube\.com\/@/,'youtube'],[/instagram\.com\//,'instagram'],[/tiktok\.com\/@/,'tiktok'],[/threads\.(com|net)\/@/,'threads']];
+    document.addEventListener('click',function(e){
+      var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+      var b=e.target&&e.target.closest?e.target.closest('button'):null;
+      if(a){
+        var href=a.getAttribute('href')||'';
+        if(/wa\.me\/|api\.whatsapp\.com/.test(href)){track('share_click',{method:'whatsapp'});return;}
+        if(/facebook\.com\/sharer/.test(href)){track('share_click',{method:'facebook'});return;}
+        for(var i=0;i<PLAT.length;i++){if(PLAT[i][0].test(href)){track('follow_click',{platform:PLAT[i][1],in_follow_strip:!!a.closest('.mgn-follow')});return;}}
+        if(/youtube\.com\/watch|youtu\.be\//.test(href)){track('play_click',{platform:'youtube',kind:'watch-link'});return;}
+      }
+      if(b){
+        if(b.classList&&b.classList.contains('mgn-share')){track('share_click',{method:'native-or-copy'});return;}
+        if(b.hasAttribute&&b.hasAttribute('data-v')){track('play_click',{kind:'clip'});return;}
+        var t=(b.textContent||'').replace(/\s+/g,' ').trim();
+        if(t.indexOf('انسخ الرابط')>-1){track('share_click',{method:'copy'});return;}
+        if(b.closest&&b.closest('.pl')){track('play_click',{kind:'episode-player'});return;}
+      }
+    },true);
+    document.addEventListener('play',function(e){
+      var t=e.target;
+      if(t&&t.tagName&&/^(AUDIO|VIDEO)$/.test(t.tagName)&&!t.dataset.mgnTracked){
+        t.dataset.mgnTracked='1';track('play_click',{kind:t.tagName.toLowerCase()});
+      }
+    },true);
+  }catch(e){}
 })();
