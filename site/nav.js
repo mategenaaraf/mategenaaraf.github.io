@@ -39,7 +39,7 @@
       document.head.appendChild(swr);
     }
     if (!document.querySelector('script[src*="v7.js"]')) {
-      var v7 = document.createElement("script"); v7.src = "/site/v7.js?v=121"; v7.defer = true;
+      var v7 = document.createElement("script"); v7.src = "/site/v7.js?v=122"; v7.defer = true;
       document.head.appendChild(v7);
     }
   } catch (e) {}
@@ -524,5 +524,36 @@ b.onclick=function(){var data={title:document.title,text:d,url:u};if(navigator.s
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
     window.addEventListener('online',sync);
     window.addEventListener('offline',sync);
+  }catch(e){}
+})();
+
+/* شريط متابعة موحد — صفحات الحلقات والسلاسل فقط، روابط رسمية موثقة حيًا 1 يناير 2027 */
+(function(){
+  try{
+    var p=location.pathname;
+    var on=/^\/site\/episodes\//.test(p)||/^\/site\/(clips|weekly-clips|sual-jawab|kanz-clips|hikaya-kol-yom|episodes|promos)\.html$/.test(p)||p==='/site/cards/episodes.html';
+    if(!on||document.querySelector('.mgn-follow'))return;
+    var links=[
+      ['فيسبوك','https://www.facebook.com/profile.php?id=61596779134167'],
+      ['يوتيوب','https://www.youtube.com/@mategenaarafeg'],
+      ['إنستجرام','https://www.instagram.com/mategenaaraf.eg/'],
+      ['تيك توك','https://www.tiktok.com/@mategenaaraf.eg'],
+      ['ثريدز','https://www.threads.com/@mategenaaraf.eg']];
+    var box=document.createElement('section');
+    box.className='mgn-follow';
+    box.setAttribute('aria-label','تابع ماتيجي نعرف');
+    box.style.cssText='max-width:760px;margin:22px auto;padding:16px;border:1.5px solid #c9a227;border-radius:20px;background:#0b4a37;color:#fff8e7;text-align:center;font-family:inherit;box-sizing:border-box';
+    box.innerHTML='<b style="display:block;font-size:1.08rem;margin-bottom:4px">عجبتك الحلقة؟ تابع «ماتيجي نعرف»</b>'+
+      '<span style="display:block;color:#d1fae5;margin-bottom:12px">حلقة جديدة كل يوم بنصها ومصدرها — اختر منصتك</span>'+
+      '<span style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center">'+
+      links.map(function(l){return '<a href="'+l[1]+'" target="_blank" rel="noopener noreferrer" aria-label="تابعنا على '+l[0]+'" style="display:inline-flex;align-items:center;min-height:44px;padding:6px 18px;border-radius:999px;background:#fffdf5;color:#0b4a37;font-weight:800;text-decoration:none">'+l[0]+'</a>'}).join('')+
+      '</span>';
+    function mount(){
+      if(box.parentNode)return;
+      var host=document.querySelector('main')||document.querySelector('.w')||document.body;
+      var foot=host.querySelector?host.querySelector('footer'):null;
+      if(foot)host.insertBefore(box,foot);else host.appendChild(box);
+    }
+    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
   }catch(e){}
 })();

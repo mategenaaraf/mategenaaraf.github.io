@@ -46,9 +46,10 @@ function home(){
   if(tasbih&&tasbih.parentNode===main)main.insertBefore(sec,tasbih.nextSibling);else main.insertBefore(sec,main.firstChild);
   var bento=document.createElement('div');bento.className='v7-bento';
   function bc(img,cls,href,t,sub){return '<a class="v7-bc '+cls+'" href="'+href+'"><img loading="lazy" decoding="async" alt="" src="'+img+'"><span class="v7-lab"><b>'+t+'</b><small>'+sub+'</small></span></a>'}
-  bento.innerHTML=bc(I.lantern,'tall','cards/episodes.html','الحلقات','٢٢٦ حلقة بمصادرها')+
+  var C=window.MGN_COUNTS||{},arN=function(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})};
+  bento.innerHTML=bc(I.lantern,'tall','cards/episodes.html','الحلقات',arN(C.episodes||244)+' حلقة بمصادرها')+
    bc(I.kaaba,'wide','cards/quran.html','القرآن والحديث','آية وكلمة وحديث كل يوم')+
-   bc(I.mushaf,'rnd','cards/tools.html','الأدوات','٢٩ أداة مجانية')+
+   bc(I.mushaf,'rnd','cards/tools.html','الأدوات',arN(C.tools||41)+' أداة مجانية')+
    bc(I.mosque,'rnd','cards/games.html','الألعاب','ألعاب للعائلة');
   var tiles=document.querySelector('.tiles');
   if(tiles&&tiles.parentNode)tiles.parentNode.insertBefore(bento,tiles);
