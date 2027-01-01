@@ -385,10 +385,28 @@ body.hasbar #mot{bottom:calc(var(--mn-navh,0px) + 76px) !important}
   .result .btn{padding:8px 12px !important;font-size:.95em !important;margin-top:5px !important}
   .result .pill{padding:6px 10px !important;font-size:.85em !important}
 }
+
+/* v25.9 — حياة في شاشة البداية: وهج بيتنفس + كروت بتدخل بالتتابع + عدّاد البنك بيطلع */
+.screen.hero{position:relative}
+.screen.hero::after{content:'';position:absolute;left:-15%;right:-15%;top:-4%;height:52%;
+  background:radial-gradient(closest-side,rgba(246,196,83,.22),rgba(246,196,83,0) 72%);
+  pointer-events:none;z-index:-1;animation:heroBreathe 7.5s ease-in-out infinite}
+@keyframes heroBreathe{0%,100%{opacity:.4;transform:translateY(0) scale(1)}50%{opacity:.85;transform:translateY(-8px) scale(1.04)}}
+.grid.modes .card:nth-child(1){animation-delay:.02s}
+.grid.modes .card:nth-child(2){animation-delay:.10s}
+.grid.modes .card:nth-child(3){animation-delay:.18s}
+.grid.fam .card:nth-child(1){animation-delay:.26s}
+.grid.fam .card:nth-child(2){animation-delay:.34s}
+.hero .sub .banknum{color:#f6c453;font-weight:900;display:inline-block;min-width:2.4em;text-align:center;font-variant-numeric:tabular-nums}
+.hero .sub .banknum.land{animation:bankLand .55s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes bankLand{0%{transform:scale(1)}45%{transform:scale(1.22);filter:drop-shadow(0 0 12px rgba(246,196,83,.85))}100%{transform:scale(1)}}
+body.calm .screen.hero::after{animation:none;opacity:.5}
+body.calm .hero .sub .banknum.land{animation:none}
+@media (prefers-reduced-motion: reduce){.screen.hero::after{animation:none}}
 </style>
 </head>
 <body data-house="">
-<div id="pvbar" style="position:fixed;top:6px;left:6px;z-index:100000;background:#0b3d4a;color:#ffe9a8;font:800 11px/1.5 system-ui,-apple-system,Segoe UI,Arial;padding:4px 9px;border-radius:10px;border:1px solid #f6c453;direction:rtl;box-shadow:0 2px 8px rgba(0,0,0,.35)">معاينة v25.8 · غير منشورة</div>
+<div id="pvbar" style="position:fixed;top:6px;left:6px;z-index:100000;background:#0b3d4a;color:#ffe9a8;font:800 11px/1.5 system-ui,-apple-system,Segoe UI,Arial;padding:4px 9px;border-radius:10px;border:1px solid #f6c453;direction:rtl;box-shadow:0 2px 8px rgba(0,0,0,.35)">معاينة v25.9 · غير منشورة</div>
 <div id="bg"></div><div id="isl" aria-hidden="true"><div class="pat"></div>
 <svg class="ros" viewBox="0 0 340 340" fill="none" stroke="currentColor" stroke-width="1.6"><g transform="translate(170 170)"><rect x="-90" y="-90" width="180" height="180"/><rect x="-90" y="-90" width="180" height="180" transform="rotate(45)"/><rect x="-62" y="-62" width="124" height="124" transform="rotate(22.5)"/><rect x="-62" y="-62" width="124" height="124" transform="rotate(67.5)"/><circle r="130"/><circle r="150" stroke-dasharray="3 7"/><circle r="40"/></g></svg>
 <svg class="cres" viewBox="0 0 80 80"><defs><mask id="cm"><rect width="80" height="80" fill="#fff"/><circle cx="50" cy="32" r="25" fill="#000"/></mask><radialGradient id="lg"><stop offset="0" stop-color="#fff3b0"/><stop offset="1" stop-color="#ffb02e" stop-opacity="0"/></radialGradient></defs><circle cx="34" cy="42" r="30" fill="#ffd25e" mask="url(#cm)"/><g fill="#fff3b0" transform="translate(60 22)"><rect x="-5" y="-5" width="10" height="10"/><rect x="-5" y="-5" width="10" height="10" transform="rotate(45)"/></g></svg>
@@ -410,6 +428,7 @@ body.hasbar #mot{bottom:calc(var(--mn-navh,0px) + 76px) !important}
 <script src="/four-houses/batch11.js"></script>
 <script src="/four-houses/batch12.js"></script>
 <script src="/four-houses/batch13.js"></script>
+<script src="/four-houses/batch14.js"></script>
 <script>
 const NABAWI=`<svg viewBox="0 0 64 64" width="42" height="42" role="img" aria-label="المسجد النبوي"><rect x="8" y="38" width="48" height="18" rx="2" fill="#e8dfc9"/><path d="M32 12c8 4 12 9 12 16v10H20V28c0-7 4-12 12-16z" fill="#2f7d5b"/><ellipse cx="32" cy="11" rx="1.7" ry="2.6" fill="#d4a017"/><rect x="50" y="14" width="6" height="24" fill="#f3ede0"/><rect x="49" y="11" width="8" height="4" rx="1" fill="#2f7d5b"/><circle cx="53" cy="8" r="2.4" fill="#d4a017"/><path d="M28 56v-8a4 4 0 0 1 8 0v8z" fill="#8a7d6b"/><rect x="13" y="44" width="5" height="6" rx="2.5" fill="#b9ac90"/><rect x="44" y="44" width="5" height="6" rx="2.5" fill="#b9ac90"/></svg>`;
 const houseIcon=k=>k==='sira'?NABAWI:HOUSES[k].icon;
@@ -464,7 +483,7 @@ const LADDER=[100,200,300,500,1000,2000,4000,8000,16000,32000,64000,125000,25000
 const SAFE=[4,9];
 const SRCT=q=>AR(String(q.srcLabel||'').replace(/[،,]\s*مصدر غير رسمي\s*$/,''));
 const SRC=q=>`<div class="srcline" dir="rtl">${q.srcUrl?`<a href="${q.srcUrl}" target="_blank" rel="noopener"><bdi>${SRCT(q)}</bdi></a>`:`<span class="srcplain"><bdi>المصدر: ${SRCT(q)}</bdi></span>`}${UNOFF(q)}</div>`;
-const FH_VER='v25.8 · 2026-12-30';
+const FH_VER='v25.9 · 2027-01-01';
 const COPY='<div class="copyl">© ماتيجي نعرف، جميع الحقوق محفوظة. النسخة الرسمية من هذه اللعبة هي الرابط الرسمي الذي تنشره ماتيجي نعرف فقط، وأي نسخة أخرى أو معدّلة ليست منها. اللعبة تعليمية وليست فتوى.<br><small>الإصدار '+FH_VER+'</small></div>';
 const UNOFF=q=>q.unofficial?'<span class="badge-un">مصدر غير رسمي</span>':'';
 const qid=q=>{let h=5381;const s=q.q;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return h.toString(36)};
@@ -497,6 +516,37 @@ function pickRound(pool,n,flag){
 const AR=n=>String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 let mode=null,house=null,round=[],idx=0,picked=-1,answers=[],streak=0,bestStreak=0,points=0,tLeft=0,tTotal=0,tId=null,tStart=0,review=false;
+
+/* v25.9 — عدّاد البنك في شاشة البداية */
+function bankCountUp(){
+  try{
+    const sub=document.querySelector('.hero .sub');
+    if(!sub||document.getElementById('banknum'))return;
+    const m=(sub.textContent||'').match(/[٠-٩]{2,}/);
+    if(!m)return;
+    const arDigits='٠١٢٣٤٥٦٧٨٩';
+    const target=parseInt(m[0].replace(/[٠-٩]/g,function(d){return arDigits.indexOf(d)}),10);
+    if(!target||target<10)return;
+    const html=sub.innerHTML;
+    const at=html.indexOf(m[0]);
+    if(at<0)return;
+    sub.innerHTML=html.slice(0,at)+'<span class="banknum" id="banknum">٠</span>'+html.slice(at+m[0].length);
+    const el=document.getElementById('banknum');
+    if(!el)return;
+    if(document.body.classList.contains('calm')||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){
+      el.textContent=AR(target);return;
+    }
+    const dur=1100,t0=performance.now();
+    (function step(now){
+      const k=Math.min(1,(now-t0)/dur);
+      const e=1-Math.pow(1-k,3);
+      el.textContent=AR(Math.round(target*e));
+      if(k<1)requestAnimationFrame(step);
+      else{el.textContent=AR(target);el.classList.add('land');}
+    })(t0);
+  }catch(e){}
+}
+
 const app=document.getElementById('app');
 /* v25.1 — مساحات آمنة مع شريط الموقع العلوي والشريط السفلي: مفيش محتوى يتغطى */
 function fitSiteChrome(){
@@ -579,6 +629,7 @@ function mount(html,dir,cb){
     if(tok!==mountTok)return;
     app.innerHTML=html;
     try{window.scrollTo(0,0)}catch(e){}
+    bankCountUp();
     fitSiteChrome();
     const s=app.querySelector('.screen');
     if(s&&cur&&!calmNow())s.classList.add(dir==='back'?'in-back':'in-fwd');
