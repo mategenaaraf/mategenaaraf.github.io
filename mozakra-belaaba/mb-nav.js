@@ -102,3 +102,17 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { build(); backBtn(); });
   else { build(); backBtn(); }
 })();
+
+/* أمان/وصولية (تدقيق٢): noopener لكل target=_blank + alt/title احتياطيان */
+(function(){try{
+  function run(){
+    document.querySelectorAll('a[target="_blank"]').forEach(function(a){
+      var rel=(a.getAttribute('rel')||'').split(/\s+/).filter(Boolean);
+      ['noopener','noreferrer'].forEach(function(t){if(rel.indexOf(t)<0)rel.push(t);});
+      a.setAttribute('rel',rel.join(' '));
+    });
+    document.querySelectorAll('img:not([alt])').forEach(function(im){im.setAttribute('alt',im.getAttribute('title')||'');});
+    document.querySelectorAll('iframe:not([title])').forEach(function(fr){fr.setAttribute('title','محتوى مضمّن');});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+}catch(e){}})();
