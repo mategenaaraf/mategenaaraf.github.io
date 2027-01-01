@@ -238,7 +238,7 @@ html[data-theme=dark] .mgn-quick small{color:#a9c2b8}
   <div class="vid">
     <div class="vframe" id="introFrame">
       <div class="vplayer" id="ytPlayer"><div id="ytHost"></div></div>
-      <div class="voff"><img src="/site/og.png" alt="معاينة موقع ماتيجي نعرف" style="max-width:100%;border-radius:14px"><b>الموقع في دقيقة — كنز في إيدك</b><span>شاهد الفيديو التعريفي على يوتيوب، أو كمّل تصفح الموقع عادي.</span><a href="https://www.youtube.com/watch?v=7WNh_EORdZQ" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#c0392b;color:#fff;text-decoration:none;font-weight:900;border-radius:999px;padding:.55rem 1.1rem;margin-top:.4rem">▶ شاهد على يوتيوب</a></div>
+      <div class="voff"><img src="/site/og.png" alt="معاينة موقع ماتيجي نعرف" width="1200" height="630" loading="lazy" decoding="async" style="max-width:100%;border-radius:14px"><b>الموقع في دقيقة — كنز في إيدك</b><span>شاهد الفيديو التعريفي على يوتيوب، أو كمّل تصفح الموقع عادي.</span><a href="https://www.youtube.com/watch?v=7WNh_EORdZQ" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#c0392b;color:#fff;text-decoration:none;font-weight:900;border-radius:999px;padding:.55rem 1.1rem;margin-top:.4rem">▶ شاهد على يوتيوب</a></div>
       <div class="vfall" id="vFallback" hidden><img src="/site/og.png" alt="" width="84" height="84"><b>الفيديو مش شغال هنا</b><span>يوتيوب رفض تشغيل المعاينة داخل الصفحة. اتفرّج على الفيديو التعريفي مباشرة بدون انقطاع.</span><a class="vfall-btn" href="https://www.youtube.com/watch?v=7WNh_EORdZQ" target="_blank" rel="noopener noreferrer">▶ شاهد على يوتيوب</a></div>
     </div>
     <div class="vtxt"><p class="vcap">الموقع كله في دقيقة: قرآن وعبادات، مذاكرة وألعاب، كتب وحكايات، وأدوات مجانية — من غير تسجيل ولا إعلانات.</p>
@@ -262,13 +262,21 @@ html[data-theme=dark] .mgn-quick small{color:#a9c2b8}
     catch(e){fail();return;}
     timer=setTimeout(function(){if(!box.querySelector("iframe"))fail();},20000);
   }
-  if(!navigator.onLine){frame.classList.add("offline");}
-  else{
+  var started=false,near=false;
+  function start(){
+    if(started||failed)return;
+    if(!navigator.onLine){frame.classList.add("offline");return;}
+    started=true;frame.classList.remove("offline");
     var s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";s.onerror=function(){fail();};document.head.appendChild(s);
     create();
   }
+  if(!navigator.onLine){frame.classList.add("offline");}
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){for(var i=0;i<es.length;i++){if(es[i].isIntersecting){near=true;io.disconnect();start();break;}}},{rootMargin:"300px 0px"});
+    io.observe(frame);
+  }else{near=true;start();}
   window.addEventListener("offline",function(){frame.classList.add("offline");});
-  window.addEventListener("online",function(){frame.classList.remove("offline");});
+  window.addEventListener("online",function(){frame.classList.remove("offline");if(near)start();});
 })();</script>
   <div class="sec" id="sections"><span class="dot"></span><h2>ابدأ من هنا</h2><span class="n">٩ أقسام</span></div>
 <div style="margin:.4rem 0 .8rem"><label for="secSearch" style="font-weight:800;display:block;margin-bottom:.35rem">بحث سريع في الأقسام</label><input id="secSearch" type="search" placeholder="اكتب: ألعاب، كتب، أدوات…" autocomplete="off" style="width:100%;box-sizing:border-box;padding:.8rem 1rem;border-radius:999px;border:2px solid #c9962e;font:inherit;background:#fffdf8;color:#123"><p id="secSearchMsg" aria-live="polite" style="margin:.35rem .2rem 0;font-size:.85rem"></p></div>
