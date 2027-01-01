@@ -17,9 +17,9 @@
   }
   var st = stage();
   var CHAR = {
-    primary: ["/site/assets/identity/char-primary-cut.png", "ابتدائي", "أهلاً يا بطل! جاهز نكمّل رحلتك اليوم؟"],
-    prep: ["/site/assets/identity/char-prep.png", "إعدادي أزهر", "أهلاً! جاهز نكمّل رحلتك اليوم؟"],
-    sec: ["/site/assets/identity/char-sec.png", "ثانوي أزهر", "أهلاً! جاهز نكمّل رحلتك اليوم؟"]
+    primary: ["/site/assets/identity/char-primary-cut.png", "ابتدائي", 239, 387, "أهلاً يا بطل! جاهز نكمّل رحلتك اليوم؟"],
+    prep: ["/site/assets/identity/char-prep.png", "إعدادي أزهر", 281, 414, "أهلاً! جاهز نكمّل رحلتك اليوم؟"],
+    sec: ["/site/assets/identity/char-sec.png", "ثانوي أزهر", 300, 414, "أهلاً! جاهز نكمّل رحلتك اليوم؟"]
   }[st];
   var SUBJECTS = [
     /* إصلاح: صفحات التاريخ كانت بتطلع «اللغة العربية» بسبب «القسم الأدبي» في العنوان */
@@ -103,10 +103,10 @@
     hero.className = "js-hero";
     hero.setAttribute("aria-label", "رحلة الأزهري — " + headTitle);
     hero.innerHTML =
-      '<img class="js-char" src="' + CHAR[0] + '" alt="شخصية رحلة الأزهري — ' + CHAR[1] + '" loading="eager" decoding="async">'
+      '<img class="js-char" width="' + CHAR[2] + '" height="' + CHAR[3] + '" src="' + CHAR[0] + '" alt="شخصية رحلة الأزهري — ' + CHAR[1] + '" loading="eager" decoding="async">'
       + '<div class="js-tx"><div class="js-k">رحلة الأزهري · ' + CHAR[1] + (grade && headTitle.indexOf(grade) < 0 ? " · " + grade : "") + (subj && headTitle.indexOf(subj) < 0 ? " · " + subj : "") + "</div>"
       + "<h2>" + headTitle + "</h2>"
-      + "<p>" + CHAR[2] + " سؤال ومراجعة وتقدّم وشهادة، وتقدّمك محفوظ.</p>"
+      + "<p>" + CHAR[4] + " سؤال ومراجعة وتقدّم وشهادة، وتقدّمك محفوظ.</p>"
       + '<div class="js-chips"><span class="gold">⭐ نجوم وتقدّم</span><span>🏆 امتحان ومراجعة</span><span>🎓 شهادة</span></div></div>';
     var host = document.querySelector(".w,.wrap,main,#app,.container") || document.body;
     var back = host.querySelector(":scope > .back");
