@@ -78,6 +78,28 @@ def games_count():
     return len(re.findall(r'class="row"', s))
 
 
+def mindmaps_count():
+    """عدد الخرائط المفهرسة = مداخل MAPS في فهرس الخرائط (كل مدخل ملفه موجود)."""
+    s = open(os.path.join(ROOT, 'mindmaps/index.html'), encoding='utf-8').read()
+    m = re.search(r'var MAPS = (\[.*?\]);', s, re.S)
+    return len(json.loads(m.group(1))) if m else 0
+
+
+def episodes_count():
+    """عدد صفحات الحلقات المعتمدة: لكل (سلسلة، رقم) صفحة واحدة + الأسبوعي الأربع.
+    نسخة slug المكررة (ep008–ep014) لا تُعدّ، ونسخة slug الوحيدة (ep002–ep007) تُعدّ."""
+    names = [n for n in os.listdir(os.path.join(ROOT, 'episodes'))
+             if n.endswith('.html') and n != 'index.html']
+    plain = set(names)
+    total = 0
+    for n in names:
+        m = re.match(r'^((?:kalima|ghalta)-ep\d{3})-[a-z]+\.html$', n)
+        if m and (m.group(1) + '.html') in plain:
+            continue
+        total += 1
+    return total
+
+
 def quran_count():
     """عدد صفحات ركن القرآن = صفوف صفحة كروته (كلها صفحات موجودة)."""
     s = open(os.path.join(ROOT, 'cards/quran.html'), encoding='utf-8').read()
@@ -90,6 +112,8 @@ counts = {
     'books': books_count(),
     'games': games_count(),
     'quran': quran_count(),
+    'mindmaps': mindmaps_count(),
+    'episodes': episodes_count(),
     'lessonBanks': lesson_banks_count(),
     'religionBank': religion_bank_count(),
 }
