@@ -34,15 +34,46 @@ function home(){
  var main=document.querySelector('main');if(!main)return;
  /* هيكل المحطات والبينتو يُدرج فورًا بأبعاده المحجوزة (min-height/صفوف ثابتة)
     فلا تقفز فوق البحث بعد تحميل الصور؛ والصور نفسها كسولة عند الاقتراب. */
- var start=function(){var h=new Date().getHours();
-  var stops=[[7,'٧ ص','آية اليوم'],[9,'٩ ص','كلمة من القرآن'],[16,'٤ ع','غلطة بنعملها'],[20,'٨ م','حديث اليوم']];
-  var next=stops.find(function(x){return h<x[0]})||stops[0];
+ var start=function(){
+  /* محطات النهارده بمواعيد القاهرة الفعلية، وتحترم تجربة التخفيف
+     ٣١ ديسمبر ٢٠٢٦ – ٦ يناير ٢٠٢٧: كلمة/غلطة متوقفتان فلا تُعلنان،
+     والمحطات هي آية ٧ص، كنز ١٢ظ، مساء واحد (فتوى ٧م/حديث ٨م بالتناوب،
+     وصيام ٦ يناير ٧م)، سؤال وجواب ٩م، حكاية ١٠م، والأسبوعي في موعده
+     (الخميس ٣١ ديسمبر صلاة على النبي ٥:٣٠م، الجمعة ١ يناير فضل الجمعة ٨ص).
+     بعد التجربة يرجع الجدول الكامل، وسؤال وجواب حتى ٨ يناير فقط (أسبوعه الثاني). */
+  var cp={date:'',wd:6,h:12};
+  try{var parts=new Intl.DateTimeFormat('en-US',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
+   var m={};parts.forEach(function(x){m[x.type]=x.value});
+   cp={date:m.year+'-'+m.month+'-'+m.day,wd:{Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[m.weekday],h:(+m.hour%24)+(+m.minute)/60};
+  }catch(e){var d0=new Date();cp={date:d0.getFullYear()+'-'+('0'+(d0.getMonth()+1)).slice(-2)+'-'+('0'+d0.getDate()).slice(-2),wd:d0.getDay(),h:d0.getHours()+d0.getMinutes()/60}}
+  var EP='cards/episodes.html';
+  var AYAH=[7,'٧ ص','آية اليوم','آية اليوم',EP],KANZ=[12,'١٢ ظ','كنز','كنز — أداة مجانية','kanz-clips.html'],
+      FATWA=[19,'٧ م','فتوى اليوم','فتوى اليوم',EP],HADITH=[20,'٨ م','حديث اليوم','حديث اليوم',EP],
+      FAST=[19,'٧ م','صيام','صيام الاثنين والخميس','episodes/fasting.html'],
+      SUAL=[21,'٩ م','سؤال وجواب','سؤال وجواب في دقيقة','sual-jawab.html'],
+      HIKAYA=[22,'١٠ م','حكاية','حكاية كل يوم','hikaya-kol-yom.html'],
+      SALAT=[17.5,'٥:٣٠ م','صلاة على النبي','فضل الصلاة على النبي','episodes/salat.html'],
+      FRIDAY=[8,'٨ ص','فضل الجمعة','فضل يوم الجمعة','episodes/friday-virtue.html'];
+  var stops;
+  if(cp.date>='2026-12-31'&&cp.date<='2027-01-06'){
+   var eve={'2026-12-31':FATWA,'2027-01-01':HADITH,'2027-01-02':FATWA,'2027-01-03':HADITH,'2027-01-04':FATWA,'2027-01-05':HADITH,'2027-01-06':FAST}[cp.date];
+   stops=[AYAH,KANZ,eve,SUAL,HIKAYA];
+   if(cp.date==='2026-12-31')stops.splice(2,0,SALAT);
+   if(cp.date==='2027-01-01')stops.splice(1,0,FRIDAY);
+  }else{
+   stops=[AYAH,[9,'٩ ص','كلمة','كلمة من القرآن',EP],KANZ,[16,'٤ ع','غلطة','غلطة بنعملها',EP],
+          (cp.wd===0||cp.wd===3)?FAST:FATWA,HADITH];
+   if(cp.wd===4)stops.splice(4,0,SALAT);
+   if(cp.wd===5)stops.splice(1,0,FRIDAY);
+   if(cp.date<='2027-01-08')stops.push(SUAL);
+  }
+  var next=stops.find(function(x){return cp.h<x[0]})||stops[0];
   var sec=document.createElement('section');sec.className='v7-stations';sec.setAttribute('aria-label','محطات النهارده');
   sec.innerHTML='<img class="bg" decoding="async" alt="" data-img="mosque"><div class="shade"></div>'+
    '<div class="v7-streak">🔥 '+streak()+' أيام متابعة</div>'+
    '<div class="v7-next">المحطة الجاية: '+next[2]+' '+next[1]+'</div>'+
    '<div class="in"><h2>محطات النهارده</h2><p>ابدأ يومك بالنور واختمه بالنور</p><div class="v7-stops">'+
-   stops.map(function(x){return '<a class="v7-stop'+(x===next?' now':'')+'" href="cards/episodes.html"><b>'+x[1]+'</b>'+x[2]+'</a>'}).join('')+'</div></div>';
+   stops.map(function(x){return '<a class="v7-stop'+(x===next?' now':'')+'" href="'+x[4]+'" aria-label="'+x[3]+' — '+x[1]+'"><b>'+x[1]+'</b>'+x[2]+'</a>'}).join('')+'</div></div>';
   var tasbih=document.getElementById('mgnTasbihCard'),slot=document.getElementById('v7StationsSlot');
   if(slot&&slot.parentNode)slot.parentNode.replaceChild(sec,slot);
   else if(tasbih&&tasbih.parentNode===main)main.insertBefore(sec,tasbih.nextSibling);else main.insertBefore(sec,main.firstChild);
