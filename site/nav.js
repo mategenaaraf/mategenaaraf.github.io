@@ -643,3 +643,42 @@ b.onclick=function(){var data={title:document.title,text:d,url:u};if(navigator.s
     },true);
   }catch(e){}
 })();
+
+/* ===== وصولية وأمان قالبية (تدقيق٢، ١ يناير ٢٠٢٧) =====
+   skip-link + landmark رئيسي/تذييل عند غيابهما، noopener لكل target=_blank،
+   alt/title احتياطيان للصور والإطارات بلا وصف — بلا تغيير شكل أو ترتيب. */
+(function(){
+  try{
+    if(window.__mgnA11y) return; window.__mgnA11y=1;
+    function run(){
+      try{
+        document.querySelectorAll('a[target="_blank"]').forEach(function(a){
+          var rel=(a.getAttribute('rel')||'').split(/\s+/).filter(Boolean);
+          ['noopener','noreferrer'].forEach(function(t){if(rel.indexOf(t)<0)rel.push(t);});
+          a.setAttribute('rel',rel.join(' '));
+        });
+        document.querySelectorAll('img:not([alt])').forEach(function(im){im.setAttribute('alt',im.getAttribute('title')||'');});
+        document.querySelectorAll('iframe:not([title])').forEach(function(fr){fr.setAttribute('title','محتوى مضمّن');});
+        var main=document.querySelector('main,[role="main"]');
+        if(!main){
+          main=document.querySelector('.wrap,.w,.container,.page,article');
+          if(main)main.setAttribute('role','main');
+        }
+        if(main&&!main.id)main.id='mgn-main';
+        if(main&&!document.querySelector('.mgn-skip')){
+          var sk=document.createElement('a');
+          sk.className='mgn-skip'; sk.href='#'+main.id; sk.textContent='تخطَّ إلى المحتوى';
+          sk.style.cssText='position:absolute;inset-inline-start:10px;top:-60px;z-index:100001;background:#065d69;color:#fff8e7;padding:10px 16px;border-radius:0 0 12px 12px;font-weight:800;text-decoration:none;transition:top .15s';
+          sk.addEventListener('focus',function(){sk.style.top='0';});
+          sk.addEventListener('blur',function(){sk.style.top='-60px';});
+          document.body.insertBefore(sk,document.body.firstChild);
+        }
+        if(!document.querySelector('footer,[role="contentinfo"]')){
+          var foot=document.querySelector('.foot,.footer,.site-footer');
+          if(foot)foot.setAttribute('role','contentinfo');
+        }
+      }catch(e){}
+    }
+    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+  }catch(e){}
+})();
