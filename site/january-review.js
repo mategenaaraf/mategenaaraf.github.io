@@ -15,6 +15,16 @@
   function esc(s) {
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
+
+  // عنوان المراجعة: البنوك اللي فيها revLabelFromTitle بتقرا العنوان من bank.title،
+  // وأي بنك تاني بيمشي على السلوك القديم بالحرف: «مراجعة يناير».
+  function revLabel(bank) {
+    if (bank && bank.revLabelFromTitle) {
+      var t = (bank.title || '').split('\u2014')[0].trim();
+      if (t) return t;
+    }
+    return 'مراجعة يناير';
+  }
   function el(tag, cls, html) {
     var e = document.createElement(tag);
     if (cls) e.className = cls;
@@ -98,7 +108,7 @@
     if (has) { for (var z = 0; z < n; z++) if (sv.a[z] != null) answered++; }
     var c = el('div', 'mgnj-card');
     var where = has ? Math.max(1, Math.min((sv.i | 0) + 1, n)) : 0;
-    c.innerHTML = '<div class="mgnj-t"><span class="mgnj-s">★</span> مراجعة يناير — ' + esc(bank.subject || '') + '</div>'
+    c.innerHTML = '<div class="mgnj-t"><span class="mgnj-s">★</span> ' + esc(revLabel(bank)) + ' — ' + esc(bank.subject || '') + '</div>'
       + (has
         ? '<p class="mgnj-p">وقفت عند سؤال ' + ar(where) + ' من ' + ar(n) + ' · جاوبت ' + ar(answered) + ' سؤال. إجاباتك محفوظة على الجهاز، وتقدر تكمّل من نفس المكان.</p>'
         : '<p class="mgnj-p">' + ar(n) + ' سؤال على كل دروس المنهج · ' + ar(bank.minutes) + ' دقيقة · تقييم بالنجوم في الآخر.</p>')
@@ -152,7 +162,7 @@
       lsSet(SK, { v: 1, n: N, a: answers, i: idx, left: left, ts: Date.now() });
       try {
         window.localStorage.setItem('mbl:v1', JSON.stringify({
-          u: location.href.split('#')[0], t: 'مراجعة يناير — ' + (bank.subject || ''),
+          u: location.href.split('#')[0], t: revLabel(bank) + ' — ' + (bank.subject || ''),
           k: 'j', bk: bank.key, n: N, ts: Date.now()
         }));
       } catch (e) {}
@@ -301,7 +311,7 @@
           var _ex = null;
           _mk.items.forEach(function (it) { if (it.id === _id) _ex = it; });
           if (_ex) { _ex.pick = answers[qi]; _ex.step = 0; _ex.due = _day.getTime() + 864e5; _ex.added = _now; }
-          else _mk.items.push({ id: _id, q: qq.t, o: qq.o, a: qq.a, pick: answers[qi], note: qq.n || '', src: (bank.title || '') + (qq.lvlShort ? ' — ' + qq.lvlShort : ''), tag: 'مراجعة يناير: ' + (bank.subject || bank.key), added: _now, step: 0, due: _day.getTime() + 864e5 });
+          else _mk.items.push({ id: _id, q: qq.t, o: qq.o, a: qq.a, pick: answers[qi], note: qq.n || '', src: (bank.title || '') + (qq.lvlShort ? ' — ' + qq.lvlShort : ''), tag: revLabel(bank) + ': ' + (bank.subject || bank.key), added: _now, step: 0, due: _day.getTime() + 864e5 });
         });
         if (_mk.items.length > 400) _mk.items = _mk.items.slice(-400);
         window.localStorage.setItem('mgn-mistakes-v1', JSON.stringify(_mk));
