@@ -99,7 +99,61 @@ svg.links{position:absolute;left:0;top:0;width:186mm;height:198mm;overflow:visib
   .ftr .s{font-size:12px;margin-top:6px}
 }
 @page{size:A4;margin:0}
-</style></head>
+</style><style data-mm-layer="1">
+/* ===== mind-map tree (added layer — page's own sizes kept) ===== */
+.br{background:transparent;border-color:transparent;box-shadow:none;overflow:visible}
+.br .h{border-radius:2.6mm;box-shadow:0 0.9mm 0 rgba(6,93,105,.16)}
+.br ul{position:relative;padding:0 3mm 2.4mm;margin:1.6mm 0 0;list-style:none}
+.br ul:before{content:'';position:absolute;right:2.1mm;top:0.5mm;bottom:3mm;width:0.3mm;background:rgba(15,110,110,.45);border-radius:1mm}
+.br ul:has(table.bt):before,.br ul:has(.cmpwrap):before,.br ul:has(.vwrap):before{display:none}
+.br li:after{content:'';position:absolute;right:1.8mm;top:2.46mm;width:2.1mm;height:0.3mm;background:rgba(15,110,110,.45);border-radius:1mm}
+
+@media screen and (max-width:700px){
+  body{overflow-x:hidden}
+  .sheet{width:100%;height:auto;min-height:0;padding:12px 10px 22px;overflow:visible}
+  .pat,.glow{display:none}
+  .frame1,.frame2{inset:6px;border-width:2px}
+  .frame2{inset:10px;border-width:1px;opacity:.6}
+  .hdr{position:static;width:auto;height:auto;flex-direction:column;align-items:stretch;text-align:center;gap:6px;padding:14px 12px;margin:8px 0 16px;border-radius:16px}
+  .hdr .brand{font-size:22px}
+  .hdr .kick{font-size:15px;padding:0;text-align:center}
+  .hdr .ed{align-self:center;font-size:13px;padding:4px 12px}
+  .map{position:relative!important;left:auto!important;top:auto!important;width:auto!important;height:auto!important;display:flex;flex-direction:column;gap:0;padding:0;min-height:0}
+  svg.links{display:block!important;position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;z-index:0}
+  .center{position:static!important;left:auto!important;top:auto!important;width:auto!important;min-height:0!important;
+          border-radius:18px;padding:16px 14px;border-width:2px;z-index:1;
+          box-shadow:0 4px 0 rgba(6,93,105,.22),inset 0 0 0 3px #F7F1E3}
+  .center .no{font-size:14px}
+  .center .ttl{font-size:24px;line-height:1.3}
+  .center .sub{font-size:17px}
+  .center .unit{font-size:14px}
+  .center .pg{font-size:13px;padding:3px 12px}
+  .br{position:static!important;left:auto!important;top:auto!important;width:auto!important;min-height:0!important;
+      margin:22px 36px 0 0;border-width:0;border-radius:14px;box-shadow:none;z-index:1;overflow:visible}
+  .br .h{font-size:17px;padding:10px 12px;border-radius:13px;box-shadow:0 3px 0 rgba(6,93,105,.16)}
+  .br .h .p{font-size:12px;padding:2px 9px}
+  .br ul{padding:0 14px 8px;margin-top:8px}
+  .br ul:before{right:14px;top:-9px;bottom:12px;width:2px;background:rgba(15,110,110,.5)}
+  .br li{font-size:15px;line-height:1.6;padding-right:20px;margin:7px 0}
+  .br li:before{right:0;top:9px;width:9px;height:9px}
+  .br li:after{right:9px;top:12.5px;width:8px;height:2px;background:rgba(15,110,110,.5)}
+  .br table{max-width:100%!important;width:auto!important}
+  .br table td,.br table th,.br table bdi{white-space:normal!important;overflow-wrap:anywhere}
+  .br .ch,.br .q,.br .mi,.br .i{white-space:normal!important;max-width:100%!important;overflow-wrap:anywhere}
+  .br .mi,.br .q{width:auto!important}
+  .br .cmpwrap svg{width:96px;height:96px}
+  .br .cmpwrap{padding:8px 0 0}
+  .asked{position:static!important;top:auto!important;left:auto!important;right:auto!important;width:auto;height:auto!important;min-height:0;overflow:visible;margin-top:22px;border-width:1px;border-right-width:5px;padding:12px}
+  .partnav{position:static!important;display:block;top:auto!important;left:auto!important;right:auto!important;margin:10px auto;text-align:center}
+  .asked .t{font-size:15px;margin-bottom:6px}
+  .asked .l{display:block}
+  .asked .i{font-size:14px;line-height:1.55;margin-bottom:6px}
+  .ftr{position:static;width:auto;margin-top:16px;text-align:center}
+  .ftr .w{font-size:14px;padding:5px 12px}
+  .ftr .s{font-size:12px;margin-top:6px}
+}
+</style>
+</head>
 <body><h1 class="sr-only">Prefixes — خريطة ذهنية · English · الصف الخامس الابتدائي · الترم الأول</h1>
 <div class="sheet">
   <div class="pat"></div><div class="glow"></div>
@@ -119,7 +173,7 @@ svg.links{position:absolute;left:0;top:0;width:186mm;height:198mm;overflow:visib
       <div class="unit"><bdi dir="ltr" style="unicode-bidi:isolate">الوحدة ٥: Our World, Our Resources</bdi></div>
       <div class="pg">ص٨٦ · ص٩٠</div>
     </div>
-    <div class="br" style="left:0.00mm;top:2.10mm;width:52mm;min-height:55.87mm;font-size:10.60pt"><div class="h" style="background:#0F6E6E"><span><bdi dir="ltr" style="unicode-bidi:isolate">Prefixes</bdi></span><span class="p">ص٨٦</span></div><ul><li><bdi dir="ltr" style="unicode-bidi:isolate">A prefix is added before a word to change its meaning.</bdi></li><li><bdi dir="ltr" style="unicode-bidi:isolate">dis- means “not”: dislike</bdi></li><li><bdi dir="ltr" style="unicode-bidi:isolate">bi- means “two”: bicycle</bdi></li><li><bdi dir="ltr" style="unicode-bidi:isolate">mis- means “wrongly”: misspell</bdi></li></ul></div><div class="br" style="left:0.00mm;top:77.97mm;width:52mm;min-height:34.00mm;font-size:10.60pt"><div class="h" style="background:#2F6B4F"><span><bdi dir="ltr" style="unicode-bidi:isolate">Stress</bdi></span><span class="p">ص٨٦</span></div><ul><li><bdi dir="ltr" style="unicode-bidi:isolate">If the base word has one syllable, the stress is on the base word.</bdi></li></ul></div><div class="br" style="left:0.00mm;top:131.97mm;width:52mm;min-height:60.68mm;font-size:10.60pt"><div class="h" style="background:#A97B2E"><span><bdi dir="ltr" style="unicode-bidi:isolate">Practice</bdi></span><span class="p">ص٨٦</span></div><ul><li><bdi dir="ltr" style="unicode-bidi:isolate">My old bicycle was red.</bdi></li><li><bdi dir="ltr" style="unicode-bidi:isolate">I misplaced my book. Now I can’t find it.</bdi></li><li><bdi dir="ltr" style="unicode-bidi:isolate">She dislikes traveling by plane.</bdi></li><li><bdi dir="ltr" style="unicode-bidi:isolate">Check your homework so you don’t misspell any words.</bdi></li></ul></div><div class="br" style="left:134.00mm;top:111.39mm;width:52mm;min-height:34.50mm;font-size:10.60pt"><div class="h" style="background:#0F6E6E"><span><bdi dir="ltr" style="unicode-bidi:isolate">Quick Review</bdi></span><span class="p">ص٩٠</span></div><ul><li><bdi dir="ltr" style="unicode-bidi:isolate">minerals — wind — sunlight</bdi></li><li><bdi dir="ltr" style="unicode-bidi:isolate">fossil fuel — water — soil</bdi></li></ul></div>
+    <div class="br" style="left:0.00mm;top:2.10mm;width:52mm;min-height:55.87mm;font-size:10.60pt"><div class="h" style="background:#0F6E6E"><span><bdi dir="ltr" style="unicode-bidi:isolate">Prefixes</bdi></span><span class="p">ص٨٦</span></div><ul><li><bdi dir="ltr" style="unicode-bidi:isolate">A prefix is added before a word to change its meaning.</bdi></li><li><bdi dir="ltr" style="unicode-bidi:isolate">dis- means “not”: dislike</bdi></li><li><bdi dir="ltr" style="unicode-bidi:isolate">bi- means “two”: bicycle</bdi></li><li><bdi dir="ltr" style="unicode-bidi:isolate">mis- means “wrongly”: misspell</bdi></li></ul></div><div class="br" style="left:0.00mm;top:76.48mm;width:52mm;min-height:34.00mm;font-size:10.60pt"><div class="h" style="background:#2F6B4F"><span><bdi dir="ltr" style="unicode-bidi:isolate">Stress</bdi></span><span class="p">ص٨٦</span></div><ul><li><bdi dir="ltr" style="unicode-bidi:isolate">If the base word has one syllable, the stress is on the base word.</bdi></li></ul></div><div class="br" style="left:0.00mm;top:121.23mm;width:52mm;min-height:60.68mm;font-size:10.60pt"><div class="h" style="background:#A97B2E"><span><bdi dir="ltr" style="unicode-bidi:isolate">Practice</bdi></span><span class="p">ص٨٦</span></div><ul><li><bdi dir="ltr" style="unicode-bidi:isolate">My old bicycle was red.</bdi></li><li><bdi dir="ltr" style="unicode-bidi:isolate">I misplaced my book. Now I can’t find it.</bdi></li><li><bdi dir="ltr" style="unicode-bidi:isolate">She dislikes traveling by plane.</bdi></li><li><bdi dir="ltr" style="unicode-bidi:isolate">Check your homework so you don’t misspell any words.</bdi></li></ul></div><div class="br" style="left:134.00mm;top:2.10mm;width:52mm;min-height:34.50mm;font-size:10.60pt"><div class="h" style="background:#0F6E6E"><span><bdi dir="ltr" style="unicode-bidi:isolate">Quick Review</bdi></span><span class="p">ص٩٠</span></div><ul><li><bdi dir="ltr" style="unicode-bidi:isolate">minerals — wind — sunlight</bdi></li><li><bdi dir="ltr" style="unicode-bidi:isolate">fossil fuel — water — soil</bdi></li></ul></div>
   </div>
 
   <div class="asked" style="top:236.76mm;height:21.24mm">
@@ -133,4 +187,88 @@ svg.links{position:absolute;left:0;top:0;width:186mm;height:198mm;overflow:visib
     <div class="s">من كتاب الوزارة، الترم الأول ٢٠٢٦/٢٠٢٧ · English, Primary 5, Term 1 — ص٨٦ · ص٩٠</div>
   </div>
 </div>
+<script data-mm-links="1">
+(function(){
+  var map=document.querySelector('.map');
+  if(!map)return;
+  var svg=map.querySelector('svg.links');
+  if(!svg)return;
+  var NS='http://www.w3.org/2000/svg';
+  function rel(el){var b=el.getBoundingClientRect(),m=map.getBoundingClientRect();
+    return {x:b.left-m.left,y:b.top-m.top,w:b.width,h:b.height,cx:b.left-m.left+b.width/2,cy:b.top-m.top+b.height/2};}
+  function mk(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);return e;}
+  var palette=['#0F6E6E','#2F6B4F','#A97B2E'];
+  function draw(){
+    var W=map.clientWidth,H=map.clientHeight;
+    if(!W||!H)return;
+    svg.setAttribute('viewBox','0 0 '+W+' '+H);
+    svg.setAttribute('preserveAspectRatio','none');
+    svg.setAttribute('width',W);svg.setAttribute('height',H);
+    while(svg.firstChild)svg.removeChild(svg.firstChild);
+    var c=map.querySelector('.center');
+    if(!c)return;
+    var cr=rel(c), g=mk('g',{fill:'none','stroke-linecap':'round'});
+    var narrow=window.matchMedia('(max-width:700px)').matches;
+    var brs=[].slice.call(map.querySelectorAll('.br')), nodes=[], i, br, hr;
+    for(i=0;i<brs.length;i++){
+      hr=rel(brs[i].querySelector('.h')||brs[i]);
+      nodes.push({r:hr,col:palette[i%3]});
+    }
+    if(narrow){
+      var spineX=W-22, y1=cr.y+cr.h;
+      g.appendChild(mk('path',{d:'M '+spineX+' '+y1+' L '+spineX+' '+(Math.max(y1,nodes.length?nodes[nodes.length-1].r.cy:y1)+2),
+        stroke:'#0F6E6E','stroke-width':2.4,opacity:.85}));
+      for(i=0;i<nodes.length;i++){
+        var n=nodes[i], y2=Math.max(n.r.cy,y1+14), x2=n.r.x+n.r.w, r=9;
+        g.appendChild(mk('path',{d:'M '+spineX+' '+y2+' L '+(spineX-r)+' '+y2+' Q '+spineX+' '+y2+' '+spineX+' '+(y2-r),
+          stroke:n.col,'stroke-width':2.2,opacity:.9}));
+        g.appendChild(mk('path',{d:'M '+spineX+' '+y2+' L '+x2+' '+y2,stroke:n.col,'stroke-width':2.2,opacity:.9}));
+        g.appendChild(mk('circle',{cx:x2,cy:y2,r:3.2,fill:n.col,stroke:'none'}));
+      }
+    }else{
+      var cx=cr.cx, topY=cr.y, botY=cr.y+cr.h;
+      var up=[],down=[],side=[];
+      for(i=0;i<nodes.length;i++){
+        var cy=nodes[i].r.cy;
+        if(cy<topY-1)up.push(nodes[i]);
+        else if(cy>botY+1)down.push(nodes[i]);
+        else side.push(nodes[i]);
+      }
+      function spine(list,fromY,toY){
+        if(!list.length)return;
+        var ys=list.map(function(n){return n.r.cy;});
+        var a=Math.min.apply(null,ys), b=Math.max.apply(null,ys);
+        g.appendChild(mk('path',{d:'M '+cx+' '+fromY+' L '+cx+' '+toY,stroke:'#0F6E6E','stroke-width':1.7,opacity:.9}));
+      }
+      if(down.length){
+        var dmax=Math.max.apply(null,down.map(function(n){return n.r.cy;}));
+        g.appendChild(mk('path',{d:'M '+cx+' '+botY+' L '+cx+' '+dmax,stroke:'#0F6E6E','stroke-width':1.7,opacity:.9}));
+      }
+      if(up.length){
+        var umin=Math.min.apply(null,up.map(function(n){return n.r.cy;}));
+        g.appendChild(mk('path',{d:'M '+cx+' '+topY+' L '+cx+' '+umin,stroke:'#0F6E6E','stroke-width':1.7,opacity:.9}));
+      }
+      var all=up.concat(side,down);
+      for(i=0;i<all.length;i++){
+        var nd=all[i], y=nd.r.cy;
+        var left=nd.r.cx<cx;
+        var x2=left?nd.r.x+nd.r.w:nd.r.x;
+        g.appendChild(mk('path',{d:'M '+cx+' '+y+' L '+x2+' '+y,stroke:nd.col,'stroke-width':1.6,opacity:.9}));
+        g.appendChild(mk('circle',{cx:x2,cy:y,r:2.4,fill:nd.col,stroke:'none'}));
+        g.appendChild(mk('circle',{cx:cx,cy:y,r:2.4,fill:nd.col,stroke:'none'}));
+      }
+    }
+    svg.appendChild(g);
+  }
+  var t=null;
+  function later(){if(t)clearTimeout(t);t=setTimeout(draw,120);}
+  window.addEventListener('resize',later);
+  window.addEventListener('orientationchange',later);
+  window.addEventListener('beforeprint',draw);
+  window.addEventListener('load',draw);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+  draw();
+  setTimeout(draw,400);
+})();
+</script>
 </body></html>
