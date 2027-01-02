@@ -240,6 +240,9 @@ function showCard(){
   if(idx>=deck.length){deck=buildDeck();idx=0;}
   cur=makeCard(deck[idx++]);
   lastIds.push(cur.p.id);
+  var seenNow={};(state.seen||[]).forEach(function(id){seenNow[id]=1});seenNow[cur.p.id]=1;
+  state.seen=Object.keys(seenNow);if(state.seen.length>=pool.length)state.seen=lastIds.slice();
+  state.last=lastIds.slice();save();
   var card=$('qcard');
   card.className='qcard enter';
   card.style.transform='';
@@ -309,7 +312,7 @@ function finish(){
   state.bestStreak=Math.max(state.bestStreak||0,bestRun);
   var seen={};(state.seen||[]).forEach(function(id){seen[id]=1;});
   lastIds.forEach(function(id){seen[id]=1;});
-  state.seen=Object.keys(seen).slice(-1200);
+  state.seen=Object.keys(seen);if(state.seen.length>=pool.length)state.seen=lastIds.slice();
   state.last=lastIds.slice();
   save();paintBest();
   $('gameScr').classList.add('hidden');$('endScr').classList.remove('hidden');
