@@ -45,8 +45,22 @@ document.addEventListener('DOMContentLoaded',function(){
   sender=(sender!==null && /^\d+$/.test(sender))?Math.min(5,+sender):null;
   var pool=(window.MB_DAILY||[]).filter(function(q){return q&&q.q&&Array.isArray(q.o)&&typeof q.a==='number'});
   if(pool.length<5){box.innerHTML='<h2 class="t">بنك الأسئلة مش متاح دلوقتي</h2><p class="d">جرّب تاني بعد شوية أو العب من <a href="/site/today.html">يومك</a>.</p>';return;}
+  var CHKEY='mgn-challenge-seen:v1';
+  function chSeen(){try{var v=JSON.parse(localStorage.getItem(CHKEY)||'[]');return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function freshSeed(){
+    var seen={},last={};chSeen().forEach(function(q){seen[q]=1});
+    try{(JSON.parse(localStorage.getItem(CHKEY+':last')||'[]')).forEach(function(q){last[q]=1})}catch(e){}
+    var best=null,bestScore=-1;
+    for(var t=0;t<300;t++){var s=MGN.newSeed(),qs=MGN.seededPick(pool,5,s);
+      var score=qs.filter(function(q){return !seen[q.q]&&!last[q.q]}).length*2+qs.filter(function(q){return !last[q.q]}).length;
+      if(score>bestScore){bestScore=score;best=s;if(score>=15)break}}
+    return best;
+  }
   function start(s,isFriend){
     var qs=MGN.seededPick(pool,5,s),i=0,score=0,answers=[];
+    if(!isFriend){var merged={};chSeen().forEach(function(q){merged[q]=1});qs.forEach(function(q){merged[q.q]=1});
+      var arr=Object.keys(merged);if(arr.length>=pool.length)arr=qs.map(function(q){return q.q});
+      try{localStorage.setItem(CHKEY,JSON.stringify(arr));localStorage.setItem(CHKEY+':last',JSON.stringify(qs.map(function(q){return q.q})))}catch(e){}}
     function render(){
       if(i>=qs.length)return finish();
       var q=qs[i];
@@ -92,7 +106,7 @@ document.addEventListener('DOMContentLoaded',function(){
       };
       document.getElementById('chNew').onclick=function(){
         history.replaceState(null,'','/site/challenge.html');
-        sender=null;start(MGN.newSeed(),false);
+        sender=null;start(freshSeed(),false);
       };
     }
     render();
@@ -106,7 +120,7 @@ document.addEventListener('DOMContentLoaded',function(){
     box.innerHTML='<p class="k">جولة سريعة</p><h2 class="t">العب ٥ أسئلة وابعت نفسها لصاحبك</h2>'
       +'<p class="d">الرابط اللي هيتولد بعد الجولة فيه نفس الأسئلة ونتيجتك — صاحبك يلعب ويتقارن بيك.</p>'
       +'<button class="btn" type="button" id="chGo">ابدأ الجولة ←</button>';
-    document.getElementById('chGo').onclick=function(){start(MGN.newSeed(),false);};
+    document.getElementById('chGo').onclick=function(){start(freshSeed(),false);};
   }
 });
 </script>

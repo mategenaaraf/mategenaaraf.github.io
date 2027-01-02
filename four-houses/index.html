@@ -526,6 +526,7 @@ function pickRound(pool,n,flag){
     chosen=chosen.concat(order(rest).slice(0,n-chosen.length));
     o[key]=[];
   }
+  const seenNow=new Set(o[key]||[]);chosen.forEach(q=>seenNow.add(qid(q)));o[key]=[...seenNow];
   o[key+'_last']=chosen.map(qid);seenSet(o);
   return shuffle(chosen);
 }
@@ -712,7 +713,7 @@ function ladderRound(pool){
   const lastL=new Set((seenGet()['ladder_'+house+'_last'])||[]);const take=(lv,n,used)=>{let c=shuffle(pool.filter(q=>q.lvl===lv&&!used.has(q.q)));const f=c.filter(q=>!seen.has(qid(q))&&!lastL.has(qid(q))),m=c.filter(q=>seen.has(qid(q))&&!lastL.has(qid(q))),r=c.filter(q=>lastL.has(qid(q)));return [...f,...m,...r].slice(0,n)};
   const used=new Set(),out=[];
   [[1,5],[2,5],[3,5]].forEach(([lv,n],i)=>{let g=take(lv,n,used);if(g.length<n){const more=shuffle(pool.filter(q=>!used.has(q.q)&&!g.includes(q)&&Math.abs(q.lvl-lv)<=1)).slice(0,n-g.length);g=g.concat(more)}g.forEach(q=>used.add(q.q));out.push(...g)});
-  swapPool=shuffle(pool.filter(q=>!used.has(q.q)&&!seen.has(qid(q))&&!lastL.has(qid(q)))).concat(shuffle(pool.filter(q=>!used.has(q.q)&&(seen.has(qid(q))||lastL.has(qid(q))))));{const o=seenGet();o['ladder_'+house+'_last']=out.map(qid);seenSet(o)}
+  swapPool=shuffle(pool.filter(q=>!used.has(q.q)&&!seen.has(qid(q))&&!lastL.has(qid(q)))).concat(shuffle(pool.filter(q=>!used.has(q.q)&&(seen.has(qid(q))||lastL.has(qid(q))))));{const o=seenGet();const k='ladder_'+house;const sn=new Set(o[k]||[]);out.forEach(q=>sn.add(qid(q)));o[k]=[...sn];o[k+'_last']=out.map(qid);seenSet(o)}
   return out.map(q=>({...q,order:shuffle(q.o.map((_,i)=>i))}));
 }
 function ladderHTML(){return `<div class="ladder">${LADDER.map((p,i)=>`<div class="rung ${SAFE.includes(i)?'safe':''} ${i<idx?'done':''} ${i===idx?'cur':''}"><span>${AR(i+1)}${SAFE.includes(i)?' 🛡':''}</span><span>${AR(p.toLocaleString('en-US'))}</span></div>`).join('')}</div>`}
@@ -814,7 +815,7 @@ function reveal(pos,ok,timedOut){
 }
 function pick(pos){
   if(picked!==-1)return;picked=pos;stopTimer();Snd.select();
-  const q=round[idx];const ok=q.order[pos]===q.a;answers.push(ok);markSeen(q);if(mode.ladder){const o=seenGet(),k='ladder_'+house;(o[k]=o[k]||[]).push(qid(q));seenSet(o)}else{if(ok)missDel(q);else missAdd(q)}
+  const q=round[idx];const ok=q.order[pos]===q.a;answers.push(ok);markSeen(q);if(mode.ladder){const o=seenGet(),k='ladder_'+house;if(!(o[k]=o[k]||[]).includes(qid(q)))o[k].push(qid(q));seenSet(o)}else{if(ok)missDel(q);else missAdd(q)}
   const qb=document.getElementById('qb');
   if(ok){
     streak++;bestStreak=Math.max(bestStreak,streak);syncStreak();animStreak('up');
